@@ -1015,7 +1015,6 @@ void CB2_ReturnFromCableClubBattle(void)
     }
 
     NetplayExt_OnLinkBattleEnd(gBattleOutcome);
-    Netplay_OnBattleEnd(gBattleOutcome);
 
     if (InUnionRoom() == TRUE || Netplay_InSession())
         gMain.savedCallback = CB2_ReturnFromUnionRoomBattle;

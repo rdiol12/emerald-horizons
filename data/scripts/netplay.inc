@@ -9,20 +9,14 @@ Netplay_EventScript_TalkToPlayer::
 	goto_if_eq VAR_RESULT, TRUE, Online_EventScript_HideTag
 	message Netplay_Text_WhatToDo
 	waitmessage
-	dynmultipush Netplay_Text_Battle, NETPLAY_KIND_BATTLE
+	@ Turn-based battles between players are gone: fights are real-time on
+	@ the map now (src/field_combat.c).
 	dynmultipush Netplay_Text_Trade, NETPLAY_KIND_TRADE
 	dynmultipush Netplay_Text_BuySell, NETPLAY_KIND_DEAL
 	dynmultipush Netplay_Text_AddFriend, NETPLAY_KIND_FRIEND
-	dynmultipush Netplay_Text_Coop, NETPLAY_KIND_COOP
-	dynmultipush Netplay_Text_Double, NETPLAY_KIND_DOUBLE
-	dynmultipush Netplay_Text_Multi, NETPLAY_KIND_MULTI
 	dynmultipush Netplay_Text_Cancel, NETPLAY_KIND_NONE
-	dynmultistack 0, 0, FALSE, 6, FALSE, NETPLAY_KIND_BATTLE, DYN_MULTICHOICE_CB_NONE
+	dynmultistack 0, 0, FALSE, 4, FALSE, NETPLAY_KIND_TRADE, DYN_MULTICHOICE_CB_NONE
 	switch VAR_RESULT
-	case NETPLAY_KIND_BATTLE, Netplay_EventScript_SendInvite
-	case NETPLAY_KIND_DOUBLE, Netplay_EventScript_SendInvite
-	case NETPLAY_KIND_MULTI, Netplay_EventScript_SendInvite
-	case NETPLAY_KIND_COOP, Netplay_EventScript_SendInvite
 	case NETPLAY_KIND_TRADE, Netplay_EventScript_SendInvite
 	case NETPLAY_KIND_DEAL, Netplay_EventScript_SendInvite
 	case NETPLAY_KIND_FRIEND, Netplay_EventScript_AddFriend
@@ -64,44 +58,9 @@ Netplay_EventScript_Invite::
 	lockall
 	special Netplay_BufferInvite
 	goto_if_eq VAR_RESULT, NETPLAY_KIND_NONE, Netplay_EventScript_ReleaseAll
-	goto_if_eq VAR_RESULT, NETPLAY_KIND_TRADE, Netplay_EventScript_TradeInvite
 	goto_if_eq VAR_RESULT, NETPLAY_KIND_DEAL, Netplay_EventScript_DealInvite
-	goto_if_eq VAR_RESULT, NETPLAY_KIND_COOP, Netplay_EventScript_CoopInvite
-	goto_if_eq VAR_RESULT, NETPLAY_KIND_DOUBLE, Netplay_EventScript_DoubleInvite
-	goto_if_eq VAR_RESULT, NETPLAY_KIND_MULTI, Netplay_EventScript_MultiInvite
-	playse SE_PIN
-	msgbox Netplay_Text_BattleInvite, MSGBOX_YESNO
-	goto Netplay_EventScript_AnswerInvite
-	end
-
-Netplay_EventScript_TradeInvite:
 	playse SE_PIN
 	msgbox Netplay_Text_TradeInvite, MSGBOX_YESNO
-	goto Netplay_EventScript_AnswerInvite
-	end
-
-Netplay_EventScript_DoubleInvite:
-	playse SE_PIN
-	msgbox Netplay_Text_DoubleInvite, MSGBOX_YESNO
-	goto Netplay_EventScript_AnswerInvite
-	end
-
-@ A team battle's partners are often elsewhere, out of sight of who started it.
-Netplay_EventScript_MultiInvite:
-	playse SE_PIN
-	goto_if_eq VAR_0x8005, FALSE, Netplay_EventScript_MultiInviteUnseen
-	msgbox Netplay_Text_MultiInvite, MSGBOX_YESNO
-	goto Netplay_EventScript_AnswerInvite
-	end
-
-Netplay_EventScript_MultiInviteUnseen:
-	msgbox Netplay_Text_MultiInviteUnseen, MSGBOX_YESNO
-	goto Netplay_EventScript_AnswerInvite
-	end
-
-Netplay_EventScript_CoopInvite:
-	playse SE_PIN
-	msgbox Netplay_Text_CoopInvite, MSGBOX_YESNO
 	goto Netplay_EventScript_AnswerInvite
 	end
 
@@ -122,7 +81,7 @@ Netplay_EventScript_AnswerInvite:
 	releaseall
 	end
 
-@ Only comes back here if linking failed; otherwise the battle or trade starts.
+@ Only comes back here if linking failed; otherwise the trade starts.
 Netplay_EventScript_StartActivity:
 	goto_if_eq VAR_0x8004, NETPLAY_KIND_DEAL, Netplay_EventScript_Deal
 	message Netplay_Text_Linking
@@ -206,30 +165,6 @@ Netplay_Text_WhatToDo:
 	.string "What would you like to do\n"
 	.string "with {STR_VAR_1}?$"
 
-Netplay_Text_Battle:
-	.string "Battle$"
-
-Netplay_Text_Double:
-	.string "Ranked double battle$"
-
-Netplay_Text_DoubleInvite:
-	.string "{STR_VAR_1} challenges you to a\n"
-	.string "ranked double battle! Accept?$"
-
-Netplay_Text_Multi:
-	.string "2v2 team battle$"
-
-Netplay_Text_MultiInvite:
-	.string "{STR_VAR_1} started a 2v2 team battle!\n"
-	.string "Will you join in?$"
-
-Netplay_Text_MultiInviteUnseen:
-	.string "Your team has a 2v2 team battle!\n"
-	.string "Will you join in?$"
-
-Netplay_Text_Coop:
-	.string "Co-op battle$"
-
 Netplay_Text_Trade:
 	.string "Trade$"
 
@@ -261,10 +196,6 @@ Netplay_Text_WaitingForAnswer:
 Netplay_Text_Declined:
 	.string "{STR_VAR_1} can't right now.$"
 
-Netplay_Text_BattleInvite:
-	.string "{STR_VAR_1} wants to battle you!\n"
-	.string "Accept the challenge?$"
-
 Netplay_Text_TradeInvite:
 	.string "{STR_VAR_1} wants to trade with you.\n"
 	.string "Accept?$"
@@ -281,10 +212,6 @@ Netplay_Text_Linking:
 Netplay_Text_LinkFailed:
 	.string "The link with the other player\n"
 	.string "couldn't be made.$"
-
-Netplay_Text_CoopInvite:
-	.string "{STR_VAR_1} wants to team up against\n"
-	.string "two tough TRAINERS. Join in?$"
 
 Netplay_Text_DealInvite:
 	.string "{STR_VAR_1} wants to make a deal\n"

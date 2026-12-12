@@ -336,7 +336,6 @@ void Netplay_WatchFromScript(void);
 u32 Netplay_GetPeerTrainerLook(void);
 const u8 *Netplay_GetTalkScript(u8 objectEventId);
 bool32 Netplay_InSession(void);
-void Netplay_OnBattleEnd(u8 battleOutcome);
 void Netplay_EndSession(void);
 bool32 Netplay_TryTestBoot(u8 taskId);
 bool32 Netplay_IsTestBoot(void);
@@ -356,7 +355,6 @@ bool32 Netplay_TryOpenEmoteMenu(void);
 void ShowNetplayFriends(void);
 void ShowNetplaySeason(void);
 void ShowNetplayWatch(void);
-bool32 Netplay_IsCoopBattle(void);
 bool32 Netplay_MarketAvailable(void);
 bool32 Netplay_IsOnline(void);
 

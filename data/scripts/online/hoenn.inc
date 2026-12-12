@@ -114,11 +114,10 @@ HoennMulti_EventScript_QuickMatchDesk::
 	goto_if_eq VAR_RESULT, FALSE, HoennMulti_EventScript_DeskOffline
 	message HoennMulti_Text_DeskWelcome
 	waitmessage
-	dynmultipush HoennMulti_Text_DeskBattle, 0
 	dynmultipush HoennMulti_Text_DeskTrade, 1
 	dynmultipush HoennMulti_Text_DeskLeave, 2
 	dynmultipush Online_Text_HubClose, 3
-	dynmultistack 0, 0, FALSE, 4, FALSE, 0, DYN_MULTICHOICE_CB_NONE
+	dynmultistack 0, 0, FALSE, 3, FALSE, 1, DYN_MULTICHOICE_CB_NONE
 	goto_if_eq VAR_RESULT, 2, HoennMulti_EventScript_DeskLeave
 	goto_if_gt VAR_RESULT, 1, HoennMulti_EventScript_DeskBye
 	copyvar VAR_0x8005, VAR_RESULT
@@ -126,8 +125,6 @@ HoennMulti_EventScript_QuickMatchDesk::
 	onl_request_or_fail ONL_REQ_QM_JOIN
 	goto_if_eq VAR_0x800B, QM_WAITING, Online_EventScript_ShowMessage
 	msgbox gStringVar4, MSGBOX_DEFAULT
-	setvar VAR_RESULT, NETPLAY_KIND_BATTLE
-	goto_if_eq VAR_0x8005, 0, Netplay_EventScript_SendInvite
 	setvar VAR_RESULT, NETPLAY_KIND_TRADE
 	goto Netplay_EventScript_SendInvite
 
@@ -187,9 +184,6 @@ HoennMulti_Text_TakeBack:
 HoennMulti_Text_DeskWelcome:
 	.string "Welcome to the QUICK MATCH desk!\n"
 	.string "Who should I find you?$"
-
-HoennMulti_Text_DeskBattle:
-	.string "A BATTLE$"
 
 HoennMulti_Text_DeskTrade:
 	.string "A TRADE$"

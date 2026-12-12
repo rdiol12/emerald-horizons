@@ -1,4 +1,5 @@
 #include "global.h"
+#include "field_combat.h"
 #include "alive.h"
 #include "shared_map.h"
 #include "wild_encounter_ow.h"
@@ -147,8 +148,6 @@ static bool32 CreateEnemyPartyOWE(struct InfoOWE *info, s32 x, s32 y);
 static bool32 OWE_DoesOWERoamerExist(void);
 static bool32 StartWildBattleWithOWE_CheckRoamer(enum CategoryOWE category);
 static bool32 StartWildBattleWithOWE_CheckBattleFrontier(u32 headerId);
-static bool32 StartWildBattleWithOWE_CheckMassOutbreak(enum CategoryOWE category, enum Species speciesId, u32 level);
-static bool32 StartWildBattleWithOWE_CheckDoubleBattle(struct ObjectEvent *owe, u32 headerId);
 static bool32 CheckCurrentWildMonHeaderForOWE(bool32 shouldSpawnWaterMons);
 static u32 GetOldestActiveOWESlot(bool32 forceRemove);
 static u32 GetNextOWESpawnSlot(void);
@@ -415,14 +414,12 @@ void StartWildBattleWithOWE(struct ScriptContext *ctx)
     
     if (StartWildBattleWithOWE_CheckBattleFrontier(headerId))
         return;
-    
-    if (StartWildBattleWithOWE_CheckMassOutbreak(category, speciesId, level))
-        return;
 
-    if (StartWildBattleWithOWE_CheckDoubleBattle(owe, headerId))
-        return;
-
-    BattleSetup_StartWildBattle();
+    // The fight happens right here on the map, in real time
+    // (src/field_combat.c), against this Pokémon.
+    FieldCombat_StartWild(owe, FALSE);
+    IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
+    IncrementGameStat(GAME_STAT_WILD_BATTLES);
 }
 
 void SetOverworldObjectSpecies(struct ScriptContext *ctx)
@@ -590,56 +587,6 @@ static bool32 StartWildBattleWithOWE_CheckBattleFrontier(u32 headerId)
     return FALSE;
 }
 
-static bool32 StartWildBattleWithOWE_CheckMassOutbreak(enum CategoryOWE category, enum Species speciesId, u32 level)
-{
-    if (category != OWE_CATEGORY_MASS_OUTBREAK)
-        return FALSE;
-
-    assertf(gSaveBlock1Ptr->outbreakPokemonSpecies == speciesId && gSaveBlock1Ptr->outbreakPokemonLevel == level, "Outbreak OW encounter is not matching last active outbreak")
-    {
-        return FALSE;
-    }
-    ZeroEnemyPartyMons();
-    SetUpMassOutbreakEncounter(0);
-    BattleSetup_StartWildBattle();
-    return TRUE;
-}
-
-static bool32 StartWildBattleWithOWE_CheckDoubleBattle(struct ObjectEvent *owe, u32 headerId)
-{
-    enum WildPokemonArea wildArea;
-    enum TimeOfDay timeOfDay;
-    const struct WildPokemonInfo *wildMonInfo;
-    u32 metatileBehavior = MapGridGetMetatileBehaviorAt(owe->currentCoords.x, owe->currentCoords.y);
-
-    if (TryDoDoubleWildBattle())
-    {
-        struct Pokemon mon1 = gParties[B_TRAINER_OPPONENT_A][0];
-
-        if (MetatileBehavior_IsWaterWildEncounter(metatileBehavior))
-        {
-            wildArea = WILD_AREA_WATER;
-            timeOfDay = GetTimeOfDayForEncounters(headerId, wildArea);
-            wildMonInfo = gWildMonHeaders[headerId].encounterTypes[timeOfDay].waterMonsInfo;
-        }
-        else
-        {
-            wildArea = WILD_AREA_LAND;
-            timeOfDay = GetTimeOfDayForEncounters(headerId, wildArea);
-            wildMonInfo = gWildMonHeaders[headerId].encounterTypes[timeOfDay].landMonsInfo;
-        }
-
-        if (TryGenerateWildMon(wildMonInfo, wildArea, WILD_CHECK_REPEL | WILD_CHECK_KEEN_EYE))
-        {
-            gParties[B_TRAINER_OPPONENT_A][1] = mon1;
-            BattleSetup_StartDoubleWildBattle();
-            return TRUE;
-        }
-    }
-
-    return FALSE;
-}
-
 void SetMinimumOWESpawnTimer(void)
 {
     if (!WE_OW_ENCOUNTERS)
@@ -652,6 +599,9 @@ void SetMinimumOWESpawnTimer(void)
 
 void TryTriggerOverworldWildEncounter(struct ObjectEvent *obstacle, struct ObjectEvent *collider)
 {
+    // Bumping into Pokémon during a real-time fight starts nothing new.
+    if (FieldCombat_IsActive())
+        return;
     if (WE_OWE_NO_REPEL_DEXNAV_COLLISION && (FlagGet(DN_FLAG_SEARCHING) || REPEL_STEP_COUNT))
         return;
 

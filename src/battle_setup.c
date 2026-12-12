@@ -69,6 +69,9 @@
 #include "constants/trainers.h"
 #include "constants/trainer_hill.h"
 #include "constants/weather.h"
+#include "field_combat.h"
+#include "mechanics.h"
+#include "trainer_level.h"
 
 enum TransitionType
 {
@@ -84,13 +87,10 @@ static void DoSafariBattle(void);
 static void DoGhostBattle(void);
 static void DoStandardWildBattle(bool32 isDouble);
 static void CB2_EndWildBattle(void);
-static void CB2_EndScriptedWildBattle(void);
 static void CB2_EndMarowakBattle(void);
 static void TryUpdateGymLeaderRematchFromWild(void);
 static void TryUpdateGymLeaderRematchFromTrainer(void);
 static void CB2_GiveStarter(void);
-static void CB2_StartFirstBattle(void);
-static void CB2_EndFirstBattle(void);
 static void SaveChangesToPlayerParty(void);
 static void HandleBattleVariantEndParty(void);
 static void CB2_EndTrainerBattle(void);
@@ -407,29 +407,10 @@ void BattleSetup_StartBattlePikeWildBattle(void)
 
 static void DoStandardWildBattle(bool32 isDouble)
 {
-    LockPlayerFieldControls();
-    FreezeObjectEvents();
-    StopPlayerAvatar();
-    gMain.savedCallback = CB2_EndWildBattle;
-    gBattleTypeFlags = 0;
-    if (IsNPCFollowerWildBattle())
-    {
-        gBattleTypeFlags |= BATTLE_TYPE_MULTI | BATTLE_TYPE_INGAME_PARTNER | BATTLE_TYPE_DOUBLE;
-    }
-    else if (isDouble && Rovers_HasBuddy())
-    {
-        // A rover exploring the cave with the player fights beside them.
-        gBattleTypeFlags |= BATTLE_TYPE_MULTI | BATTLE_TYPE_INGAME_PARTNER | BATTLE_TYPE_DOUBLE;
-        Rovers_PrepareBuddyBattle();
-    }
-    else if (isDouble)
-        gBattleTypeFlags |= BATTLE_TYPE_DOUBLE;
+    // Real-time on the map (src/field_combat.c); a double is fought one at a time.
     if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
-    {
         VarSet(VAR_TEMP_E, 0);
-        gBattleTypeFlags |= BATTLE_TYPE_PYRAMID;
-    }
-    CreateBattleStartTask(GetWildBattleTransition(), 0);
+    FieldCombat_StartWild(NULL, FALSE);
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     Online_OnWildBattleStart();
     World_OnWildBattleStart();
@@ -459,14 +440,10 @@ void DoStandardWildBattle_Debug(void)
 
 void BattleSetup_StartRoamerBattle(void)
 {
-    LockPlayerFieldControls();
-    FreezeObjectEvents();
-    StopPlayerAvatar();
-    gMain.savedCallback = CB2_EndWildBattle;
-    gBattleTypeFlags = BATTLE_TYPE_ROAMER;
-    CreateBattleStartTask(GetWildBattleTransition(), 0);
+    FieldCombat_StartWild(NULL, TRUE);
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     Online_OnWildBattleStart();
+    World_OnWildBattleStart();
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
     TryUpdateGymLeaderRematchFromWild();
@@ -557,12 +534,11 @@ void StartOldManTutorialBattle(void)
 
 void BattleSetup_StartScriptedWildBattle(void)
 {
-    LockPlayerFieldControls();
-    gMain.savedCallback = CB2_EndScriptedWildBattle;
-    gBattleTypeFlags = 0;
-    CreateBattleStartTask(GetWildBattleTransition(), 0);
+    // Real-time on the map; the script waits for the result (src/field_combat.c).
+    FieldCombat_StartScriptedWild();
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     Online_OnWildBattleStart();
+    World_OnWildBattleStart();
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
     TryUpdateGymLeaderRematchFromWild();
@@ -570,12 +546,11 @@ void BattleSetup_StartScriptedWildBattle(void)
 
 void BattleSetup_StartScriptedDoubleWildBattle(void)
 {
-    LockPlayerFieldControls();
-    gMain.savedCallback = CB2_EndScriptedWildBattle;
-    gBattleTypeFlags = BATTLE_TYPE_DOUBLE;
-    CreateBattleStartTask(GetWildBattleTransition(), 0);
+    // Real-time on the map; the script waits for the result (src/field_combat.c).
+    FieldCombat_StartScriptedWild();
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     Online_OnWildBattleStart();
+    World_OnWildBattleStart();
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
     TryUpdateGymLeaderRematchFromWild();
@@ -603,12 +578,11 @@ void StartMarowakBattle(void)
 
 void BattleSetup_StartLatiBattle(void)
 {
-    LockPlayerFieldControls();
-    gMain.savedCallback = CB2_EndScriptedWildBattle;
-    gBattleTypeFlags = BATTLE_TYPE_LEGENDARY;
-    CreateBattleStartTask(GetWildBattleTransition(), 0);
+    // Real-time on the map; the script waits for the result (src/field_combat.c).
+    FieldCombat_StartScriptedWild();
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     Online_OnWildBattleStart();
+    World_OnWildBattleStart();
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
     TryUpdateGymLeaderRematchFromWild();
@@ -616,41 +590,11 @@ void BattleSetup_StartLatiBattle(void)
 
 void BattleSetup_StartLegendaryBattle(void)
 {
-    LockPlayerFieldControls();
-    gMain.savedCallback = CB2_EndScriptedWildBattle;
-    gBattleTypeFlags = BATTLE_TYPE_LEGENDARY;
-
-    switch (GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES))
-    {
-    case SPECIES_GROUDON:
-    case SPECIES_GROUDON_PRIMAL:
-        CreateBattleStartTask(B_TRANSITION_GROUDON, MUS_VS_KYOGRE_GROUDON);
-        break;
-    case SPECIES_KYOGRE:
-    case SPECIES_KYOGRE_PRIMAL:
-        CreateBattleStartTask(B_TRANSITION_KYOGRE, MUS_VS_KYOGRE_GROUDON);
-        break;
-    case SPECIES_RAYQUAZA:
-    case SPECIES_RAYQUAZA_MEGA:
-        CreateBattleStartTask(B_TRANSITION_RAYQUAZA, MUS_VS_RAYQUAZA);
-        break;
-    case SPECIES_DEOXYS_NORMAL:
-    case SPECIES_DEOXYS_ATTACK:
-    case SPECIES_DEOXYS_DEFENSE:
-    case SPECIES_DEOXYS_SPEED:
-        CreateBattleStartTask(B_TRANSITION_BLUR, MUS_RG_VS_DEOXYS);
-        break;
-    case SPECIES_LUGIA:
-    case SPECIES_HO_OH:
-    default:
-        CreateBattleStartTask(B_TRANSITION_BLUR, MUS_RG_VS_LEGEND);
-        break;
-    case SPECIES_MEW:
-        CreateBattleStartTask(B_TRANSITION_GRID_SQUARES, MUS_VS_MEW);
-        break;
-    }
-
+    // Real-time on the map; the script waits for the result (src/field_combat.c).
+    FieldCombat_StartScriptedWild();
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
+    Online_OnWildBattleStart();
+    World_OnWildBattleStart();
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
     TryUpdateGymLeaderRematchFromWild();
@@ -658,16 +602,11 @@ void BattleSetup_StartLegendaryBattle(void)
 
 void StartGroudonKyogreBattle(void)
 {
-    LockPlayerFieldControls();
-    gMain.savedCallback = CB2_EndScriptedWildBattle;
-    gBattleTypeFlags = BATTLE_TYPE_LEGENDARY;
-
-    if (gGameVersion == VERSION_RUBY)
-        CreateBattleStartTask(B_TRANSITION_ANGLED_WIPES, MUS_VS_KYOGRE_GROUDON); // GROUDON
-    else
-        CreateBattleStartTask(B_TRANSITION_RIPPLE, MUS_VS_KYOGRE_GROUDON); // KYOGRE
-
+    // Real-time on the map; the script waits for the result (src/field_combat.c).
+    FieldCombat_StartScriptedWild();
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
+    Online_OnWildBattleStart();
+    World_OnWildBattleStart();
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
     TryUpdateGymLeaderRematchFromWild();
@@ -675,32 +614,11 @@ void StartGroudonKyogreBattle(void)
 
 void StartRegiBattle(void)
 {
-    enum BattleTransition transitionId;
-    enum Species species;
-
-    LockPlayerFieldControls();
-    gMain.savedCallback = CB2_EndScriptedWildBattle;
-    gBattleTypeFlags = BATTLE_TYPE_LEGENDARY;
-
-    species = GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES);
-    switch (species)
-    {
-    case SPECIES_REGIROCK:
-        transitionId = B_TRANSITION_REGIROCK;
-        break;
-    case SPECIES_REGICE:
-        transitionId = B_TRANSITION_REGICE;
-        break;
-    case SPECIES_REGISTEEL:
-        transitionId = B_TRANSITION_REGISTEEL;
-        break;
-    default:
-        transitionId = B_TRANSITION_GRID_SQUARES;
-        break;
-    }
-    CreateBattleStartTask(transitionId, MUS_VS_REGI);
-
+    // Real-time on the map; the script waits for the result (src/field_combat.c).
+    FieldCombat_StartScriptedWild();
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
+    Online_OnWildBattleStart();
+    World_OnWildBattleStart();
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
     TryUpdateGymLeaderRematchFromWild();
@@ -744,26 +662,6 @@ static void CB2_EndWildBattle(void)
         SetMainCallback2(CB2_ReturnToField);
         DowngradeBadPoison();
         gFieldCallback = FieldCB_ReturnToFieldNoScriptCheckMusic;
-    }
-}
-
-static void CB2_EndScriptedWildBattle(void)
-{
-    CpuFill16(0, (void *)(BG_PLTT), BG_PLTT_SIZE);
-    ResetOamRange(0, 128);
-    World_OnWildBattleEnd();
-
-    if (IsPlayerDefeated(gBattleOutcome) == TRUE)
-    {
-        if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
-            SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
-        else
-            SetMainCallback2(CB2_WhiteOut);
-    }
-    else
-    {
-        DowngradeBadPoison();
-        SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
     }
 }
 
@@ -1045,35 +943,15 @@ static void CB2_GiveStarter(void)
     starterMon = GetStarterPokemon(gSpecialVar_Result);
     ScriptGiveMon(starterMon, 5, ITEM_NONE);
     ResetTasks();
-    PlayBattleBGM();
-    SetMainCallback2(CB2_StartFirstBattle);
-    BattleTransition_Start(B_TRANSITION_BLUR);
-}
-
-static void CB2_StartFirstBattle(void)
-{
-    UpdatePaletteFade();
-    RunTasks();
-
-    if (IsBattleTransitionDone() == TRUE)
-    {
-        gBattleTypeFlags = BATTLE_TYPE_FIRST_BATTLE;
-        gMain.savedCallback = CB2_EndFirstBattle;
-        FreeAllWindowBuffers();
-        SetMainCallback2(CB2_InitBattle);
-        RestartWildEncounterImmunitySteps();
-        ClearPoisonStepCounter();
-        IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
-        IncrementGameStat(GAME_STAT_WILD_BATTLES);
-        IncrementDailyWildBattles();
-        TryUpdateGymLeaderRematchFromWild();
-    }
-}
-
-static void CB2_EndFirstBattle(void)
-{
-    Overworld_ClearSavedMusic();
-    DowngradeBadPoison();
+    // Birch's battle happens on the route, in real time (src/field_combat.c).
+    ZeroEnemyPartyMons();
+    CreateMonWithIVs(&gParties[B_TRAINER_OPPONENT_A][0], SPECIES_ZIGZAGOON, 2,
+                     GetMonPersonality(SPECIES_ZIGZAGOON, MON_MALE, NATURE_RANDOM, RANDOM_UNOWN_LETTER),
+                     OTID_STRUCT_PLAYER_ID, USE_RANDOM_IVS);
+    GiveMonInitialMoveset(&gParties[B_TRAINER_OPPONENT_A][0]);
+    FieldCombat_StartFirstBattle();
+    IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
+    IncrementGameStat(GAME_STAT_WILD_BATTLES);
     SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
 }
 
@@ -1464,7 +1342,7 @@ static void SetBattledTrainersFlags(void)
     FlagSet(GetTrainerAFlag());
 }
 
-static void UNUSED SetBattledTrainerFlag(void)
+static void SetBattledTrainerFlag(void)
 {
     FlagSet(GetTrainerAFlag());
 }
@@ -1554,11 +1432,81 @@ void BattleSetup_StartTrainerBattle(void)
     gMain.savedCallback = CB2_EndTrainerBattle;
 
     if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE || InTrainerHillChallenge())
+    {
         DoBattlePyramidTrainerHillBattle();
+    }
+    else if (TRAINER_BATTLE_PARAM.opponentA != TRAINER_SECRET_BASE && !FollowerNPCIsBattlePartner())
+    {
+        // Real-time on the map: the trainer sends out their Pokémon one at a
+        // time and the script waits for the result (src/field_combat.c).
+        ZeroEnemyPartyMons();
+        CreateNPCTrainerParty(&gParties[B_TRAINER_OPPONENT_A][0], TRAINER_BATTLE_PARAM.opponentA);
+        if (TRAINER_BATTLE_PARAM.opponentB != 0 && TRAINER_BATTLE_PARAM.opponentB != 0xFFFF)
+            CreateNPCTrainerParty(&gParties[B_TRAINER_OPPONENT_B][0], TRAINER_BATTLE_PARAM.opponentB);
+        FieldCombat_StartTrainer();
+        IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
+        Online_OnWildBattleStart();
+        IncrementGameStat(GAME_STAT_TRAINER_BATTLES);
+        TryUpdateGymLeaderRematchFromTrainer();
+        return;
+    }
     else
+    {
         DoTrainerBattle();
+    }
 
     ScriptContext_Stop();
+}
+
+// Prize money for beating the trainer(s) of a real-time fight.
+u32 BattleSetup_GetFieldTrainerPrizeMoney(void)
+{
+    u32 money = 0, i;
+    u16 trainers[2] = {TRAINER_BATTLE_PARAM.opponentA, TRAINER_BATTLE_PARAM.opponentB};
+
+    for (i = 0; i < 2; i++)
+    {
+        const struct TrainerMon *party;
+        u32 classMoney;
+        if (trainers[i] == 0 || trainers[i] == 0xFFFF || trainers[i] == TRAINER_SECRET_BASE)
+            continue;
+        party = GetTrainerPartyFromId(trainers[i]);
+        classMoney = gTrainerClasses[GetTrainerClassFromId(trainers[i])].money ?: 5;
+        if (party == NULL)
+            money += 20;
+        else
+            money += 4 * party[GetTrainerPartySizeFromId(trainers[i]) - 1].lvl * classMoney;
+    }
+    return Mechanics_BoostPrizeMoney(TrainerLevel_BoostPrizeMoney(money));
+}
+
+// What CB2_EndTrainerBattle did after a battle, for a real-time fight.
+// TRUE: the player whites out.
+bool32 BattleSetup_OnFieldTrainerCombatEnd(u8 outcome)
+{
+    bool32 whiteOut = IsPlayerDefeated(outcome) && !FlagGet(B_FLAG_NO_WHITEOUT);
+
+    gBattleOutcome = outcome;
+    gIsDebugBattle = FALSE;
+    World_OnTrainerBattleEnd();
+    if (TRAINER_BATTLE_PARAM.earlyRival)
+    {
+        gSpecialVar_Result = IsPlayerDefeated(outcome);
+        if (gSpecialVar_Result && (GetRivalBattleFlags() & RIVAL_BATTLE_HEAL_AFTER))
+        {
+            HealPlayerParty();
+            whiteOut = FALSE;
+        }
+        if (!whiteOut)
+            SetBattledTrainerFlag();
+    }
+    else if (outcome == B_OUTCOME_WON)
+    {
+        RegisterTrainerInMatchCall();
+        SetBattledTrainersFlags();
+    }
+    DowngradeBadPoison();
+    return whiteOut;
 }
 
 static void CB2_EndDebugBattle(void)

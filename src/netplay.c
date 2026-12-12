@@ -115,7 +115,6 @@ struct NetplayLinkState
 EWRAM_DATA struct NetplayMailbox gNetplayMailbox = {0};
 
 static EWRAM_DATA struct NetplaySession sSession = {0};
-static EWRAM_DATA u8 sSavedFrontierLvlMode = 0; // put back after a co-op battle
 static EWRAM_DATA struct NetplayInvite sInvite = {0};
 static EWRAM_DATA struct NetplayLinkState sLink = {0};
 static EWRAM_DATA struct NetplayRequest sRequestQueue[REQUEST_QUEUE_SIZE] = {0};
@@ -518,33 +517,6 @@ void Netplay_EndSession(void)
     gNetplayMailbox.rx.filler = 0;
 }
 
-void Netplay_OnBattleEnd(u8 battleOutcome)
-{
-    u16 result;
-
-    if (sSession.active && sSession.kind == NETPLAY_KIND_COOP)
-        gSaveBlock2Ptr->frontier.lvlMode = sSavedFrontierLvlMode;
-    if (!sSession.active || (sSession.kind != NETPLAY_KIND_BATTLE && sSession.kind != NETPLAY_KIND_DOUBLE
-                          && sSession.kind != NETPLAY_KIND_MULTI))
-        return;
-    // Running from a link battle sets B_OUTCOME_LINK_BATTLE_RAN on top of won/lost.
-    switch (battleOutcome & ~B_OUTCOME_LINK_BATTLE_RAN)
-    {
-    case B_OUTCOME_WON:
-        result = NETPLAY_RESULT_WON;
-        break;
-    case B_OUTCOME_LOST:
-        result = NETPLAY_RESULT_LOST;
-        break;
-    case B_OUTCOME_DREW:
-        result = NETPLAY_RESULT_DRAW;
-        break;
-    default:
-        return;
-    }
-    QueueRequest(NETPLAY_REQ_RESULT, 0, sSession.id, result);
-}
-
 // Specials ---------------------------------------------------------------
 
 // Talking to another player. VAR_RESULT: TRUE if that player is still here.
@@ -570,27 +542,7 @@ void Netplay_SendInvite(void)
 {
     u8 type;
 
-    switch (gSpecialVar_0x8004)
-    {
-    case NETPLAY_KIND_BATTLE:
-        type = NETPLAY_REQ_CHALLENGE;
-        break;
-    case NETPLAY_KIND_DEAL:
-        type = NETPLAY_REQ_DEAL;
-        break;
-    case NETPLAY_KIND_COOP:
-        type = NETPLAY_REQ_COOP;
-        break;
-    case NETPLAY_KIND_DOUBLE:
-        type = NETPLAY_REQ_DOUBLE;
-        break;
-    case NETPLAY_KIND_MULTI:
-        type = NETPLAY_REQ_MULTI;
-        break;
-    default:
-        type = NETPLAY_REQ_TRADE;
-        break;
-    }
+    type = gSpecialVar_0x8004 == NETPLAY_KIND_DEAL ? NETPLAY_REQ_DEAL : NETPLAY_REQ_TRADE;
     sResponse = RESPONSE_NONE;
     sOutgoingSessionId = 0;
     QueueRequest(type, gSpecialVar_0x8007, 0, 0);
@@ -633,6 +585,14 @@ static void Task_WaitForResponse(u8 taskId)
 // VAR_0x8005: FALSE if they aren't here, so their name isn't known.
 void Netplay_BufferInvite(void)
 {
+    // Turn-based battles between players are gone (src/field_combat.c): an
+    // older game's battle invite is turned down without asking.
+    if (sInvite.pending && sInvite.kind != NETPLAY_KIND_TRADE && sInvite.kind != NETPLAY_KIND_DEAL)
+    {
+        QueueRequest(NETPLAY_REQ_DECLINE, 0, sInvite.sessionId, 0);
+        sInvite.pending = FALSE;
+        sInvite.showing = FALSE;
+    }
     BufferRemoteName(gStringVar1, sInvite.peerId);
     gSpecialVar_0x8005 = (gStringVar1[0] != EOS);
     if (gStringVar1[0] == EOS)
@@ -673,10 +633,7 @@ static void Task_WaitForStart(u8 taskId)
 
     if (sResponse == RESPONSE_STARTED)
         gSpecialVar_Result = 1;
-    // A team battle starts once all four have answered, which can take as
-    // long as the challenger waits.
-    else if (sResponse == RESPONSE_DECLINED
-          || ++tTimer > (sInvite.kind == NETPLAY_KIND_MULTI ? RESPONSE_TIMEOUT : START_TIMEOUT))
+    else if (sResponse == RESPONSE_DECLINED || ++tTimer > START_TIMEOUT)
         gSpecialVar_Result = 0;
     else
         return;
@@ -694,43 +651,13 @@ static void Task_WaitForStart(u8 taskId)
 #define tState data[0]
 #define tTimer data[1]
 
-// Opens the link with the session's peer and starts the battle or trade.
+// Opens the link with the session's peer and starts the trade.
 // Only returns to the script on failure, with VAR_RESULT = FALSE.
 void Netplay_StartActivity(void)
 {
     u8 taskId = CreateTask(Task_Linkup, 80);
     gTasks[taskId].tState = 0;
     gTasks[taskId].tTimer = 0;
-}
-
-static bool32 IsBattleKind(u8 kind)
-{
-    return kind == NETPLAY_KIND_BATTLE || kind == NETPLAY_KIND_COOP || kind == NETPLAY_KIND_DOUBLE
-        || kind == NETPLAY_KIND_MULTI;
-}
-
-// Co-op: the two players against two Battle Frontier trainers, in the
-// Battle Tower's link multi battle. Both games pick the same trainers from
-// the session id; the host's game makes their parties and the battle sends
-// them to the guest. The trainers' Pokémon match the host's strongest.
-#define COOP_PARTY_SIZE 3
-
-// Frontier parties don't say whether a Pokémon may Dynamax or Terastallize,
-// and the AI takes "not set" as yes, so block both like trainer_util.c does.
-static void PrepareCoopOpponent(struct Pokemon *mon, u8 level)
-{
-    u16 species = GetMonData(mon, MON_DATA_SPECIES);
-    u32 data;
-
-    if (species == SPECIES_NONE)
-        return;
-    data = BLOCK_AI_DYNAMAX;
-    SetMonData(mon, MON_DATA_DYNAMAX_LEVEL, &data);
-    data = TYPE_MYSTERY;
-    SetMonData(mon, MON_DATA_TERA_TYPE, &data);
-    SetMonData(mon, MON_DATA_EXP, &gExperienceTables[gSpeciesInfo[species].growthRate][level]);
-    SetMonData(mon, MON_DATA_LEVEL, &level);
-    CalculateMonStats(mon);
 }
 
 #define NETPLAY_TEST_BOOT_MAGIC 0xB0
@@ -744,60 +671,6 @@ static bool32 IsTestBoot(void)
 bool32 Netplay_IsTestBoot(void)
 {
     return IsTestBoot();
-}
-
-static void SetUpCoopBattle(void)
-{
-    u32 i;
-    u8 level = GetHighestLevelInPlayerParty();
-
-    gBattleTypeFlags = BATTLE_TYPE_LINK | BATTLE_TYPE_TRAINER | BATTLE_TYPE_DOUBLE | BATTLE_TYPE_MULTI
-                     | BATTLE_TYPE_TOWER_LINK_MULTI | BATTLE_TYPE_BATTLE_TOWER;
-    gBattleScripting.specialTrainerBattleType = FACILITY_BATTLE_TOWER;
-    TRAINER_BATTLE_PARAM.opponentA = (sSession.id * 37) % FRONTIER_TRAINERS_COUNT;
-    TRAINER_BATTLE_PARAM.opponentB = (TRAINER_BATTLE_PARAM.opponentA + FRONTIER_TRAINERS_COUNT / 2) % FRONTIER_TRAINERS_COUNT;
-    VarSet(VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_LINK_MULTIS);
-    sSavedFrontierLvlMode = gSaveBlock2Ptr->frontier.lvlMode;
-    gSaveBlock2Ptr->frontier.lvlMode = FRONTIER_LVL_OPEN;
-    FillFrontierTrainersParties(COOP_PARTY_SIZE);
-    // Automated tests (Netplay_TryTestBoot) get a short battle that ends the
-    // same way every time: Magikarp that only Splash.
-    if (IsTestBoot())
-    {
-        level = 5;
-        for (i = 0; i < COOP_PARTY_SIZE; i++)
-        {
-            CreateMonWithIVs(&gParties[B_TRAINER_OPPONENT_A][i], SPECIES_MAGIKARP, level, i, OTID_STRUCT_PRESET(0), 0);
-            CreateMonWithIVs(&gParties[B_TRAINER_OPPONENT_B][i], SPECIES_MAGIKARP, level, i + 8, OTID_STRUCT_PRESET(0), 0);
-        }
-    }
-    for (i = 0; i < COOP_PARTY_SIZE; i++)
-    {
-        PrepareCoopOpponent(&gParties[B_TRAINER_OPPONENT_A][i], level);
-        PrepareCoopOpponent(&gParties[B_TRAINER_OPPONENT_B][i], level);
-    }
-}
-
-bool32 Netplay_IsCoopBattle(void)
-{
-    return sSession.active && sSession.kind == NETPLAY_KIND_COOP && gMain.inBattle;
-}
-
-// A 2v2 team battle: each player brings the first three Pokémon of their
-// party that aren't eggs, as if picked at the cable club.
-static void ReduceToMultiParty(void)
-{
-    u32 i, n = 0;
-
-    for (i = 0; i < MAX_FRONTIER_PARTY_SIZE; i++)
-        gSelectedOrderFromParty[i] = 0;
-    for (i = 0; i < PARTY_SIZE && n < MULTI_PARTY_SIZE; i++)
-    {
-        if (GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_SPECIES) != SPECIES_NONE
-         && !GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_IS_EGG))
-            gSelectedOrderFromParty[n++] = i + 1;
-    }
-    ReducePlayerPartyToSelectedMons();
 }
 
 static void LinkupFailed(u8 taskId)
@@ -823,12 +696,13 @@ static void Task_Linkup(u8 taskId)
     switch (tState)
     {
     case 0:
-        if (sSession.kind == NETPLAY_KIND_DOUBLE)
-            gLinkType = LINKTYPE_DOUBLE_BATTLE;
-        else if (sSession.kind == NETPLAY_KIND_MULTI)
-            gLinkType = LINKTYPE_MULTI_BATTLE;
-        else
-            gLinkType = IsBattleKind(sSession.kind) ? LINKTYPE_SINGLE_BATTLE : LINKTYPE_TRADE_SETUP;
+        // Only trades link up: battles are real-time on the map now.
+        if (sSession.kind != NETPLAY_KIND_TRADE)
+        {
+            LinkupFailed(taskId);
+            return;
+        }
+        gLinkType = LINKTYPE_TRADE_SETUP;
         gBattleTypeFlags = 0;
         // Pokémon Centers turn on wireless mode; the network link is wired.
         SetWirelessCommType0();
@@ -864,68 +738,16 @@ static void Task_Linkup(u8 taskId)
         ScriptContext_Init();
         UnlockPlayerFieldControls();
         FadeScreen(FADE_TO_BLACK, 0);
-        if (IsBattleKind(sSession.kind))
-        {
-            if (sSession.kind == NETPLAY_KIND_COOP)
-                gSpecialVar_0x8004 = USING_BATTLE_TOWER;
-            else if (sSession.kind == NETPLAY_KIND_DOUBLE)
-                gSpecialVar_0x8004 = USING_DOUBLE_BATTLE;
-            else if (sSession.kind == NETPLAY_KIND_MULTI)
-                gSpecialVar_0x8004 = USING_MULTI_BATTLE;
-            else
-                gSpecialVar_0x8004 = USING_SINGLE_BATTLE;
-            gLinkType = LINKTYPE_BATTLE;
-            HealPlayerParty();
-            SavePlayerParty();
-            if (sSession.kind == NETPLAY_KIND_MULTI)
-                ReduceToMultiParty();
-            LoadPlayerBag();
-            ClearLinkCallback_2();
-        }
         tTimer = 0;
         tState++;
         break;
     case 3:
         if (!gPaletteFade.active)
         {
-            if (sSession.kind == NETPLAY_KIND_TRADE)
-            {
-                CleanupOverworldWindowsAndTilemaps();
-                DestroyTask(taskId);
-                sSession.inActivity = TRUE;
-                SetMainCallback2(CB2_StartCreateTradeMenu);
-            }
-            else if (++tTimer > 20)
-            {
-                // Same as a cable club battle: close the link, the battle reopens it.
-                SetCloseLinkCallback();
-                tState++;
-            }
-        }
-        break;
-    case 4:
-        if (!gReceivedRemoteLinkPlayers)
-        {
-            SetWirelessCommType0(); // the battle reopens the link
-            PlayMapChosenOrBattleBGM(MUS_VS_TRAINER);
             CleanupOverworldWindowsAndTilemaps();
-            if (sSession.kind == NETPLAY_KIND_COOP)
-            {
-                SetUpCoopBattle();
-            }
-            else
-            {
-                gBattleTypeFlags = BATTLE_TYPE_LINK | BATTLE_TYPE_TRAINER;
-                if (sSession.kind == NETPLAY_KIND_DOUBLE)
-                    gBattleTypeFlags |= BATTLE_TYPE_DOUBLE;
-                else if (sSession.kind == NETPLAY_KIND_MULTI)
-                    gBattleTypeFlags |= BATTLE_TYPE_DOUBLE | BATTLE_TYPE_MULTI;
-                TRAINER_BATTLE_PARAM.opponentA = TRAINER_LINK_OPPONENT;
-            }
-            sSession.inActivity = TRUE;
-            SetMainCallback2(CB2_InitBattle);
-            gMain.savedCallback = CB2_ReturnFromCableClubBattle;
             DestroyTask(taskId);
+            sSession.inActivity = TRUE;
+            SetMainCallback2(CB2_StartCreateTradeMenu);
         }
         break;
     }

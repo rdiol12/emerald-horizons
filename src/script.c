@@ -351,6 +351,31 @@ bool8 ScriptContext_TakeEarlyEnable(void)
     return early;
 }
 
+// Real-time field combat (src/field_combat.c): takes the running script out
+// of the global context, so the player can move while it waits.
+void ScriptContext_Detach(struct ScriptContext *out)
+{
+    *out = sGlobalScriptContext;
+    sGlobalScriptContext.scriptPtr = NULL;
+    sGlobalScriptContext.mode = SCRIPT_MODE_STOPPED;
+    sGlobalScriptContextStatus = CONTEXT_SHUTDOWN;
+    sEnabledWhileRunning = FALSE;
+    UnlockPlayerFieldControls();
+}
+
+#define SCR_OP_WAITSTATE 0x27 // data/script_cmd_table.inc
+
+// Gives a detached script back and runs it from where it stopped, as if
+// the battle it waited for had ended.
+void ScriptContext_Resume(struct ScriptContext *ctx)
+{
+    if (ctx->scriptPtr != NULL && *ctx->scriptPtr == SCR_OP_WAITSTATE)
+        ctx->scriptPtr++;
+    ctx->mode = SCRIPT_MODE_BYTECODE;
+    ctx->waitAfterCallNative = FALSE;
+    ScriptContext_ContinueScript(ctx);
+}
+
 // Puts the script into running mode.
 void ScriptContext_Enable(void)
 {

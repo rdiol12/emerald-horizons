@@ -1,4 +1,5 @@
 #include "global.h"
+#include "field_combat.h"
 #include "alive.h"
 #include "frontier_util.h"
 #include "battle_setup.h"
@@ -2507,7 +2508,10 @@ bool8 ScrCmd_dowildbattle(struct ScriptContext *ctx)
     else
         BattleSetup_StartScriptedDoubleWildBattle();
 
-    ScriptContext_Stop();
+    // A real-time fight took the script (src/field_combat.c) and gives it
+    // back when it is over.
+    if (!FieldCombat_IsActive())
+        ScriptContext_Stop();
 
     return TRUE;
 }
