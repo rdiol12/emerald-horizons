@@ -39,15 +39,18 @@ struct FieldCombatInfo
     /*0x0B*/ u8 enemyPartyIndex;
     /*0x0C*/ u16 hitsLanded;
     /*0x0E*/ u16 hitsTaken;
+    /*0x10*/ u8 allyObjectEventId; // the player's Pokémon on the map
+    /*0x11*/ u8 playerSlot;        // its party slot
 };
 
 extern struct FieldCombatInfo gFieldCombat;
 
 bool32 FieldCombat_IsActive(void);   // pending, active or ending
+bool32 FieldCombat_ControlsPokemon(void); // the D-pad moves the player's Pokémon, not the player
 void FieldCombat_Update(void);       // every overworld frame
-// Replaces ProcessPlayerFieldInput while a fight is on: A attacks, L picks
-// the next move, R switches Pokémon, SELECT throws a Poké Ball. Returns FALSE
-// so the player can still walk.
+// Replaces ProcessPlayerFieldInput while a fight is on: the D-pad moves the
+// player's Pokémon, A attacks, L picks the next move, R opens the switch
+// menu, B runs, SELECT throws a Poké Ball. The player stays put.
 bool32 FieldCombat_ProcessInput(struct FieldInput *input);
 
 // The wild Pokémon is gParties[B_TRAINER_OPPONENT_A][0].

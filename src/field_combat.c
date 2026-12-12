@@ -10,6 +10,8 @@
 #include "event_scripts.h"
 #include "field_combat.h"
 #include "field_control_avatar.h"
+#include "field_camera.h"
+#include "field_effect.h"
 #include "field_message_box.h"
 #include "field_player_avatar.h"
 #include "fieldmap.h"
@@ -36,30 +38,45 @@
 #include "window.h"
 #include "constants/battle.h"
 #include "constants/event_objects.h"
+#include "constants/field_effects.h"
 #include "constants/items.h"
 #include "constants/moves.h"
 #include "constants/songs.h"
 #include "constants/sound.h"
+#include "constants/trainer_types.h"
 #include "constants/trainers.h"
 
 // Real-time combat on the overworld (docs/field_combat.md).
 //
-// A fight is one opponent Pokémon on the map against the player's lead
-// Pokémon (the one following them). Nothing pauses: the player walks
-// around, the opponent chases them, and both sides attack on a cooldown
-// when they are in range. A trainer sends out their party one Pokémon at
-// a time. Battles that a script started (trainers, legendaries, the starter)
-// hand the script back when the fight is over, as the battle screen did.
+// Pokémon fight Pokémon, on the map, while the game keeps running. When a
+// fight starts the trainer stays where they are and their Pokémon steps out:
+// the D-pad now moves the Pokémon, not the trainer. The opponent's Pokémon
+// chases it and winds up its attacks, so they can be dodged; hits knock the
+// target back. The original single-battle rules hold: one Pokémon out per
+// side, up to six in a party, switching costs time, a fainted Pokémon can't
+// come back, nobody runs from a trainer, and experience is split between the
+// Pokémon that fought. Battles that a script started (trainers, legendaries,
+// the starter) hand the script back when the fight is over, as the battle
+// screen did.
 
-#define LOCALID_FIELD_COMBAT_MON 230 // a Pokémon this file put on the map (free; 241+ are taken)
+#define LOCALID_FIELD_COMBAT_MON  230 // the opponent's Pokémon this file put on the map (241+ are taken)
+#define LOCALID_FIELD_COMBAT_ALLY 231 // the player's Pokémon while it fights
 
 #define RANGE_CONTACT    1  // tiles (Manhattan) for contact moves
 #define RANGE_RANGED     4  // and for the rest
-#define FLEE_DISTANCE    10 // further than this from a wild Pokémon ends the fight
+// How far the player's Pokémon may go from its trainer: it stays on screen,
+// clear of the HUD in the bottom left.
+#define LEASH_X          6
+#define LEASH_UP         4
+#define LEASH_DOWN       3
 #define FLICKER_FRAMES   16
 #define MESSAGE_FRAMES   90
 #define END_FRAMES       60
 #define HUD_REDRAW       4
+#define WINDUP_FRAMES    22 // the opponent's attack lands this long after it rears up: time to dodge
+#define STUN_FRAMES      12 // after a hit, before the target can act again
+#define SHAKE_FRAMES     10
+#define SWITCH_COOLDOWN  40
 
 // Cooldowns in frames, before speed.
 #define PLAYER_COOLDOWN_BASE 24
@@ -75,12 +92,27 @@ struct FieldCombatPrivate
     u8 roamer:1;
     u8 firstBattle:1;
     u8 trainerHasB:1;   // two trainers: B's party after A's
+    u8 hidFollower:1;   // the following Pokémon is hidden while the fight is on
+    u8 picking:1;       // the switch menu is open
+    u8 mustPick:1;      // ... because the Pokémon out fainted
     u8 enemySide;       // B_TRAINER_OPPONENT_A or _B
     u8 enemyLocalId;
     u8 enemyFlicker;
     u8 playerFlicker;
-    u8 enemyWasInvisible:1;
     u8 hudWindowId;
+    u8 enemyTrainerType; // a wild Pokémon from the map: what it was before the fight
+    u8 pickSlot;
+    u8 participants;    // party slots that fought the current opponent
+    u8 runAttempts;
+    u8 enemyWindup;     // frames until the opponent's attack lands
+    u8 enemyStun;
+    u8 allyStun;
+    u8 shakeTimer;
+    u8 enemyKnock;      // DIR_* to push the opponent back, once it is free
+    u8 allyKnock;
+    u16 enemyMove;      // the move it is winding up
+    u16 shownEnemyHp;   // the HP bars drain toward the real HP
+    u16 shownPlayerHp;
     u16 playerCooldown;
     u16 enemyCooldown;
     u16 messageTimer;
@@ -106,31 +138,44 @@ static const struct WindowTemplate sHudWindowTemplate =
 
 static void EndCombat(u8 outcome);
 static void CloseHud(void);
+static void PickEnemyMove(void);
 
 // --- Pokémon -------------------------------------------------------------
-
-static struct Pokemon *PlayerMon(void)
-{
-    u32 i;
-    for (i = 0; i < PARTY_SIZE; i++)
-    {
-        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
-        if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE && !GetMonData(mon, MON_DATA_IS_EGG)
-         && GetMonData(mon, MON_DATA_HP) != 0)
-            return mon;
-    }
-    return NULL;
-}
-
-static struct Pokemon *EnemyMon(void)
-{
-    return &gParties[sCombat.enemySide][gFieldCombat.enemyPartyIndex];
-}
 
 static bool32 IsLiveMon(struct Pokemon *mon)
 {
     return GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE && !GetMonData(mon, MON_DATA_IS_EGG)
         && GetMonData(mon, MON_DATA_HP) != 0;
+}
+
+// The player's Pokémon that is out (or was, if it just fainted).
+static struct Pokemon *CurMon(void)
+{
+    return &gParties[B_TRAINER_PLAYER][gFieldCombat.playerSlot];
+}
+
+// The Pokémon out, if it can fight.
+static struct Pokemon *PlayerMon(void)
+{
+    struct Pokemon *mon = CurMon();
+    return IsLiveMon(mon) ? mon : NULL;
+}
+
+static s32 FirstLiveSlot(void)
+{
+    u32 i;
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        if (IsLiveMon(&gParties[B_TRAINER_PLAYER][i]))
+            return i;
+    }
+    return -1;
+}
+
+
+static struct Pokemon *EnemyMon(void)
+{
+    return &gParties[sCombat.enemySide][gFieldCombat.enemyPartyIndex];
 }
 
 static bool32 IsDamagingMove(enum Move move)
@@ -255,7 +300,7 @@ static void BufferMonName(u8 *dest, struct Pokemon *mon, bool32 enemy)
     GetMonNickname(mon, dest);
 }
 
-// "NAME used MOVE!" and how effective it was.
+// "NAME: MOVE" and how effective it was.
 static void SetAttackMessage(struct Pokemon *attacker, bool32 enemy, enum Move move, bool32 hit, uq4_12_t effectiveness)
 {
     u8 text[64];
@@ -297,11 +342,48 @@ static void DrawHpBar(u8 windowId, u32 x, u32 y, u32 hp, u32 maxHp)
         FillWindowPixelRect(windowId, PIXEL_FILL(color), x + 1, y + 1, filled, 2);
 }
 
-static u8 *AppendLevelHp(u8 *dest, struct Pokemon *mon)
+// The party line the battle screen shows: one dot per Pokémon, green if it
+// can fight, red if it fainted, gray for an empty slot.
+static void DrawPartyDots(u8 windowId, u32 x, u32 y, u32 side)
+{
+    u32 i;
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gParties[side][i];
+        u8 color = 3;
+        if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE && !GetMonData(mon, MON_DATA_IS_EGG))
+            color = GetMonData(mon, MON_DATA_HP) != 0 ? 6 : 4;
+        FillWindowPixelRect(windowId, PIXEL_FILL(color), x + i * 7, y, 4, 3);
+    }
+}
+
+static u8 *AppendLevel(u8 *dest, struct Pokemon *mon)
 {
     dest = StringAppend(dest, COMPOUND_STRING(" Lv"));
     dest = ConvertIntToDecimalStringN(dest, GetMonData(mon, MON_DATA_LEVEL), STR_CONV_MODE_LEFT_ALIGN, 3);
     return dest;
+}
+
+// Moves a shown HP value toward the real one, about a second for a full bar.
+// TRUE while it is still moving.
+static bool32 DrainHp(u16 *shown, u32 hp, u32 maxHp)
+{
+    u32 step = max(maxHp / 48, 1);
+    if (*shown == hp)
+        return FALSE;
+    if (*shown > hp)
+        *shown = *shown - hp > step ? *shown - step : hp;
+    else
+        *shown = hp - *shown > step ? *shown + step : hp;
+    return TRUE;
+}
+
+static void UpdateHpBars(void)
+{
+    bool32 moving = DrainHp(&sCombat.shownEnemyHp, GetMonData(EnemyMon(), MON_DATA_HP), GetMonData(EnemyMon(), MON_DATA_MAX_HP));
+    moving |= DrainHp(&sCombat.shownPlayerHp, GetMonData(CurMon(), MON_DATA_HP), GetMonData(CurMon(), MON_DATA_MAX_HP));
+    if (moving && (sCombat.hudTimer & 1))
+        sCombat.hudTimer = HUD_REDRAW - 1; // redraw next frame
 }
 
 static void DrawHud(void)
@@ -309,38 +391,47 @@ static void DrawHud(void)
     u8 windowId = sCombat.hudWindowId;
     u8 text[48];
     struct Pokemon *enemy = EnemyMon();
-    struct Pokemon *mon = PlayerMon();
+    struct Pokemon *mon = CurMon();
 
     if (windowId == WINDOW_NONE)
         return;
     FillWindowPixelBuffer(windowId, PIXEL_FILL(1));
 
-    // Line 1: the opponent.
+    // Line 1: the opponent, its party and its HP.
     BufferMonName(text, enemy, TRUE);
-    AppendLevelHp(text, enemy);
+    AppendLevel(text, enemy);
     AddTextPrinterParameterized(windowId, FONT_SMALL, text, 2, 1, TEXT_SKIP_DRAW, NULL);
-    DrawHpBar(windowId, 82, 6, GetMonData(enemy, MON_DATA_HP), GetMonData(enemy, MON_DATA_MAX_HP));
+    if (gFieldCombat.kind == FIELD_COMBAT_TRAINER)
+        DrawPartyDots(windowId, 82, 1, sCombat.enemySide);
+    DrawHpBar(windowId, 82, 6, min(sCombat.shownEnemyHp, GetMonData(enemy, MON_DATA_MAX_HP)), GetMonData(enemy, MON_DATA_MAX_HP));
 
-    // Line 2: the player's Pokémon and its move, or the last message.
-    if (mon != NULL)
+    // Line 2: the player's Pokémon, the party and its HP.
+    BufferMonName(text, mon, FALSE);
+    AppendLevel(text, mon);
+    AddTextPrinterParameterized(windowId, FONT_SMALL, text, 2, 13, TEXT_SKIP_DRAW, NULL);
+    DrawPartyDots(windowId, 82, 13, B_TRAINER_PLAYER);
+    DrawHpBar(windowId, 82, 18, min(sCombat.shownPlayerHp, GetMonData(mon, MON_DATA_MAX_HP)), GetMonData(mon, MON_DATA_MAX_HP));
+
+    // Line 3: the switch menu, the last message, or the controls.
+    if (sCombat.picking)
     {
-        BufferMonName(text, mon, FALSE);
-        AppendLevelHp(text, mon);
-        AddTextPrinterParameterized(windowId, FONT_SMALL, text, 2, 13, TEXT_SKIP_DRAW, NULL);
-        DrawHpBar(windowId, 82, 18, GetMonData(mon, MON_DATA_HP), GetMonData(mon, MON_DATA_MAX_HP));
+        struct Pokemon *pick = &gParties[B_TRAINER_PLAYER][sCombat.pickSlot];
+        StringCopy(text, COMPOUND_STRING("Go? {LEFT_ARROW}"));
+        BufferMonName(text + StringLength(text), pick, FALSE);
+        AppendLevel(text, pick);
+        StringAppend(text, COMPOUND_STRING("{RIGHT_ARROW} A:Go"));
+        AddTextPrinterParameterized(windowId, FONT_SMALL, text, 2, 25, TEXT_SKIP_DRAW, NULL);
     }
-
-    if (sCombat.messageTimer != 0)
+    else if (sCombat.messageTimer != 0)
     {
         AddTextPrinterParameterized(windowId, FONT_SMALL, sCombat.message, 2, 25, TEXT_SKIP_DRAW, NULL);
     }
-    else if (mon != NULL && gFieldCombat.state == FIELD_COMBAT_STATE_ACTIVE)
+    else if (PlayerMon() != NULL && gFieldCombat.state == FIELD_COMBAT_STATE_ACTIVE)
     {
         enum Move move = GetUsableMove(mon, gFieldCombat.moveSlot);
         StringCopy(text, COMPOUND_STRING("A:"));
         StringAppend(text, move == MOVE_NONE ? COMPOUND_STRING("TACKLE") : GetMoveName(move));
-        if (gFieldCombat.kind != FIELD_COMBAT_TRAINER && !sCombat.firstBattle)
-            StringAppend(text, COMPOUND_STRING("  SEL:Ball"));
+        StringAppend(text, COMPOUND_STRING("  R:Swap"));
         AddTextPrinterParameterized(windowId, FONT_SMALL, text, 2, 25, TEXT_SKIP_DRAW, NULL);
     }
     PutWindowTilemap(windowId);
@@ -369,7 +460,7 @@ static void CloseHud(void)
     sCombat.hudWindowId = WINDOW_NONE;
 }
 
-// --- The opponent on the map -----------------------------------------------
+// --- The two Pokémon on the map --------------------------------------------
 
 static struct ObjectEvent *EnemyObject(void)
 {
@@ -382,10 +473,20 @@ static struct ObjectEvent *EnemyObject(void)
     return obj;
 }
 
-static s32 DistanceToPlayer(struct ObjectEvent *obj)
+static struct ObjectEvent *AllyObject(void)
 {
-    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
-    return abs(obj->currentCoords.x - player->currentCoords.x) + abs(obj->currentCoords.y - player->currentCoords.y);
+    struct ObjectEvent *obj;
+    if (gFieldCombat.allyObjectEventId >= OBJECT_EVENTS_COUNT)
+        return NULL;
+    obj = &gObjectEvents[gFieldCombat.allyObjectEventId];
+    if (!obj->active || obj->localId != LOCALID_FIELD_COMBAT_ALLY)
+        return NULL;
+    return obj;
+}
+
+static s32 Distance(struct ObjectEvent *a, struct ObjectEvent *b)
+{
+    return abs(a->currentCoords.x - b->currentCoords.x) + abs(a->currentCoords.y - b->currentCoords.y);
 }
 
 static bool32 IsFreeTile(s16 x, s16 y, u8 elevation)
@@ -400,11 +501,12 @@ static bool32 IsFreeTile(s16 x, s16 y, u8 elevation)
     return MapGridGetElevationAt(x, y) == elevation || MapGridGetElevationAt(x, y) == 0 || elevation == 0;
 }
 
-// A free tile near (x, y), closest first, preferring the side toward the
-// player. FALSE: none within 2 tiles.
+// A free tile near (x, y), closest to the player first. FALSE: none within
+// 2 tiles.
 static bool32 FindSpawnTile(s16 x, s16 y, u8 elevation, s16 *outX, s16 *outY)
 {
     static const s8 sOffsets[][2] = {
+        {0, 0},
         {0, 1}, {0, -1}, {1, 0}, {-1, 0},
         {1, 1}, {-1, 1}, {1, -1}, {-1, -1},
         {0, 2}, {0, -2}, {2, 0}, {-2, 0},
@@ -420,6 +522,8 @@ static bool32 FindSpawnTile(s16 x, s16 y, u8 elevation, s16 *outX, s16 *outY)
         if (!IsFreeTile(tx, ty, elevation))
             continue;
         dist = abs(tx - player->currentCoords.x) + abs(ty - player->currentCoords.y);
+        if (i == 0)
+            dist = -1; // (x, y) itself, if it is free
         if (dist < bestDist)
         {
             bestDist = dist;
@@ -433,33 +537,75 @@ static bool32 FindSpawnTile(s16 x, s16 y, u8 elevation, s16 *outX, s16 *outY)
     return TRUE;
 }
 
-// Puts the current opponent Pokémon on the map next to (x, y).
+static u16 MonGraphicsId(struct Pokemon *mon)
+{
+    return GetGraphicsIdForMon(GetMonData(mon, MON_DATA_SPECIES), IsMonShiny(mon), GetMonGender(mon) == MON_FEMALE);
+}
+
+static u8 SpawnMonObject(struct Pokemon *mon, u8 localId, s16 x, s16 y, u8 elevation)
+{
+    u8 objId = GetObjectEventIdByLocalId(localId);
+    if (objId < OBJECT_EVENTS_COUNT)
+        RemoveObjectEvent(&gObjectEvents[objId]);
+    objId = SpawnSpecialObjectEventParameterized(MonGraphicsId(mon), MOVEMENT_TYPE_FACE_DOWN, localId, x, y, elevation);
+    if (objId < OBJECT_EVENTS_COUNT)
+        gObjectEvents[objId].disableCoveringGroundEffects = TRUE;
+    return objId;
+}
+
+// Puts the current opponent Pokémon on the map near (x, y).
 static bool32 SpawnEnemyNear(s16 x, s16 y, u8 elevation)
 {
     struct Pokemon *mon = EnemyMon();
-    u16 graphicsId = OBJ_EVENT_MON + GetMonData(mon, MON_DATA_SPECIES);
     s16 sx, sy;
     u8 objId;
 
-    if (IsMonShiny(mon))
-        graphicsId += OBJ_EVENT_MON_SHINY;
     if (!FindSpawnTile(x, y, elevation, &sx, &sy))
     {
         sx = x;
         sy = y;
     }
-    objId = GetObjectEventIdByLocalId(LOCALID_FIELD_COMBAT_MON);
-    if (objId < OBJECT_EVENTS_COUNT)
-        RemoveObjectEvent(&gObjectEvents[objId]);
-    objId = SpawnSpecialObjectEventParameterized(graphicsId, MOVEMENT_TYPE_FACE_DOWN, LOCALID_FIELD_COMBAT_MON, sx, sy, elevation);
+    objId = SpawnMonObject(mon, LOCALID_FIELD_COMBAT_MON, sx, sy, elevation);
     if (objId >= OBJECT_EVENTS_COUNT)
         return FALSE;
     gFieldCombat.enemyObjectEventId = objId;
     sCombat.enemyLocalId = LOCALID_FIELD_COMBAT_MON;
     sCombat.spawnedEnemy = TRUE;
-    gObjectEvents[objId].disableCoveringGroundEffects = TRUE;
+    sCombat.participants = 0;
+    sCombat.enemyWindup = 0;
+    sCombat.enemyKnock = DIR_NONE;
+    sCombat.shownEnemyHp = GetMonData(mon, MON_DATA_HP);
     PlayCry_Normal(GetMonData(mon, MON_DATA_SPECIES), 0);
     return TRUE;
+}
+
+// Sends the Pokémon in party slot `slot` out at (x, y).
+static bool32 SendOutAt(u32 slot, s16 x, s16 y, u8 elevation, enum Direction facing)
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][slot];
+    u8 objId = SpawnMonObject(mon, LOCALID_FIELD_COMBAT_ALLY, x, y, elevation);
+    if (objId >= OBJECT_EVENTS_COUNT)
+        return FALSE;
+    gFieldCombat.allyObjectEventId = objId;
+    gFieldCombat.playerSlot = slot;
+    gFieldCombat.moveSlot = 0;
+    sCombat.participants |= 1 << slot;
+    sCombat.allyStun = 0;
+    sCombat.allyKnock = DIR_NONE;
+    sCombat.shownPlayerHp = GetMonData(mon, MON_DATA_HP);
+    if (facing != DIR_NONE)
+        ObjectEventSetHeldMovement(&gObjectEvents[objId], GetFaceDirectionMovementAction(facing));
+    PlaySE(SE_BALL_OPEN);
+    PlayCry_Normal(GetMonData(mon, MON_DATA_SPECIES), 0);
+    return TRUE;
+}
+
+static void RemoveAlly(void)
+{
+    struct ObjectEvent *obj = AllyObject();
+    if (obj != NULL)
+        RemoveObjectEvent(obj);
+    gFieldCombat.allyObjectEventId = OBJECT_EVENTS_COUNT;
 }
 
 static enum Direction DirectionToward(s16 fromX, s16 fromY, s16 toX, s16 toY, bool32 secondary)
@@ -480,34 +626,277 @@ static bool32 IsObjectFree(struct ObjectEvent *obj)
     return TRUE;
 }
 
-static void StepEnemyToward(struct ObjectEvent *obj, s16 x, s16 y)
+static void FaceToward(struct ObjectEvent *obj, struct ObjectEvent *target)
 {
-    u32 i;
-    for (i = 0; i < 2; i++)
-    {
-        enum Direction dir = DirectionToward(obj->currentCoords.x, obj->currentCoords.y, x, y, i == 1);
-        if (dir == DIR_NONE)
-            continue;
-        if (GetCollisionInDirection(obj, dir) == COLLISION_NONE)
-        {
-            ObjectEventSetHeldMovement(obj, GetWalkNormalMovementAction(dir));
-            return;
-        }
-    }
+    enum Direction dir = DirectionToward(obj->currentCoords.x, obj->currentCoords.y,
+                                         target->currentCoords.x, target->currentCoords.y, FALSE);
+    if (dir != DIR_NONE && obj->facingDirection != dir && IsObjectFree(obj))
+        ObjectEventSetHeldMovement(obj, GetFaceDirectionMovementAction(dir));
 }
 
-static void FaceEnemyToPlayer(struct ObjectEvent *obj)
+static bool32 WithinLeash(s16 x, s16 y)
+{
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    s16 dx = x - player->currentCoords.x, dy = y - player->currentCoords.y;
+    return abs(dx) <= LEASH_X && dy >= -LEASH_UP && dy <= LEASH_DOWN;
+}
+
+static bool32 IsWalkable(s16 x, s16 y, u8 elevation);
+
+// Pokémon hop down ledges the way the player does.
+static bool32 CanHopLedge(struct ObjectEvent *obj, enum Direction dir, s16 *landX, s16 *landY)
+{
+    s16 x = obj->currentCoords.x, y = obj->currentCoords.y;
+    if (dir == DIR_NONE)
+        return FALSE;
+    MoveCoords(dir, &x, &y);
+    if (GetLedgeJumpDirection(x, y, dir) == DIR_NONE)
+        return FALSE;
+    MoveCoords(dir, &x, &y);
+    *landX = x;
+    *landY = y;
+    return IsWalkable(x, y, obj->currentElevation) && GetObjectEventIdByPosition(x, y, obj->currentElevation) == OBJECT_EVENTS_COUNT;
+}
+
+static bool32 TryStep(struct ObjectEvent *obj, enum Direction dir, bool32 fast)
+{
+    s16 x, y;
+    if (dir == DIR_NONE)
+        return FALSE;
+    if (GetCollisionInDirection(obj, dir) == COLLISION_NONE)
+    {
+        ObjectEventSetHeldMovement(obj, fast ? GetWalkFastMovementAction(dir) : GetWalkNormalMovementAction(dir));
+        return TRUE;
+    }
+    if (CanHopLedge(obj, dir, &x, &y))
+    {
+        ObjectEventSetHeldMovement(obj, GetJump2MovementAction(dir));
+        return TRUE;
+    }
+    return FALSE;
+}
+
+// Pathfinding: a breadth-first search over the tiles around the player, so a
+// Pokémon walks around trees, ledges and the trainer instead of getting
+// stuck. Only the map and the player block it; other Pokémon step aside.
+#define PATH_HALF_W 9
+#define PATH_HALF_H 7
+#define PATH_W      (PATH_HALF_W * 2 + 1)
+#define PATH_H      (PATH_HALF_H * 2 + 1)
+
+static EWRAM_DATA u8 sPathFirstDir[PATH_W * PATH_H] = {0}; // DIR_* of the first step there; 0: not reached
+static EWRAM_DATA u16 sPathQueue[PATH_W * PATH_H] = {0};
+
+static bool32 IsWalkable(s16 x, s16 y, u8 elevation)
+{
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    if (MapGridGetCollisionAt(x, y) != 0)
+        return FALSE;
+    if (x == player->currentCoords.x && y == player->currentCoords.y)
+        return FALSE;
+    return !IsElevationMismatchAt(elevation, x, y);
+}
+
+// Can `obj` step from (x, y) to the next tile in `dir`, as the map goes (one-
+// way tiles included)? Other objects aren't checked.
+static bool32 CanStepFrom(struct ObjectEvent *obj, s16 x, s16 y, enum Direction dir)
+{
+    u8 saved = obj->currentMetatileBehavior;
+    bool32 blocked;
+    s16 nx = x, ny = y;
+    MoveCoords(dir, &nx, &ny);
+    if (!IsWalkable(nx, ny, obj->currentElevation))
+        return FALSE;
+    obj->currentMetatileBehavior = MapGridGetMetatileBehaviorAt(x, y);
+    blocked = IsMetatileDirectionallyImpassable(obj, nx, ny, dir);
+    obj->currentMetatileBehavior = saved;
+    return !blocked;
+}
+
+// The first step from `obj` on a shortest path to `target`. DIR_NONE: no path.
+static enum Direction FindPathStep(struct ObjectEvent *obj, struct ObjectEvent *target)
+{
+    static const s8 sDirs[4][2] = {{0, 1}, {0, -1}, {-1, 0}, {1, 0}}; // DIR_SOUTH, NORTH, WEST, EAST
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    s16 left = player->currentCoords.x - PATH_HALF_W, top = player->currentCoords.y - PATH_HALF_H;
+    s32 sx = obj->currentCoords.x - left, sy = obj->currentCoords.y - top;
+    s32 tx = target->currentCoords.x - left, ty = target->currentCoords.y - top;
+    u32 head = 0, tail = 0;
+
+    if (sx < 0 || sx >= PATH_W || sy < 0 || sy >= PATH_H || tx < 0 || tx >= PATH_W || ty < 0 || ty >= PATH_H)
+        return DIR_NONE;
+    memset(sPathFirstDir, 0, sizeof(sPathFirstDir));
+    // Other objects (people, signs) block; they're marked as already seen.
+    for (head = 0; head < OBJECT_EVENTS_COUNT; head++)
+    {
+        struct ObjectEvent *other = &gObjectEvents[head];
+        s32 ox = other->currentCoords.x - left, oy = other->currentCoords.y - top;
+        if (!other->active || other == obj || other == target || ox < 0 || ox >= PATH_W || oy < 0 || oy >= PATH_H)
+            continue;
+        sPathFirstDir[oy * PATH_W + ox] = 0xFE;
+    }
+    head = 0;
+    sPathFirstDir[sy * PATH_W + sx] = 0xFF;
+    sPathQueue[tail++] = sy * PATH_W + sx;
+    while (head < tail)
+    {
+        u32 cell = sPathQueue[head++], d;
+        s32 cx = cell % PATH_W, cy = cell / PATH_W;
+        for (d = 0; d < 4; d++)
+        {
+            s32 nx = cx + sDirs[d][0], ny = cy + sDirs[d][1];
+            u32 next;
+            u8 first;
+            if (nx < 0 || nx >= PATH_W || ny < 0 || ny >= PATH_H)
+                continue;
+            next = ny * PATH_W + nx;
+            if (sPathFirstDir[next] != 0)
+                continue;
+            first = cell == (u32)(sy * PATH_W + sx) ? DIR_SOUTH + d : sPathFirstDir[cell];
+            if (nx == tx && ny == ty)
+                return first;
+            if (GetLedgeJumpDirection(left + nx, top + ny, DIR_SOUTH + d) != DIR_NONE)
+            {
+                // A ledge: it lands on the far side.
+                nx += sDirs[d][0];
+                ny += sDirs[d][1];
+                if (nx < 0 || nx >= PATH_W || ny < 0 || ny >= PATH_H)
+                    continue;
+                next = ny * PATH_W + nx;
+                if (sPathFirstDir[next] != 0)
+                    continue;
+                if (nx == tx && ny == ty)
+                    return first;
+            }
+            if (nx - sDirs[d][0] == cx && ny - sDirs[d][1] == cy
+             && !CanStepFrom(obj, left + cx, top + cy, DIR_SOUTH + d))
+                continue;
+            if (!IsWalkable(left + nx, top + ny, obj->currentElevation))
+                continue;
+            sPathFirstDir[next] = first;
+            sPathQueue[tail++] = next;
+        }
+    }
+    return DIR_NONE;
+}
+
+// In a one-tile path the trainer stands in the way: a Pokémon leaps over
+// them.
+static bool32 TryLeapOverPlayer(struct ObjectEvent *obj, struct ObjectEvent *target)
 {
     struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
     enum Direction dir = DirectionToward(obj->currentCoords.x, obj->currentCoords.y,
-                                         player->currentCoords.x, player->currentCoords.y, FALSE);
-    if (dir != DIR_NONE && obj->facingDirection != dir)
-        ObjectEventSetHeldMovement(obj, GetFaceDirectionMovementAction(dir));
+                                         target->currentCoords.x, target->currentCoords.y, FALSE);
+    s16 x = obj->currentCoords.x, y = obj->currentCoords.y;
+
+    if (dir == DIR_NONE)
+        return FALSE;
+    MoveCoords(dir, &x, &y);
+    if (x != player->currentCoords.x || y != player->currentCoords.y)
+        return FALSE;
+    MoveCoords(dir, &x, &y);
+    if (!IsWalkable(x, y, obj->currentElevation) || GetObjectEventIdByPosition(x, y, obj->currentElevation) != OBJECT_EVENTS_COUNT)
+        return FALSE;
+    ObjectEventSetHeldMovement(obj, GetJump2MovementAction(dir));
+    return TRUE;
+}
+
+// Toward the target along the map, around what's in the way.
+static void StepToward(struct ObjectEvent *obj, struct ObjectEvent *target, bool32 fast)
+{
+    enum Direction dir = FindPathStep(obj, target);
+
+    if (TryStep(obj, dir, fast))
+        return;
+    if (TryLeapOverPlayer(obj, target))
+        return;
+    // No path (or another Pokémon in the way): the straight line.
+    if (TryStep(obj, DirectionToward(obj->currentCoords.x, obj->currentCoords.y,
+                                     target->currentCoords.x, target->currentCoords.y, FALSE), fast))
+        return;
+    if (TryStep(obj, DirectionToward(obj->currentCoords.x, obj->currentCoords.y,
+                                     target->currentCoords.x, target->currentCoords.y, TRUE), fast))
+        return;
+    FaceToward(obj, target);
+}
+
+// A hit pushes the target one tile back, facing the attacker; it can't act
+// until it lands. Done once the target is between steps.
+static bool32 TryKnockback(struct ObjectEvent *obj, u8 *knock, bool32 leashed)
+{
+    enum Direction dir = *knock;
+    s16 x, y;
+
+    if (dir == DIR_NONE || !IsObjectFree(obj))
+        return FALSE;
+    *knock = DIR_NONE;
+    x = obj->currentCoords.x;
+    y = obj->currentCoords.y;
+    MoveCoords(dir, &x, &y);
+    if (GetCollisionInDirection(obj, dir) != COLLISION_NONE || (leashed && !WithinLeash(x, y)))
+        return FALSE; // against a wall: it just takes the hit
+    obj->facingDirectionLocked = TRUE;
+    ObjectEventSetHeldMovement(obj, GetWalkFasterMovementAction(dir));
+    return TRUE;
+}
+
+static void UnlockFacingWhenLanded(struct ObjectEvent *obj)
+{
+    if (obj != NULL && obj->facingDirectionLocked && IsObjectFree(obj))
+        obj->facingDirectionLocked = FALSE;
+}
+
+// What a hit looks like on the map: a splash for Water moves, a puff of
+// dust for the rest, and sparkles when it is super effective.
+static void ShowHitEffect(struct ObjectEvent *target, enum Move move, uq4_12_t effectiveness)
+{
+    u8 priority = gSprites[target->spriteId].oam.priority;
+
+    gFieldEffectArguments[0] = target->currentCoords.x;
+    gFieldEffectArguments[1] = target->currentCoords.y;
+    gFieldEffectArguments[2] = target->currentElevation;
+    gFieldEffectArguments[3] = priority;
+    FieldEffectStart(move != MOVE_NONE && GetMoveType(move) == TYPE_WATER ? FLDEFF_JUMP_BIG_SPLASH : FLDEFF_DUST);
+    if (effectiveness > UQ_4_12(1.0))
+    {
+        gFieldEffectArguments[0] = target->currentCoords.x - MAP_OFFSET;
+        gFieldEffectArguments[1] = target->currentCoords.y - MAP_OFFSET;
+        gFieldEffectArguments[2] = priority;
+        FieldEffectStart(FLDEFF_SPARKLE);
+    }
+}
+
+// The "!" a trainer shows on spotting you: here, the opponent is about to hit.
+static void ShowWindupIcon(struct ObjectEvent *obj)
+{
+    ObjectEventGetLocalIdAndMap(obj, &gFieldEffectArguments[0], &gFieldEffectArguments[1], &gFieldEffectArguments[2]);
+    FieldEffectStart(FLDEFF_EXCLAMATION_MARK_ICON);
+}
+
+static void StartShake(void)
+{
+    if (sCombat.shakeTimer == 0)
+        SetCameraPanningCallback(NULL);
+    sCombat.shakeTimer = SHAKE_FRAMES;
+}
+
+static void UpdateShake(void)
+{
+    if (sCombat.shakeTimer == 0)
+        return;
+    if (--sCombat.shakeTimer == 0)
+    {
+        SetCameraPanning(0, 0);
+        InstallCameraPanAheadCallback();
+        return;
+    }
+    SetCameraPanning((sCombat.shakeTimer & 2) ? 2 : -2, 0);
 }
 
 static void UpdateFlicker(void)
 {
     struct ObjectEvent *enemy = EnemyObject();
+    struct ObjectEvent *ally = AllyObject();
 
     if (sCombat.enemyFlicker != 0)
     {
@@ -517,54 +906,64 @@ static void UpdateFlicker(void)
     }
     if (sCombat.playerFlicker != 0)
     {
-        u8 followerId = GetObjectEventIdByLocalId(OBJ_EVENT_ID_FOLLOWER);
         sCombat.playerFlicker--;
-        if (followerId < OBJECT_EVENTS_COUNT)
-            gSprites[gObjectEvents[followerId].spriteId].invisible = (sCombat.playerFlicker != 0 && (sCombat.playerFlicker & 2));
+        if (ally != NULL)
+            ally->invisible = (sCombat.playerFlicker != 0 && (sCombat.playerFlicker & 2));
     }
 }
 
 // --- Fighting --------------------------------------------------------------
 
-// Experience for beating `enemy` (Gen 5 style flat formula), with level ups
-// and the moves learned on the way. TRUE if the lead leveled up.
-static bool32 GiveExperience(struct Pokemon *mon, struct Pokemon *enemy, bool32 trainer)
+// Experience for beating `enemy` (Gen 5 style flat formula), split between
+// the Pokémon that fought it, as the battle screen did; level ups and the
+// moves learned on the way. TRUE if any of them leveled up.
+static bool32 GiveExperience(struct Pokemon *enemy, bool32 trainer)
 {
     enum Species species = GetMonData(enemy, MON_DATA_SPECIES);
     u32 exp = gSpeciesInfo[species].expYield * GetMonData(enemy, MON_DATA_LEVEL) / 7;
-    u32 total;
+    u32 i, count = 0;
     bool32 leveled = FALSE;
 
-    if (mon == NULL || GetMonData(mon, MON_DATA_LEVEL) >= MAX_LEVEL)
-        return FALSE;
     if (trainer)
         exp = exp * 3 / 2;
-    if (exp == 0)
-        exp = 1;
-    total = GetMonData(mon, MON_DATA_EXP) + exp;
-    SetMonData(mon, MON_DATA_EXP, &total);
-    while (TryIncrementMonLevel(mon))
+    for (i = 0; i < PARTY_SIZE; i++)
     {
-        enum Move learned;
-        bool32 first = TRUE;
-        leveled = TRUE;
-        while ((learned = MonTryLearningNewMove(mon, first)) != MOVE_NONE)
-            first = FALSE;
+        if ((sCombat.participants & (1 << i)) && IsLiveMon(&gParties[B_TRAINER_PLAYER][i]))
+            count++;
     }
-    CalculateMonStats(mon);
+    if (count == 0)
+        return FALSE;
+    exp = max(exp / count, 1);
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+        u32 total;
+        if (!(sCombat.participants & (1 << i)) || !IsLiveMon(mon) || GetMonData(mon, MON_DATA_LEVEL) >= MAX_LEVEL)
+            continue;
+        total = GetMonData(mon, MON_DATA_EXP) + exp;
+        SetMonData(mon, MON_DATA_EXP, &total);
+        while (TryIncrementMonLevel(mon))
+        {
+            bool32 first = TRUE;
+            leveled = TRUE;
+            while (MonTryLearningNewMove(mon, first) != MOVE_NONE)
+                first = FALSE;
+        }
+        CalculateMonStats(mon);
+    }
     return leveled;
 }
 
 static void OnEnemyFainted(void)
 {
     struct Pokemon *enemy = EnemyMon();
-    struct Pokemon *mon = PlayerMon();
     struct ObjectEvent *obj = EnemyObject();
     u8 text[48];
     bool32 leveled;
 
     PlayCry_ByMode(GetMonData(enemy, MON_DATA_SPECIES), 0, CRY_MODE_FAINT);
-    leveled = GiveExperience(mon, enemy, gFieldCombat.kind == FIELD_COMBAT_TRAINER);
+    leveled = GiveExperience(enemy, gFieldCombat.kind == FIELD_COMBAT_TRAINER);
     if (obj != NULL)
         RemoveObjectEvent(obj);
     gFieldCombat.enemyObjectEventId = OBJECT_EVENTS_COUNT;
@@ -594,9 +993,11 @@ static void OnEnemyFainted(void)
             gFieldCombat.enemyPartyIndex = i;
             SpawnEnemyNear(trainer->currentCoords.x, trainer->currentCoords.y, trainer->currentElevation);
             sCombat.enemyCooldown = ENEMY_FIRST_ATTACK;
+            if (PlayerMon() != NULL)
+                sCombat.participants = 1 << gFieldCombat.playerSlot;
             StringCopy(text, COMPOUND_STRING("Sent out "));
             StringAppend(text, GetSpeciesName(GetMonData(EnemyMon(), MON_DATA_SPECIES)));
-            StringAppend(text, COMPOUND_STRING("!"));
+            StringAppend(text, leveled ? COMPOUND_STRING("! Lv up!") : COMPOUND_STRING("!"));
             SetMessage(text);
             return;
         }
@@ -608,22 +1009,99 @@ static void OnEnemyFainted(void)
     EndCombat(B_OUTCOME_WON);
 }
 
+// Opens the switch menu on the next healthy Pokémon after the one out.
+static bool32 OpenPicker(bool32 forced)
+{
+    u32 i;
+    for (i = 1; i <= PARTY_SIZE; i++)
+    {
+        u32 slot = (gFieldCombat.playerSlot + i) % PARTY_SIZE;
+        if (slot != gFieldCombat.playerSlot && IsLiveMon(&gParties[B_TRAINER_PLAYER][slot]))
+        {
+            sCombat.picking = TRUE;
+            sCombat.mustPick = forced;
+            sCombat.pickSlot = slot;
+            PlaySE(SE_SELECT);
+            return TRUE;
+        }
+    }
+    if (!forced)
+        SetMessage(COMPOUND_STRING("No one else can fight!"));
+    return FALSE;
+}
+
+static void MovePicker(s32 delta)
+{
+    u32 i, slot = sCombat.pickSlot;
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        slot = (slot + PARTY_SIZE + delta) % PARTY_SIZE;
+        if (slot != gFieldCombat.playerSlot && IsLiveMon(&gParties[B_TRAINER_PLAYER][slot]))
+        {
+            sCombat.pickSlot = slot;
+            PlaySE(SE_SELECT);
+            return;
+        }
+    }
+}
+
+// "Come back! Go, NAME!": the new Pokémon takes the old one's place.
+static void SwitchTo(u32 slot)
+{
+    struct ObjectEvent *old = AllyObject();
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    s16 x, y;
+    u8 elevation = player->currentElevation;
+    enum Direction facing = player->facingDirection;
+    u8 text[48];
+
+    if (old != NULL)
+    {
+        x = old->currentCoords.x;
+        y = old->currentCoords.y;
+        elevation = old->currentElevation;
+        facing = old->facingDirection;
+    }
+    else
+    {
+        x = player->currentCoords.x;
+        y = player->currentCoords.y;
+        MoveCoords(player->facingDirection, &x, &y);
+        if (!IsFreeTile(x, y, elevation) && !FindSpawnTile(x, y, elevation, &x, &y))
+        {
+            x = player->currentCoords.x;
+            y = player->currentCoords.y;
+        }
+    }
+    RemoveAlly();
+    sCombat.picking = FALSE;
+    sCombat.mustPick = FALSE;
+    if (!SendOutAt(slot, x, y, elevation, facing))
+        return;
+    sCombat.playerCooldown = SWITCH_COOLDOWN;
+    StringCopy(text, COMPOUND_STRING("Go, "));
+    BufferMonName(text + StringLength(text), CurMon(), FALSE);
+    StringAppend(text, COMPOUND_STRING("!"));
+    SetMessage(text);
+}
+
 static void OnPlayerMonFainted(struct Pokemon *mon)
 {
     u8 text[48];
     PlayCry_ByMode(GetMonData(mon, MON_DATA_SPECIES), 0, CRY_MODE_FAINT);
+    RemoveAlly();
+    sCombat.participants &= ~(1 << gFieldCombat.playerSlot);
     GetMonNickname(mon, text);
-    if (PlayerMon() == NULL)
+    if (FirstLiveSlot() < 0)
     {
         StringAppend(text, COMPOUND_STRING(" fainted..."));
         SetMessage(text);
         EndCombat(B_OUTCOME_LOST);
         return;
     }
-    StringAppend(text, COMPOUND_STRING(" fainted! Go!"));
+    StringAppend(text, COMPOUND_STRING(" fainted!"));
     SetMessage(text);
-    gFieldCombat.moveSlot = 0;
-    UpdateFollowingPokemon(); // the next healthy Pokémon steps out
+    OpenPicker(TRUE); // the player picks who goes next, as on the battle screen
 }
 
 static void PlayHitSound(uq4_12_t effectiveness)
@@ -636,84 +1114,110 @@ static void PlayHitSound(uq4_12_t effectiveness)
         PlaySE(SE_EFFECTIVE);
 }
 
+// Damage, knockback, sounds. TRUE if the defender fainted.
+static bool32 ApplyHit(struct Pokemon *attacker, struct Pokemon *defender, struct ObjectEvent *atkObj, struct ObjectEvent *defObj,
+                       enum Move move, bool32 enemy)
+{
+    uq4_12_t effectiveness = UQ_4_12(1.0);
+    bool32 hit = RollAccuracy(move);
+
+    if (hit)
+    {
+        u32 damage = CalcDamage(attacker, defender, move, &effectiveness);
+        u32 hp = GetMonData(defender, MON_DATA_HP);
+        hp = damage >= hp ? 0 : hp - damage;
+        SetMonData(defender, MON_DATA_HP, &hp);
+        if (damage != 0)
+        {
+            enum Direction away = DirectionToward(atkObj->currentCoords.x, atkObj->currentCoords.y,
+                                                  defObj->currentCoords.x, defObj->currentCoords.y, FALSE);
+            if (away == DIR_NONE)
+                away = atkObj->facingDirection;
+            if (enemy)
+            {
+                sCombat.playerFlicker = FLICKER_FRAMES;
+                sCombat.allyStun = STUN_FRAMES;
+                sCombat.allyKnock = away;
+                gFieldCombat.hitsTaken++;
+            }
+            else
+            {
+                sCombat.enemyFlicker = FLICKER_FRAMES;
+                sCombat.enemyStun = STUN_FRAMES;
+                sCombat.enemyKnock = away;
+                sCombat.enemyWindup = 0; // a hit interrupts its wind-up
+                gFieldCombat.hitsLanded++;
+            }
+            if (effectiveness > UQ_4_12(1.0) || damage * 4 >= GetMonData(defender, MON_DATA_MAX_HP))
+                StartShake();
+            ShowHitEffect(defObj, move, effectiveness);
+        }
+        PlayHitSound(effectiveness);
+    }
+    SetAttackMessage(attacker, enemy, move, hit, effectiveness);
+    return GetMonData(defender, MON_DATA_HP) == 0;
+}
+
 static void PlayerAttack(void)
 {
     struct Pokemon *mon = PlayerMon();
-    struct Pokemon *enemy = EnemyMon();
+    struct ObjectEvent *ally = AllyObject();
     struct ObjectEvent *obj = EnemyObject();
     enum Move move;
-    uq4_12_t effectiveness = UQ_4_12(1.0);
-    bool32 hit;
 
-    if (mon == NULL || obj == NULL || sCombat.playerCooldown != 0)
+    if (mon == NULL || ally == NULL || obj == NULL || sCombat.playerCooldown != 0 || sCombat.allyStun != 0)
         return;
     move = GetUsableMove(mon, gFieldCombat.moveSlot);
-    if (DistanceToPlayer(obj) > (s32)MoveRange(move))
+    if (Distance(ally, obj) > (s32)MoveRange(move))
     {
         SetMessage(MoveRange(move) == RANGE_CONTACT ? COMPOUND_STRING("Too far! Get next to it.")
                                                     : COMPOUND_STRING("Too far!"));
         return;
     }
-
     sCombat.playerCooldown = Cooldown(PLAYER_COOLDOWN_BASE, mon, move);
-    hit = RollAccuracy(move);
-    if (hit)
+    if (IsObjectFree(ally))
     {
-        u32 damage = CalcDamage(mon, enemy, move, &effectiveness);
-        u32 hp = GetMonData(enemy, MON_DATA_HP);
-        hp = damage >= hp ? 0 : hp - damage;
-        SetMonData(enemy, MON_DATA_HP, &hp);
-        if (damage != 0)
-        {
-            sCombat.enemyFlicker = FLICKER_FRAMES;
-            gFieldCombat.hitsLanded++;
-        }
-        PlayHitSound(effectiveness);
+        enum Direction dir = DirectionToward(ally->currentCoords.x, ally->currentCoords.y,
+                                             obj->currentCoords.x, obj->currentCoords.y, FALSE);
+        if (dir == DIR_NONE)
+            dir = ally->facingDirection;
+        ObjectEventSetHeldMovement(ally, GetFaceDirectionMovementAction(dir));
     }
-    SetAttackMessage(mon, FALSE, move, hit, effectiveness);
-    if (GetMonData(enemy, MON_DATA_HP) == 0)
+    if (ApplyHit(mon, EnemyMon(), ally, obj, move, FALSE))
         OnEnemyFainted();
 }
 
-static void EnemyAttack(struct ObjectEvent *obj)
+// The opponent's wind-up is over: it lands if the player's Pokémon is still
+// in range.
+static void ResolveEnemyAttack(struct ObjectEvent *obj)
 {
-    struct Pokemon *enemy = EnemyMon();
     struct Pokemon *mon = PlayerMon();
-    enum Move move = RandomEnemyMove(enemy);
-    uq4_12_t effectiveness = UQ_4_12(1.0);
-    bool32 hit;
+    struct ObjectEvent *ally = AllyObject();
+    enum Move move = sCombat.enemyMove;
 
-    if (mon == NULL)
+    sCombat.enemyCooldown = Cooldown(ENEMY_COOLDOWN_BASE, EnemyMon(), move) + Random() % 24;
+    PickEnemyMove();
+    if (mon == NULL || ally == NULL)
         return;
-    sCombat.enemyCooldown = Cooldown(ENEMY_COOLDOWN_BASE, enemy, move) + Random() % 24;
-    if (DistanceToPlayer(obj) > (s32)MoveRange(move))
-        move = MOVE_NONE; // it closes in with a tackle instead
-    ObjectEventSetHeldMovement(obj, GetJumpInPlaceMovementAction(obj->facingDirection));
-    hit = RollAccuracy(move);
-    if (hit)
+    if (Distance(obj, ally) > (s32)MoveRange(move))
     {
-        u32 damage = CalcDamage(enemy, mon, move, &effectiveness);
-        u32 hp = GetMonData(mon, MON_DATA_HP);
-        hp = damage >= hp ? 0 : hp - damage;
-        SetMonData(mon, MON_DATA_HP, &hp);
-        if (damage != 0)
-        {
-            sCombat.playerFlicker = FLICKER_FRAMES;
-            gFieldCombat.hitsTaken++;
-        }
-        PlayHitSound(effectiveness);
+        u8 text[48];
+        BufferMonName(text, mon, FALSE);
+        StringAppend(text, COMPOUND_STRING(" dodged!"));
+        SetMessage(text);
+        PlaySE(SE_M_TAIL_WHIP);
+        return;
     }
-    SetAttackMessage(enemy, TRUE, move, hit, effectiveness);
-    if (GetMonData(mon, MON_DATA_HP) == 0)
+    if (ApplyHit(EnemyMon(), mon, obj, ally, move, TRUE))
         OnPlayerMonFainted(mon);
 }
 
 static void UpdateEnemy(void)
 {
     struct ObjectEvent *obj = EnemyObject();
-    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    struct ObjectEvent *ally = AllyObject();
+    struct Pokemon *enemy = EnemyMon();
     s32 dist;
-    enum Move move;
 
     if (obj == NULL)
     {
@@ -721,28 +1225,104 @@ static void UpdateEnemy(void)
         EndCombat(B_OUTCOME_RAN);
         return;
     }
-    dist = DistanceToPlayer(obj);
-    if (dist > FLEE_DISTANCE)
+    if (sCombat.enemyStun != 0)
     {
-        SetMessage(COMPOUND_STRING("Got away safely!"));
-        EndCombat(B_OUTCOME_RAN);
+        sCombat.enemyStun--;
+        TryKnockback(obj, &sCombat.enemyKnock, FALSE);
         return;
     }
-    if (!IsObjectFree(obj))
+    UnlockFacingWhenLanded(obj);
+    if (sCombat.enemyWindup != 0)
+    {
+        if (--sCombat.enemyWindup == 0)
+            ResolveEnemyAttack(obj);
         return;
+    }
+    if (ally == NULL || !IsObjectFree(obj))
+        return; // nobody to fight while the player picks a Pokémon
 
-    move = RandomEnemyMove(EnemyMon());
-    if (dist > (s32)RANGE_CONTACT && (dist > (s32)MoveRange(move) || (Random() & 3) == 0))
+    dist = Distance(obj, ally);
+    if (dist > (s32)MoveRange(sCombat.enemyMove))
     {
-        StepEnemyToward(obj, player->currentCoords.x, player->currentCoords.y);
+        // Faster Pokémon close in at a run.
+        bool32 fast = GetMonData(enemy, MON_DATA_SPEED) > GetMonData(CurMon(), MON_DATA_SPEED);
+        StepToward(obj, ally, fast);
         return;
     }
-    FaceEnemyToPlayer(obj);
+    FaceToward(obj, ally);
     if (sCombat.enemyCooldown == 0 && IsObjectFree(obj))
-        EnemyAttack(obj);
+    {
+        // It rears up: the hit lands WINDUP_FRAMES later.
+        ObjectEventSetHeldMovement(obj, GetJumpInPlaceMovementAction(obj->facingDirection));
+        ShowWindupIcon(obj);
+        sCombat.enemyWindup = WINDUP_FRAMES;
+    }
 }
 
-// --- Catching --------------------------------------------------------------
+// Picks the move the opponent goes for next (after each attack).
+static void PickEnemyMove(void)
+{
+    sCombat.enemyMove = RandomEnemyMove(EnemyMon());
+}
+
+static bool32 IsPlayerAt(s16 x, s16 y)
+{
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    return x == player->currentCoords.x && y == player->currentCoords.y;
+}
+
+// The tile after (*x, *y) in `dir` is free to land on: *x, *y get it.
+static bool32 CanLandAfter(struct ObjectEvent *obj, enum Direction dir, s16 *x, s16 *y)
+{
+    MoveCoords(dir, x, y);
+    return IsWalkable(*x, *y, obj->currentElevation) && GetObjectEventIdByPosition(*x, *y, obj->currentElevation) == OBJECT_EVENTS_COUNT;
+}
+
+// The D-pad moves the player's Pokémon, never past the leash.
+static void UpdateAlly(void)
+{
+    struct ObjectEvent *ally = AllyObject();
+    enum Direction dir = DIR_NONE;
+    u16 held = gMain.heldKeys;
+    s16 x, y;
+
+    if (ally == NULL)
+        return;
+    if (sCombat.allyStun != 0)
+    {
+        sCombat.allyStun--;
+        TryKnockback(ally, &sCombat.allyKnock, TRUE);
+        return;
+    }
+    UnlockFacingWhenLanded(ally);
+    if (sCombat.picking || !IsObjectFree(ally))
+        return;
+
+    if (held & DPAD_UP)
+        dir = DIR_NORTH;
+    else if (held & DPAD_DOWN)
+        dir = DIR_SOUTH;
+    else if (held & DPAD_LEFT)
+        dir = DIR_WEST;
+    else if (held & DPAD_RIGHT)
+        dir = DIR_EAST;
+    if (dir == DIR_NONE)
+        return;
+
+    x = ally->currentCoords.x;
+    y = ally->currentCoords.y;
+    MoveCoords(dir, &x, &y);
+    if (WithinLeash(x, y) && GetCollisionInDirection(ally, dir) == COLLISION_NONE)
+        ObjectEventSetHeldMovement(ally, GetWalkFastMovementAction(dir));
+    else if (CanHopLedge(ally, dir, &x, &y) && WithinLeash(x, y))
+        ObjectEventSetHeldMovement(ally, GetJump2MovementAction(dir));
+    else if (IsPlayerAt(x, y) && CanLandAfter(ally, dir, &x, &y) && WithinLeash(x, y))
+        ObjectEventSetHeldMovement(ally, GetJump2MovementAction(dir)); // over the trainer
+    else if (ally->facingDirection != dir)
+        ObjectEventSetHeldMovement(ally, GetFaceDirectionMovementAction(dir));
+}
+
+// --- Catching and running ----------------------------------------------------
 
 static const u16 sBallsByPreference[] = {ITEM_POKE_BALL, ITEM_GREAT_BALL, ITEM_ULTRA_BALL};
 
@@ -761,6 +1341,7 @@ static void TryCatch(void)
 {
     struct Pokemon *enemy = EnemyMon();
     struct ObjectEvent *obj = EnemyObject();
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
     enum Item ball = FindBall();
     u32 maxHp, hp, odds, multiplier;
     enum PokeBall ballId;
@@ -768,7 +1349,10 @@ static void TryCatch(void)
     if (obj == NULL || sCombat.playerCooldown != 0)
         return;
     if (gFieldCombat.kind != FIELD_COMBAT_WILD && gFieldCombat.kind != FIELD_COMBAT_WILD_SCRIPTED)
+    {
+        SetMessage(COMPOUND_STRING("Don't be a thief!"));
         return;
+    }
     if (sCombat.firstBattle || (WE_FLAG_NO_CATCHING != 0 && FlagGet(WE_FLAG_NO_CATCHING)))
     {
         SetMessage(COMPOUND_STRING("It can't be caught!"));
@@ -779,7 +1363,7 @@ static void TryCatch(void)
         SetMessage(COMPOUND_STRING("No POKé BALLS left!"));
         return;
     }
-    if (DistanceToPlayer(obj) > RANGE_RANGED)
+    if (Distance(obj, player) > LEASH_X + 2)
     {
         SetMessage(COMPOUND_STRING("Too far to throw!"));
         return;
@@ -821,6 +1405,39 @@ static void TryCatch(void)
     EndCombat(B_OUTCOME_CAUGHT);
 }
 
+// B: run, with the battle screen's odds (Gen 3): always if faster, otherwise
+// better with each try. Never from a trainer.
+static void TryRun(void)
+{
+    struct Pokemon *mon = PlayerMon();
+    u32 speed, enemySpeed;
+
+    if (sCombat.playerCooldown != 0)
+        return;
+    if (gFieldCombat.kind == FIELD_COMBAT_TRAINER || sCombat.firstBattle)
+    {
+        SetMessage(COMPOUND_STRING("No running from a trainer!"));
+        return;
+    }
+    if (gFieldCombat.kind == FIELD_COMBAT_WILD_SCRIPTED && !sCombat.roamer)
+    {
+        SetMessage(COMPOUND_STRING("Can't escape!"));
+        return;
+    }
+    speed = mon ? GetMonData(mon, MON_DATA_SPEED) : 0;
+    enemySpeed = max(GetMonData(EnemyMon(), MON_DATA_SPEED), 1);
+    sCombat.runAttempts++;
+    if (speed < enemySpeed && (speed * 128 / enemySpeed + 30 * sCombat.runAttempts) % 256 <= Random() % 256)
+    {
+        sCombat.playerCooldown = PLAYER_COOLDOWN_BASE;
+        SetMessage(COMPOUND_STRING("Can't escape!"));
+        return;
+    }
+    PlaySE(SE_FLEE);
+    SetMessage(COMPOUND_STRING("Got away safely!"));
+    EndCombat(B_OUTCOME_RAN);
+}
+
 // --- Starting and ending ---------------------------------------------------
 
 // Takes the running script (stopped at the command that started the fight)
@@ -839,9 +1456,12 @@ static void BeginCommon(enum FieldCombatKind kind)
     sCombat.hudWindowId = WINDOW_NONE;
     sCombat.trainerObjectEventId = OBJECT_EVENTS_COUNT;
     sCombat.enemySide = B_TRAINER_OPPONENT_A;
+    sCombat.enemyKnock = DIR_NONE;
+    sCombat.allyKnock = DIR_NONE;
     gFieldCombat.state = FIELD_COMBAT_STATE_PENDING;
     gFieldCombat.kind = kind;
     gFieldCombat.enemyObjectEventId = OBJECT_EVENTS_COUNT;
+    gFieldCombat.allyObjectEventId = OBJECT_EVENTS_COUNT;
     gBattleOutcome = 0;
 }
 
@@ -858,6 +1478,12 @@ void FieldCombat_StartWild(struct ObjectEvent *wildObject, bool32 roamer)
         gFieldCombat.enemyObjectEventId = wildObject - gObjectEvents;
         sCombat.enemyLocalId = wildObject->localId;
         SetTrainerMovementType(wildObject, MOVEMENT_TYPE_FACE_DOWN);
+        wildObject->range.rangeX = 0; // it may chase anywhere while fighting
+        wildObject->range.rangeY = 0;
+        // Not a wandering wild Pokémon while it fights: those vanish when
+        // another Pokémon bumps into them.
+        sCombat.enemyTrainerType = wildObject->trainerType;
+        wildObject->trainerType = TRAINER_TYPE_NONE;
     }
 }
 
@@ -885,27 +1511,87 @@ void FieldCombat_StartTrainer(void)
     DetachScript();
 }
 
+// The following Pokémon waits, hidden, behind the player while its
+// teammate fights (it is not removed: respawning it would redraw its sheet).
+static void HideFollower(bool32 hide)
+{
+    struct ObjectEvent *follower = GetFollowerObject();
+    if (follower == NULL)
+        return;
+    if (hide)
+        sCombat.hidFollower = TRUE;
+    else if (!sCombat.hidFollower)
+        return;
+    else
+        sCombat.hidFollower = FALSE;
+    follower->invisible = hide;
+}
+
+// The player's first healthy Pokémon steps out in front of them (the
+// following Pokémon goes back in until the fight is over).
+static bool32 SendOutLead(void)
+{
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    s32 slot = FirstLiveSlot();
+    s16 x = player->currentCoords.x, y = player->currentCoords.y;
+    u8 elevation = player->currentElevation;
+
+    if (slot < 0)
+        return FALSE;
+    HideFollower(TRUE);
+    MoveCoords(player->facingDirection, &x, &y);
+    if (!IsFreeTile(x, y, elevation) && !FindSpawnTile(player->currentCoords.x, player->currentCoords.y, elevation, &x, &y))
+        return FALSE;
+    return SendOutAt(slot, x, y, elevation, player->facingDirection);
+}
+
+static void RestoreFollower(void)
+{
+    RemoveAlly();
+    HideFollower(FALSE);
+    UpdateFollowingPokemon(); // the lead may have changed (a faint)
+}
+
 // The field is free once no script runs and no menu is open.
 static void TryActivate(void)
 {
     struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
-    struct ObjectEvent *anchor = player;
 
     if (ScriptContext_IsEnabled() || gPaletteFade.active)
         return;
 
+    if (!SendOutLead())
+    {
+        EndCombat(FirstLiveSlot() < 0 ? B_OUTCOME_LOST : B_OUTCOME_RAN);
+        return;
+    }
     if (gFieldCombat.enemyObjectEventId >= OBJECT_EVENTS_COUNT)
     {
         // Wild battles from tall grass, scripts and trainers have no Pokémon on
-        // the map yet: it appears next to the player (or the trainer).
+        // the map yet: it appears a few steps ahead (or next to the trainer).
+        s16 x = player->currentCoords.x, y = player->currentCoords.y;
+        u8 elevation = player->currentElevation;
         if (sCombat.trainerObjectEventId < OBJECT_EVENTS_COUNT)
-            anchor = &gObjectEvents[sCombat.trainerObjectEventId];
-        if (!SpawnEnemyNear(anchor->currentCoords.x, anchor->currentCoords.y, anchor->currentElevation))
+        {
+            struct ObjectEvent *trainer = &gObjectEvents[sCombat.trainerObjectEventId];
+            x = trainer->currentCoords.x;
+            y = trainer->currentCoords.y;
+            elevation = trainer->currentElevation;
+        }
+        else
+        {
+            MoveCoords(player->facingDirection, &x, &y);
+            MoveCoords(player->facingDirection, &x, &y);
+            MoveCoords(player->facingDirection, &x, &y);
+        }
+        if (!SpawnEnemyNear(x, y, elevation))
         {
             EndCombat(B_OUTCOME_RAN);
             return;
         }
     }
+    sCombat.participants = 1 << gFieldCombat.playerSlot;
+    sCombat.shownEnemyHp = GetMonData(EnemyMon(), MON_DATA_HP);
     HandleSetPokedexFlagFromMon(EnemyMon(), FLAG_SET_SEEN);
     UnfreezeObjectEvents();
     UnlockPlayerFieldControls();
@@ -913,6 +1599,7 @@ static void TryActivate(void)
     gFieldCombat.enemyMaxHp = GetMonData(EnemyMon(), MON_DATA_MAX_HP);
     sCombat.enemyCooldown = ENEMY_FIRST_ATTACK;
     sCombat.playerCooldown = 0;
+    PickEnemyMove();
     if (gFieldCombat.kind == FIELD_COMBAT_TRAINER)
         PlayNewMapMusic(MUS_VS_TRAINER);
     else if (sCombat.firstBattle || gFieldCombat.kind == FIELD_COMBAT_WILD)
@@ -923,20 +1610,38 @@ static void TryActivate(void)
 static void EndCombat(u8 outcome)
 {
     struct ObjectEvent *obj = EnemyObject();
+    struct ObjectEvent *ally = AllyObject();
 
     gFieldCombat.outcome = outcome;
     gBattleOutcome = outcome;
     gFieldCombat.state = FIELD_COMBAT_STATE_ENDING;
     sCombat.endTimer = END_FRAMES;
+    sCombat.picking = FALSE;
     if (obj != NULL)
     {
         obj->invisible = FALSE;
+        obj->facingDirectionLocked = FALSE;
         if (sCombat.spawnedEnemy)
+        {
             RemoveObjectEvent(obj);
+        }
         else
+        {
+            obj->trainerType = sCombat.enemyTrainerType;
             SetTrainerMovementType(obj, OWE_GetMovementTypeFromSpecies(OW_SPECIES(obj)));
+        }
     }
     gFieldCombat.enemyObjectEventId = OBJECT_EVENTS_COUNT;
+    if (ally != NULL)
+    {
+        ally->invisible = FALSE;
+        ally->facingDirectionLocked = FALSE;
+    }
+    if (sCombat.shakeTimer != 0)
+    {
+        sCombat.shakeTimer = 1;
+        UpdateShake();
+    }
 
     if (sCombat.roamer)
     {
@@ -972,6 +1677,7 @@ static void FinishCombat(void)
 
     CloseHud();
     UnfreezeObjectEvents();
+    RestoreFollower();
     UnlockPlayerFieldControls();
     Overworld_PlaySpecialMapMusic();
     gFieldCombat.state = FIELD_COMBAT_STATE_OFF;
@@ -995,7 +1701,7 @@ static void FinishCombat(void)
 
     if (outcome == B_OUTCOME_RAN && kind == FIELD_COMBAT_TRAINER)
     {
-        // Ran from a trainer: they will spot the player again later.
+        // The fight couldn't start: they will spot the player again later.
         UnfreezeObjectEvents();
         return;
     }
@@ -1033,6 +1739,11 @@ bool32 FieldCombat_IsActive(void)
     return gFieldCombat.state != FIELD_COMBAT_STATE_OFF;
 }
 
+bool32 FieldCombat_ControlsPokemon(void)
+{
+    return gFieldCombat.state == FIELD_COMBAT_STATE_ACTIVE;
+}
+
 void FieldCombat_Update(void)
 {
     struct Pokemon *mon;
@@ -1046,6 +1757,7 @@ void FieldCombat_Update(void)
         return;
     case FIELD_COMBAT_STATE_ENDING:
         UpdateFlicker();
+        UpdateHpBars();
         if (sCombat.messageTimer != 0)
             sCombat.messageTimer--;
         if (++sCombat.hudTimer % HUD_REDRAW == 0)
@@ -1067,10 +1779,15 @@ void FieldCombat_Update(void)
     if (sCombat.messageTimer != 0)
         sCombat.messageTimer--;
 
+    if (sCombat.hidFollower && GetFollowerObject() != NULL)
+        GetFollowerObject()->invisible = TRUE;
+    UpdateAlly();
     UpdateEnemy();
     if (gFieldCombat.state != FIELD_COMBAT_STATE_ACTIVE)
         return;
     UpdateFlicker();
+    UpdateShake();
+    UpdateHpBars();
 
     mon = PlayerMon();
     gFieldCombat.enemyHp = GetMonData(EnemyMon(), MON_DATA_HP);
@@ -1086,6 +1803,24 @@ bool32 FieldCombat_ProcessInput(struct FieldInput *input)
     if (gFieldCombat.state != FIELD_COMBAT_STATE_ACTIVE)
         return FALSE;
     mon = PlayerMon();
+
+    if (sCombat.picking)
+    {
+        // The switch menu: LEFT/RIGHT pick, A sends out, B or R closes it
+        // (not after a faint: someone has to go out).
+        if (gMain.newKeys & (DPAD_LEFT | DPAD_UP))
+            MovePicker(-1);
+        else if (gMain.newKeys & (DPAD_RIGHT | DPAD_DOWN))
+            MovePicker(1);
+        else if (input->pressedAButton)
+            SwitchTo(sCombat.pickSlot);
+        else if ((input->pressedBButton || input->pressedRButton) && !sCombat.mustPick)
+            sCombat.picking = FALSE;
+        else if (input->pressedBButton && sCombat.mustPick)
+            TryRun();
+        return FALSE;
+    }
+
     if (input->pressedAButton)
     {
         PlayerAttack();
@@ -1102,25 +1837,13 @@ bool32 FieldCombat_ProcessInput(struct FieldInput *input)
     {
         TryCatch();
     }
-    else if (input->pressedRButton && mon != NULL && sCombat.playerCooldown == 0)
+    else if (input->pressedBButton)
     {
-        // Send out the next healthy Pokémon: it moves to the front.
-        u32 lead = mon - gParties[B_TRAINER_PLAYER], i;
-        for (i = 1; i < PARTY_SIZE; i++)
-        {
-            u32 slot = (lead + i) % PARTY_SIZE;
-            if (IsLiveMon(&gParties[B_TRAINER_PLAYER][slot]))
-            {
-                struct Pokemon temp = gParties[B_TRAINER_PLAYER][lead];
-                gParties[B_TRAINER_PLAYER][lead] = gParties[B_TRAINER_PLAYER][slot];
-                gParties[B_TRAINER_PLAYER][slot] = temp;
-                gFieldCombat.moveSlot = 0;
-                sCombat.playerCooldown = PLAYER_COOLDOWN_BASE;
-                UpdateFollowingPokemon();
-                PlaySE(SE_BALL_THROW);
-                break;
-            }
-        }
+        TryRun();
+    }
+    else if (input->pressedRButton && mon != NULL)
+    {
+        OpenPicker(FALSE);
     }
     return FALSE;
 }

@@ -1702,6 +1702,11 @@ static void DoCB1_Overworld(u16 newKeys, u16 heldKeys)
             LockPlayerFieldControls();
             HideMapNamePopUpWindow();
         }
+        else if (FieldCombat_ControlsPokemon())
+        {
+            // The D-pad moves the Pokémon that fights; the player stays put.
+            PlayerStep(DIR_NONE, 0, 0);
+        }
         else
         {
             PlayerStep(inputStruct.dpadDirection, newKeys, heldKeys);
