@@ -2,17 +2,18 @@
 
 Battles no longer open a separate, turn-based battle screen. A fight
 happens right where you are on the overworld, and the game keeps running.
-Pokémon fight Pokémon: when a fight starts, your trainer stays where they
-are and your Pokémon steps out in front of them, and the D-pad now moves
-your Pokémon. The code is `src/field_combat.c`.
+Pokémon fight Pokémon: when a fight starts, your Pokémon steps out in
+front of your trainer and the D-pad now moves your Pokémon. Your trainer
+walks behind it, along the path it took, 5 steps back (running to catch
+up), and the camera goes with them. The code is `src/field_combat.c`.
 
 ![Mudkip fighting a wild Linoone that shows "!" before attacking; the switch menu; Mudkip against a trainer's Zigzagoon](images/field-combat.png)
 
 ## How a fight works
 
 - **Your Pokémon** is the first healthy one in your party. You steer it
-  around the map, up to 6 tiles left or right of your trainer, 4 up and 3
-  down (it stays on screen). It hops down ledges and can leap over your
+  around the map; it can get up to 7 tiles left or right of your trainer, 4
+  up and 3 down, before it has to wait for them (it stays on screen). It hops down ledges and can leap over your
   trainer in a narrow path.
 - **The opponent** appears a few steps ahead (a wild Pokémon you bumped
   into fights where it stands; a trainer's Pokémon appears next to the
@@ -39,7 +40,7 @@ your Pokémon. The code is `src/field_combat.c`.
 
 | Button | In a fight |
 | --- | --- |
-| D-pad | Move your Pokémon (your trainer stays put) |
+| D-pad | Move your Pokémon (your trainer follows it) |
 | A | Attack with the selected move |
 | L | Select the next move |
 | R | Open the switch menu: LEFT/RIGHT pick, A sends out, B or R closes |
@@ -110,9 +111,11 @@ did. A beaten trainer's defeated line runs first, from
 
 `FieldCombat_Update` runs every overworld frame from `DoCB1_Overworld`, and
 `ProcessPlayerFieldInput` hands its input to `FieldCombat_ProcessInput`
-while a fight is on; `DoCB1_Overworld` doesn't move the player while
-`FieldCombat_ControlsPokemon()`. The opponent's Pokémon uses local id 230
-and yours 231; the following Pokémon is hidden (not removed) meanwhile.
+while a fight is on; while `FieldCombat_ControlsPokemon()`,
+`DoCB1_Overworld` walks the player with `FieldCombat_GetTrainerStep`
+instead of the D-pad. The opponent's Pokémon uses local id 230
+and yours 231; the following Pokémon is hidden (not removed) meanwhile,
+and Pokémon walk through it.
 
 `gFieldCombat` (`include/field_combat.h`) has the fight's state, the HP of
 both sides and how many hits landed, for tests and tools.

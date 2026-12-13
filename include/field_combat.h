@@ -47,10 +47,12 @@ extern struct FieldCombatInfo gFieldCombat;
 
 bool32 FieldCombat_IsActive(void);   // pending, active or ending
 bool32 FieldCombat_ControlsPokemon(void); // the D-pad moves the player's Pokémon, not the player
+enum Direction FieldCombat_GetTrainerStep(u16 *heldKeys); // the player follows their Pokémon
 void FieldCombat_Update(void);       // every overworld frame
 // Replaces ProcessPlayerFieldInput while a fight is on: the D-pad moves the
 // player's Pokémon, A attacks, L picks the next move, R opens the switch
-// menu, B runs, SELECT throws a Poké Ball. The player stays put.
+// menu, B runs, SELECT throws a Poké Ball. The player follows their
+// Pokémon (FieldCombat_GetTrainerStep).
 bool32 FieldCombat_ProcessInput(struct FieldInput *input);
 
 // The wild Pokémon is gParties[B_TRAINER_OPPONENT_A][0].

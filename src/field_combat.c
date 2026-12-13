@@ -64,11 +64,13 @@
 
 #define RANGE_CONTACT    1  // tiles (Manhattan) for contact moves
 #define RANGE_RANGED     4  // and for the rest
-// How far the player's Pokémon may go from its trainer: it stays on screen,
-// clear of the HUD in the bottom left.
-#define LEASH_X          6
+// How far the player's Pokémon may get ahead of its trainer (who follows
+// it): it stays on screen, clear of the HUD in the bottom left.
+#define LEASH_X          7
 #define LEASH_UP         4
 #define LEASH_DOWN       3
+#define TRAINER_FOLLOW   5  // the trainer walks the path their Pokémon took, this many steps behind
+#define TRAIL_SIZE       16
 #define FLICKER_FRAMES   16
 #define MESSAGE_FRAMES   90
 #define END_FRAMES       60
@@ -119,6 +121,9 @@ struct FieldCombatPrivate
     u16 endTimer;
     u16 hudTimer;
     u16 trainerObjectEventId;
+    struct Coords16 trail[TRAIL_SIZE]; // where the player's Pokémon walked, newest at trailHead
+    u8 trailHead;
+    u8 trailLen;
     u8 message[48];
 };
 
@@ -643,6 +648,41 @@ static bool32 WithinLeash(s16 x, s16 y)
 
 static bool32 IsWalkable(s16 x, s16 y, u8 elevation);
 
+// The hidden following Pokémon (it trails the player during a fight) is
+// walked through.
+static bool32 IsHiddenFollowerAt(s16 x, s16 y)
+{
+    struct ObjectEvent *follower = GetFollowerObject();
+    if (follower == NULL || !sCombat.hidFollower)
+        return FALSE;
+    return (follower->currentCoords.x == x && follower->currentCoords.y == y)
+        || (follower->previousCoords.x == x && follower->previousCoords.y == y);
+}
+
+static bool32 CanWalk(struct ObjectEvent *obj, enum Direction dir)
+{
+    u32 collision = GetCollisionInDirection(obj, dir);
+    s16 x = obj->currentCoords.x, y = obj->currentCoords.y;
+    u32 i;
+
+    if (collision == COLLISION_NONE)
+        return TRUE;
+    if (collision != COLLISION_OBJECT_EVENT)
+        return FALSE;
+    MoveCoords(dir, &x, &y);
+    if (!IsHiddenFollowerAt(x, y))
+        return FALSE;
+    // Only if nothing else is there.
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        struct ObjectEvent *other = &gObjectEvents[i];
+        if (other->active && other != obj && other->localId != OBJ_EVENT_ID_FOLLOWER
+         && ((other->currentCoords.x == x && other->currentCoords.y == y) || (other->previousCoords.x == x && other->previousCoords.y == y)))
+            return FALSE;
+    }
+    return TRUE;
+}
+
 // Pokémon hop down ledges the way the player does.
 static bool32 CanHopLedge(struct ObjectEvent *obj, enum Direction dir, s16 *landX, s16 *landY)
 {
@@ -663,7 +703,7 @@ static bool32 TryStep(struct ObjectEvent *obj, enum Direction dir, bool32 fast)
     s16 x, y;
     if (dir == DIR_NONE)
         return FALSE;
-    if (GetCollisionInDirection(obj, dir) == COLLISION_NONE)
+    if (CanWalk(obj, dir))
     {
         ObjectEventSetHeldMovement(obj, fast ? GetWalkFastMovementAction(dir) : GetWalkNormalMovementAction(dir));
         return TRUE;
@@ -714,13 +754,13 @@ static bool32 CanStepFrom(struct ObjectEvent *obj, s16 x, s16 y, enum Direction 
 }
 
 // The first step from `obj` on a shortest path to `target`. DIR_NONE: no path.
-static enum Direction FindPathStep(struct ObjectEvent *obj, struct ObjectEvent *target)
+static enum Direction FindPathStepTo(struct ObjectEvent *obj, s16 goalX, s16 goalY, struct ObjectEvent *target)
 {
     static const s8 sDirs[4][2] = {{0, 1}, {0, -1}, {-1, 0}, {1, 0}}; // DIR_SOUTH, NORTH, WEST, EAST
     struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
     s16 left = player->currentCoords.x - PATH_HALF_W, top = player->currentCoords.y - PATH_HALF_H;
     s32 sx = obj->currentCoords.x - left, sy = obj->currentCoords.y - top;
-    s32 tx = target->currentCoords.x - left, ty = target->currentCoords.y - top;
+    s32 tx = goalX - left, ty = goalY - top;
     u32 head = 0, tail = 0;
 
     if (sx < 0 || sx >= PATH_W || sy < 0 || sy >= PATH_H || tx < 0 || tx >= PATH_W || ty < 0 || ty >= PATH_H)
@@ -731,7 +771,7 @@ static enum Direction FindPathStep(struct ObjectEvent *obj, struct ObjectEvent *
     {
         struct ObjectEvent *other = &gObjectEvents[head];
         s32 ox = other->currentCoords.x - left, oy = other->currentCoords.y - top;
-        if (!other->active || other == obj || other == target || ox < 0 || ox >= PATH_W || oy < 0 || oy >= PATH_H)
+        if (!other->active || other == obj || other == target || (other->localId == OBJ_EVENT_ID_FOLLOWER && sCombat.hidFollower) || ox < 0 || ox >= PATH_W || oy < 0 || oy >= PATH_H)
             continue;
         sPathFirstDir[oy * PATH_W + ox] = 0xFE;
     }
@@ -778,6 +818,11 @@ static enum Direction FindPathStep(struct ObjectEvent *obj, struct ObjectEvent *
         }
     }
     return DIR_NONE;
+}
+
+static enum Direction FindPathStep(struct ObjectEvent *obj, struct ObjectEvent *target)
+{
+    return FindPathStepTo(obj, target->currentCoords.x, target->currentCoords.y, target);
 }
 
 // In a one-tile path the trainer stands in the way: a Pokémon leaps over
@@ -833,7 +878,7 @@ static bool32 TryKnockback(struct ObjectEvent *obj, u8 *knock, bool32 leashed)
     x = obj->currentCoords.x;
     y = obj->currentCoords.y;
     MoveCoords(dir, &x, &y);
-    if (GetCollisionInDirection(obj, dir) != COLLISION_NONE || (leashed && !WithinLeash(x, y)))
+    if (!CanWalk(obj, dir) || (leashed && !WithinLeash(x, y)))
         return FALSE; // against a wall: it just takes the hit
     obj->facingDirectionLocked = TRUE;
     ObjectEventSetHeldMovement(obj, GetWalkFasterMovementAction(dir));
@@ -1312,7 +1357,7 @@ static void UpdateAlly(void)
     x = ally->currentCoords.x;
     y = ally->currentCoords.y;
     MoveCoords(dir, &x, &y);
-    if (WithinLeash(x, y) && GetCollisionInDirection(ally, dir) == COLLISION_NONE)
+    if (WithinLeash(x, y) && CanWalk(ally, dir))
         ObjectEventSetHeldMovement(ally, GetWalkFastMovementAction(dir));
     else if (CanHopLedge(ally, dir, &x, &y) && WithinLeash(x, y))
         ObjectEventSetHeldMovement(ally, GetJump2MovementAction(dir));
@@ -1539,6 +1584,9 @@ static bool32 SendOutLead(void)
     if (slot < 0)
         return FALSE;
     HideFollower(TRUE);
+    sCombat.trailHead = 0;
+    sCombat.trailLen = 1;
+    sCombat.trail[0] = player->currentCoords; // the trail starts at the trainer
     MoveCoords(player->facingDirection, &x, &y);
     if (!IsFreeTile(x, y, elevation) && !FindSpawnTile(player->currentCoords.x, player->currentCoords.y, elevation, &x, &y))
         return FALSE;
@@ -1794,6 +1842,53 @@ void FieldCombat_Update(void)
     gFieldCombat.playerHp = mon ? GetMonData(mon, MON_DATA_HP) : 0;
     if (++sCombat.hudTimer % HUD_REDRAW == 0)
         DrawHud();
+}
+
+// Remembers each tile the player's Pokémon steps onto.
+static void UpdateTrail(void)
+{
+    struct ObjectEvent *ally = AllyObject();
+    struct Coords16 *last = &sCombat.trail[sCombat.trailHead];
+
+    if (ally == NULL)
+        return;
+    if (sCombat.trailLen != 0 && last->x == ally->currentCoords.x && last->y == ally->currentCoords.y)
+        return;
+    sCombat.trailHead = (sCombat.trailHead + 1) % TRAIL_SIZE;
+    sCombat.trail[sCombat.trailHead] = ally->currentCoords;
+    if (sCombat.trailLen < TRAIL_SIZE)
+        sCombat.trailLen++;
+}
+
+// The trainer walks behind their Pokémon, along the path it took,
+// TRAINER_FOLLOW steps back, running when it gets away; the camera goes
+// with them. The direction to walk this frame (DIR_NONE: stay), and the keys
+// held for it.
+enum Direction FieldCombat_GetTrainerStep(u16 *heldKeys)
+{
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    struct ObjectEvent *ally = AllyObject();
+    struct Coords16 goal;
+    enum Direction dir;
+    s32 dist;
+
+    *heldKeys = 0;
+    if (gFieldCombat.state != FIELD_COMBAT_STATE_ACTIVE || ally == NULL)
+        return DIR_NONE;
+    UpdateTrail();
+    // It came back toward the trainer: they wait.
+    if (Distance(player, ally) <= TRAINER_FOLLOW || sCombat.trailLen <= TRAINER_FOLLOW)
+        return DIR_NONE;
+    goal = sCombat.trail[(sCombat.trailHead + TRAIL_SIZE - TRAINER_FOLLOW) % TRAIL_SIZE];
+    dist = abs(goal.x - player->currentCoords.x) + abs(goal.y - player->currentCoords.y);
+    if (dist == 0)
+        return DIR_NONE;
+    if (dist > 1)
+        *heldKeys = B_BUTTON; // run to catch up
+    dir = FindPathStepTo(player, goal.x, goal.y, NULL);
+    if (dir == DIR_NONE)
+        dir = DirectionToward(player->currentCoords.x, player->currentCoords.y, goal.x, goal.y, FALSE);
+    return dir;
 }
 
 bool32 FieldCombat_ProcessInput(struct FieldInput *input)

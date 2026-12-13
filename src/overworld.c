@@ -1704,8 +1704,10 @@ static void DoCB1_Overworld(u16 newKeys, u16 heldKeys)
         }
         else if (FieldCombat_ControlsPokemon())
         {
-            // The D-pad moves the Pokémon that fights; the player stays put.
-            PlayerStep(DIR_NONE, 0, 0);
+            // The D-pad moves the Pokémon that fights; the player follows it.
+            u16 held;
+            enum Direction dir = FieldCombat_GetTrainerStep(&held);
+            PlayerStep(dir, 0, held);
         }
         else
         {
