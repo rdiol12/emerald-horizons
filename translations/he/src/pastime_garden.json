@@ -1,0 +1,21 @@
+{
+"SPROUT": "נבט",
+"BLOOM": "פריחה",
+"GREEN THUMB": "אגודל ירוק",
+"MASTER GARDENER": "גנן מאסטר",
+"Empty soil": "אדמה ריקה",
+"Planted": "נטוע",
+"Sprouted": "נבט",
+"Growing": "גדל",
+"Flowering": "פורח",
+"{COLOR GREEN}{SHADOW LIGHT_GREEN}Ripe!": "{COLOR GREEN}{SHADOW LIGHT_GREEN}בשל!",
+"Budding": "ניצן",
+"Plot ": "חלקה ",
+"Rank{CLEAR_TO 40}": "דרגה{CLEAR_TO 40}",
+" pts": " נק'",
+"Show{CLEAR_TO 40}": "הצג{CLEAR_TO 40}",
+" (done)": " (בוצע)",
+"Side-by-side Berries may mutate!": "פירות יער סמוכים עשויים להתמרט!",
+"The garden is at Route 104's north end": "הגן בקצה הצפוני של שביל 104",
+"COMMUNITY GARDEN": "גן קהילתי"
+}

@@ -1,0 +1,9 @@
+{
+"It's an Apricorn Tree!": "إنها شجرة أبريكورن!",
+"There are no Apricorns…": "لا توجد حبات أبريكورن…",
+"…It's {STR_VAR_2} {STR_VAR_1}!\\nDo you want to pick the\\l{STR_VAR_1}?": "…إنه {STR_VAR_2} {STR_VAR_1}!\\nهل تريد التقاط {STR_VAR_1}؟",
+"{PLAYER} obtained\\n{STR_VAR_2} {STR_VAR_1}.": "حصل {PLAYER} على\\n{STR_VAR_2} {STR_VAR_1}.",
+"{PLAYER} put away the\\n{STR_VAR_1} in\\lthe BAG's {STR_VAR_3} POCKET.": "وضع {PLAYER} {STR_VAR_1} في جيب {STR_VAR_3} من الحقيبة.",
+"The BAG's {STR_VAR_3} POCKET is full.\\p{PLAYER} gave up on the\\n{STR_VAR_1}…": "جيب {STR_VAR_3} في الحقيبة ممتلئ.\\p{PLAYER} تخلى عن {STR_VAR_1}…",
+"{PLAYER} gave up on the\\n{STR_VAR_1}…": "{PLAYER} تخلى عن {STR_VAR_1}…"
+}

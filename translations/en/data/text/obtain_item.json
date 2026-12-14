@@ -1,0 +1,47 @@
+[
+{
+"en": "Obtained the {STR_VAR_2}!"
+},
+{
+"en": "The BAG is full…"
+},
+{
+"en": "{PLAYER} put away the {STR_VAR_2}\\nin the {STR_VAR_3} POCKET."
+},
+{
+"en": "{PLAYER} found one {STR_VAR_2}!"
+},
+{
+"en": "Too bad!\\nThe BAG is full…"
+},
+{
+"en": "{PLAYER} put away the {STR_VAR_2}\\nin the BAG."
+},
+{
+"en": "Too bad! There's no room left for\\nanother {STR_VAR_2}…"
+},
+{
+"en": "The {STR_VAR_2} was transferred\\nto the PC."
+},
+{
+"en": "Obtained {STR_VAR_1} {STR_VAR_2}!"
+},
+{
+"en": "{PLAYER} found {STR_VAR_1} {STR_VAR_2}!"
+},
+{
+"en": "{PLAYER} put the COINS away in\\nthe COIN CASE."
+},
+{
+"en": "{PLAYER} found\\n{STR_VAR_1} {STR_VAR_2}!"
+},
+{
+"en": "{PLAYER} found\\n{STR_VAR_1} {STR_VAR_2}(s)!"
+},
+{
+"en": "Too bad!\\nThe COIN CASE is full…"
+},
+{
+"en": "Too bad!\\nThere's nothing to put them in…"
+}
+]

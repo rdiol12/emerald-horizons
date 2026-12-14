@@ -1,0 +1,77 @@
+[
+{
+"en": "It's soft, loamy soil."
+},
+{
+"en": "It's soft, loamy soil.\\nWant to plant a BERRY?"
+},
+{
+"en": "{PLAYER} planted one {STR_VAR_1} in\\nthe soft, loamy soil."
+},
+{
+"en": "One {STR_VAR_1} was planted here."
+},
+{
+"en": "{STR_VAR_1} has sprouted."
+},
+{
+"en": "This {STR_VAR_1} plant is growing taller."
+},
+{
+"en": "The {STR_VAR_1}'s trunk is getting bigger!"
+},
+{
+"en": "The {STR_VAR_1} tree has buds!"
+},
+{
+"en": "These {STR_VAR_1} flowers are blooming\\n{STR_VAR_2}."
+},
+{
+"en": "very beautifully"
+},
+{
+"en": "cutely"
+},
+{
+"en": "prettily"
+},
+{
+"en": "You found {STR_VAR_2} {STR_VAR_1}!\\pDo you want to pick the\\n{STR_VAR_1}?"
+},
+{
+"en": "{PLAYER} picked the {STR_VAR_2} {STR_VAR_1}."
+},
+{
+"en": "{PLAYER} put away the {STR_VAR_1}\\nin the BAG's BERRIES POCKET.\\pThe soil returned to its soft and\\nloamy state."
+},
+{
+"en": "The BAG's BERRIES POCKET is full.\\pThe {STR_VAR_1} couldn't be taken."
+},
+{
+"en": "{PLAYER} left the {STR_VAR_1}\\nunpicked."
+},
+{
+"en": "Want to water the {STR_VAR_1} with the\\nWAILMER PAIL?"
+},
+{
+"en": "{PLAYER} watered the {STR_VAR_1}."
+},
+{
+"en": "The plant seems to be delighted."
+},
+{
+"en": "You found {STR_VAR_2} {STR_VAR_1}\\nand 1 {STR_VAR_3}!\\pDo you want to pick them?"
+},
+{
+"en": "{PLAYER} left the {STR_VAR_1}\\nand the {STR_VAR_3} unpicked."
+},
+{
+"en": "The BAG's BERRIES POCKET is full.\\pThe {STR_VAR_1} and the\\n{STR_VAR_3} couldn't be taken."
+},
+{
+"en": "{PLAYER} picked the {STR_VAR_2} {STR_VAR_1}\\nand the {STR_VAR_3}."
+},
+{
+"en": "{PLAYER} put away the {STR_VAR_1}\\nand the {STR_VAR_3} in the BAG's\\lBERRIES POCKET.\\pThe soil returned to its soft and\\nloamy state."
+}
+]

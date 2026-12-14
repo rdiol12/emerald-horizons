@@ -1,0 +1,13 @@
+{
+"ALBUM": "الألبوم",
+"I'm a POKéMON photographer. Wild\\nPOKéMON here make the best pictures!": "أنا مصور بوكيمون. البوكيمون البري هنا يصنع أفضل الصور!",
+"For ¥500 I'll lend you a camera with\\n12 shots for the SAFARI ZONE. Okay?": "مقابل ¥500 سأعيرك كاميرا ب12 لقطة لمنطقة السفاري. موافق؟",
+"No balls, no battles: the POKéMON\\nwon't fight. Press R to take a shot.\\pGet close, keep it centered, and\\ncatch it looking at you!\\pRare POKéMON score far more. Come\\nback when your film runs out!": "بلا كرات وبلا معارك: لن يقاتل البوكيمون. اضغط R لالتقاط صورة.\\pاقترب، وأبقه في المنتصف، والتقطه وهو ينظر إليك!\\pالبوكيمون النادر يمنحك نقاطا أكثر بكثير. عد عندما ينتهي الفيلم!",
+"Come back if you want to try!": "عد إذا أردت المحاولة!",
+"Sorry, you need ¥500 for the film.": "عذرا، تحتاج إلى ¥500 للفيلم.",
+"You've still got {STR_VAR_1} shots left!\\nThe SAFARI ZONE is through there.": "ما زال لديك {STR_VAR_1} لقطات!\\nمنطقة السفاري من هناك.",
+"Let's see your photos…\\pA total score of {STR_VAR_1}!\\nThat's worth a prize!": "لنر صورك…\\pالمجموع {STR_VAR_1} نقطة!\\nهذا يستحق جائزة!",
+"Your best shots are in your ALBUM.\\nCome back for more film anytime!": "أفضل لقطاتك في ألبومك.\\nعد في أي وقت لتحصل على فيلم آخر!",
+"That was the last shot! Time to\\ntake the film back.": "كانت تلك آخر لقطة! حان وقت إعادة الفيلم.",
+"It doesn't seem to mind the camera.\\nPress R to take a photo!": "لا يبدو أنه يمانع الكاميرا.\\nاضغط R لالتقاط صورة!"
+}

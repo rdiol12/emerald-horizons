@@ -1,0 +1,10 @@
+{
+"GUIDE": "الدليل",
+"THINGS TO DO": "مهام",
+"GUIDE MAP": "خريطة الدليل",
+"PLAYERS NEARBY": "لاعبون قريبون",
+"INVITE FRIENDS": "ادع الأصدقاء",
+"New in your GUIDE: {STR_VAR_1}!\\nR > GUIDE shows where it starts.": "جديد في دليلك: {STR_VAR_1}!\\nR > الدليل يوضح أين يبدأ.",
+"New in your GUIDE: {STR_VAR_1}\\nand {STR_VAR_2} more! See R > GUIDE.": "جديد في دليلك: {STR_VAR_1} و {STR_VAR_2} أخرى! انظر R > الدليل.",
+"Tell your friends you're online and\\ninvite them to play?": "هل تخبر أصدقاءك أنك متصل وتدعوهم للعب؟"
+}

@@ -1,0 +1,20 @@
+{
+"You can't dismount your BIKE here.{PAUSE_UNTIL_PRESS}": "אי אפשר לרדת מהאופניים כאן.{PAUSE_UNTIL_PRESS}",
+"Huh?\\nThe ITEMFINDER's responding!\\pThere's an item buried around here!{PAUSE_UNTIL_PRESS}": "הא?\\nמאתר החפצים מגיב!\\pיש חפץ קבור כאן בסביבה!{PAUSE_UNTIL_PRESS}",
+"Oh!\\nThe ITEMFINDER's shaking wildly!{PAUSE_UNTIL_PRESS}": "הו!\\nמאתר החפצים רועד בפראות!{PAUSE_UNTIL_PRESS}",
+"… … … …Nope!\\nThere's no response.{PAUSE_UNTIL_PRESS}": "… … … …לא!\\nאין תגובה.{PAUSE_UNTIL_PRESS}",
+"Your COINS:\\n{STR_VAR_1}{PAUSE_UNTIL_PRESS}": "המטבעות שלך:\\n{STR_VAR_1}{PAUSE_UNTIL_PRESS}",
+"POWDER QTY: {STR_VAR_1}{PAUSE_UNTIL_PRESS}": "כמות אבקה: {STR_VAR_1}{PAUSE_UNTIL_PRESS}",
+"Booted up a TM.": "הופעל TM.",
+"Booted up an HM.": "הופעל HM.",
+"It contained\\n{STR_VAR_1}.\\pTeach {STR_VAR_1}\\nto a POKéMON?": "הוא הכיל את\\n{STR_VAR_1}.\\pללמד את {STR_VAR_1}\\nלפוקימון?",
+"{PLAYER} used the\\n{STR_VAR_2}.\\pWild POKéMON will be lured.{PAUSE_UNTIL_PRESS}": "{PLAYER} השתמש ב{STR_VAR_2}.\\pפוקימון בר יימשכו אליך.{PAUSE_UNTIL_PRESS}",
+"{PLAYER} used the\\n{STR_VAR_2}.\\pWild POKéMON will be repelled.{PAUSE_UNTIL_PRESS}": "{PLAYER} השתמש ב{STR_VAR_2}.\\pפוקימון בר יידחו.{PAUSE_UNTIL_PRESS}",
+"Played the POKé FLUTE.\\pNow, that's a catchy tune!{PAUSE_UNTIL_PRESS}": "ניגנת בחליל הפוקי.\\pזו מנגינה קליטה!{PAUSE_UNTIL_PRESS}",
+"Played the POKé FLUTE.": "ניגנת בחליל הפוקי.",
+"The POKé FLUTE awakened sleeping\\nPOKéMON.{PAUSE_UNTIL_PRESS}": "חליל הפוקי העיר\\nפוקימון ישנים.{PAUSE_UNTIL_PRESS}",
+"Cannot throw a ball!\\nThere are two Pokémon out there!\\p": "אי אפשר לזרוק כדור!\\nיש שני פוקימון שם!\\p",
+"Cannot throw a ball!\\nThere's no Pokémon in sight!\\p": "אי אפשר לזרוק כדור!\\nאין פוקימון באופק!\\p",
+"POKé BALLS cannot be used\\nright now!\\p": "אי אפשר להשתמש בפוקידורים\\nכרגע!\\p",
+"Hardcore rules: only the first\\nPokémon met here can be caught!\\p": "חוקי הארדקור: אפשר לתפוס\\nרק את הפוקימון הראשון שפגשת כאן!\\p"
+}

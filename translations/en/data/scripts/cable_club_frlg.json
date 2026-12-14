@@ -1,0 +1,212 @@
+[
+{
+"en": "Welcome to the POKéMON CABLE\\nCLUB.\\pWhich of our services do you wish\\nto use?"
+},
+{
+"en": "Which of our services do you wish\\nto use?"
+},
+{
+"en": "Trade POKéMON with another player\\nusing a GBA Game Link cable."
+},
+{
+"en": "You may battle another TRAINER\\nusing a GBA Game Link cable."
+},
+{
+"en": "For a DOUBLE BATTLE, you must\\nhave at least two POKéMON."
+},
+{
+"en": "For trading, you must have at\\nleast two POKéMON with you."
+},
+{
+"en": "A POKéMON holding the {STR_VAR_1}\\nBERRY can't be traded."
+},
+{
+"en": "Please wait.\\n… … B Button: Cancel"
+},
+{
+"en": "When all players are ready…\\nA Button: Confirm\\lB Button: Cancel"
+},
+{
+"en": "Start link with {STR_VAR_1} players.\\nA Button: Confirm\\lB Button: Cancel"
+},
+{
+"en": "Awaiting linkup…\\n… … B Button: Cancel"
+},
+{
+"en": "Please enter."
+},
+{
+"en": "I'll direct you to your room now."
+},
+{
+"en": "Someone is not ready to link.\\pPlease come back after everyone\\nhas made preparations."
+},
+{
+"en": "Sorry, we have a link error…\\nPlease reset and try again."
+},
+{
+"en": "The link partners appear to have\\nmade different selections."
+},
+{
+"en": "Please do visit again."
+},
+{
+"en": "The number of participants is\\nincorrect."
+},
+{
+"en": "The SINGLE BATTLE Mode can't be\\nplayed by {STR_VAR_1} players."
+},
+{
+"en": "The DOUBLE BATTLE Mode can't be\\nplayed by {STR_VAR_1} players."
+},
+{
+"en": "There must be four players to play\\nthis Battle Mode."
+},
+{
+"en": "Please confirm the number of\\nplayers and start again."
+},
+{
+"en": "The link will be terminated if you\\nleave the room. Is that okay?"
+},
+{
+"en": "Terminating link…\\nYou will be escorted out of\\lthe room. Please wait."
+},
+{
+"en": "This TRAINER is too busy to\\nnotice…"
+},
+{
+"en": "Score! Got to look at {STR_VAR_1}'s\\nTRAINER CARD!"
+},
+{
+"en": "Score! Got to look at {STR_VAR_1}'s\\nTRAINER CARD!\\pIt's a {STR_VAR_2} card!"
+},
+{
+"en": "Please take your seat and start\\nyour trade."
+},
+{
+"en": "The TRAINER CARD data will\\nbe overwritten."
+},
+{
+"en": "I hope to see you again!"
+},
+{
+"en": "I'm awfully sorry.\\pWe're not set up to conduct trades\\nwith TRAINERS far away in another\\lregion yet…"
+},
+{
+"en": "The other TRAINER is not ready."
+},
+{
+"en": "You have at least one POKéMON\\nthat can't be taken."
+},
+{
+"en": "The Wireless Adapter is not\\nconnected properly."
+},
+{
+"en": "Participants are asked to step up\\nto the reception counter."
+},
+{
+"en": "You may trade your POKéMON here\\nwith another TRAINER."
+},
+{
+"en": "You may battle with your friends\\nhere."
+},
+{
+"en": "Two to five TRAINERS can make\\nBERRY POWDER together."
+},
+{
+"en": "Cancels the selected MENU item."
+},
+{
+"en": "To use the BERRY CRUSH service,\\nyou must have at least one BERRY."
+},
+{
+"en": "To enter the UNION ROOM, you must\\nhave at least two POKéMON."
+},
+{
+"en": "No POKéMON holding the {STR_VAR_1}\\nBERRY may enter the UNION ROOM."
+},
+{
+"en": "This is the POKéMON WIRELESS CLUB\\nUNION ROOM.\\pUnfortunately, your Wireless\\nAdapter is not connected properly.\\pPlease do come again."
+},
+{
+"en": "It appears as if {STR_VAR_1} is playing\\nright now.\\lGo for it!"
+},
+{
+"en": "I can explain game rules to you,\\nif you'd like.\\pWhich game should I describe?"
+},
+{
+"en": "“DODRIO BERRY-PICKING”\\pCommand DODRIO's three heads to\\ncatch falling BERRIES.\\pPress right, up, or left on the\\n{PLUS} Control Pad to move the heads.\\pTo play this game, you must have\\na DODRIO."
+},
+{
+"en": "All right, come again!"
+},
+{
+"en": "All right, which game did you want\\nto play?"
+},
+{
+"en": "Which POKéMON would you like to\\nenter?"
+},
+{
+"en": "Okay, you're all good to go.\\nDon't let the others beat you!"
+},
+{
+"en": "It doesn't look like you have any\\nPOKéMON that you can enter…\\pWould you like me to explain what\\nkinds of POKéMON can enter?"
+},
+{
+"en": "“POKéMON JUMP” is open to POKéMON\\naround 28 inches or less.\\pWhat you can't enter are those\\nPOKéMON that can't jump.\\pYou know, like POKéMON that only\\nswim, burrow, or fly.\\pThat's all you need to know."
+},
+{
+"en": "Welcome to the POKéMON WIRELESS\\nCLUB DIRECT CORNER.\\pYou may interact directly with\\nyour friends here.\\pWhich room would you like to\\nenter?"
+},
+{
+"en": "Would you like to trade POKéMON?"
+},
+{
+"en": "Which Battle Mode would you like\\nto play?"
+},
+{
+"en": "Would you like to use the\\nBERRY CRUSH System?"
+},
+{
+"en": "There are three Battle Modes.\\pSINGLE BATTLE is for two TRAINERS\\nwith one or more POKéMON each.\\pEach TRAINER can have one POKéMON\\nin battle at a time.\\pDOUBLE BATTLE is for two TRAINERS\\nwith two or more POKéMON each.\\pEach TRAINER will send out two\\nPOKéMON in battle at a time.\\pMULTI BATTLE is for four TRAINERS\\nwith one or more POKéMON each.\\pEach TRAINER can have one POKéMON\\nin battle at a time."
+},
+{
+"en": "Please decide which of you two\\nwill become the LEADER.\\pThe other player must then choose\\n“JOIN GROUP.”"
+},
+{
+"en": "Please decide which of you four\\nwill become the GROUP LEADER.\\pThe other players must then choose\\n“JOIN GROUP.”"
+},
+{
+"en": "Please decide which of you will\\nbecome the GROUP LEADER.\\pThe other players must then choose\\n“JOIN GROUP.”"
+},
+{
+"en": "Welcome to the POKéMON WIRELESS\\nCLUB UNION ROOM.\\pYou may interact directly with\\nother TRAINERS here, some of\\lwhom you may not even know.\\pWould you like to enter the ROOM?"
+},
+{
+"en": "The TRAINERS in the UNION ROOM\\nwill be those players around you\\lwho have also entered the ROOM.\\pYou may do all sorts of things\\nhere, such as exchanging greetings.\\pYou may enter two POKéMON up to\\nLv. 30 for a one-on-one battle.\\pYou may take part in a chat with\\ntwo to five people.\\pOr, you may register a POKéMON for\\ntrade.\\pWould you like to enter the ROOM?"
+},
+{
+"en": "I hope you enjoy your time in\\nthe UNION ROOM."
+},
+{
+"en": "Hello!\\nMy name is TEALA.\\pThis must be your first time\\nup here.\\pI'll show you how the Wireless\\nCommunication System works.\\pFirst, I need to show you this\\nfloor of our POKéMON CENTER.\\pRight this way, please."
+},
+{
+"en": "On the top floor, there are two\\nrooms.\\pFirst, the room on the left.\\nIt's the UNION ROOM.\\pYou may link up with TRAINERS\\naround you who have also entered\\lthe UNION ROOM.\\pWith them, you may do things like\\nchat, battle, and trade.\\pSecond, the room on the right is\\nthe DIRECT CORNER.\\pYou may trade or battle POKéMON\\nwith your friends in this room.\\pIf the Wireless Adapter isn't\\nconnected, you may still link up\\lusing a GBA Game Link cable.\\pIf that is the case, you must go\\nto the DIRECT CORNER.\\pI hope you enjoy the Wireless \\nCommunication System."
+},
+{
+"en": "Hello, {PLAYER}!\\pIt's me, TEALA, the POKéMON\\nCENTER 2F attendant.\\pIs there something you needed to\\nask me about linking?"
+},
+{
+"en": "Let me explain how the POKéMON\\nWIRELESS CLUB works.\\pOn this, the top floor, there are\\ntwo rooms.\\pFirst, the room on the left.\\nIt's the UNION ROOM.\\pYou may link up with TRAINERS\\naround you who have also entered\\lthe UNION ROOM.\\pWith them, you may do things like\\nchat, battle, and trade.\\pSecond, the room on the right is\\nthe DIRECT CORNER.\\pYou may trade or battle POKéMON\\nwith your friends in this room.\\pSometimes, you may not be able to\\nfind your friends in the UNION ROOM\\lor the DIRECT CORNER.\\pIn that case, please move closer\\nto your friends.\\pIf the Wireless Adapter isn't\\nconnected, you may still link up\\lusing a GBA Game Link cable.\\pIf that is the case, you must go\\nto the DIRECT CORNER.\\pI hope you enjoy the Wireless \\nCommunication System."
+},
+{
+"en": "I hope you enjoy the Wireless\\nCommunication System."
+},
+{
+"en": "I'm terribly sorry.\\nThe POKéMON WIRELESS CLUB is\\lundergoing adjustments now."
+},
+{
+"en": "It appears to be undergoing\\nadjustments…"
+}
+]

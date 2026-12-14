@@ -1,0 +1,20 @@
+[
+{
+"en": "A bottle washed up on the beach!\\nThere's a letter inside…"
+},
+{
+"en": "There's a torn piece of a map, too.\\nThat's {STR_VAR_2} of the 4 pieces of this map."
+},
+{
+"en": "The pieces fit! The map is whole:\\nit shows {STR_VAR_1}!"
+},
+{
+"en": "On the back, it says:\\p{STR_VAR_3}"
+},
+{
+"en": "This is the spot marked with an X on\\nCAPTAIN MARLOW's map!\\p{PLAYER} dug into the sand…"
+},
+{
+"en": "There's a note tied to it:\\n“Well done, friend.  MARLOW”"
+}
+]

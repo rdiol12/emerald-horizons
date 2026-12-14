@@ -258,6 +258,13 @@ $(DATA_SRC_SUBDIR)/npc_names.h: $(wildcard data/maps/*/map.json) $(wildcard data
 	python3 $(TOOLS_DIR)/npc_names/make_names.py
 $(C_BUILDDIR)/npc_names.o: c_dep += $(DATA_SRC_SUBDIR)/npc_names.h
 
+# Hebrew/Arabic translation tables (translations/README.md)
+RTL_TABLES := build/rtl_text/rtl_tables.h
+AUTO_GEN_TARGETS += $(RTL_TABLES)
+$(RTL_TABLES): $(shell find translations -name '*.json' 2>/dev/null) charmap.txt $(wildcard $(TOOLS_DIR)/rtl_text/*.py) $(C_SUBDIR)/fonts.c $(DATA_SRC_SUBDIR)/text/rtl_glyph_widths.h
+	python3 $(TOOLS_DIR)/rtl_text/build_tables.py $@
+$(C_BUILDDIR)/rtl_text.o: $(C_SUBDIR)/rtl_text.c $(RTL_TABLES)
+
 MISC_TOOL_DIR := $(TOOLS_DIR)/misc
 AUTO_GEN_TARGETS +=  $(INCLUDE_DIRS)/constants/script_commands.h
 

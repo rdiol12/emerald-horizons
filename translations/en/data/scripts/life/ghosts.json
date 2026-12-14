@@ -1,0 +1,17 @@
+[
+{
+"en": "A ghostly trainer shimmers into view…\\pIt's the team of {STR_VAR_1}, a trainer\\nsomewhere out there in the world!\\pThis ghost team has won {STR_VAR_2} and\\nlost {STR_VAR_3} battles."
+},
+{
+"en": "Battle {STR_VAR_1}'s ghost team?"
+},
+{
+"en": "The ghost raises a hand and its\\nPOKéMON step forward!"
+},
+{
+"en": "{STR_VAR_1}'s ghost team bows and fades\\naway. {STR_VAR_1} will hear about this!"
+},
+{
+"en": "The ghost nods and fades away…"
+}
+]

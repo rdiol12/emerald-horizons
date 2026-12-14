@@ -1,0 +1,11 @@
+{
+"RIVAL's NAME?": "اسم المنافس؟",
+"{DPAD_NONE}MOVE  {A_BUTTON}OK  {B_BUTTON}BACK": "{DPAD_NONE}تحريك  {A_BUTTON}موافق  {B_BUTTON}رجوع",
+"YOUR NAME?": "ما اسمك؟",
+"BOX NAME?": "اسم الصندوق؟",
+"{STR_VAR_1}'s nickname?": "لقب {STR_VAR_1}؟",
+"Tell him the words.": "أخبره بالكلمات.",
+"Enter code:": "أدخل الرمز:",
+"Guild tag? (2-4)": "رمز النقابة؟ (2-4)",
+"Guild name?": "اسم النقابة؟"
+}

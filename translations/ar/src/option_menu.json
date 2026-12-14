@@ -1,0 +1,23 @@
+{
+"CONTROLS": "التحكم",
+"A BUTTON": "زر A",
+"B BUTTON": "زر B",
+"L BUTTON": "زر L",
+"R BUTTON": "زر R",
+"USE DEFAULTS": "الافتراضي",
+"INSTANT shows text all at once.": "الفوري يعرض النص دفعة واحدة.",
+"Run without B. Hold B to walk.": "الجري دون B. اضغط B للمشي.",
+"Save when you enter a new area.": "حفظ عند دخول منطقة جديدة.",
+"Colors for color-blind players.": "ألوان للاعبين عمى الألوان.",
+"Choose which button does what.": "اختر وظيفة كل زر.",
+"TEXT SPEED": "سرعة النص",
+"BATTLE SCENE": "مشهد المعركة",
+"BATTLE STYLE": "أسلوب المعركة",
+"SOUND": "الصوت",
+"BUTTON MODE": "نمط الأزرار",
+"FRAME": "الإطار",
+"AUTO-RUN": "جري تلقائي",
+"AUTOSAVE": "حفظ تلقائي",
+"COLORS": "الألوان",
+"{DPAD_LEFTRIGHT} picks the button for this.": "{DPAD_LEFTRIGHT} لاختيار الزر لهذا."
+}

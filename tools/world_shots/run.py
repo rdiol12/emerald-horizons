@@ -135,6 +135,8 @@ end
 
 
 def main():
+    # More symbols for a scenario: SHOT_EXTRA_SYMBOLS="gTasks,Task_Foo"
+    SYMBOLS.extend(x for x in os.environ.get("SHOT_EXTRA_SYMBOLS", "").split(",") if x)
     scenario, out = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
     frames = sys.argv[3] if len(sys.argv) > 3 else "200000"
     players = int(sys.argv[4]) if len(sys.argv) > 4 else 1

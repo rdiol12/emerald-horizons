@@ -1,0 +1,8 @@
+{
+"{STR_VAR_1} teams": "{STR_VAR_1} فرق",
+"No one has entered the\\nHALL OF FAME yet.": "لم يدخل أحد قاعة الشهرة بعد.",
+"No. {STR_VAR_1}": "رقم {STR_VAR_1}",
+"Your teams on the wall: {STR_VAR_1}": "فرقك على الجدار: {STR_VAR_1}",
+"You're not online. Pick JOIN\\nONLINE on the title menu to\\nsee the wall.": "أنت غير متصل. اختر الانضمام عبر الإنترنت من القائمة الرئيسية لرؤية الجدار.",
+"Asking the server…": "جار سؤال الخادم…"
+}

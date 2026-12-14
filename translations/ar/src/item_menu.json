@@ -1,0 +1,22 @@
+{
+"The {STR_VAR_1} can't be held\\nhere.": "لا يمكن حمل {STR_VAR_1}\\nهنا.",
+"Deposit how many\\n{STR_VAR_1}?": "كم من {STR_VAR_1}\\nتريد إيداعه؟",
+"Deposited {STR_VAR_2}\\n{STR_VAR_1}.": "تم إيداع {STR_VAR_2}\\nمن {STR_VAR_1}.",
+"There's no room to\\nstore items.": "لا توجد مساحة\\nلتخزين الأغراض.",
+"Important items\\ncan't be stored in\\nthe PC!": "لا يمكن تخزين\\nالأغراض المهمة\\nفي الحاسوب!",
+"There's nothing to sort!": "لا يوجد شيء للترتيب!",
+"CHECK": "فحص",
+"WALK": "مشي",
+"DESELECT": "إلغاء التحديد",
+"CHECK TAG": "فحص البطاقة",
+"SHOW": "عرض",
+"Name": "الاسم",
+"Type": "النوع",
+"Amount": "الكمية",
+"Index": "الفهرس",
+"Sort items how?": "كيف ترتب الأغراض؟",
+"Items sorted by {STR_VAR_1}!": "تم ترتيب الأغراض حسب {STR_VAR_1}!",
+"type": "النوع",
+"amount": "الكمية",
+"index": "الفهرس"
+}

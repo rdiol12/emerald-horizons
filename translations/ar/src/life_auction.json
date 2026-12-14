@@ -1,0 +1,18 @@
+{
+"ENDING": "ينتهي",
+"SHINY": "لامع",
+"From ": "من ",
+"Bids: ": "العروض: ",
+"Ends in ": "ينتهي بعد ",
+"YOUR AUCTION": "مزادك",
+"YOU'RE WINNING!": "أنت في الصدارة!",
+"AUCTION HOUSE": "دار المزادات",
+"No auctions right now.": "لا توجد مزادات الآن.",
+"Your bid: ": "عرضك: ",
+"{UP_ARROW}{DOWN_ARROW} 100  {LEFT_ARROW}{RIGHT_ARROW} 1000  {A_BUTTON} BID": "{UP_ARROW}{DOWN_ARROW} 100  {LEFT_ARROW}{RIGHT_ARROW} 1000  {A_BUTTON} مزايدة",
+"{B_BUTTON} BACK": "{B_BUTTON} رجوع",
+"{A_BUTTON} TAKE BACK": "{A_BUTTON} استرجاع",
+"Bids are in!": "وصلت العروض!",
+"You have the top bid.": "عرضك هو الأعلى.",
+"{A_BUTTON} BID  from ": "{A_BUTTON} مزايدة  من "
+}

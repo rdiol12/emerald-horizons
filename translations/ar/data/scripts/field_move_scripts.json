@@ -1,0 +1,23 @@
+{
+"This tree looks like it can be\\nCUT down!\\pWould you like to CUT it?": "يبدو أن هذه الشجرة يمكن قطعها!\\pهل تريد قطعها؟",
+"{STR_VAR_1} used {STR_VAR_2}!": "استخدم {STR_VAR_1} {STR_VAR_2}!",
+"This tree looks like it can be\\nCUT down!": "يبدو أن هذه الشجرة يمكن قطعها!",
+"This rock appears to be breakable.\\nWould you like to use ROCK SMASH?": "يبدو أن هذه الصخرة قابلة للكسر.\\nهل تريد استخدام تحطيم الصخور؟",
+"It's a rugged rock, but a POKéMON\\nmay be able to smash it.": "صخرة وعرة، لكن ربما يستطيع بوكيمون تحطيمها.",
+"It's a big boulder, but a POKéMON\\nmay be able to push it aside.\\pWould you like to use STRENGTH?": "صخرة كبيرة، لكن ربما يستطيع بوكيمون دفعها جانبا.\\pهل تريد استخدام القوة؟",
+"{STR_VAR_1} used STRENGTH!\\p{STR_VAR_1}'s STRENGTH made it\\npossible to move boulders around!": "استخدم {STR_VAR_1} القوة!\\pجعلت قوة {STR_VAR_1} تحريك الصخور ممكنا!",
+"It's a big boulder, but a POKéMON\\nmay be able to push it aside.": "صخرة كبيرة، لكن ربما يستطيع بوكيمون دفعها جانبا.",
+"STRENGTH made it possible to move\\nboulders around.": "جعلت القوة تحريك الصخور ممكنا.",
+"A wall of water is crashing down with\\na mighty roar.": "جدار من الماء ينهار بزئير هائل.",
+"It's a large waterfall.\\nWould you like to use WATERFALL?": "إنه شلال كبير.\\nهل تريد استخدام الشلال؟",
+"{STR_VAR_1} used WATERFALL.": "استخدم {STR_VAR_1} الشلال.",
+"The sea is deep here. A POKéMON\\nmay be able to go underwater.": "البحر عميق هنا. ربما يستطيع بوكيمون الغوص تحت الماء.",
+"The sea is deep here.\\nWould you like to use DIVE?": "البحر عميق هنا.\\nهل تريد استخدام الغوص؟",
+"{STR_VAR_1} used DIVE.": "استخدم {STR_VAR_1} الغوص.",
+"Light is filtering down from above.\\nA POKéMON may be able to surface.": "الضوء يتسلل من الأعلى.\\nربما يستطيع بوكيمون الصعود إلى السطح.",
+"Light is filtering down from above.\\nWould you like to use DIVE?": "الضوء يتسلل من الأعلى.\\nهل تريد استخدام الغوص؟",
+"Looks like there's nothing here…": "يبدو أنه لا يوجد شيء هنا…",
+"The cliff is steep.\\nWould you like to use Rock Climb?": "الجرف شديد الانحدار.\\nهل تريد استخدام تسلق الصخور؟",
+"{STR_VAR_1} used Rock Climb!": "استخدم {STR_VAR_1} تسلق الصخور!",
+"The cliff is steep.\\nA Pokémon may be able to climb it.": "الجرف شديد الانحدار.\\nربما يستطيع بوكيمون تسلقه."
+}

@@ -1,0 +1,18 @@
+{
+"Pet it to\\nmake friends!": "داعبه لتصبحا\\nصديقين!",
+"Bond growing.\\nKeep at it!": "الرابطة تنمو.\\nواصل هكذا!",
+"Next heart: may\\nhang on with 1 HP.": "القلب التالي: قد\\nيصمد بواحد HP.",
+"May hang on\\nwith 1 HP.": "قد يصمد\\nبواحد HP.",
+"More EXP, may\\nshake off status.": "خبرة أكثر، وقد\\nيتخلص من الحالة.",
+"Best friends!\\nMore crits too.": "أعز الأصدقاء!\\nوضربات حرجة أكثر.",
+"Hold A and rub to pet. SELECT: treat.\\nL/R: switch Pokémon. B: done.": "اضغط A مطولا وافرك للمداعبة. SELECT: حلوى.\\nL/R: تبديل البوكيمون. B: إنهاء.",
+"Pets left: {STR_VAR_2}\\nTreats left: {STR_VAR_3}": "المداعبات المتبقية: {STR_VAR_2}\\nالحلوى المتبقية: {STR_VAR_3}",
+"{STR_VAR_1} is happy, but it has had\\nenough petting for today.": "{STR_VAR_1} سعيد، لكنه نال\\nما يكفي من المداعبة اليوم.",
+"{STR_VAR_1} leans into your hand!": "{STR_VAR_1} يميل نحو يدك!",
+"Treat: {LEFT_ARROW}{STR_VAR_2} x{STR_VAR_3}{RIGHT_ARROW}\\nA: give it  B: cancel": "حلوى: {LEFT_ARROW}{STR_VAR_2} x{STR_VAR_3}{RIGHT_ARROW}\\nA: إعطاء  B: إلغاء",
+"{STR_VAR_1} is full. Try again\\ntomorrow!": "{STR_VAR_1} شبعان. حاول مجددا\\nغدا!",
+"{STR_VAR_1} loved the {STR_VAR_2}!\\nIt's its favorite flavor!": "أحب {STR_VAR_1} {STR_VAR_2}!\\nإنها نكهته المفضلة!",
+"{STR_VAR_1} ate the {STR_VAR_2},\\nbut it made a face.": "أكل {STR_VAR_1} {STR_VAR_2}،\\nلكنه تجهم.",
+"{STR_VAR_1} happily ate\\nthe {STR_VAR_2}.": "أكل {STR_VAR_1}\\n{STR_VAR_2} بسعادة.",
+"You don't have any BERRIES to\\ngive as a treat.": "ليس معك أي ثمار\\nلتعطيها كحلوى."
+}

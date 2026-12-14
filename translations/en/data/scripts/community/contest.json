@@ -1,0 +1,35 @@
+[
+{
+"en": "Which contest will you enter?"
+},
+{
+"en": "COOLNESS"
+},
+{
+"en": "BEAUTY"
+},
+{
+"en": "CUTENESS"
+},
+{
+"en": "SMARTNESS"
+},
+{
+"en": "TOUGHNESS"
+},
+{
+"en": "Which POKéMON will you enter?\\nIt goes up against other players'."
+},
+{
+"en": "An EGG can't enter a contest."
+},
+{
+"en": "{STR_VAR_1} won the MASTER RANK\\nRIBBON!"
+},
+{
+"en": "{STR_VAR_1} won again!\\nIt already has this RIBBON."
+},
+{
+"en": "Better luck next time!\\nPOKéBLOCKS raise a POKéMON's condition."
+}
+]

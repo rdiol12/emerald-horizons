@@ -1,0 +1,578 @@
+[
+{
+"en": "COLE"
+},
+{
+"en": "RATICATE"
+},
+{
+"en": "MAGMAR"
+},
+{
+"en": "MAGCARGO"
+},
+{
+"en": "PRIMEAPE"
+},
+{
+"en": "GOLBAT"
+},
+{
+"en": "SLOWBRO"
+},
+{
+"en": "JAC"
+},
+{
+"en": "MEOWTH"
+},
+{
+"en": "FLAREON"
+},
+{
+"en": "PORYGON"
+},
+{
+"en": "CHANSEY"
+},
+{
+"en": "FARFETCH'D"
+},
+{
+"en": "MR. MIME"
+},
+{
+"en": "MILY"
+},
+{
+"en": "CLEFABLE"
+},
+{
+"en": "TOGETIC"
+},
+{
+"en": "JOS & ANNE"
+},
+{
+"en": "RAPIDASH"
+},
+{
+"en": "NINETALES"
+},
+{
+"en": "MISDREAVUS"
+},
+{
+"en": "ALAKAZAM"
+},
+{
+"en": "BLISSEY"
+},
+{
+"en": "CROBAT"
+},
+{
+"en": "HOUNDOOM"
+},
+{
+"en": "AERODACTYL"
+},
+{
+"en": "ARCANINE"
+},
+{
+"en": "WEEZING"
+},
+{
+"en": "CHARIZARD"
+},
+{
+"en": "GENGAR"
+},
+{
+"en": "EMY & ALEK"
+},
+{
+"en": "TAUROS"
+},
+{
+"en": "KANGASKHAN"
+},
+{
+"en": "FEAROW"
+},
+{
+"en": "PIDGEOT"
+},
+{
+"en": "URSARING"
+},
+{
+"en": "LICKITUNG"
+},
+{
+"en": "NOCTOWL"
+},
+{
+"en": "FURRET"
+},
+{
+"en": "WIGGLYTUFF"
+},
+{
+"en": "PORYGON2"
+},
+{
+"en": "JO & HALEY"
+},
+{
+"en": "SNEASEL"
+},
+{
+"en": "HITMONTOP"
+},
+{
+"en": "GIRAFARIG"
+},
+{
+"en": "XATU"
+},
+{
+"en": "HYPNO"
+},
+{
+"en": "HITMONCHAN"
+},
+{
+"en": "MACHAMP"
+},
+{
+"en": "HERACROSS"
+},
+{
+"en": "JORDY"
+},
+{
+"en": "MAGBY"
+},
+{
+"en": "CLEFFA"
+},
+{
+"en": "IGGLYBUFF"
+},
+{
+"en": "SMOOCHUM"
+},
+{
+"en": "TOGEPI"
+},
+{
+"en": "PICHU"
+},
+{
+"en": "ERNEST"
+},
+{
+"en": "GABRIEL"
+},
+{
+"en": "MIKE"
+},
+{
+"en": "PINSIR"
+},
+{
+"en": "RHYDON"
+},
+{
+"en": "GOLEM"
+},
+{
+"en": "REBECCA"
+},
+{
+"en": "SANDSLASH"
+},
+{
+"en": "DRAGONAIR"
+},
+{
+"en": "NIDOQUEEN"
+},
+{
+"en": "PERSIAN"
+},
+{
+"en": "NICOLAS"
+},
+{
+"en": "HITMONLEE"
+},
+{
+"en": "SCYTHER"
+},
+{
+"en": "POLIWRATH"
+},
+{
+"en": "JOEY"
+},
+{
+"en": "MURKROW"
+},
+{
+"en": "ARBOK"
+},
+{
+"en": "NIDOKING"
+},
+{
+"en": "LILY"
+},
+{
+"en": "CLEFAIRY"
+},
+{
+"en": "JIGGLYPUFF"
+},
+{
+"en": "SNORLAX"
+},
+{
+"en": "SNUBBULL"
+},
+{
+"en": "BRANDON"
+},
+{
+"en": "BUTTERFREE"
+},
+{
+"en": "BEEDRILL"
+},
+{
+"en": "PARASECT"
+},
+{
+"en": "YANMA"
+},
+{
+"en": "SHUCKLE"
+},
+{
+"en": "FORRETRESS"
+},
+{
+"en": "RIC & RENE"
+},
+{
+"en": "MAROWAK"
+},
+{
+"en": "ELECTABUZZ"
+},
+{
+"en": "JEN & KIRA"
+},
+{
+"en": "JOLTEON"
+},
+{
+"en": "ESPEON"
+},
+{
+"en": "VAPOREON"
+},
+{
+"en": "EEVEE"
+},
+{
+"en": "UMBREON"
+},
+{
+"en": "ISAC & MAG"
+},
+{
+"en": "GLIGAR"
+},
+{
+"en": "QUAGSIRE"
+},
+{
+"en": "PILOSWINE"
+},
+{
+"en": "STEELIX"
+},
+{
+"en": "SKARMORY"
+},
+{
+"en": "MANTINE"
+},
+{
+"en": "JUMPLUFF"
+},
+{
+"en": "CHELSEA"
+},
+{
+"en": "VILEPLUME"
+},
+{
+"en": "STARMIE"
+},
+{
+"en": "LEDIAN"
+},
+{
+"en": "TRENTON"
+},
+{
+"en": "GYARADOS"
+},
+{
+"en": "VICTREEBEL"
+},
+{
+"en": "DONPHAN"
+},
+{
+"en": "ARIADOS"
+},
+{
+"en": "ALBERT"
+},
+{
+"en": "KINGDRA"
+},
+{
+"en": "DRAGONITE"
+},
+{
+"en": "TYRANITAR"
+},
+{
+"en": "AMPHAROS"
+},
+{
+"en": "VENUSAUR"
+},
+{
+"en": "CAMRYN"
+},
+{
+"en": "MILTANK"
+},
+{
+"en": "GOLDUCK"
+},
+{
+"en": "NATALIA"
+},
+{
+"en": "BELLOSSOM"
+},
+{
+"en": "MEGANIUM"
+},
+{
+"en": "KATHLEEN"
+},
+{
+"en": "LAPRAS"
+},
+{
+"en": "RAICHU"
+},
+{
+"en": "BRADEN"
+},
+{
+"en": "POLITOED"
+},
+{
+"en": "TENTACRUEL"
+},
+{
+"en": "DUNSPARCE"
+},
+{
+"en": "ALLYSON"
+},
+{
+"en": "BLASTOISE"
+},
+{
+"en": "ALBERTO"
+},
+{
+"en": "FERALIGATR"
+},
+{
+"en": "GRANBULL"
+},
+{
+"en": "KAT & KIPP"
+},
+{
+"en": "OMASTAR"
+},
+{
+"en": "DEWGONG"
+},
+{
+"en": "CORSOLA"
+},
+{
+"en": "AZUMARILL"
+},
+{
+"en": "KINGLER"
+},
+{
+"en": "CLOYSTER"
+},
+{
+"en": "KABUTOPS"
+},
+{
+"en": "GEB&MEGAN"
+},
+{
+"en": "JYNX"
+},
+{
+"en": "SLOWKING"
+},
+{
+"en": "POLIWAG"
+},
+{
+"en": "CHINCHOU"
+},
+{
+"en": "NIDORAN♀"
+},
+{
+"en": "WOOPER"
+},
+{
+"en": "PSYDUCK"
+},
+{
+"en": "NIDORAN♂"
+},
+{
+"en": "PRISCILLA"
+},
+{
+"en": "GOLDEEN"
+},
+{
+"en": "SEAKING"
+},
+{
+"en": "LANTURN"
+},
+{
+"en": "CHARLOTTE"
+},
+{
+"en": "OCTILLERY"
+},
+{
+"en": "QWILFISH"
+},
+{
+"en": "REMORAID"
+},
+{
+"en": "SHANIA"
+},
+{
+"en": "MAGIKARP"
+},
+{
+"en": "BRENNAN"
+},
+{
+"en": "KADEN"
+},
+{
+"en": "DRATINI"
+},
+{
+"en": "SLOWPOKE"
+},
+{
+"en": "EMANUEL"
+},
+{
+"en": "JARRETT"
+},
+{
+"en": "ELECTRODE"
+},
+{
+"en": "VOLTORB"
+},
+{
+"en": "EXEGGCUTE"
+},
+{
+"en": "OWEN"
+},
+{
+"en": "MAGNETON"
+},
+{
+"en": "PIKACHU"
+},
+{
+"en": "LORENZO"
+},
+{
+"en": "MUK"
+},
+{
+"en": "AXE & REN"
+},
+{
+"en": "FLAAFFY"
+},
+{
+"en": "ELEKID"
+},
+{
+"en": "MAREEP"
+},
+{
+"en": "BEN"
+},
+{
+"en": "CAMDEN"
+},
+{
+"en": "ZACKERY"
+},
+{
+"en": "HAUNTER"
+},
+{
+"en": "MAURA"
+},
+{
+"en": "MIKAELA"
+},
+{
+"en": "NIDORINO"
+},
+{
+"en": "NIDORINA"
+},
+{
+"en": "FLINT"
+}
+]

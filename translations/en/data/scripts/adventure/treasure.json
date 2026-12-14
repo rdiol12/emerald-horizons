@@ -1,0 +1,35 @@
+[
+{
+"en": "Ahoy! You've the look of an explorer.\\pI've hidden treasure all over HOENN\\nin my day, more than I can dig up\\lwith these old bones.\\pEvery day I'll hand you one map.\\nFind the X and press A to dig!"
+},
+{
+"en": "A new day, a new map. Here, take\\ntoday's!"
+},
+{
+"en": "{PLAYER} received a TREASURE MAP!"
+},
+{
+"en": "Still looking? Let's have another\\nlook at that map."
+},
+{
+"en": "You can look at it again any time:\\nR, then ADVENTURE, TREASURE MAP."
+},
+{
+"en": "You dug up today's treasure! Come\\nback tomorrow for a new map.\\pWant to see the TREASURE HUNTERS?"
+},
+{
+"en": "No treasure map for today yet.\\nThe old treasure hunter in DEWFORD\\lTOWN hands one out every day."
+},
+{
+"en": "{PLAYER} dug where the X was…\\pThere's something down there!"
+},
+{
+"en": "{PLAYER} dug up an old treasure chest!"
+},
+{
+"en": "Treasures found: {STR_VAR_2}."
+},
+{
+"en": "The map is from another day…\\nNothing's left here to dig up."
+}
+]

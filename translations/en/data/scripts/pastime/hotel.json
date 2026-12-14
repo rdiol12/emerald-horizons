@@ -1,0 +1,50 @@
+[
+{
+"en": "Welcome back, manager!\\nThe STARFALL HOTEL awaits.\\pShall we go in?"
+},
+{
+"en": "Right this way!"
+},
+{
+"en": "Enjoy the island air, manager!"
+},
+{
+"en": "Manager! You've served {STR_VAR_1} of\\n{STR_VAR_2} guests today.\\pShall we check them out and collect\\ntoday's room money and tips?"
+},
+{
+"en": "The guests have checked out.\\nNew ones arrive tomorrow!"
+},
+{
+"en": "Manager! {STR_VAR_2} guests are in the\\nlobby, and nobody's been served yet.\\pTalk to them and bring what they\\nask for. Happy guests pay more!"
+},
+{
+"en": "That's all for today, manager.\\nNew guests arrive tomorrow!"
+},
+{
+"en": "We're a {STR_VAR_3}-star hotel.\\nFor ¥{STR_VAR_1}, we can renovate to\\l{STR_VAR_2} stars. More guests, better rates!\\pShall we renovate?"
+},
+{
+"en": "The STARFALL HOTEL is now a\\n{STR_VAR_2}-star hotel!"
+},
+{
+"en": "We can't afford that yet, manager."
+},
+{
+"en": "Good luck out there, manager!"
+},
+{
+"en": "Give the {STR_VAR_1}?"
+},
+{
+"en": "Thank you so much!\\nHere's a tip of ¥{STR_VAR_2} for the desk."
+},
+{
+"en": "STEVEN: And take this. A METAL COAT\\nfrom my collection. It's in your BAG."
+},
+{
+"en": "You don't have a {STR_VAR_1}…\\nBetter find one!"
+},
+{
+"en": "Oh. Maybe later, then."
+}
+]

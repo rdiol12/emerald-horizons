@@ -1,0 +1,11 @@
+[
+{
+"en": "{STR_VAR_1} is battling this\\n{STR_VAR_2}!\\pWatch the battle?"
+},
+{
+"en": "Too late! {STR_VAR_1} got to it first."
+},
+{
+"en": "It ran off before you could\\nbattle it…"
+}
+]

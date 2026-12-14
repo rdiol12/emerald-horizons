@@ -1,0 +1,191 @@
+[
+{
+"en": "Hello!\\pThis is the reception counter for\\nPOKéMON CONTESTS.\\pOh? It appears that you don't have\\na {POKEBLOCK} CASE yet.\\pIn that case, we need to provide you\\nwith this!"
+},
+{
+"en": "Okay, now that we've cleared that\\nup…\\pHello!\\pThis is the reception counter for\\nPOKéMON CONTESTS."
+},
+{
+"en": "Hello!\\pThis is the reception counter for\\nPOKéMON CONTESTS."
+},
+{
+"en": "Hello!\\pThis reception counter is only\\nfor 4-player POKéMON CONTESTS."
+},
+{
+"en": "Would you like to enter your POKéMON\\nin our CONTESTS?"
+},
+{
+"en": "Which topic would you like?"
+},
+{
+"en": "A POKéMON CONTEST involves four\\nTRAINERS entering one POKéMON each\\lin competitive judging.\\pA CONTEST has two stages of judging,\\nprimary and secondary.\\pPrimary judging is a popularity poll\\ninvolving the audience.\\pSecondary judging features appeals\\nby the POKéMON using their moves.\\pPlan appeals carefully to earn the\\nmost attention of the JUDGE and\\lexcite the audience.\\lDo your best to stand out.\\pThe primary and secondary scores are\\nadded at the end.\\pThe POKéMON garnering the highest\\nscore is declared the winner."
+},
+{
+"en": "There are five kinds of CONTESTS.\\pCOOL, BEAUTY, CUTE, SMART, and\\nTOUGH are the five categories.\\pChoose the CONTEST that is right for\\nthe POKéMON you plan to enter."
+},
+{
+"en": "There are four ranks of POKéMON\\nCONTESTS.\\pNORMAL, SUPER, HYPER, and MASTER\\nare the four ranks.\\pIn the NORMAL Rank, any POKéMON may\\nenter.\\pAny POKéMON that won a NORMAL Rank\\nCONTEST may move up to the SUPER Rank\\lin the same category.\\pIn the same way, a SUPER Rank winner\\ncan move up to the HYPER Rank, and\\la HYPER Rank winner can advance to\\lthe MASTER Rank in the same category.\\pA POKéMON that won in the MASTER Rank\\nmay compete in the MASTER Rank as\\loften as its TRAINER wants."
+},
+{
+"en": "Which Rank would you like to enter?"
+},
+{
+"en": "Which CONTEST would you like to enter?"
+},
+{
+"en": "Which POKéMON would you like to enter?"
+},
+{
+"en": "I'm terribly sorry, but your POKéMON\\nis not qualified to compete at this\\lRank yet…"
+},
+{
+"en": "I'm sorry, but an EGG cannot take part\\nin a POKéMON CONTEST."
+},
+{
+"en": "Your POKéMON appears to be in no\\ncondition to take part in a CONTEST…"
+},
+{
+"en": "Oh, but that RIBBON…\\pYour POKéMON has won this CONTEST\\nbefore, hasn't it?\\pWould you like to enter it in this\\nCONTEST anyway?"
+},
+{
+"en": "Is that your CONTEST POKéMON?"
+},
+{
+"en": "Okay, your POKéMON will be entered\\nin this CONTEST.\\pYour POKéMON is Entry No. 4.\\nThe CONTEST will begin shortly."
+},
+{
+"en": "Please come in through here.\\nGood luck!"
+},
+{
+"en": "Congratulations! Your POKéMON is the\\nCONTEST winner!\\pWe have your prize right here.\\nPlease, right this way!"
+},
+{
+"en": "Please come back for your prize\\nlater on."
+},
+{
+"en": "MC: Hello! We're just getting started\\nwith a {STR_VAR_3} Rank POKéMON\\l{STR_VAR_2}!\\pThe participating TRAINERS and their\\nPOKéMON are as follows:"
+},
+{
+"en": "MC: Hello! We're just getting started\\nwith a 4-player linked POKéMON\\l{STR_VAR_2}!\\pThe participating TRAINERS and their\\nPOKéMON are as follows:"
+},
+{
+"en": "MC: Entry No. {STR_VAR_2}!\\n{STR_VAR_1}'s {STR_VAR_3}!"
+},
+{
+"en": "MC: We've just seen the four POKéMON\\ncontestants.\\pNow it's time for primary judging!\\pThe audience will vote on their\\nfavorite POKéMON contestants.\\pWithout any further ado, let the\\nvoting begin!"
+},
+{
+"en": "Voting under way…"
+},
+{
+"en": "Voting is now complete!\\pWhile the votes are being tallied,\\nlet's move on to secondary judging!\\pThe second stage of judging is the\\nmuch anticipated appeal time!\\pMay the contestants amaze us with\\nsuperb appeals of dazzling moves!\\pLet's see a little enthusiasm!\\nLet's appeal!"
+},
+{
+"en": "MC: That's it for judging!"
+},
+{
+"en": "Thank you all for a most wonderful\\ndisplay of quality appeals!\\pThis concludes all judging!\\nThank you for your fine efforts!"
+},
+{
+"en": "Now, all that remains is the pulse-\\npounding proclamation of the winner.\\pThe JUDGE looks ready to make\\nthe announcement!"
+},
+{
+"en": "JUDGE: We will now declare the winner!"
+},
+{
+"en": "MC: Entry No. {STR_VAR_2}!\\p{STR_VAR_3} and {STR_VAR_1},\\ncongratulations!"
+},
+{
+"en": "MC: Congratulations!\\nPlease do compete again!"
+},
+{
+"en": "MC: Here you are!\\nPlease accept your prize!"
+},
+{
+"en": "We confer on you this RIBBON\\nas your prize!"
+},
+{
+"en": "Please pick up your prize at\\nthe reception counter later.\\lPlease do compete again!"
+},
+{
+"en": "I only register four players for\\nPOKéMON CONTESTS.\\pIf three other players link up, all\\nfour may enter the same CONTEST.\\pWould you like to take part?"
+},
+{
+"en": "Before entering a CONTEST, your\\nprogress will be saved."
+},
+{
+"en": "We hope you will participate another\\ntime."
+},
+{
+"en": "Would you like to enter a CONTEST?"
+},
+{
+"en": "When four players are ready, connect\\nover a Game Link cable, and register\\lwith me, please.\\pPlease choose the same CONTEST\\nas your fellow contestants.\\pThe CONTEST begins as soon as all\\nplayers register their entry.\\pAfter that, the usual CONTEST rules\\napply."
+},
+{
+"en": "Transmitting…"
+},
+{
+"en": "Transmission error…"
+},
+{
+"en": "You may have chosen a different\\nCONTEST than another player."
+},
+{
+"en": "You may have made a different\\nchoice than another player."
+},
+{
+"en": "Transmission error.\\nPlease try again."
+},
+{
+"en": "Your POKéMON will be entered in\\nthe CONTEST.\\pYour POKéMON is Entry No. {STR_VAR_2}."
+},
+{
+"en": "The CONTEST will begin shortly."
+},
+{
+"en": "Welcome! This is the POKéMON CONTEST\\nlink reception counter.\\pYou may enter CONTESTS together with\\none or more friends."
+},
+{
+"en": "At least one player has entered using\\nthe 4-player reception counter.\\pThere must be four players connected\\nusing a GBA Game Link cable.\\pWhen the four players are ready,\\nselect G-MODE (GLOBAL MODE),\\lthen register to enter again, please."
+},
+{
+"en": "This is a CONTEST for two to four\\nplayers linked using a Wireless\\lAdapter or a GBA Game Link cable.\\pParticipants are first asked to choose\\nthe mode they wish to enter.\\pThere are two different modes.\\pE-MODE (EMERALD MODE) is for\\ntwo to four players, each with a\\lPOKéMON Emerald Game Pak.\\pG-MODE (GLOBAL MODE) is only for\\nfour players, each with a POKéMON\\lEmerald, Ruby, or Sapphire Game Pak.\\pThe players should discuss which mode\\nthey want, then choose the same mode.\\pOnce all the players have chosen\\nthe same CONTEST in the same mode,\\lthe entry registration is complete.\\pAfter that, a CONTEST will start in\\nthe usual manner."
+},
+{
+"en": "In E-MODE (EMERALD MODE),\\na LINK CONTEST can be held with\\ltwo to four players. Each player must\\lhave a POKéMON Emerald Game Pak.\\pThe players must be linked with each\\nother using Wireless Adapters or\\lGBA Game Link cables.\\pIf there are fewer than four players,\\nTRAINERS in the hall will join to fill\\lthe 4-player CONTEST lineup.\\pPlease be aware that E-MODE is not\\navailable in POKéMON Ruby or Sapphire."
+},
+{
+"en": "G-MODE (GLOBAL MODE) is specifically\\nfor four players who are linked using\\lGBA Game Link cables.\\pEach player must have a POKéMON\\nEmerald, Ruby, or Sapphire Game Pak.\\pThe CONTEST starts after all players\\nchoose G-MODE (POKéMON Emerald) or\\lenter through the 4-player reception\\lcounter (POKéMON Ruby or Sapphire)."
+},
+{
+"en": "I'm terribly sorry.\\pG-MODE does not function\\nwith Wireless Adapters.\\pPlease select E-MODE or try\\nagain using a GBA Game Link cable."
+},
+{
+"en": "Which CONTEST MODE would you like\\nto enter?"
+},
+{
+"en": "MC: Hello! We're just getting started\\nwith a 4-player linked POKéMON\\l{STR_VAR_2}!"
+},
+{
+"en": "The participating TRAINERS and their\\nPOKéMON are as follows:"
+},
+{
+"en": "MC: We've just seen the four POKéMON\\ncontestants.\\pNow it's time for primary judging!"
+},
+{
+"en": "The audience will vote on their\\nfavorite POKéMON contestants."
+},
+{
+"en": "Without any further ado,\\nlet the voting begin!"
+},
+{
+"en": "Voting is now complete!\\pWhile the votes are being tallied,\\nlet's move on to secondary judging!"
+},
+{
+"en": "The second stage of judging is\\nthe much-anticipated appeal time!\\pMay the contestants amaze us with\\nsuperb appeals of dazzling moves!"
+},
+{
+"en": "Let's see a little enthusiasm!\\nLet's appeal!"
+}
+]

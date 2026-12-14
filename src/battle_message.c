@@ -1,4 +1,5 @@
 #include "global.h"
+#include "rtl_text.h"
 #include "rovers.h"
 #include "battle.h"
 #include "battle_anim.h"
@@ -3117,6 +3118,7 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
     }
 
     dstID = 0;
+    src = TranslateText(src);
     while (*src != EOS)
     {
         toCpy = NULL;
@@ -3528,7 +3530,7 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
                 break;
             case B_TXT_PARTNER_NAME_WITH_CLASS:
                 toCpy = textStart;
-                classString = gTrainerClasses[GetFrontierOpponentClass(gPartnerTrainerId)].name;
+                classString = TranslateText(gTrainerClasses[GetFrontierOpponentClass(gPartnerTrainerId)].name);
                 while (classString[classLength] != EOS)
                 {
                     textStart[classLength] = classString[classLength];
@@ -3590,7 +3592,7 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
                     {
                     case B_POSITION_PLAYER_RIGHT:
                         if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER)
-                            classString = gTrainerClasses[GetFrontierOpponentClass(gPartnerTrainerId)].name;
+                            classString = TranslateText(gTrainerClasses[GetFrontierOpponentClass(gPartnerTrainerId)].name);
                         break;
                     case B_POSITION_OPPONENT_LEFT:
                         classString = BattleStringGetOpponentClassByTrainerId(TRAINER_BATTLE_PARAM.opponentA);
@@ -3677,6 +3679,7 @@ u32 BattleStringExpandPlaceholders(const u8 *src, u8 *dst, u32 dstSize)
 
             if (toCpy != NULL)
             {
+                toCpy = TranslateText(toCpy);
                 while (*toCpy != EOS)
                 {
                     if (*toCpy == CHAR_SPACE)
@@ -3773,7 +3776,7 @@ void ExpandBattleTextBuffPlaceholders(const u8 *src, u8 *dst)
             srcID += 3;
             break;
         case B_BUFF_TYPE: // type name
-            StringAppend(dst, gTypesInfo[src[srcID + 1]].name);
+            StringAppend(dst, TranslateText(gTypesInfo[src[srcID + 1]].name));
             srcID += 2;
             break;
         case B_BUFF_MON_NICK_WITH_PREFIX: // poke nick with prefix
@@ -3831,7 +3834,7 @@ void ExpandBattleTextBuffPlaceholders(const u8 *src, u8 *dst)
             srcID += 2;
             break;
         case B_BUFF_ABILITY: // ability names
-            StringAppend(dst, gAbilitiesInfo[T1_READ_16(&src[srcID + 1])].name);
+            StringAppend(dst, TranslateText(gAbilitiesInfo[T1_READ_16(&src[srcID + 1])].name));
             srcID += 3;
             break;
         case B_BUFF_ITEM: // item name

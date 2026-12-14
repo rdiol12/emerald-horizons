@@ -1,0 +1,16 @@
+{
+"Do you know the POKéMON SEEDOT?\\nIt's hardly ever seen in SOOTOPOLIS.\\pAnyway, I love big SEEDOT.\\nThe bigger the better.\\pBut my younger brother, he says that\\nLOTAD is bigger.\\pThat's silly.\\nSEEDOT has to be bigger than that!\\pHuh? Do you have a SEEDOT with you?\\nP-p-please, show me!": "אתה מכיר את הפוקימון סידוט? כמעט אף פעם לא רואים אותו בסוטופוליס.\\pבכל מקרה, אני אוהב סידוט גדולים. ככל שגדול יותר, כך טוב יותר.\\pאבל אחי הצעיר אומר שלוטד גדול יותר.\\pזה מגוחך. סידוט חייב להיות גדול מזה!\\pהא? יש איתך סידוט? ב-בבקשה, תראה לי!",
+"{STR_VAR_2}!\\nOh, my gosh, this is a big one!\\pIt might even beat the big LOTAD\\nmy younger brother saw!\\pThanks for showing me.\\nThis is my thanks!": "{STR_VAR_2}! אוי ואבוי, זה אחד גדול!\\pאולי הוא אפילו מנצח את הלוטד הגדול שאחי הצעיר ראה!\\pתודה שהראית לי. זו התודה שלי!",
+"{PLAYER} received a POTION.": "{PLAYER} קיבל שיקוי.",
+"Hunh?\\nYour BAG is crammed full.": "הא? התיק שלך עמוס עד אפס מקום.",
+"{STR_VAR_2}, is it?\\pHmm… I've seen a bigger SEEDOT\\nthan this one.": "{STR_VAR_2}, אה?\\pהמ… ראיתי סידוט גדול יותר מזה.",
+"Oh, now this is quite something…\\nBut it's not a SEEDOT!": "אוו, זה משהו מרשים…\\pאבל זה לא סידוט!",
+"You don't have a big SEEDOT?\\nThat's too bad…\\pIf you get a big SEEDOT, please\\ncome show me.": "אין לך סידוט גדול? חבל…\\pאם תשיג סידוט גדול, בבקשה בוא להראות לי.",
+"The biggest SEEDOT in history!\\n{STR_VAR_2}'s {STR_VAR_3} giant!\\pA SEEDOT bigger than a LOTAD\\nalways wanted!": "הסידוט הגדול בהיסטוריה!\\p{STR_VAR_2} הוא ענק של {STR_VAR_3}!\\pסידוט גדול יותר מלוטד, כמו שתמיד רצו!",
+"Do you know the POKéMON LOTAD?\\nIt's rarely seen in SOOTOPOLIS.\\pI love, I mean love, big LOTAD!\\pMy big brother says that SEEDOT is\\nbigger.\\pBut that's wrong! Everyone knows that\\nLOTAD is a lot bigger.\\pHunh? Do you have a LOTAD?\\nP-p-please show me!": "אתה מכיר את הפוקימון לוטד? לעתים רחוקות רואים אותו בסוטופוליס.\\pאני אוהב, ממש אוהב, לוטד גדולים!\\pאחי הגדול אומר שסידוט גדול יותר.\\pאבל זה לא נכון! כולם יודעים שלוטד גדול הרבה יותר.\\pהא? יש לך לוטד? ב-בבקשה תראה לי!",
+"{STR_VAR_2}!\\nWow, that is big!\\pIt might be even bigger than the huge\\nSEEDOT my big brother saw.\\pThanks for showing me!\\nThis is my thanks!": "{STR_VAR_2}! וואו, זה גדול!\\pאולי הוא אפילו גדול יותר מהסידוט העצום שאחי הגדול ראה.\\pתודה שהראית לי! זו התודה שלי!",
+"{STR_VAR_2}?\\pHmm… I've seen a bigger LOTAD\\nthan this one here.": "{STR_VAR_2}?\\pהמ… ראיתי לוטד גדול יותר מזה.",
+"Well, isn't this something!\\nBut it's no LOTAD!": "ובכן, זה משהו!\\pאבל זה לא לוטד!",
+"Don't you have a big LOTAD?\\nHow disappointing…\\pIf you get a big LOTAD, please\\ncome show me!": "אין לך לוטד גדול? איזו אכזבה…\\pאם תשיג לוטד גדול, בבקשה בוא להראות לי!",
+"The biggest LOTAD in history!\\n{STR_VAR_2}'s {STR_VAR_3} colossus!\\pA LOTAD bigger than a SEEDOT\\nalways wanted!": "הלוטד הגדול בהיסטוריה!\\p{STR_VAR_2} הוא קולוסוס של {STR_VAR_3}!\\pלוטד גדול יותר מסידוט, כמו שתמיד רצו!"
+}

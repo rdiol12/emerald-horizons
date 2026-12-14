@@ -1,0 +1,29 @@
+[
+{
+"en": "Welcome to the RULES HALL corner!\\nI referee battles with special rules.\\pWin under every rule set, and the\\nBATTLE TENT has a prize for you.\\pYour POKéMON are healed before and\\nafter, and nobody gains EXP."
+},
+{
+"en": "Which rules will you battle under?"
+},
+{
+"en": "Ready to battle under these rules?"
+},
+{
+"en": "Your opponent is {STR_VAR_1}!\\n{STR_VAR_2} rules… Begin!"
+},
+{
+"en": "The winner is {PLAYER}!\\nYou've mastered {STR_VAR_2} rules."
+},
+{
+"en": "You've won under every rule set!\\nHere's your prize."
+},
+{
+"en": "An ABILITY PATCH switches a POKéMON\\nto its hidden ABILITY. Use it well!"
+},
+{
+"en": "That's the match! Rules like these\\ntake practice. Try again anytime."
+},
+{
+"en": "The rules will be waiting!"
+}
+]

@@ -1,0 +1,13 @@
+{
+"Some POKéMON only change when they\\ntravel between TRAINERS.\\pBut a bond can do what a trade does,\\nif it's strong enough. I'll show you.": "بعض البوكيمون لا يتغير إلا عند التنقل بين المدربين.\\pلكن الرابطة القوية تفعل ما يفعله التبادل. سأريك.",
+"Which POKéMON shall I look at?": "أي بوكيمون أفحص؟",
+"{STR_VAR_1} doesn't need my help.\\nIt will grow in its own way.": "{STR_VAR_1} لا يحتاج إلى مساعدتي.\\pسينمو بطريقته الخاصة.",
+"{STR_VAR_1} could become {STR_VAR_3}…\\pBut first it must hold a\\n{STR_VAR_2}. Come back with it.": "{STR_VAR_1} قد يصبح {STR_VAR_3}…\\pلكن عليه أولا أن يحمل {STR_VAR_2}. عد به وهو يحمله.",
+"{STR_VAR_1} could become {STR_VAR_3}…\\pBut your bond isn't strong enough yet.\\nTravel and battle together, then\\lcome back.": "{STR_VAR_1} قد يصبح {STR_VAR_3}…\\pلكن رابطتكما ليست قوية بما يكفي بعد. سافرا وقاتلا معا، ثم عد.",
+"{STR_VAR_1} is ready to become\\n{STR_VAR_3}!\\pWin a trial battle with {STR_VAR_1} in\\nthe lead, still standing at the end.\\lShall we?": "{STR_VAR_1} جاهز ليصبح {STR_VAR_3}!\\pاربح معركة تجريبية و{STR_VAR_1} في المقدمة وهو واقف حتى النهاية. هل نبدأ؟",
+"Show me your bond!": "أرني رابطتكما!",
+"Wonderful! Now… watch closely!": "رائع! الآن… راقب جيدا!",
+"That's the power of a true bond.": "هذه قوة الرابطة الحقيقية.",
+"{STR_VAR_1} has to finish the battle\\non its feet. Try again any time.": "على {STR_VAR_1} أن ينهي المعركة وهو واقف. حاول مجددا في أي وقت.",
+"Come back any time, dear.": "عد في أي وقت يا عزيزي."
+}

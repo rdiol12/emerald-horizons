@@ -2,6 +2,7 @@
 #define GUARD_MOVES_H
 
 #include "config_changes.h"
+#include "rtl_text.h"
 #include "contest_effect.h"
 #include "constants/battle.h"
 #include "constants/battle_factory.h"
@@ -253,7 +254,7 @@ static inline enum Move SanitizeMoveId(enum Move moveId)
 
 static inline const u8 *GetMoveName(enum Move moveId)
 {
-    return gMovesInfo[SanitizeMoveId(moveId)].name;
+    return TranslateText(gMovesInfo[SanitizeMoveId(moveId)].name);
 }
 
 static inline enum BattleMoveEffects GetMoveEffect(enum Move moveId)
@@ -266,7 +267,7 @@ static inline const u8 *GetMoveDescription(enum Move moveId)
     moveId = SanitizeMoveId(moveId);
     if (GetMoveEffect(moveId) == EFFECT_PLACEHOLDER)
         return gNotDoneYetDescription;
-    return gMovesInfo[moveId].description;
+    return TranslateText(gMovesInfo[moveId].description);
 }
 
 static inline enum Type GetMoveType(enum Move moveId)

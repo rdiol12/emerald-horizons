@@ -1,0 +1,11 @@
+{
+"Welcome to the RULES HALL corner!\\nI referee battles with special rules.\\pWin under every rule set, and the\\nBATTLE TENT has a prize for you.\\pYour POKéMON are healed before and\\nafter, and nobody gains EXP.": "ברוך הבא לפינת אולם החוקים! אני שופט קרבות עם חוקים מיוחדים.\\pנצח בכל סט חוקים, ובאוהל הקרב מחכה לך פרס.\\pהפוקימונים שלך מתרפאים לפני ואחרי, ואף אחד לא מקבל ניסיון.",
+"Which rules will you battle under?": "באילו חוקים תילחם?",
+"Ready to battle under these rules?": "מוכן להילחם בחוקים האלה?",
+"Your opponent is {STR_VAR_1}!\\n{STR_VAR_2} rules… Begin!": "היריב שלך הוא {STR_VAR_1}! חוקי {STR_VAR_2}… התחילו!",
+"The winner is {PLAYER}!\\nYou've mastered {STR_VAR_2} rules.": "המנצח הוא {PLAYER}! שלטת בחוקי {STR_VAR_2}.",
+"You've won under every rule set!\\nHere's your prize.": "ניצחת בכל סטי החוקים! הנה הפרס שלך.",
+"An ABILITY PATCH switches a POKéMON\\nto its hidden ABILITY. Use it well!": "טלאי יכולת מחליף לפוקימון את היכולת למחבואה. השתמש בו היטב!",
+"That's the match! Rules like these\\ntake practice. Try again anytime.": "זה סוף המשחק! חוקים כאלה דורשים תרגול. נסה שוב מתי שתרצה.",
+"The rules will be waiting!": "החוקים יחכו לך!"
+}

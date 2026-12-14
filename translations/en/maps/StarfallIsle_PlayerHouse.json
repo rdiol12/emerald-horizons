@@ -1,0 +1,74 @@
+[
+{
+"en": "It's a furniture catalog.\\nPick something for your house!"
+},
+{
+"en": "It's your house. What would you\\nlike to do?"
+},
+{
+"en": "DECORATE"
+},
+{
+"en": "INVITE VISITORS"
+},
+{
+"en": "STOP VISITORS"
+},
+{
+"en": "Your house is open! Players online\\nwho come in while you're here will\\lsee your furniture."
+},
+{
+"en": "Your house is closed to visitors."
+},
+{
+"en": "This is {STR_VAR_1}'s house!\\nMake yourself at home."
+},
+{
+"en": "Face an empty spot and press A\\nto put the {STR_VAR_1} there."
+},
+{
+"en": "There's no room for more furniture.\\nPut something away first."
+},
+{
+"en": "Put away the {STR_VAR_1}?"
+},
+{
+"en": "The {STR_VAR_1} won't fit there."
+},
+{
+"en": "POTTED PLANT"
+},
+{
+"en": "BOOKCASE"
+},
+{
+"en": "TABLE"
+},
+{
+"en": "STOOL"
+},
+{
+"en": "BED"
+},
+{
+"en": "TV"
+},
+{
+"en": "LAMP"
+},
+{
+"en": "AQUARIUM"
+},
+{
+"en": "BALL CUSHION"
+},
+{
+"en": "TROPHY CASE"
+},
+{
+"en": "TELESCOPE"
+},
+{
+"en": "CANCEL"
+}
+]

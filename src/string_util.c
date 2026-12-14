@@ -1,4 +1,5 @@
 #include "global.h"
+#include "rtl_text.h"
 #include "string_util.h"
 #include "text.h"
 #include "strings.h"
@@ -345,6 +346,7 @@ u8 *ConvertIntToHexStringN(u8 *dest, s32 value, enum StringConvertMode mode, u8 
 
 u8 *StringExpandPlaceholders(u8 *dest, const u8 *src)
 {
+    src = TranslateText(src);
     for (;;)
     {
         u8 c = *src++;
@@ -706,6 +708,7 @@ u8 GetExtCtrlCodeLength(u8 code)
         [EXT_CTRL_CODE_ACCENT]                 = 2,
         [EXT_CTRL_CODE_BACKGROUND]             = 2,
         [EXT_CTRL_CODE_TEXT_COLORS]            = 4,
+        [EXT_CTRL_CODE_RTL_GLYPH]              = 2,
     };
 
     u8 length = 0;

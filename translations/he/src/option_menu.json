@@ -1,0 +1,23 @@
+{
+"CONTROLS": "בקרים",
+"A BUTTON": "כפתור A",
+"B BUTTON": "כפתור B",
+"L BUTTON": "כפתור L",
+"R BUTTON": "כפתור R",
+"USE DEFAULTS": "ברירות מחדל",
+"INSTANT shows text all at once.": "מיידי מציג את הטקסט בבת אחת.",
+"Run without B. Hold B to walk.": "ריצה בלי B. החזק B כדי ללכת.",
+"Save when you enter a new area.": "שמירה בכניסה לאזור חדש.",
+"Colors for color-blind players.": "צבעים לעיוורי צבעים.",
+"Choose which button does what.": "בחר איזה כפתור עושה מה.",
+"TEXT SPEED": "מהירות טקסט",
+"BATTLE SCENE": "תמונת קרב",
+"BATTLE STYLE": "סגנון קרב",
+"SOUND": "צליל",
+"BUTTON MODE": "מצב כפתורים",
+"FRAME": "מסגרת",
+"AUTO-RUN": "ריצה אוטו'",
+"AUTOSAVE": "שמירה אוטו'",
+"COLORS": "צבעים",
+"{DPAD_LEFTRIGHT} picks the button for this.": "{DPAD_LEFTRIGHT} בוחר את הכפתור לכך."
+}

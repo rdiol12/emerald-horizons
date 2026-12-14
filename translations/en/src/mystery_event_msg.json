@@ -1,0 +1,35 @@
+[
+{
+"en": "Obtained a {STR_VAR_2} BERRY!\\nDad has it at PETALBURG GYM."
+},
+{
+"en": "The {STR_VAR_1} BERRY transformed into\\none {STR_VAR_2} BERRY."
+},
+{
+"en": "The {STR_VAR_1} BERRY has already been\\nobtained."
+},
+{
+"en": "A special RIBBON was awarded to\\nyour party POKéMON."
+},
+{
+"en": "The POKéDEX has been upgraded\\nwith the NATIONAL MODE."
+},
+{
+"en": "A rare word has been added."
+},
+{
+"en": "{STR_VAR_1} was sent over!"
+},
+{
+"en": "Your party is full.\\n{STR_VAR_1} could not be sent over."
+},
+{
+"en": "A new TRAINER has arrived in\\nHOENN."
+},
+{
+"en": "A new adversary has arrived in the\\nBATTLE TOWER."
+},
+{
+"en": "This data can't be used in\\nthis version."
+}
+]

@@ -1,0 +1,906 @@
+[
+{
+"en": "GRUNT",
+"max": 10
+},
+{
+"en": "ED",
+"max": 10
+},
+{
+"en": "LEAH",
+"max": 10
+},
+{
+"en": "VIOLET",
+"max": 10
+},
+{
+"en": "CHIP",
+"max": 10
+},
+{
+"en": "FOSTER",
+"max": 10
+},
+{
+"en": "GABBY & TY",
+"max": 10
+},
+{
+"en": "RICKY",
+"max": 10
+},
+{
+"en": "SIMON",
+"max": 10
+},
+{
+"en": "CHARLIE",
+"max": 10
+},
+{
+"en": "PARKER",
+"max": 10
+},
+{
+"en": "GEORGE",
+"max": 10
+},
+{
+"en": "BRAXTON",
+"max": 10
+},
+{
+"en": "VINCENT",
+"max": 10
+},
+{
+"en": "LEROY",
+"max": 10
+},
+{
+"en": "WILTON",
+"max": 10
+},
+{
+"en": "EDGAR",
+"max": 10
+},
+{
+"en": "SAMUEL",
+"max": 10
+},
+{
+"en": "WARREN",
+"max": 10
+},
+{
+"en": "MARY",
+"max": 10
+},
+{
+"en": "JODY",
+"max": 10
+},
+{
+"en": "JENNIFER",
+"max": 10
+},
+{
+"en": "HOPE",
+"max": 10
+},
+{
+"en": "MICHELLE",
+"max": 10
+},
+{
+"en": "CAROLINE",
+"max": 10
+},
+{
+"en": "PATRICIA",
+"max": 10
+},
+{
+"en": "KINDRA",
+"max": 10
+},
+{
+"en": "TAMMY",
+"max": 10
+},
+{
+"en": "VALERIE",
+"max": 10
+},
+{
+"en": "TASHA",
+"max": 10
+},
+{
+"en": "NAOMI",
+"max": 10
+},
+{
+"en": "MELISSA",
+"max": 10
+},
+{
+"en": "SHEILA",
+"max": 10
+},
+{
+"en": "SHIRLEY",
+"max": 10
+},
+{
+"en": "CONNIE",
+"max": 10
+},
+{
+"en": "BRIDGET",
+"max": 10
+},
+{
+"en": "OLIVIA",
+"max": 10
+},
+{
+"en": "TIFFANY",
+"max": 10
+},
+{
+"en": "WINSTON",
+"max": 10
+},
+{
+"en": "GARRET",
+"max": 10
+},
+{
+"en": "STEVE",
+"max": 10
+},
+{
+"en": "DOUGLAS",
+"max": 10
+},
+{
+"en": "DARRIN",
+"max": 10
+},
+{
+"en": "TONY",
+"max": 10
+},
+{
+"en": "JEROME",
+"max": 10
+},
+{
+"en": "MATTHEW",
+"max": 10
+},
+{
+"en": "SPENCER",
+"max": 10
+},
+{
+"en": "ROLAND",
+"max": 10
+},
+{
+"en": "STAN",
+"max": 10
+},
+{
+"en": "BARRY",
+"max": 10
+},
+{
+"en": "DEAN",
+"max": 10
+},
+{
+"en": "RODNEY",
+"max": 10
+},
+{
+"en": "RICHARD",
+"max": 10
+},
+{
+"en": "HERMAN",
+"max": 10
+},
+{
+"en": "FRANKLIN",
+"max": 10
+},
+{
+"en": "JACK",
+"max": 10
+},
+{
+"en": "CHAD",
+"max": 10
+},
+{
+"en": "HITOSHI",
+"max": 10
+},
+{
+"en": "KIYO",
+"max": 10
+},
+{
+"en": "KOICHI",
+"max": 10
+},
+{
+"en": "NOB",
+"max": 10
+},
+{
+"en": "YUJI",
+"max": 10
+},
+{
+"en": "DAISUKE",
+"max": 10
+},
+{
+"en": "ATSUSHI",
+"max": 10
+},
+{
+"en": "SHAWN",
+"max": 10
+},
+{
+"en": "DALTON",
+"max": 10
+},
+{
+"en": "JACE",
+"max": 10
+},
+{
+"en": "KEEGAN",
+"max": 10
+},
+{
+"en": "BERNIE",
+"max": 10
+},
+{
+"en": "DREW",
+"max": 10
+},
+{
+"en": "LARRY",
+"max": 10
+},
+{
+"en": "SHANE",
+"max": 10
+},
+{
+"en": "JUSTIN",
+"max": 10
+},
+{
+"en": "ETHAN",
+"max": 10
+},
+{
+"en": "TRAVIS",
+"max": 10
+},
+{
+"en": "BRENT",
+"max": 10
+},
+{
+"en": "DONALD",
+"max": 10
+},
+{
+"en": "EDWARD",
+"max": 10
+},
+{
+"en": "PRESTON",
+"max": 10
+},
+{
+"en": "VIRGIL",
+"max": 10
+},
+{
+"en": "WILLIAM",
+"max": 10
+},
+{
+"en": "JOSHUA",
+"max": 10
+},
+{
+"en": "CAMERON",
+"max": 10
+},
+{
+"en": "JACLYN",
+"max": 10
+},
+{
+"en": "ALEXIS",
+"max": 10
+},
+{
+"en": "JACKI",
+"max": 10
+},
+{
+"en": "THOMAS",
+"max": 10
+},
+{
+"en": "TATE&LIZA",
+"max": 10
+},
+{
+"en": "JERRY",
+"max": 10
+},
+{
+"en": "TED",
+"max": 10
+},
+{
+"en": "KATE & JOY",
+"max": 10
+},
+{
+"en": "ANNA & MEG",
+"max": 10
+},
+{
+"en": "VICTOR",
+"max": 10
+},
+{
+"en": "COLTON",
+"max": 10
+},
+{
+"en": "VICTORIA",
+"max": 10
+},
+{
+"en": "BETHANY",
+"max": 10
+},
+{
+"en": "VICKY",
+"max": 10
+},
+{
+"en": "CALVIN",
+"max": 10
+},
+{
+"en": "BILLY",
+"max": 10
+},
+{
+"en": "JOSH",
+"max": 10
+},
+{
+"en": "TOMMY",
+"max": 10
+},
+{
+"en": "DILLON",
+"max": 10
+},
+{
+"en": "EDDIE",
+"max": 10
+},
+{
+"en": "ALLEN",
+"max": 10
+},
+{
+"en": "ANDREW",
+"max": 10
+},
+{
+"en": "IVAN",
+"max": 10
+},
+{
+"en": "CLAUDE",
+"max": 10
+},
+{
+"en": "ELLIOT",
+"max": 10
+},
+{
+"en": "NED",
+"max": 10
+},
+{
+"en": "DALE",
+"max": 10
+},
+{
+"en": "NOLAN",
+"max": 10
+},
+{
+"en": "BARNY",
+"max": 10
+},
+{
+"en": "CARTER",
+"max": 10
+},
+{
+"en": "RONALD",
+"max": 10
+},
+{
+"en": "JACOB",
+"max": 10
+},
+{
+"en": "ANTHONY",
+"max": 10
+},
+{
+"en": "BENJAMIN",
+"max": 10
+},
+{
+"en": "ABIGAIL",
+"max": 10
+},
+{
+"en": "ISAIAH",
+"max": 10
+},
+{
+"en": "KATELYN",
+"max": 10
+},
+{
+"en": "ALLISON",
+"max": 10
+},
+{
+"en": "AARON",
+"max": 10
+},
+{
+"en": "PERRY",
+"max": 10
+},
+{
+"en": "HUGH",
+"max": 10
+},
+{
+"en": "PHIL",
+"max": 10
+},
+{
+"en": "JARED",
+"max": 10
+},
+{
+"en": "ROBERT",
+"max": 10
+},
+{
+"en": "BENNY",
+"max": 10
+},
+{
+"en": "CHESTER",
+"max": 10
+},
+{
+"en": "ALEX",
+"max": 10
+},
+{
+"en": "BECK",
+"max": 10
+},
+{
+"en": "YASU",
+"max": 10
+},
+{
+"en": "TAKASHI",
+"max": 10
+},
+{
+"en": "LAO",
+"max": 10
+},
+{
+"en": "JOCELYN",
+"max": 10
+},
+{
+"en": "LAURA",
+"max": 10
+},
+{
+"en": "CYNDY",
+"max": 10
+},
+{
+"en": "MADELINE",
+"max": 10
+},
+{
+"en": "ANGELICA",
+"max": 10
+},
+{
+"en": "DENISE",
+"max": 10
+},
+{
+"en": "BETH",
+"max": 10
+},
+{
+"en": "MISSY",
+"max": 10
+},
+{
+"en": "ALICE",
+"max": 10
+},
+{
+"en": "GRACE",
+"max": 10
+},
+{
+"en": "TANYA",
+"max": 10
+},
+{
+"en": "SHARON",
+"max": 10
+},
+{
+"en": "NIKKI",
+"max": 10
+},
+{
+"en": "SUSIE",
+"max": 10
+},
+{
+"en": "DANA",
+"max": 10
+},
+{
+"en": "KAYLEE",
+"max": 10
+},
+{
+"en": "LAUREL",
+"max": 10
+},
+{
+"en": "HEIDI",
+"max": 10
+},
+{
+"en": "BECKY",
+"max": 10
+},
+{
+"en": "CAROL",
+"max": 10
+},
+{
+"en": "NANCY",
+"max": 10
+},
+{
+"en": "MARTHA",
+"max": 10
+},
+{
+"en": "DIANA",
+"max": 10
+},
+{
+"en": "IRENE",
+"max": 10
+},
+{
+"en": "AMY & LIV",
+"max": 10
+},
+{
+"en": "GINA & MIA",
+"max": 10
+},
+{
+"en": "MIU & YUKI",
+"max": 10
+},
+{
+"en": "HUEY",
+"max": 10
+},
+{
+"en": "EDMOND",
+"max": 10
+},
+{
+"en": "PHILLIP",
+"max": 10
+},
+{
+"en": "LEONARD",
+"max": 10
+},
+{
+"en": "DUNCAN",
+"max": 10
+},
+{
+"en": "ELI",
+"max": 10
+},
+{
+"en": "EDWIN",
+"max": 10
+},
+{
+"en": "HECTOR",
+"max": 10
+},
+{
+"en": "ISAAC",
+"max": 10
+},
+{
+"en": "JACKSON",
+"max": 10
+},
+{
+"en": "SEBASTIAN",
+"max": 10
+},
+{
+"en": "NATE",
+"max": 10
+},
+{
+"en": "CLIFFORD",
+"max": 10
+},
+{
+"en": "HALEY",
+"max": 10
+},
+{
+"en": "JANICE",
+"max": 10
+},
+{
+"en": "SALLY",
+"max": 10
+},
+{
+"en": "ROBIN",
+"max": 10
+},
+{
+"en": "ANDREA",
+"max": 10
+},
+{
+"en": "CRISSY",
+"max": 10
+},
+{
+"en": "RICK",
+"max": 10
+},
+{
+"en": "JOSE",
+"max": 10
+},
+{
+"en": "GREG",
+"max": 10
+},
+{
+"en": "KENT",
+"max": 10
+},
+{
+"en": "JAMES",
+"max": 10
+},
+{
+"en": "BRICE",
+"max": 10
+},
+{
+"en": "TRENT",
+"max": 10
+},
+{
+"en": "LENNY",
+"max": 10
+},
+{
+"en": "ALAN",
+"max": 10
+},
+{
+"en": "CLARK",
+"max": 10
+},
+{
+"en": "ERIC",
+"max": 10
+},
+{
+"en": "DEZ & LUKE",
+"max": 10
+},
+{
+"en": "LEA & JED",
+"max": 10
+},
+{
+"en": "KIRA & DAN",
+"max": 10
+},
+{
+"en": "DANIELLE",
+"max": 10
+},
+{
+"en": "HIDEO",
+"max": 10
+},
+{
+"en": "KEIGO",
+"max": 10
+},
+{
+"en": "RILEY",
+"max": 10
+},
+{
+"en": "JONAH",
+"max": 10
+},
+{
+"en": "ROGER",
+"max": 10
+},
+{
+"en": "ALEXA",
+"max": 10
+},
+{
+"en": "WAYNE",
+"max": 10
+},
+{
+"en": "AIDAN",
+"max": 10
+},
+{
+"en": "TISHA",
+"max": 10
+},
+{
+"en": "TORI & TIA",
+"max": 10
+},
+{
+"en": "KIM & IRIS",
+"max": 10
+},
+{
+"en": "TYRA & IVY",
+"max": 10
+},
+{
+"en": "MEL & PAUL",
+"max": 10
+},
+{
+"en": "JOHN & JAY",
+"max": 10
+},
+{
+"en": "RELI & IAN",
+"max": 10
+},
+{
+"en": "LILA & ROY",
+"max": 10
+},
+{
+"en": "LISA & RAY",
+"max": 10
+},
+{
+"en": "CHRIS",
+"max": 10
+},
+{
+"en": "DAWSON",
+"max": 10
+},
+{
+"en": "DARIAN",
+"max": 10
+},
+{
+"en": "MARCOS",
+"max": 10
+},
+{
+"en": "CELINA",
+"max": 10
+},
+{
+"en": "ISABELLE",
+"max": 10
+},
+{
+"en": "CAMRON",
+"max": 10
+},
+{
+"en": "ELIJAH",
+"max": 10
+},
+{
+"en": "CELIA",
+"max": 10
+},
+{
+"en": "JOHNSON",
+"max": 10
+},
+{
+"en": "ANABEL",
+"max": 10
+},
+{
+"en": "SPENSER",
+"max": 10
+},
+{
+"en": "GRETA",
+"max": 10
+},
+{
+"en": "NOLAND",
+"max": 10
+}
+]

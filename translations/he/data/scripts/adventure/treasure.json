@@ -1,0 +1,13 @@
+{
+"Ahoy! You've the look of an explorer.\\pI've hidden treasure all over HOENN\\nin my day, more than I can dig up\\lwith these old bones.\\pEvery day I'll hand you one map.\\nFind the X and press A to dig!": "הוי! יש לך מראה של חוקר.\\pבימיי החבאתי אוצרות בכל רחבי הואן,\\nיותר ממה שאני מסוגל לחפור\\nעם העצמות הישנות האלה.\\pכל יום אתן לך מפה אחת.\\nמצא את ה-X ולחץ על A כדי לחפור!",
+"A new day, a new map. Here, take\\ntoday's!": "יום חדש, מפה חדשה. הנה,\\nקח את המפה של היום!",
+"{PLAYER} received a TREASURE MAP!": "{PLAYER} קיבל מפת אוצר!",
+"Still looking? Let's have another\\nlook at that map.": "עדיין מחפש? בוא נסתכל שוב\\nעל המפה הזאת.",
+"You can look at it again any time:\\nR, then ADVENTURE, TREASURE MAP.": "אפשר להסתכל עליה שוב בכל זמן:\\nR, אז הרפתקה, מפת אוצר.",
+"You dug up today's treasure! Come\\nback tomorrow for a new map.\\pWant to see the TREASURE HUNTERS?": "חפרת את האוצר של היום! חזור\\nמחר למפה חדשה.\\pרוצה לראות את ציידי האוצרות?",
+"No treasure map for today yet.\\nThe old treasure hunter in DEWFORD\\lTOWN hands one out every day.": "עדיין אין מפת אוצר להיום.\\nצייד האוצרות הזקן בעיירה דיופורד\\nמחלק אחת בכל יום.",
+"{PLAYER} dug where the X was…\\pThere's something down there!": "{PLAYER} חפר איפה שהיה ה-X…\\pיש שם למטה משהו!",
+"{PLAYER} dug up an old treasure chest!": "{PLAYER} חפר ארגז אוצר ישן!",
+"Treasures found: {STR_VAR_2}.": "אוצרות שנמצאו: {STR_VAR_2}.",
+"The map is from another day…\\nNothing's left here to dig up.": "המפה היא מיום אחר…\\nלא נשאר כאן מה לחפור."
+}

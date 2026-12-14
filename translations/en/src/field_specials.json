@@ -1,0 +1,287 @@
+[
+{
+"en": "Big guy"
+},
+{
+"en": "Big girl"
+},
+{
+"en": "son"
+},
+{
+"en": "daughter"
+},
+{
+"en": "99 times +"
+},
+{
+"en": "1 minute +"
+},
+{
+"en": " seconds"
+},
+{
+"en": " time(s)"
+},
+{
+"en": "WALLACE"
+},
+{
+"en": "STEVEN"
+},
+{
+"en": "BRAWLY"
+},
+{
+"en": "WINONA"
+},
+{
+"en": "PHOEBE"
+},
+{
+"en": "GLACIA"
+},
+{
+"en": "BLUE FLUTE"
+},
+{
+"en": "YELLOW FLUTE"
+},
+{
+"en": "RED FLUTE"
+},
+{
+"en": "WHITE FLUTE"
+},
+{
+"en": "BLACK FLUTE"
+},
+{
+"en": "PRETTY CHAIR"
+},
+{
+"en": "PRETTY DESK"
+},
+{
+"en": "0 pts"
+},
+{
+"en": "10 pts"
+},
+{
+"en": "20 pts"
+},
+{
+"en": "30 pts"
+},
+{
+"en": "40 pts"
+},
+{
+"en": "50 pts"
+},
+{
+"en": "60 pts"
+},
+{
+"en": "70 pts"
+},
+{
+"en": "80 pts"
+},
+{
+"en": "90 pts"
+},
+{
+"en": "100 pts"
+},
+{
+"en": "KISS POSTER{CLEAR_TO 94}16BP"
+},
+{
+"en": "KISS CUSHION{CLEAR_TO 94}32BP"
+},
+{
+"en": "SMOOCHUM DOLL{CLEAR_TO 94}32BP"
+},
+{
+"en": "TOGEPI DOLL{CLEAR_TO 94}48BP"
+},
+{
+"en": "MEOWTH DOLL{CLEAR_TO 94}48BP"
+},
+{
+"en": "CLEFAIRY DOLL{CLEAR_TO 94}48BP"
+},
+{
+"en": "DITTO DOLL{CLEAR_TO 94}48BP"
+},
+{
+"en": "CYNDAQUIL DOLL{CLEAR_TO 94}80BP"
+},
+{
+"en": "CHIKORITA DOLL{CLEAR_TO 94}80BP"
+},
+{
+"en": "TOTODILE DOLL{CLEAR_TO 94}80BP"
+},
+{
+"en": "LAPRAS DOLL{CLEAR_TO 88}128BP"
+},
+{
+"en": "SNORLAX DOLL{CLEAR_TO 88}128BP"
+},
+{
+"en": "VENUSAUR DOLL{CLEAR_TO 88}256BP"
+},
+{
+"en": "CHARIZARD DOLL{CLEAR_TO 88}256BP"
+},
+{
+"en": "BLASTOISE DOLL{CLEAR_TO 88}256BP"
+},
+{
+"en": "PROTEIN{CLEAR_TO 100}1BP"
+},
+{
+"en": "CALCIUM{CLEAR_TO 100}1BP"
+},
+{
+"en": "IRON{CLEAR_TO 100}1BP"
+},
+{
+"en": "ZINC{CLEAR_TO 100}1BP"
+},
+{
+"en": "CARBOS{CLEAR_TO 100}1BP"
+},
+{
+"en": "HP UP{CLEAR_TO 100}1BP"
+},
+{
+"en": "LEFTOVERS{CLEAR_TO 94}48BP"
+},
+{
+"en": "WHITE HERB{CLEAR_TO 94}48BP"
+},
+{
+"en": "QUICK CLAW{CLEAR_TO 94}48BP"
+},
+{
+"en": "MENTAL HERB{CLEAR_TO 94}48BP"
+},
+{
+"en": "BRIGHTPOWDER{CLEAR_TO 94}64BP"
+},
+{
+"en": "CHOICE BAND{CLEAR_TO 94}64BP"
+},
+{
+"en": "KING'S ROCK{CLEAR_TO 94}64BP"
+},
+{
+"en": "FOCUS BAND{CLEAR_TO 94}64BP"
+},
+{
+"en": "SCOPE LENS{CLEAR_TO 94}64BP"
+},
+{
+"en": "ENERGYPOWDER{CLEAR_TO 114}{FONT_SMALL}50"
+},
+{
+"en": "ENERGY ROOT{CLEAR_TO 114}{FONT_SMALL}80"
+},
+{
+"en": "HEAL POWDER{CLEAR_TO 114}{FONT_SMALL}50"
+},
+{
+"en": "REVIVAL HERB{CLEAR_TO 108}{FONT_SMALL}300"
+},
+{
+"en": "PROTEIN{CLEAR_TO 99}{FONT_SMALL}1,000"
+},
+{
+"en": "IRON{CLEAR_TO 99}{FONT_SMALL}1,000"
+},
+{
+"en": "CARBOS{CLEAR_TO 99}{FONT_SMALL}1,000"
+},
+{
+"en": "CALCIUM{CLEAR_TO 99}{FONT_SMALL}1,000"
+},
+{
+"en": "ZINC{CLEAR_TO 99}{FONT_SMALL}1,000"
+},
+{
+"en": "HP UP{CLEAR_TO 99}{FONT_SMALL}1,000"
+},
+{
+"en": "PP UP{CLEAR_TO 99}{FONT_SMALL}3,000"
+},
+{
+"en": "SOFTBOILED{CLEAR_TO 78}16BP"
+},
+{
+"en": "SEISMIC TOSS{CLEAR_TO 78}24BP"
+},
+{
+"en": "DREAM EATER{CLEAR_TO 78}24BP"
+},
+{
+"en": "MEGA PUNCH{CLEAR_TO 78}24BP"
+},
+{
+"en": "MEGA KICK{CLEAR_TO 78}48BP"
+},
+{
+"en": "BODY SLAM{CLEAR_TO 78}48BP"
+},
+{
+"en": "ROCK SLIDE{CLEAR_TO 78}48BP"
+},
+{
+"en": "COUNTER{CLEAR_TO 78}48BP"
+},
+{
+"en": "THUNDER WAVE{CLEAR_TO 78}48BP"
+},
+{
+"en": "SWORDS DANCE{CLEAR_TO 78}48BP"
+},
+{
+"en": "DEFENSE CURL{CLEAR_TO 78}16BP"
+},
+{
+"en": "SNORE{CLEAR_TO 78}24BP"
+},
+{
+"en": "MUD-SLAP{CLEAR_TO 78}24BP"
+},
+{
+"en": "SWIFT{CLEAR_TO 78}24BP"
+},
+{
+"en": "ICY WIND{CLEAR_TO 78}24BP"
+},
+{
+"en": "ENDURE{CLEAR_TO 78}48BP"
+},
+{
+"en": "PSYCH UP{CLEAR_TO 78}48BP"
+},
+{
+"en": "ICE PUNCH{CLEAR_TO 78}48BP"
+},
+{
+"en": "THUNDERPUNCH{CLEAR_TO 78}48BP"
+},
+{
+"en": "FIRE PUNCH{CLEAR_TO 78}48BP"
+},
+{
+"en": "SampleCode"
+},
+{
+"en": "Now on:"
+}
+]

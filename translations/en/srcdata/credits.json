@@ -1,0 +1,419 @@
+[
+{
+"en": "POKéMON EMERALD VERSION"
+},
+{
+"en": "Credits"
+},
+{
+"en": "Executive Director"
+},
+{
+"en": "Director"
+},
+{
+"en": "Art Director"
+},
+{
+"en": "Programmers"
+},
+{
+"en": "Graphic Designers"
+},
+{
+"en": "POKéMON Designers"
+},
+{
+"en": "Music Composition"
+},
+{
+"en": "Sound Effects & POKéMON Voices"
+},
+{
+"en": "Game Designers"
+},
+{
+"en": "Scenario Plot"
+},
+{
+"en": "Scenario"
+},
+{
+"en": "Script Designers"
+},
+{
+"en": "Map Designers"
+},
+{
+"en": "Parametric Designers"
+},
+{
+"en": "POKéDEX Text"
+},
+{
+"en": "Environment & Tool Programmers"
+},
+{
+"en": "NCL Product Testing"
+},
+{
+"en": "Special Thanks"
+},
+{
+"en": "Coordinators"
+},
+{
+"en": "Producers"
+},
+{
+"en": "Executive Producers"
+},
+{
+"en": "Information Supervisors"
+},
+{
+"en": "Task Managers"
+},
+{
+"en": "Braille Code Check"
+},
+{
+"en": "World Director"
+},
+{
+"en": "Battle Frontier Data"
+},
+{
+"en": "Support Programmers"
+},
+{
+"en": "Artwork"
+},
+{
+"en": "Lead Programmer"
+},
+{
+"en": "Lead Graphic Artist"
+},
+{
+"en": "Satoshi Tajiri"
+},
+{
+"en": "Junichi Masuda"
+},
+{
+"en": "Ken Sugimori"
+},
+{
+"en": "Shigeki Morimoto"
+},
+{
+"en": "Tetsuya Watanabe"
+},
+{
+"en": "Hisashi Sogabe"
+},
+{
+"en": "Sosuke Tamada"
+},
+{
+"en": "Akito Mori"
+},
+{
+"en": "Keita Kagaya"
+},
+{
+"en": "Yoshinori Matsuda"
+},
+{
+"en": "Hiroyuki Nakamura"
+},
+{
+"en": "Masao Taya"
+},
+{
+"en": "Satoshi Nohara"
+},
+{
+"en": "Tomomichi Ohta"
+},
+{
+"en": "Miyuki Iwasawa"
+},
+{
+"en": "Takenori Ohta"
+},
+{
+"en": "Hironobu Yoshida"
+},
+{
+"en": "Motofumi Fujiwara"
+},
+{
+"en": "Satoshi Ohta"
+},
+{
+"en": "Asuka Iwashita"
+},
+{
+"en": "Aimi Tomita"
+},
+{
+"en": "Takao Unno"
+},
+{
+"en": "Kanako Eo"
+},
+{
+"en": "Jun Okutani"
+},
+{
+"en": "Atsuko Nishida"
+},
+{
+"en": "Muneo Saito"
+},
+{
+"en": "Rena Yoshikawa"
+},
+{
+"en": "Go Ichinose"
+},
+{
+"en": "Morikazu Aoki"
+},
+{
+"en": "Koji Nishino"
+},
+{
+"en": "Kenji Matsushima"
+},
+{
+"en": "Tetsuji Ohta"
+},
+{
+"en": "Hitomi Sato"
+},
+{
+"en": "Takeshi Kawachimaru"
+},
+{
+"en": "Teruyuki Shimoyamada"
+},
+{
+"en": "Shigeru Ohmori"
+},
+{
+"en": "Tadashi Takahashi"
+},
+{
+"en": "Toshinobu Matsumiya"
+},
+{
+"en": "Akihito Tomisawa"
+},
+{
+"en": "Hiroki Enomoto"
+},
+{
+"en": "Kazuyuki Terada"
+},
+{
+"en": "Yuri Sakurai"
+},
+{
+"en": "Kenji Tominaga"
+},
+{
+"en": "Nozomu Saito"
+},
+{
+"en": "Kenkichi Toyama"
+},
+{
+"en": "Suguru Nakatsui"
+},
+{
+"en": "Yumi Funasaka"
+},
+{
+"en": "Naoko Yanase"
+},
+{
+"en": "NCL Super Mario Club"
+},
+{
+"en": "Takahiro Ohnishi"
+},
+{
+"en": "Norihide Okamura"
+},
+{
+"en": "Hiro Nakamura"
+},
+{
+"en": "Hiroyuki Uesugi"
+},
+{
+"en": "Teruki Murakawa"
+},
+{
+"en": "Akira Kinashi"
+},
+{
+"en": "Michiko Takizawa"
+},
+{
+"en": "Makiko Takada"
+},
+{
+"en": "Takanao Kondo"
+},
+{
+"en": "Gakuji Nomoto"
+},
+{
+"en": "Hitoshi Yamagami"
+},
+{
+"en": "Hiroyuki Jinnai"
+},
+{
+"en": "Hiroaki Tsuru"
+},
+{
+"en": "Tsunekaz Ishihara"
+},
+{
+"en": "Satoru Iwata"
+},
+{
+"en": "Kazuya Suyama"
+},
+{
+"en": "Satoshi Mitsuhara"
+},
+{
+"en": "Japan Braille Library"
+},
+{
+"en": "Mikiko Ohhashi"
+},
+{
+"en": "Daisuke Hoshino"
+},
+{
+"en": "Kenjiro Ito"
+},
+{
+"en": "Rui Kawaguchi"
+},
+{
+"en": "Shunsuke Kohori"
+},
+{
+"en": "Sachiko Nakamichi"
+},
+{
+"en": "Fujiko Nomura"
+},
+{
+"en": "Kazuki Yoshihara"
+},
+{
+"en": "Retsuji Nomoto"
+},
+{
+"en": "Azusa Tajima"
+},
+{
+"en": "Shusaku Egami"
+},
+{
+"en": "Package & Manual Illustration"
+},
+{
+"en": "English Version Coordinators"
+},
+{
+"en": "Translator"
+},
+{
+"en": "Text Editor"
+},
+{
+"en": "NCL Coordinator"
+},
+{
+"en": "Graphic Designer"
+},
+{
+"en": "NOA Product Testing"
+},
+{
+"en": "Hideyuki Nakajima"
+},
+{
+"en": "Hidenori Saeki"
+},
+{
+"en": "Yoko Watanabe"
+},
+{
+"en": "Sakae Kimura"
+},
+{
+"en": "Chiaki Shinkai"
+},
+{
+"en": "Seth McMahill"
+},
+{
+"en": "Nob Ogasawara"
+},
+{
+"en": "Teresa Lillygren"
+},
+{
+"en": "Kimiko Nakamichi"
+},
+{
+"en": "Souichi Yamamoto"
+},
+{
+"en": "Yuichiro Ito"
+},
+{
+"en": "Thomas Hertzog"
+},
+{
+"en": "Mika Kurosawa"
+},
+{
+"en": "National Federation of the Blind"
+},
+{
+"en": "Patricia A. Maurer"
+},
+{
+"en": "European Blind Union"
+},
+{
+"en": "Australian Braille Authority"
+},
+{
+"en": "Royal New Zealand Federation for the Blind"
+},
+{
+"en": "Motoyasu Tojima"
+},
+{
+"en": "Nicola Pratt-Barlow"
+},
+{
+"en": "Shellie Dow"
+},
+{
+"en": "Erik Johnson"
+}
+]

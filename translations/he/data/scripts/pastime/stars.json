@@ -1,0 +1,12 @@
+{
+"The night sky over HOENN is full of\\nconstellations shaped like Pokémon.\\pStargazers come out at night all\\nover HOENN. Ask to look through\\ltheir telescopes!\\pYour STAR MAP has {STR_VAR_1} of 8\\nso far.": "שמי הלילה מעל הואן מלאים בקבוצות כוכבים בצורת פוקימונים.\\pצופי כוכבים יוצאים בלילה בכל הואן. בקש להציץ בטלסקופים שלהם!\\pבמפת הכוכבים שלך יש עד כה {STR_VAR_1} מתוך 8.",
+"My charts say the next meteor\\nshower comes in {STR_VAR_2} night(s).\\pMeteorites fall around METEOR\\nFALLS on those nights!": "לפי התרשימים שלי, מטר המטאורים הבא יגיע בעוד {STR_VAR_2} לילות.\\pבלילות האלה נופלים מטאוריטים סביב מפלי המטאור!",
+"And tonight there's a meteor\\nshower! Look for meteorites\\laround METEOR FALLS!": "והלילה יש מטר מטאורים! חפש מטאוריטים סביב מפלי המטאור!",
+"Your STAR MAP is filling up.\\nHere, a gift from the stars!": "מפת הכוכבים שלך מתמלאת. הנה, מתנה מהכוכבים!",
+"What a clear night! Want to look\\nthrough my telescope?": "איזה לילה בהיר! רוצה להסתכל דרך הטלסקופ שלי?",
+"Look, shooting stars everywhere!\\nHere, take a look!": "תראה, כוכבים נופלים בכל מקום! הנה, תציץ!",
+"That's {STR_VAR_1}!": "זה {STR_VAR_1}!",
+"They say it's a {STR_VAR_2}\\nwatching over HOENN.": "אומרים שזה {STR_VAR_2} שמשגיח על הואן.",
+"{STR_VAR_1} was added to\\nthe STAR MAP!": "{STR_VAR_1} נוסף למפת הכוכבים!",
+"A small meteorite, still warm!\\nSomething sparkles inside…": "מטאוריט קטן, עדיין חם! משהו נוצץ בפנים…"
+}

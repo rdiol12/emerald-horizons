@@ -1,0 +1,21 @@
+{
+"Come back any time!": "חזור מתי שתרצה!",
+"Nice playing! Here's a prize!": "כל הכבוד! הנה פרס!",
+"That's your new best!": "זה השיא החדש שלך!",
+"Welcome to SUNFAIR LANES! Five\\nframes, two balls a frame.\\pStop the needle right in the middle\\nof the green for a STRIKE!\\pWant to bowl a game?": "ברוך הבא למסלולי סנפייר! חמישה מחזורים, שני כדורים בכל מחזור.\\pעצור את המחוג בדיוק באמצע הירוק בשביל סטרייק!\\pרוצה לשחק משחק באולינג?",
+"That's the game! You scored\\n{STR_VAR_1}. Your best is {STR_VAR_2}.": "זה המשחק! קיבלת {STR_VAR_1}. השיא שלך הוא {STR_VAR_2}.",
+"Three holes of mini golf, par 3\\neach. Mind the pond on the last!\\pThe closer to the middle of the\\ngreen you stop, the better the shot.\\pWant to play a round?": "שלוש גומות של מיני גולף, פאר 3 כל אחת. שים לב לבריכה בגומה האחרונה!\\pכמה שתעצור קרוב יותר לאמצע הירוק, המכה טובה יותר.\\pרוצה לשחק סיבוב?",
+"All done! {STR_VAR_1} strokes (par 9).\\nYour best round is {STR_VAR_2}.": "סיימנו! {STR_VAR_1} מכות (פאר 9). הסיבוב הטוב שלך הוא {STR_VAR_2}.",
+"A POKéMON soccer shootout! Five\\nkicks each.\\pPick a side to shoot, then stop the\\nneedle. A perfect shot beats any\\lkeeper! Then you're in goal.\\pReady to play?": "דו-קרב פנדלים של כדורגל פוקימון! חמש בעיטות לכל אחד.\\pבחר צד לבעוט אליו, ואז עצור את המחוג. בעיטה מושלמת מנצחת כל שוער! אחר כך אתה בשער.\\pמוכן לשחק?",
+"LEFT": "שמאל",
+"MIDDLE": "אמצע",
+"RIGHT": "ימין",
+"{STR_VAR_1} - {STR_VAR_2}! You win the\\nshootout!": "{STR_VAR_1} - {STR_VAR_2}! ניצחת בדו-קרב!",
+"{STR_VAR_1} - {STR_VAR_2}! A draw! Good\\ngame!": "{STR_VAR_1} - {STR_VAR_2}! תיקו! משחק יפה!",
+"{STR_VAR_1} - {STR_VAR_2}… They win this\\ntime. Try again!": "{STR_VAR_1} - {STR_VAR_2}… הם מנצחים הפעם. נסה שוב!",
+"Ride the SUNFAIR WHEEL! You can\\nsee the whole carnival from the top.\\pIt's ¥100 a ride. Hop on?": "עלה על הגלגל של סנפייר! מלמעלה רואים את כל הקרנבל.\\pזה ¥100 לנסיעה. עולה?",
+"Step right in! Hold on tight!": "היכנס! החזק חזק!",
+"Up, up… to the very top!": "למעלה, למעלה… עד הכי למעלה!",
+"Hope you enjoyed the view!": "מקווה שנהנית מהנוף!",
+"Sorry, it's ¥100 a ride.": "סליחה, זה ¥100 לנסיעה."
+}

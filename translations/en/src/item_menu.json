@@ -1,0 +1,62 @@
+[
+{
+"en": "The {STR_VAR_1} can't be held\\nhere."
+},
+{
+"en": "Deposit how many\\n{STR_VAR_1}?"
+},
+{
+"en": "Deposited {STR_VAR_2}\\n{STR_VAR_1}."
+},
+{
+"en": "There's no room to\\nstore items."
+},
+{
+"en": "Important items\\ncan't be stored in\\nthe PC!"
+},
+{
+"en": "There's nothing to sort!"
+},
+{
+"en": "CHECK"
+},
+{
+"en": "WALK"
+},
+{
+"en": "DESELECT"
+},
+{
+"en": "CHECK TAG"
+},
+{
+"en": "SHOW"
+},
+{
+"en": "Name"
+},
+{
+"en": "Type"
+},
+{
+"en": "Amount"
+},
+{
+"en": "Index"
+},
+{
+"en": "Sort items how?"
+},
+{
+"en": "Items sorted by {STR_VAR_1}!"
+},
+{
+"en": "type"
+},
+{
+"en": "amount"
+},
+{
+"en": "index"
+}
+]

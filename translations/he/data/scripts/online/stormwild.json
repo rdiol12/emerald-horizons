@@ -1,0 +1,23 @@
+{
+"I'm the STORM WARDEN. North of here\\na storm never leaves the STORMWILD.\\pRare POKéMON and lost supplies wait\\ninside. So do other trainers.": "אני שומר הסערה. מצפון לכאן סערה לא עוזבת את סטורמוויילד.\\pפוקימונים נדירים וציוד אבוד מחכים בפנים. וגם מאמנים אחרים.",
+"Will you brave the storm?": "תעז להיכנס לסערה?",
+"Hold on. The gate's about to open!": "רגע. השער עומד להיפתח!",
+"Come back when you feel lucky.": "חזור כשתרגיש בר מזל.",
+"ENTER THE STORMWILD": "היכנס לסטורמוויילד",
+"BEST HAULS": "שלל הטוב ביותר",
+"HOW IT WORKS": "איך זה עובד",
+"Take up to three POKéMON and a pouch\\nof up to ten kinds of items.\\pThe rest of your bag stays here with\\nme, safe and sound.\\pThe storm closes in after 15 minutes.\\nOpen supply caches before others do.\\pOne beacon at a time lights up. Stand\\nby a lit one for 10 seconds and\\lwe'll pull you out with everything.\\pIf the storm catches you, or your team\\nall faints, or you leave another way,\\lyou lose your whole pouch, everything\\lyou found, and every POKéMON you\\lcaught in there.\\pLose a battle to another trainer and\\nthey take your best items and up to\\ltwo of your catches.\\pYour own POKéMON always come home.": "קח עד שלושה פוקימונים ואמתחה עם עד עשרה סוגי חפצים.\\pשאר התיק שלך נשאר כאן איתי, בטוח ושלם.\\pהסערה סוגרת אחרי 15 דקות. פתח מחסני אספקה לפני אחרים.\\pמגדלור אחד בכל פעם נדלק. עמוד ליד מגדלור דולק 10 שניות ונחלץ אותך עם הכול.\\pאם הסערה תפסה אותך, או שכל הצוות שלך התעלף, או שיצאת בדרך אחרת, תאבד את כל האמתחה, את כל מה שמצאת ואת כל פוקימון שתפסת שם.\\pאם תפסיד בקרב למאמן אחר, הוא ייקח את החפצים הטובים שלך ועד שניים מהפוקימונים שתפסת.\\pהפוקימונים שלך עצמך תמיד חוזרים הביתה.",
+"Your runs: {STR_VAR_2}. Got out: {STR_VAR_3}.\\nBest haul: ¥{STR_VAR_1}.": "הכניסות שלך: {STR_VAR_2}. יצאת: {STR_VAR_3}. שלל מיטבי: ¥{STR_VAR_1}.",
+"Only {STR_VAR_1} POKéMON may go in. Leave\\nthe rest in a PC first.": "רק {STR_VAR_1} פוקימונים יכולים להיכנס. קודם השאר את היתר במחשב.",
+"Your POKéMON can't fight! Heal them\\nfirst.": "הפוקימונים שלך לא יכולים להילחם! קודם רפא אותם.",
+"Pick what goes in your pouch. Up to ten\\nkinds of items, twenty of each.\\pWhatever you take in, you can lose!": "בחר מה ייכנס לאמתחה שלך. עד עשרה סוגי חפצים, עשרים מכל אחד.\\pכל מה שתיקח פנימה, אתה עלול לאבד!",
+"What will you bring? ({STR_VAR_1}/10 packed)\\nPress B when you're done.": "מה תביא? ({STR_VAR_1}/10 ארוזים) לחץ B כשתסיים.",
+"The rest of your bag stays with me.\\nReady to go in?": "שאר התיק שלך נשאר אצלי. מוכן להיכנס?",
+"I've put it all back in your bag.": "החזרתי הכול לתיק שלך.",
+"The beacon flares! A rescue flight\\nis coming down through the storm…": "המגדלור מתלקח! טיסת חילוץ יורדת דרך הסערה…",
+"The storm closes in! Lightning\\neverywhere!": "הסערה סוגרת! ברקים בכל מקום!",
+"You left the STORMWILD without\\nreaching a beacon!": "עזבת את סטורמוויילד בלי להגיע למגדלור!",
+"Your last run in the STORMWILD was\\ncut short…": "הכניסה האחרונה שלך לסטורמוויילד נקטעה…",
+"STORM WARDEN: Welcome back! Your bag\\nwas waiting for you, and it's all\\lyours to keep.": "שומר הסערה: ברוך שובך! התיק שלך חיכה לך, והוא כולו שלך.",
+"STORM WARDEN: We found you out cold\\nby the gate. Here's the bag you left\\lwith me.": "שומר הסערה: מצאנו אותך מעולף ליד השער. הנה התיק שהשארת אצלי."
+}

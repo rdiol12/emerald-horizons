@@ -1,0 +1,29 @@
+[
+{
+"en": "Welcome to the LILYCOVE COOK-OFF!\\pYou're in the {STR_VAR_1} RANK.\\nCook a dish against three chefs!\\pBring the ingredients for one of\\nCAFÉ SOLEIL's dishes. Ready?"
+},
+{
+"en": "Which dish will you cook?"
+},
+{
+"en": "You don't have the ingredients\\nfor the {STR_VAR_2}."
+},
+{
+"en": "The {STR_VAR_2}! Chop, stir, plate:\\npress A when the needle is green!"
+},
+{
+"en": "You're now in the {STR_VAR_1} RANK!"
+},
+{
+"en": "Your best score is on the COOK-OFF\\nCHAMPS board online. Bon appétit!"
+},
+{
+"en": "So close! Come back tomorrow and\\ntry again."
+},
+{
+"en": "Today's COOK-OFF is over.\\nCome back tomorrow!"
+},
+{
+"en": "The kitchen's always open!"
+}
+]

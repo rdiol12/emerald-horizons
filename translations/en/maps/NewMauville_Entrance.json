@@ -1,0 +1,11 @@
+[
+{
+"en": "The door is locked."
+},
+{
+"en": "Use the BASEMENT KEY?"
+},
+{
+"en": "{PLAYER} used the BASEMENT KEY.\\pThe door opened!"
+}
+]

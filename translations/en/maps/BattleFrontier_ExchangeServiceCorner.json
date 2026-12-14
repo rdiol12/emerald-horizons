@@ -1,0 +1,122 @@
+[
+{
+"en": "Hello, this is the EXCHANGE SERVICE\\nCORNER.\\pWe exchange the Battle Points you\\nhave collected for lovely prizes.\\pPlease choose a prize from this list."
+},
+{
+"en": "Please choose a prize from this list."
+},
+{
+"en": "You've chosen the {STR_VAR_1}.\\nIs that correct?"
+},
+{
+"en": "Thank you!\\nWe'll send it to your PC at home."
+},
+{
+"en": "Here is your prize!"
+},
+{
+"en": "I'm so sorry…\\nYou don't have enough Battle Points…"
+},
+{
+"en": "I'm so sorry…\\nYour PC appears to be full…"
+},
+{
+"en": "I'm so sorry…\\nYou don't have space to hold it…"
+},
+{
+"en": "Thank you very much.\\pPlease visit us when you have\\nsaved up Battle Points."
+},
+{
+"en": "Oh, they're so nice!\\nI wish I had them!\\lCute cushions!\\lBig plush DOLLS!\\lLittle plush DOLLS!\\lI wish I had them all!"
+},
+{
+"en": "Leave it to your mommy!\\pIf it's anything you want, I'll go\\nthrough anything to get it, honey!"
+},
+{
+"en": "If I can get hold of the items here,\\nmy POKéMON will get tougher.\\pYou bet they will!\\nNo question about it!"
+},
+{
+"en": "Hah?\\nWhat are you gawking at?\\pI don't like you staring at my plush\\ndoll like that.\\pIf you want it, go get one yourself!\\nIsn't that right, SMOOCHUM?"
+},
+{
+"en": "Did you know?\\pIf you stretch your record at any of\\nthe BATTLE facilities, they start\\lgiving you more and more Battle Points."
+},
+{
+"en": "A large poster with a SMOOCHUM print."
+},
+{
+"en": "A SMOOCHUM cushion.\\nPlace it on a mat or a desk."
+},
+{
+"en": "A SMOOCHUM DOLL.\\nPlace it on a mat or a desk."
+},
+{
+"en": "A TOGEPI DOLL.\\nPlace it on a mat or a desk."
+},
+{
+"en": "A MEOWTH DOLL.\\nPlace it on a mat or a desk."
+},
+{
+"en": "A CLEFAIRY DOLL.\\nPlace it on a mat or a desk."
+},
+{
+"en": "A DITTO DOLL.\\nPlace it on a mat or a desk."
+},
+{
+"en": "A CYNDAQUIL DOLL.\\nPlace it on a mat or a desk."
+},
+{
+"en": "A CHIKORITA DOLL.\\nPlace it on a mat or a desk."
+},
+{
+"en": "A TOTODILE DOLL.\\nPlace it on a mat or a desk."
+},
+{
+"en": "A large DOLL.\\nPlace it on a mat or a desk."
+},
+{
+"en": "Raises the stat ATTACK of one\\nPOKéMON."
+},
+{
+"en": "Raises the stat SP. ATK of one\\nPOKéMON."
+},
+{
+"en": "Raises the stat DEFENSE of one\\nPOKéMON."
+},
+{
+"en": "Raises the stat SP. DEF of one\\nPOKéMON."
+},
+{
+"en": "Raises the stat SPEED of one\\nPOKéMON."
+},
+{
+"en": "Raises the HP of one POKéMON."
+},
+{
+"en": "A hold item that gradually restores\\nHP in battle."
+},
+{
+"en": "A hold item that restores any\\nlowered stat."
+},
+{
+"en": "A hold item that occasionally allows\\nthe first strike."
+},
+{
+"en": "A hold item that snaps POKéMON out\\nof infatuation."
+},
+{
+"en": "A hold item that casts a glare to\\nreduce accuracy."
+},
+{
+"en": "Raises a move's power, but permits\\nonly that move."
+},
+{
+"en": "A hold item that may cause flinching\\nwhen the foe is hit."
+},
+{
+"en": "A hold item that occasionally\\nprevents fainting."
+},
+{
+"en": "A hold item that raises the\\ncritical-hit rate."
+}
+]

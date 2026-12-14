@@ -1,0 +1,15 @@
+{
+"flower garden": "حديقة الزهور",
+"pond park": "متنزه البركة",
+"founder's plaza": "ساحة المؤسس",
+"market garden": "حديقة السوق",
+"city plaza": "ساحة المدينة",
+"canopy garden": "حديقة الأشجار",
+"seaside promenade": "ممشى الشاطئ",
+"beach park": "متنزه الشاطئ",
+"Lovely day, isn't it?": "يوم جميل، أليس كذلك؟",
+"Welcome to our new {STR_VAR_1}!\\nEveryone built it together.\\pThe biggest gift came from\\n{STR_VAR_2}. Bless them!": "أهلا بك في {STR_VAR_1} الجديد!\\nبنيناه جميعا معا.\\pأكبر هدية جاءت من {STR_VAR_2}. بارك الله فيهم!",
+"Welcome to our new {STR_VAR_1}!\\nEveryone built it together.\\pI look after it now. Isn't it\\nlovely?": "أهلا بك في {STR_VAR_1} الجديد!\\nبنيناه جميعا معا.\\pأنا أعتني به الآن. أليس جميلا؟",
+"We're building a {STR_VAR_1} here!\\nEvery TRAINER on the server helps.\\pIt's {STR_VAR_2}% funded. We still need\\n¥{STR_VAR_3}.": "نبني {STR_VAR_1} هنا!\\nكل مدرب على الخادم يساعد.\\pتم تمويله بنسبة {STR_VAR_2}%. ما زلنا نحتاج ¥{STR_VAR_3}.",
+"We're building a {STR_VAR_1} here!\\pIt's {STR_VAR_2}% funded. We still need\\n¥{STR_VAR_3}.": "نبني {STR_VAR_1} هنا!\\pتم تمويله بنسبة {STR_VAR_2}%. ما زلنا نحتاج ¥{STR_VAR_3}."
+}

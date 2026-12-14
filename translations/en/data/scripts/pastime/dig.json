@@ -1,0 +1,23 @@
+[
+{
+"en": "I'm digging into the history buried\\naround MT. CHIMNEY.\\pLook for bones sticking out of the\\nground on the routes nearby. Those\\lare my dig sites. Dig as you like!\\pEach site can be worked once a day.\\pYou've unearthed {STR_VAR_1} finds so far,\\n{STR_VAR_2} of them fossils."
+},
+{
+"en": "{STR_VAR_1} finds already! You've got a\\nreal eye for the ground.\\pHere, a little something from my\\nown collection."
+},
+{
+"en": "Bring my count to {STR_VAR_3} finds, and\\nI'll have something else for you."
+},
+{
+"en": "Fossils belong in a museum! The\\nLILYCOVE MUSEUM will take them."
+},
+{
+"en": "It's one of the archaeologist's dig\\nsites. A bone is poking out…\\pDig here?"
+},
+{
+"en": "Move with the + Control Pad and dig\\nwith A. B stops digging.\\pAn empty square glows red next to a\\nfind, then orange, then yellow."
+},
+{
+"en": "Somebody has already dug here\\ntoday. Better come back tomorrow."
+}
+]

@@ -1,0 +1,848 @@
+[
+{
+"en": "Chespin",
+"max": 10
+},
+{
+"en": "Spiny Nut",
+"max": 12
+},
+{
+"en": "The quills on its head are usually soft.\\nWhen it flexes them, the points become\\nso hard and sharp that they can pierce\\nrock without any effort."
+},
+{
+"en": "Quilladin",
+"max": 10
+},
+{
+"en": "Spiny Armor",
+"max": 12
+},
+{
+"en": "They strengthen the sturdy shell covering\\ntheir bodies by running into one another.\\nThey are very kind and won't start fights,\\nbut will counterattack with sharp quills."
+},
+{
+"en": "Chesnaught",
+"max": 10
+},
+{
+"en": "It shields its allies from danger with\\nits own body. When it takes a defensive\\nposture with its fists guarding its face,\\nit can withstand a bomb blast."
+},
+{
+"en": "It has fortified armor and a\\nwill to defend at all costs.\\nBoth are absurdly strong."
+},
+{
+"en": "Fennekin",
+"max": 10
+},
+{
+"en": "As it walks, it munches on a twig to fill\\nitself with energy in place of a snack.\\nIt intimidates opponents by puffing hot\\nair out of its roomy ears."
+},
+{
+"en": "Braixen",
+"max": 10
+},
+{
+"en": "Braixen has a twig stuck in its tail.\\nWhen the twig is plucked from its tail,\\nfriction sets the twig alight. The flame\\nis used to send signals to its allies."
+},
+{
+"en": "Delphox",
+"max": 10
+},
+{
+"en": "It gazes into the flame at the tip of its\\nbranch to achieve a focused state, which\\nallows it to see into the future. It uses\\npsychic power to incinerate its foes."
+},
+{
+"en": "It wields flaming branches to\\ndazzle its opponents before\\nincinerating them with a\\nhuge fireball."
+},
+{
+"en": "Froakie",
+"max": 10
+},
+{
+"en": "Bubble Frog",
+"max": 12
+},
+{
+"en": "It protects its skin by covering its body\\nin bubbles it secretes from its chest and\\nback. Beneath its happy-go-lucky air, it\\nkeeps a watchful eye on its surroundings."
+},
+{
+"en": "Frogadier",
+"max": 10
+},
+{
+"en": "It can throw bubble-covered pebbles with\\nprecise control, hitting empty cans up to\\na hundred feet away. Frogadier's swiftness\\nis unparalleled."
+},
+{
+"en": "Greninja",
+"max": 10
+},
+{
+"en": "This Pokémon spins a giant\\nshuriken at high speed to make it\\nfloat, then clings to it upside\\ndown to catch opponents unawares."
+},
+{
+"en": "Bunnelby",
+"max": 10
+},
+{
+"en": "Digging",
+"max": 12
+},
+{
+"en": "It has ears like shovels. Digging holes\\nstrengthens its ears so much that they\\ncan sever thick roots effortlessly.\\nBunnelby dig the whole night through."
+},
+{
+"en": "Diggersby",
+"max": 10
+},
+{
+"en": "With its powerful ears it reduces dense\\nbedrock to rubble. It can be a big help\\nat construction sites. When it's finished\\ndigging, it lounges about lazily."
+},
+{
+"en": "Fletchling",
+"max": 10
+},
+{
+"en": "Tiny Robin",
+"max": 12
+},
+{
+"en": "This amiable Pokémon is easy to train.\\nBut when battle is joined, it shows its\\nferocious side. It's merciless to\\nintruders that enter its territory."
+},
+{
+"en": "Fletchinder",
+"max": 10
+},
+{
+"en": "From its beak, it expels embers that set\\nthe tall grass on fire. Then it pounces on\\nany bewildered Pokémon that pop out of\\nthe grass."
+},
+{
+"en": "Talonflame",
+"max": 10
+},
+{
+"en": "Scorching",
+"max": 12
+},
+{
+"en": "In the fever of an exciting battle, it\\nshowers embers from the gaps between its\\nfeathers and takes to the air. It finishes\\nits prey off with a colossal kick."
+},
+{
+"en": "Scatterbug",
+"max": 10
+},
+{
+"en": "Scatterdust",
+"max": 12
+},
+{
+"en": "Spewpa",
+"max": 10
+},
+{
+"en": "Vivillon",
+"max": 10
+},
+{
+"en": "Scale",
+"max": 12
+},
+{
+"en": "Its pattern depends on the climate and\\ntopography of the land it was born in.\\nThis form is from frigid lands.\\nIt scatters toxic color scales in battle."
+},
+{
+"en": "Its pattern depends on the climate and\\ntopography of the land it was born in.\\nThis form is from snowy lands.\\nIt scatters toxic color scales in battle."
+},
+{
+"en": "Its pattern depends on the climate and\\ntopography of the land it was born in.\\nThis form is from lands of severe cold.\\nIt scatters toxic color scales in battle."
+},
+{
+"en": "Its pattern depends on the climate and\\ntopography of the land it was born in.\\nThis form is from lands of vast space.\\nIt scatters toxic color scales in battle."
+},
+{
+"en": "Its pattern depends on the climate and\\ntopography of the land it was born in.\\nThis form is from verdant lands.\\nIt scatters toxic color scales in battle."
+},
+{
+"en": "Its pattern depends on the climate and\\ntopography of the land it was born in. This\\nform is from lands with distinct seasons.\\nIt scatters toxic color scales in battle."
+},
+{
+"en": "Its pattern depends on the climate and\\ntopography of the land it was born in. This\\nform is from lands where flowers bloom.\\nIt scatters toxic color scales in battle."
+},
+{
+"en": "Its pattern depends on the climate and\\ntopography of the land it was born in.\\nThis form is from sun-drenched lands.\\nIt scatters toxic color scales in battle."
+},
+{
+"en": "Its pattern depends on the climate and\\ntopography of the land it was born in. This\\nform is from lands with ocean breezes.\\nIt scatters toxic color scales in battle."
+},
+{
+"en": "Its pattern depends on the climate and\\ntopography of the land it was born in.\\nThis form is from places with many islands.\\nIt scatters toxic color scales in battle."
+},
+{
+"en": "Its pattern depends on the climate and\\ntopography of the land it was born in.\\nThis form is from lands with little rain.\\nIt scatters toxic color scales in battle."
+},
+{
+"en": "Its pattern depends on the climate and\\ntopography of the land it was born in.\\nThis form is from parched lands.\\nIt scatters toxic color scales in battle."
+},
+{
+"en": "Its pattern depends on the climate and\\ntopography of the land it was born in. This\\nform is from lands where large rivers flow.\\nIt scatters toxic color scales in battle."
+},
+{
+"en": "Its pattern depends on the climate and\\ntopography of the land it was born in. This\\nform is from lands with intense rainfall.\\nIt scatters toxic color scales in battle."
+},
+{
+"en": "Its pattern depends on the climate and\\ntopography of the land it was born in. This\\nform is from lands with a tropical climate.\\nIt scatters toxic color scales in battle."
+},
+{
+"en": "Its pattern depends on the climate and\\ntopography of the land it was born in.\\nThis form is from lands bathed in light.\\nIt scatters toxic color scales in battle."
+},
+{
+"en": "Its pattern depends on the climate and\\ntopography of the land it was born in. This\\nform is from lands of perpetual summer.\\nIt scatters toxic color scales in battle."
+},
+{
+"en": "Its pattern depends on the climate and\\ntopography of the land it was born in. This\\nform is from lands of tropical rainforests.\\nIt scatters toxic color scales in battle."
+},
+{
+"en": "Its pattern depends on the climate and\\ntopography of the land it was born in.\\nThis form is from a mysterious land.\\nIt scatters toxic color scales in battle."
+},
+{
+"en": "Its pattern depends on the climate and\\ntopography of the land it was born in.\\nThis form is from a special land.\\nIt scatters toxic color scales in battle."
+},
+{
+"en": "Litleo",
+"max": 10
+},
+{
+"en": "Lion Cub",
+"max": 12
+},
+{
+"en": "They set off on their own from their pride\\nand live by themselves to become stronger.\\nThese hot-blooded Pokémon are quick\\nto start a fight."
+},
+{
+"en": "Pyroar",
+"max": 10
+},
+{
+"en": "The male with the largest mane of fire\\nis the leader of the pride. The females\\nprotect the pride's cubs. They viciously\\nthreaten any challenger."
+},
+{
+"en": "This Pokémon spews flames hotter\\nthan 18,000 degrees Fahrenheit.\\nIt swings around its grand, blazing\\nmane as it protects its allies."
+},
+{
+"en": "Flabébé",
+"max": 10
+},
+{
+"en": "Single Bloom",
+"max": 12
+},
+{
+"en": "This Flabébé rides a red flower.\\nImmediately after birth, this Pokémon\\nbegins flying around in search of a\\nflower it likes."
+},
+{
+"en": "It unleashes a variety of moves by\\ndrawing forth the power hidden\\nwithin flowers. This Pokémon is\\nparticularly fond of yellow flowers."
+},
+{
+"en": "It receives strength from flowers\\nand gives them some of its energy in\\nreturn. This Pokémon likes orange\\nflowers best of all."
+},
+{
+"en": "This Pokémon likes blue flowers\\nbest of all. It floats upward using the\\npower emanating from its flower\\nand bobs along lightly through the air."
+},
+{
+"en": "When evening falls, it searches out\\na place blooming with flowers of\\nthe same white color as itself, and\\nthen it goes to sleep."
+},
+{
+"en": "Floette",
+"max": 10
+},
+{
+"en": "This Pokémon uses red wavelengths\\nof light to pour its own energy\\ninto flowers and draw forth their\\nlatent potential."
+},
+{
+"en": "This Pokémon can draw forth the\\npower hidden within yellow flowers.\\nThis power then becomes the moves\\nFloette uses to protect itself."
+},
+{
+"en": "This Pokémon can draw forth the\\nmost power when in sync with orange\\nflowers, compared to flowers of other\\ncolors."
+},
+{
+"en": "Whenever this Pokémon finds\\nflowering plants that are withering, it\\nwill bring them back to its territory\\nand care for them."
+},
+{
+"en": "If it finds someone messing up a\\nflower bed, it will attack them\\nwithout mercy. This Floette takes\\nparticularly good care of white flowers."
+},
+{
+"en": "The flower it's holding can no\\nlonger be found blooming anywhere. It's\\nalso thought to contain terrifying\\npower."
+},
+{
+"en": "Florges",
+"max": 10
+},
+{
+"en": "Garden",
+"max": 12
+},
+{
+"en": "This Pokémon creates an impressive\\nflower garden in its territory. It\\ndraws forth the power of the red\\nflowers around its neck."
+},
+{
+"en": "This Pokémon battles by drawing\\nforth the power of yellow flowers. It\\nruthlessly punishes anyone who\\ntramples on flowering plants."
+},
+{
+"en": "In times long past, castle\\ngovernors would lovingly raise Florges to\\ncare for their castles' exquisite\\ngardens."
+},
+{
+"en": "Blue pigments were tremendously\\nexpensive in the past, so paintings\\nof blue Florges are highly valuable."
+},
+{
+"en": "A flower garden made by a white-\\nflowered Florges will be beautifully\\ndecorated with flowering plants of\\nmany different colors."
+},
+{
+"en": "The Eternal Flower has absorbed\\nall the energy from Mega\\nEvolution. The flower now attacks\\nenemies on its own."
+},
+{
+"en": "Skiddo",
+"max": 10
+},
+{
+"en": "Mount",
+"max": 12
+},
+{
+"en": "If it has sunshine and water, it doesn't\\nneed to eat, because it can generate\\nenergy from the leaves on its back.\\nIt has a placid disposition."
+},
+{
+"en": "Gogoat",
+"max": 10
+},
+{
+"en": "It can tell how its trainer is feeling by\\nsubtle shifts in the grip on its horns. This\\nempathetic sense lets them run as if one\\nbeing. They inhabit mountainous regions."
+},
+{
+"en": "Pancham",
+"max": 10
+},
+{
+"en": "There's no point to the leaf in its mouth,\\naside from an effort to look cool. It's\\nmischievous, so it's not well suited to\\ninexperienced Trainers."
+},
+{
+"en": "Pangoro",
+"max": 10
+},
+{
+"en": "Daunting",
+"max": 12
+},
+{
+"en": "It boasts superb physical strength.\\nThose who wish to become Pangoro's\\nTrainer have no choice but to converse\\nwith their fists."
+},
+{
+"en": "Furfrou",
+"max": 10
+},
+{
+"en": "Poodle",
+"max": 12
+},
+{
+"en": "Espurr",
+"max": 10
+},
+{
+"en": "Restraint",
+"max": 12
+},
+{
+"en": "It has enough psychic energy to blast\\neverything within 300 feet of itself.\\nThe organ that emits its intense psychic\\npower is sheltered by its ears."
+},
+{
+"en": "Meowstic",
+"max": 10
+},
+{
+"en": "Constraint",
+"max": 12
+},
+{
+"en": "The defensive instinct of the\\nmales is strong. It's when they're\\nprotecting themselves or their partners\\nthat they unleash their full power."
+},
+{
+"en": "Females are a bit more selfish and\\naggressive than males. If they\\ndon't get what they want, they will\\ntorment you with their psychic abilities."
+},
+{
+"en": "Mega Meowstic can use its psychic power\\nto compress or expand anything. It\\noverwhelms foes by contorting space\\nitself."
+},
+{
+"en": "Honedge",
+"max": 10
+},
+{
+"en": "Sword",
+"max": 12
+},
+{
+"en": "If anyone dares to grab its hilt, it\\nwraps a blue cloth around that person's\\narm and drains that person's life\\nenergy completely."
+},
+{
+"en": "Doublade",
+"max": 10
+},
+{
+"en": "When Honedge evolves, it divides into\\ntwo swords. The complex attack patterns\\nof its two swords are unstoppable, even\\nagainst those skilled at swordplay."
+},
+{
+"en": "Aegislash",
+"max": 10
+},
+{
+"en": "Royal Sword",
+"max": 12
+},
+{
+"en": "In this defensive stance,\\nAegislash uses its steel body and a force\\nfield of spectral power to reduce the\\ndamage of any attack."
+},
+{
+"en": "Once upon a time, a king with an\\nAegislash reigned over the land. His\\nPokémon eventually drained him of\\nlife, and his kingdom fell with him."
+},
+{
+"en": "Spritzee",
+"max": 10
+},
+{
+"en": "Perfume",
+"max": 12
+},
+{
+"en": "In the past, rather than using perfume,\\nroyal ladies carried a Spritzee that would\\nwaft a fragrance they liked. Its fragrance\\nchanges depending on what it has eaten."
+},
+{
+"en": "Aromatisse",
+"max": 10
+},
+{
+"en": "Fragrance",
+"max": 12
+},
+{
+"en": "Its scent is so overpowering that,\\nunless a Trainer happens to really enjoy\\nthe smell, he or she will have a hard time\\nwalking alongside it."
+},
+{
+"en": "Swirlix",
+"max": 10
+},
+{
+"en": "Cotton Candy",
+"max": 12
+},
+{
+"en": "Because it eats nothing but sweets, its\\nfur is as sticky sweet as cotton candy.\\nTo entangle its opponents in battle, it\\nextrudes sticky white threads."
+},
+{
+"en": "Slurpuff",
+"max": 10
+},
+{
+"en": "Meringue",
+"max": 12
+},
+{
+"en": "Slurpuff can distinguish even the\\nfaintest of scents. It puts its sensitive\\nsense of smell to use by helping pastry\\nchefs in their work."
+},
+{
+"en": "Inkay",
+"max": 10
+},
+{
+"en": "Revolving",
+"max": 12
+},
+{
+"en": "It flashes the light-emitting spots on its\\nbody, which drains its opponent's will\\nto fight. It takes the opportunity to\\nscuttle away and hide."
+},
+{
+"en": "Malamar",
+"max": 10
+},
+{
+"en": "Overturning",
+"max": 12
+},
+{
+"en": "It lures prey close with hypnotic motions,\\nthen wraps its tentacles around it before\\nfinishing it off with digestive fluids. It\\nforces others to do whatever it wants."
+},
+{
+"en": "It uses its colorful lights to\\noverwrite the personality and\\nmemories of others-and to\\ncontrol them."
+},
+{
+"en": "Binacle",
+"max": 10
+},
+{
+"en": "Two-Handed",
+"max": 12
+},
+{
+"en": "They stretch and then contract, yanking\\ntheir rocks along with them in bold hops.\\nThey eat seaweed that washes up on\\nthe shoreline."
+},
+{
+"en": "Barbaracle",
+"max": 10
+},
+{
+"en": "Collective",
+"max": 12
+},
+{
+"en": "Barbaracle's legs and hands have minds\\nof their own, and they will move\\nindependently. But they usually follow\\nthe head's orders."
+},
+{
+"en": "It uses its many arms to toy\\nwith its opponents. This\\nkeeps the head extremely busy."
+},
+{
+"en": "Skrelp",
+"max": 10
+},
+{
+"en": "Mock Kelp",
+"max": 12
+},
+{
+"en": "Camouflaged as rotten kelp, it hides\\nfrom foes while storing up power for its\\nevolution. They spray liquid poison on\\nprey that approach unawares."
+},
+{
+"en": "Dragalge",
+"max": 10
+},
+{
+"en": "Their poison is strong enough to eat\\nthrough the hull of a tanker. Tales are\\ntold of ships that wander into seas where\\nDragalge live, never to return."
+},
+{
+"en": "It spits a liquid that causes the\\nregenerative power of cells to run\\nwild. The liquid is deadly poison\\nto everything other than itself."
+},
+{
+"en": "Clauncher",
+"max": 10
+},
+{
+"en": "Through controlled expulsions of internal\\ngas, it can expel water like a pistol shot.\\nAt close distances, it can even shatter\\nlarge rocks."
+},
+{
+"en": "Clawitzer",
+"max": 10
+},
+{
+"en": "Howitzer",
+"max": 12
+},
+{
+"en": "By expelling water from the nozzle in the\\nback of its enormous claw, it can move\\nat a speed of 60 knots. They launch\\ncannonballs made of water."
+},
+{
+"en": "Helioptile",
+"max": 10
+},
+{
+"en": "Generator",
+"max": 12
+},
+{
+"en": "They make their home in deserts.\\nThey can generate their own energy from\\nbasking in the sun, so eating food is not\\na requirement."
+},
+{
+"en": "Heliolisk",
+"max": 10
+},
+{
+"en": "A single Heliolisk can generate sufficient\\nelectricity to power a skyscraper. It can\\nstimulate its muscles with electricity,\\nboosting the strength in its legs."
+},
+{
+"en": "Tyrunt",
+"max": 10
+},
+{
+"en": "Royal Heir",
+"max": 12
+},
+{
+"en": "Its immense jaws have enough destructive\\nforce that it can chew up a car. If\\nsomething happens that it doesn't like,\\nit throws a tantrum and runs wild."
+},
+{
+"en": "Tyrantrum",
+"max": 10
+},
+{
+"en": "Despot",
+"max": 12
+},
+{
+"en": "Thanks to its gargantuan jaws, which could\\nshred thick metal plates as if they were\\npaper, it was invincible in the ancient\\nworld it once inhabited."
+},
+{
+"en": "Amaura",
+"max": 10
+},
+{
+"en": "Tundra",
+"max": 12
+},
+{
+"en": "This ancient Pokémon was restored from\\npart of its body that had been frozen in\\nice for over 100 million years. It lived in a\\ncold land where there were no predators."
+},
+{
+"en": "Aurorus",
+"max": 10
+},
+{
+"en": "Using the diamond-shaped crystals on its\\nbody it can instantly create a wall of ice\\nto block an opponent's attack, or encase\\nthem in ice."
+},
+{
+"en": "Hawlucha",
+"max": 10
+},
+{
+"en": "Wrestling",
+"max": 12
+},
+{
+"en": "With its wings, it controls its position in\\nthe air. Its proficient fighting skills\\nenable it to keep up with big bruisers\\nlike Machamp and Hariyama."
+},
+{
+"en": "Mega Evolution has pumped up all\\nits muscles. Hawlucha flexes to\\nshow off its strength."
+},
+{
+"en": "Dedenne",
+"max": 10
+},
+{
+"en": "Antenna",
+"max": 12
+},
+{
+"en": "Its whiskers serve as antennas.\\nBy sending and receiving electrical\\nwaves, it can communicate with others\\nover vast distances."
+},
+{
+"en": "Carbink",
+"max": 10
+},
+{
+"en": "Jewel",
+"max": 12
+},
+{
+"en": "Born from the high temperatures and\\npressures deep underground, it defends\\nitself by firing beams from the jewel part\\nof its body."
+},
+{
+"en": "Goomy",
+"max": 10
+},
+{
+"en": "Soft Tissue",
+"max": 12
+},
+{
+"en": "Its source of protection is its slimy,\\ngerm-laden mucous membrane. Anyone\\nwho touches it will need some thorough\\nhand-washing."
+},
+{
+"en": "Sliggoo",
+"max": 10
+},
+{
+"en": "This Pokémon's mucous can dissolve\\nanything. Toothless, it sprays mucous\\non its prey. Once they're nicely dissolved,\\nit slurps them up."
+},
+{
+"en": "Goodra",
+"max": 10
+},
+{
+"en": "It gets picked on because it's meek.\\nBut then, whoever teased it gets to feel\\nthe full force of its horns and a good\\nswatting from its thick tail."
+},
+{
+"en": "A creature given to melancholy.\\nIts metallic shell developed as a\\nresult of the mucus on its skin reacting\\nwith the iron in Hisui's water."
+},
+{
+"en": "Shell Bunker",
+"max": 12
+},
+{
+"en": "It loathes solitude and is extremely\\nclingy--it will fume and run riot if\\nthose dearest to it ever leave its\\nside."
+},
+{
+"en": "Klefki",
+"max": 10
+},
+{
+"en": "Key Ring",
+"max": 12
+},
+{
+"en": "These key collectors threaten any\\nattackers by fiercely jingling their keys\\nat them. It will sneak into people's homes\\nto steal their keys."
+},
+{
+"en": "Phantump",
+"max": 10
+},
+{
+"en": "Stump",
+"max": 12
+},
+{
+"en": "According to legend, medicine to cure\\nany illness can be made by plucking the\\ngreen leaves on its head, brewing them,\\nand boiling down the liquid."
+},
+{
+"en": "Trevenant",
+"max": 10
+},
+{
+"en": "Elder Tree",
+"max": 12
+},
+{
+"en": "Through its roots, it exerts control over\\nother trees. A deadly curse falls upon\\nanyone cutting down trees in forests\\nwhere Trevenant dwell."
+},
+{
+"en": "Pumpkaboo",
+"max": 10
+},
+{
+"en": "Pumpkin",
+"max": 12
+},
+{
+"en": "The light that streams out from\\nthe holes in the pumpkin can\\nhypnotize and control the people and\\nPokémon that see it."
+},
+{
+"en": "When taking spirits to the\\nafterlife, small Pumpkaboo prefer the\\nspirits of children to those of adults."
+},
+{
+"en": "When taking spirits to the\\nafterlife, large Pumpkaboo prefer the\\nspirits of adults to those of children."
+},
+{
+"en": "Supersized Pumpkaboo are very\\npartial to the spirits of people who\\nwere of similarly superior proportions."
+},
+{
+"en": "Gourgeist",
+"max": 10
+},
+{
+"en": "Eerie cries emanate from its body\\nin the dead of night. The sounds are\\nsaid to be the wails of spirits who\\nare suffering in the afterlife."
+},
+{
+"en": "A small-sized Pumpkaboo evolves\\ninto a small-sized Gourgeist. Its\\nbodily proportions also get passed on\\nto its descendants."
+},
+{
+"en": "A large-sized Pumpkaboo evolves\\ninto a large-sized Gourgeist. Its\\nbodily proportions also get passed on\\nto its descendants."
+},
+{
+"en": "A supersized Pumpkaboo evolves\\ninto a supersized Gourgeist. Its\\nbodily proportions also get passed on to\\nits descendants."
+},
+{
+"en": "Bergmite",
+"max": 10
+},
+{
+"en": "Ice Chunk",
+"max": 12
+},
+{
+"en": "It blocks opponents' attacks with the ice\\nthat shields its body. It uses cold air to\\nrepair any cracks with new ice. They live\\nin herds on snowy mountains."
+},
+{
+"en": "Avalugg",
+"max": 10
+},
+{
+"en": "The way several Bergmite huddle on its\\nback make it look like an aircraft carrier\\nmade of ice. Its cumbersome frame crushes\\nanything that stands in its way."
+},
+{
+"en": "The armor of ice covering its lower\\njaw puts steel to shame and can\\nshatter rocks with ease."
+},
+{
+"en": "Noibat",
+"max": 10
+},
+{
+"en": "Sound Wave",
+"max": 12
+},
+{
+"en": "They live in pitch-black caves. Even a\\nrobust wrestler will become dizzy and\\nunable to stand when exposed to its\\n200,000-hertz ultrasonic waves."
+},
+{
+"en": "Noivern",
+"max": 10
+},
+{
+"en": "They fly around on moonless nights and\\nattack careless prey. The ultrasonic\\nwaves it emits from its ears can reduce\\na large boulder to pebbles."
+},
+{
+"en": "Xerneas",
+"max": 10
+},
+{
+"en": "Life",
+"max": 12
+},
+{
+"en": "Yveltal",
+"max": 10
+},
+{
+"en": "Destruction",
+"max": 12
+},
+{
+"en": "When its life comes to an end, its wings\\nand tail spread wide and glow red, and\\nit absorbs the life energy of every living\\nthing and turns into a cocoon."
+},
+{
+"en": "Zygarde",
+"max": 10
+},
+{
+"en": "Order",
+"max": 12
+},
+{
+"en": "This is Zygarde's perfected form.\\nFrom the orifice on its chest, it\\nradiates high-powered energy that\\neliminates everything."
+},
+{
+"en": "In response to people's emotions\\nduring an unprecedented crisis,\\nZygarde Mega Evolves and calms the\\nsituation with its unmatched power."
+},
+{
+"en": "Diancie",
+"max": 10
+},
+{
+"en": "A sudden transformation of Carbink,\\nits pink, glimmering body is said to be\\nthe loveliest sight in the whole world.\\nIt creates diamonds between its hands."
+},
+{
+"en": "The impurities upon its body's surface\\nhave fallen away, sparkling so brilliantly\\nthat cannot be observed directly.\\nIt is known as “the Royal Pink Princess”."
+},
+{
+"en": "Hoopa",
+"max": 10
+},
+{
+"en": "Mischief",
+"max": 12
+},
+{
+"en": "In its true form, it possess a huge amount\\nof power. When its powers are sealed away,\\nit is transformed into a much smaller form.\\nIt teleports things to a secret place."
+},
+{
+"en": "Djinn",
+"max": 12
+},
+{
+"en": "It is the true form of Hoopa, which has had\\nits power sealed away. The rings it carries\\nhave the power to bend dimensions and are\\nable to seize anything in the world."
+},
+{
+"en": "Volcanion",
+"max": 10
+},
+{
+"en": "Steam",
+"max": 12
+},
+{
+"en": "It lets out billows of steam from the arms\\non its back and disappears into the dense\\nfog. It's said to live in mountains where\\nhumans do not tread."
+}
+]

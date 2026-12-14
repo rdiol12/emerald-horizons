@@ -1,0 +1,13 @@
+{
+"Obtained a {STR_VAR_2} BERRY!\\nDad has it at PETALBURG GYM.": "حصلت على ثمرة {STR_VAR_2}!\\nأبي لديه واحدة في صالة بيتالبورغ.",
+"The {STR_VAR_1} BERRY transformed into\\none {STR_VAR_2} BERRY.": "تحولت ثمرة {STR_VAR_1}\\nإلى ثمرة {STR_VAR_2}.",
+"The {STR_VAR_1} BERRY has already been\\nobtained.": "تم الحصول على ثمرة {STR_VAR_1}\\nمن قبل.",
+"A special RIBBON was awarded to\\nyour party POKéMON.": "تم منح شريط خاص\\nلبوكيمون فريقك.",
+"The POKéDEX has been upgraded\\nwith the NATIONAL MODE.": "تمت ترقية البوكيديكس\\nبالوضع الوطني.",
+"A rare word has been added.": "تمت إضافة كلمة نادرة.",
+"{STR_VAR_1} was sent over!": "تم إرسال {STR_VAR_1}!",
+"Your party is full.\\n{STR_VAR_1} could not be sent over.": "فريقك ممتلئ.\\nتعذر إرسال {STR_VAR_1}.",
+"A new TRAINER has arrived in\\nHOENN.": "وصل مدرب جديد إلى\\nهوين.",
+"A new adversary has arrived in the\\nBATTLE TOWER.": "وصل خصم جديد إلى\\nبرج المعارك.",
+"This data can't be used in\\nthis version.": "لا يمكن استخدام هذه البيانات\\nفي هذا الإصدار."
+}

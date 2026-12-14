@@ -1,0 +1,23 @@
+{
+"I'm the STORM WARDEN. North of here\\na storm never leaves the STORMWILD.\\pRare POKéMON and lost supplies wait\\ninside. So do other trainers.": "أنا حارس العاصفة. شمال هنا عاصفة لا تغادر ستورموايلد أبدا.\\pبوكيمون نادر وإمدادات ضائعة تنتظر في الداخل. وكذلك مدربون آخرون.",
+"Will you brave the storm?": "هل ستواجه العاصفة؟",
+"Hold on. The gate's about to open!": "انتظر. البوابة توشك أن تفتح!",
+"Come back when you feel lucky.": "عد عندما تشعر بالحظ.",
+"ENTER THE STORMWILD": "ادخل ستورموايلد",
+"BEST HAULS": "أفضل الغنائم",
+"HOW IT WORKS": "كيف تعمل",
+"Take up to three POKéMON and a pouch\\nof up to ten kinds of items.\\pThe rest of your bag stays here with\\nme, safe and sound.\\pThe storm closes in after 15 minutes.\\nOpen supply caches before others do.\\pOne beacon at a time lights up. Stand\\nby a lit one for 10 seconds and\\lwe'll pull you out with everything.\\pIf the storm catches you, or your team\\nall faints, or you leave another way,\\lyou lose your whole pouch, everything\\lyou found, and every POKéMON you\\lcaught in there.\\pLose a battle to another trainer and\\nthey take your best items and up to\\ltwo of your catches.\\pYour own POKéMON always come home.": "خذ حتى ثلاثة بوكيمون وكيسا يضم حتى عشرة أنواع من الأغراض.\\pبقية حقيبتك تبقى هنا معي، سالمة.\\pتطبق العاصفة بعد 15 دقيقة. افتح صناديق الإمدادات قبل غيرك.\\pيضيء منارة واحدة في كل مرة. قف بجانب المضيئة 10 ثوان وسنسحبك مع كل ما معك.\\pإذا أدركتك العاصفة، أو أغمي على فريقك كله، أو غادرت بطريقة أخرى، تخسر كيسك كله وكل ما وجدته وكل بوكيمون أمسكت به هناك.\\pإذا خسرت معركة أمام مدرب آخر، يأخذ أفضل أغراضك وحتى اثنين مما أمسكت.\\pبوكيمونك الخاص يعود دائما إلى البيت.",
+"Your runs: {STR_VAR_2}. Got out: {STR_VAR_3}.\\nBest haul: ¥{STR_VAR_1}.": "محاولاتك: {STR_VAR_2}. نجوت: {STR_VAR_3}.\\pأفضل غنيمة: ¥{STR_VAR_1}.",
+"Only {STR_VAR_1} POKéMON may go in. Leave\\nthe rest in a PC first.": "يمكن أن يدخل {STR_VAR_1} بوكيمون فقط. اترك البقية في الحاسوب أولا.",
+"Your POKéMON can't fight! Heal them\\nfirst.": "بوكيمونك لا يستطيع القتال! عالجه أولا.",
+"Pick what goes in your pouch. Up to ten\\nkinds of items, twenty of each.\\pWhatever you take in, you can lose!": "اختر ما يدخل في كيسك. حتى عشرة أنواع من الأغراض، عشرون من كل نوع.\\pكل ما تأخذه معك قد تخسره!",
+"What will you bring? ({STR_VAR_1}/10 packed)\\nPress B when you're done.": "ماذا ستحضر؟ ({STR_VAR_1}/10 جاهزة)\\pاضغط B عندما تنتهي.",
+"The rest of your bag stays with me.\\nReady to go in?": "بقية حقيبتك تبقى معي.\\pهل أنت جاهز للدخول؟",
+"I've put it all back in your bag.": "أعدت كل شيء إلى حقيبتك.",
+"The beacon flares! A rescue flight\\nis coming down through the storm…": "المنارة تتوهج! طائرة إنقاذ تنزل عبر العاصفة…",
+"The storm closes in! Lightning\\neverywhere!": "العاصفة تطبق! البرق في كل مكان!",
+"You left the STORMWILD without\\nreaching a beacon!": "غادرت ستورموايلد دون الوصول إلى منارة!",
+"Your last run in the STORMWILD was\\ncut short…": "انقطعت آخر محاولة لك في ستورموايلد…",
+"STORM WARDEN: Welcome back! Your bag\\nwas waiting for you, and it's all\\lyours to keep.": "حارس العاصفة: أهلا بعودتك! حقيبتك كانت تنتظرك، وهي لك بالكامل.",
+"STORM WARDEN: We found you out cold\\nby the gate. Here's the bag you left\\lwith me.": "حارس العاصفة: وجدناك فاقدا للوعي عند البوابة. هذه الحقيبة التي تركتها معي."
+}

@@ -1,0 +1,13 @@
+{
+"Hm! You have the eyes of a TRAINER\\nwho wants more from every move.\\pI teach BATTLE STYLES. A POKéMON can\\nput its move in one of two styles.": "הממ! יש לך עיניים של מאמן שרוצה יותר מכל מהלך.\\pאני מלמד סגנונות קרב. פוקימון יכול להפעיל את המהלך שלו באחד משני סגנונות.",
+"AGILE style: the move is lighter,\\nbut it goes before other moves of\\lthe same priority.\\pSTRONG style: the move hits harder,\\nbut it goes after other moves of\\lthe same priority.\\pEither style uses 1 more PP.\\nPress SELECT when you pick a move.": "סגנון זריז: המהלך קל יותר, אבל הוא קודם למהלכים אחרים באותה עדיפות.\\pסגנון חזק: המהלך מכה חזק יותר, אבל הוא בא אחרי מהלכים אחרים באותה עדיפות.\\pכל אחד מהסגנונות משתמש ב-PP אחד נוסף. לחץ SELECT כשאתה בוחר מהלך.",
+"Show me in a practice battle, two\\nPOKéMON each. Ready?": "הראה לי בקרב אימון, שני פוקימונים לכל אחד. מוכן?",
+"My student here knows styles too.\\nTry SELECT on the move menu!": "גם התלמיד שלי כאן מכיר סגנונות. נסה SELECT בתפריט המהלכים!",
+"Not yet! Speed and power both have\\ntheir time. Come back and try again.": "עדיין לא! למהירות ולכוח יש את הזמן שלהם. חזור ונסה שוב.",
+"Splendid! You read the battle and\\npicked your moment.": "נהדר! קראת את הקרב ובחרת את הרגע שלך.",
+"{PLAYER} learned BATTLE STYLES!": "{PLAYER} למד סגנונות קרב!",
+"Use them in any battle. Press SELECT\\non the move menu to switch between\\lnormal, AGILE and STRONG.\\pOnly link battles forbid them, so\\neveryone plays fair online.": "השתמש בהם בכל קרב. לחץ SELECT בתפריט המהלכים כדי לעבור בין רגיל, זריז וחזק.\\pרק קרבות קישור אוסרים אותם, כך שכולם משחקים בהגינות באינטרנט.",
+"Want another practice battle?": "רוצה עוד קרב אימון?",
+"Good! Keep your styles sharp.": "יפה! שמור על הסגנונות שלך חדים.",
+"A style is only as good as its timing.": "סגנון טוב רק כמו התזמון שלו."
+}

@@ -1,0 +1,13 @@
+{
+"Some POKéMON only change when they\\ntravel between TRAINERS.\\pBut a bond can do what a trade does,\\nif it's strong enough. I'll show you.": "יש פוקימונים שמשתנים רק כשהם עוברים בין מאמנים.\\pאבל קשר חזק מספיק יכול לעשות מה שהחלפה עושה. אראה לך.",
+"Which POKéMON shall I look at?": "על איזה פוקימון להסתכל?",
+"{STR_VAR_1} doesn't need my help.\\nIt will grow in its own way.": "{STR_VAR_1} לא זקוק לעזרה שלי. הוא יגדל בדרך שלו.",
+"{STR_VAR_1} could become {STR_VAR_3}…\\pBut first it must hold a\\n{STR_VAR_2}. Come back with it.": "{STR_VAR_1} יכול להפוך ל-{STR_VAR_3}…\\pאבל קודם הוא צריך להחזיק {STR_VAR_2}. חזור איתו.",
+"{STR_VAR_1} could become {STR_VAR_3}…\\pBut your bond isn't strong enough yet.\\nTravel and battle together, then\\lcome back.": "{STR_VAR_1} יכול להפוך ל-{STR_VAR_3}…\\pאבל הקשר ביניכם עדיין לא חזק מספיק. טיילו והילחמו יחד, ואז חזור.",
+"{STR_VAR_1} is ready to become\\n{STR_VAR_3}!\\pWin a trial battle with {STR_VAR_1} in\\nthe lead, still standing at the end.\\lShall we?": "{STR_VAR_1} מוכן להפוך ל-{STR_VAR_3}!\\pנצח בקרב ניסיון כש-{STR_VAR_1} מוביל ועדיין עומד על רגליו בסוף. מתחילים?",
+"Show me your bond!": "הראה לי את הקשר שלכם!",
+"Wonderful! Now… watch closely!": "נפלא! עכשיו… הסתכל טוב!",
+"That's the power of a true bond.": "זה הכוח של קשר אמיתי.",
+"{STR_VAR_1} has to finish the battle\\non its feet. Try again any time.": "{STR_VAR_1} חייב לסיים את הקרב על רגליו. נסה שוב מתי שתרצה.",
+"Come back any time, dear.": "חזור מתי שתרצה, יקר."
+}

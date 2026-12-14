@@ -1,0 +1,26 @@
+[
+{
+"en": "Something glitters inside this rock.\\pYou'd need proper digging tools to\\nget at it."
+},
+{
+"en": "You already dug here today. The rock\\nneeds time to settle."
+},
+{
+"en": "Something glitters inside this rock.\\nDig into it?"
+},
+{
+"en": "The finds went into your BAG."
+},
+{
+"en": "Hoo! You've got the look of someone\\nwho likes poking around in caves.\\pThere's treasure under all of Hoenn:\\nshards, evolution stones, fossils…\\pI'm too old to dig it all up myself.\\nHere, take my spare tools!"
+},
+{
+"en": "{PLAYER} received the DIGGING TOOLS!"
+},
+{
+"en": "Look for rocks with a glint in them,\\nin caves all over Hoenn.\\pThe pick digs deep, the hammer digs\\nwide but shakes the whole wall.\\pDig too much and it caves in, so be\\nsmart about it! Each rock refills\\lovernight."
+},
+{
+"en": "Found anything good? You've dug up\\n{STR_VAR_1} treasures so far!"
+}
+]

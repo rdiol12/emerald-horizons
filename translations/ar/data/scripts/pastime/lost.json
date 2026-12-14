@@ -1,0 +1,6 @@
+{
+"{PLAYER} handed over the\\n{STR_VAR_1}.": "{PLAYER} سلم {STR_VAR_1}.",
+"{PLAYER} found a {STR_VAR_1}!": "{PLAYER} وجد {STR_VAR_1}!",
+"There's a name on it: {STR_VAR_2},\\n{STR_VAR_3}.\\pSomeone there must be missing it.": "عليه اسم: {STR_VAR_2}، {STR_VAR_3}.\\pلا بد أن أحدا هناك يفتقده.",
+"It's {STR_VAR_2}'s {STR_VAR_1}!\\nBetter take it back to {STR_VAR_3}.": "هذا {STR_VAR_1} يخص {STR_VAR_2}!\\pالأفضل أن تعيده إلى {STR_VAR_3}."
+}

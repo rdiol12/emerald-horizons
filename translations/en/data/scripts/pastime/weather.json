@@ -1,0 +1,35 @@
+[
+{
+"en": "I track the storms that drift\\nacross HOENN, one place an hour.\\pI can forecast where they'll be,\\nbut I need readings from inside!\\pWill you chase the weather for\\nthe lab?"
+},
+{
+"en": "Wonderful! Just stand in a storm's\\nweather and your POKéNAV takes a\\lreading, one an hour.\\pRain, thunderstorms, sandstorms\\nand snow! Bring them to me."
+},
+{
+"en": "Ah, our {STR_VAR_1}! Out\\nchasing storms?"
+},
+{
+"en": "What do you need?"
+},
+{
+"en": "FORECAST"
+},
+{
+"en": "REPORT READINGS"
+},
+{
+"en": "Readings handed in: {STR_VAR_1}.\\nThat's {STR_VAR_2} Research Points!"
+},
+{
+"en": "And you've logged every kind of\\nweather! 10 bonus points!"
+},
+{
+"en": "Your lab rank is now\\n{STR_VAR_3}! Take this, too."
+},
+{
+"en": "No readings yet? Check the\\nFORECAST and go find a storm!"
+},
+{
+"en": "Watch the skies!"
+}
+]

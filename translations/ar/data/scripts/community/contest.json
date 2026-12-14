@@ -1,0 +1,13 @@
+{
+"Which contest will you enter?": "أي مسابقة ستدخل؟",
+"COOLNESS": "الروعة",
+"BEAUTY": "الجمال",
+"CUTENESS": "اللطافة",
+"SMARTNESS": "الذكاء",
+"TOUGHNESS": "القوة",
+"Which POKéMON will you enter?\\nIt goes up against other players'.": "أي بوكيمون ستدخل؟\\nسيواجه بوكيمون اللاعبين الآخرين.",
+"An EGG can't enter a contest.": "لا تستطيع البيضة دخول مسابقة.",
+"{STR_VAR_1} won the MASTER RANK\\nRIBBON!": "فاز {STR_VAR_1} بشريط رتبة الماستر!",
+"{STR_VAR_1} won again!\\nIt already has this RIBBON.": "فاز {STR_VAR_1} مجددا!\\nلديه هذا الشريط بالفعل.",
+"Better luck next time!\\nPOKéBLOCKS raise a POKéMON's condition.": "حظا أوفر في المرة القادمة!\\nتحسن قطع بوكي حالة البوكيمون."
+}

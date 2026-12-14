@@ -1,0 +1,22 @@
+{
+"Scenery": "منظر",
+"Facing you": "يواجهك",
+"On the move": "يتحرك",
+"Side view": "من الجانب",
+"From behind": "من الخلف",
+"No Pokémon\\nin this shot.": "لا يوجد بوكيمون\\nفي هذه اللقطة.",
+"Close-up +{STR_VAR_1}": "قريب +{STR_VAR_1}",
+"Distance +{STR_VAR_1}": "بعيد +{STR_VAR_1}",
+"Centered +200": "في الوسط +200",
+"Off-center +100": "خارج الوسط +100",
+"Edge of shot": "حافة اللقطة",
+"Group +{STR_VAR_1}": "مجموعة +{STR_VAR_1}",
+"Rare! x3": "نادر! x3",
+"Uncommon x2": "غير شائع x2",
+"Shiny! x2": "لامع! x2",
+"SCORE {STR_VAR_1}": "النتيجة {STR_VAR_1}",
+"New best photo!": "أفضل صورة جديدة!",
+"Shots left: {STR_VAR_1}": "اللقطات المتبقية: {STR_VAR_1}",
+", shiny!": "، لامع!",
+"PHOTO ALBUM: best shots": "ألبوم الصور: أفضل اللقطات"
+}

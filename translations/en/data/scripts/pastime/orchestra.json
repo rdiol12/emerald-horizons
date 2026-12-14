@@ -1,0 +1,23 @@
+[
+{
+"en": "Ah, a new musician! I conduct the\\nPOKéMON ORCHESTRA.\\pWould you like to play with my\\nquartet?"
+},
+{
+"en": "My four players sit on the four\\ndirections of your + Control Pad.\\pThey'll play a tune. Play it back,\\nnote for note!\\pEvery time you get it right, the\\ntune grows by one note."
+},
+{
+"en": "Listen closely…"
+},
+{
+"en": "Bravo! You played back a tune of\\n{STR_VAR_1} notes. Your record: {STR_VAR_2}."
+},
+{
+"en": "A new record! Magnificent!"
+},
+{
+"en": "Such talent deserves a gift!"
+},
+{
+"en": "Come and play with us again!"
+}
+]

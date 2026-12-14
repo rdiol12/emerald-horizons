@@ -1,0 +1,35 @@
+[
+{
+"en": "ALBUM"
+},
+{
+"en": "I'm a POKéMON photographer. Wild\\nPOKéMON here make the best pictures!"
+},
+{
+"en": "For ¥500 I'll lend you a camera with\\n12 shots for the SAFARI ZONE. Okay?"
+},
+{
+"en": "No balls, no battles: the POKéMON\\nwon't fight. Press R to take a shot.\\pGet close, keep it centered, and\\ncatch it looking at you!\\pRare POKéMON score far more. Come\\nback when your film runs out!"
+},
+{
+"en": "Come back if you want to try!"
+},
+{
+"en": "Sorry, you need ¥500 for the film."
+},
+{
+"en": "You've still got {STR_VAR_1} shots left!\\nThe SAFARI ZONE is through there."
+},
+{
+"en": "Let's see your photos…\\pA total score of {STR_VAR_1}!\\nThat's worth a prize!"
+},
+{
+"en": "Your best shots are in your ALBUM.\\nCome back for more film anytime!"
+},
+{
+"en": "That was the last shot! Time to\\ntake the film back."
+},
+{
+"en": "It doesn't seem to mind the camera.\\nPress R to take a photo!"
+}
+]

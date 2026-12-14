@@ -1,0 +1,59 @@
+[
+{
+"en": "Come back any time!"
+},
+{
+"en": "Nice playing! Here's a prize!"
+},
+{
+"en": "That's your new best!"
+},
+{
+"en": "Welcome to SUNFAIR LANES! Five\\nframes, two balls a frame.\\pStop the needle right in the middle\\nof the green for a STRIKE!\\pWant to bowl a game?"
+},
+{
+"en": "That's the game! You scored\\n{STR_VAR_1}. Your best is {STR_VAR_2}."
+},
+{
+"en": "Three holes of mini golf, par 3\\neach. Mind the pond on the last!\\pThe closer to the middle of the\\ngreen you stop, the better the shot.\\pWant to play a round?"
+},
+{
+"en": "All done! {STR_VAR_1} strokes (par 9).\\nYour best round is {STR_VAR_2}."
+},
+{
+"en": "A POKéMON soccer shootout! Five\\nkicks each.\\pPick a side to shoot, then stop the\\nneedle. A perfect shot beats any\\lkeeper! Then you're in goal.\\pReady to play?"
+},
+{
+"en": "LEFT"
+},
+{
+"en": "MIDDLE"
+},
+{
+"en": "RIGHT"
+},
+{
+"en": "{STR_VAR_1} - {STR_VAR_2}! You win the\\nshootout!"
+},
+{
+"en": "{STR_VAR_1} - {STR_VAR_2}! A draw! Good\\ngame!"
+},
+{
+"en": "{STR_VAR_1} - {STR_VAR_2}… They win this\\ntime. Try again!"
+},
+{
+"en": "Ride the SUNFAIR WHEEL! You can\\nsee the whole carnival from the top.\\pIt's ¥100 a ride. Hop on?"
+},
+{
+"en": "Step right in! Hold on tight!"
+},
+{
+"en": "Up, up… to the very top!"
+},
+{
+"en": "Hope you enjoyed the view!"
+},
+{
+"en": "Sorry, it's ¥100 a ride."
+}
+]

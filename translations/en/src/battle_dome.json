@@ -1,0 +1,344 @@
+[
+{
+"en": "The best candidate to be a champ!"
+},
+{
+"en": "A sure-finalist team."
+},
+{
+"en": "A likely top-three finisher."
+},
+{
+"en": "A candidate to finish first."
+},
+{
+"en": "A team with top-class potential."
+},
+{
+"en": "The dark horse team this tournament."
+},
+{
+"en": "A better-than-average team."
+},
+{
+"en": "This tournament's average team."
+},
+{
+"en": "A team with average potential."
+},
+{
+"en": "A weaker-than-average team."
+},
+{
+"en": "A team looking for its first win."
+},
+{
+"en": "One win will make this team proud."
+},
+{
+"en": "Overall, a weak team."
+},
+{
+"en": "A team with very low potential."
+},
+{
+"en": "A team unlikely to win the tournament."
+},
+{
+"en": "The team most unlikely to win."
+},
+{
+"en": "The perfect, invincible superstar!"
+},
+{
+"en": "Willing to risk total disaster at times."
+},
+{
+"en": "Skilled at enduring long battles."
+},
+{
+"en": "Varies tactics to suit the opponent."
+},
+{
+"en": "Has a tough winning pattern."
+},
+{
+"en": "Occasionally uses a very rare move."
+},
+{
+"en": "Uses startling and disruptive moves."
+},
+{
+"en": "Constantly watches HP in battle."
+},
+{
+"en": "Good at storing then loosing power."
+},
+{
+"en": "Skilled at enfeebling foes."
+},
+{
+"en": "Prefers tactics that rely on luck."
+},
+{
+"en": "Attacks with a regal atmosphere."
+},
+{
+"en": "Attacks with powerful, low-PP moves."
+},
+{
+"en": "Skilled at enfeebling, then attacking."
+},
+{
+"en": "Battles while enduring all attacks."
+},
+{
+"en": "Skilled at upsetting foes emotionally."
+},
+{
+"en": "Uses strong and straightforward moves."
+},
+{
+"en": "Aggressively uses strong moves."
+},
+{
+"en": "Battles while cleverly dodging attacks."
+},
+{
+"en": "Skilled at using upsetting attacks."
+},
+{
+"en": "Uses many popular moves."
+},
+{
+"en": "Has moves for powerful combinations."
+},
+{
+"en": "Uses high-probability attacks."
+},
+{
+"en": "Aggressively uses spectacular moves."
+},
+{
+"en": "Emphasizes offense over defense."
+},
+{
+"en": "Emphasizes defense over offense."
+},
+{
+"en": "Attacks quickly with strong moves."
+},
+{
+"en": "Often uses moves with added effects."
+},
+{
+"en": "Uses a well-balanced mix of moves."
+},
+{
+"en": "This is sample message 1."
+},
+{
+"en": "This is sample message 2."
+},
+{
+"en": "This is sample message 3."
+},
+{
+"en": "This is sample message 4."
+},
+{
+"en": "Emphasizes HP and ATTACK."
+},
+{
+"en": "Emphasizes HP and DEFENSE."
+},
+{
+"en": "Emphasizes HP and SPEED."
+},
+{
+"en": "Emphasizes HP and SP. ATTACK."
+},
+{
+"en": "Emphasizes HP and SP. DEFENSE."
+},
+{
+"en": "Emphasizes ATTACK and DEFENSE."
+},
+{
+"en": "Emphasizes ATTACK and SPEED."
+},
+{
+"en": "Emphasizes ATTACK and SP. ATTACK."
+},
+{
+"en": "Emphasizes ATTACK and SP. DEFENSE."
+},
+{
+"en": "Emphasizes DEFENSE and SPEED."
+},
+{
+"en": "Emphasizes DEFENSE and SP. ATTACK."
+},
+{
+"en": "Emphasizes DEFENSE and SP. DEFENSE."
+},
+{
+"en": "Emphasizes SPEED and SP. ATTACK."
+},
+{
+"en": "Emphasizes SPEED and SP. DEFENSE."
+},
+{
+"en": "Emphasizes SP. ATTACK and SP. DEFENSE."
+},
+{
+"en": "Emphasizes HP."
+},
+{
+"en": "Emphasizes ATTACK."
+},
+{
+"en": "Emphasizes DEFENSE."
+},
+{
+"en": "Emphasizes SPEED."
+},
+{
+"en": "Emphasizes SP. ATTACK."
+},
+{
+"en": "Emphasizes SP. DEFENSE."
+},
+{
+"en": "Neglects HP and ATTACK."
+},
+{
+"en": "Neglects HP and DEFENSE."
+},
+{
+"en": "Neglects HP and SPEED."
+},
+{
+"en": "Neglects HP and SP. ATTACK."
+},
+{
+"en": "Neglects HP and SP. DEFENSE."
+},
+{
+"en": "Neglects ATTACK and DEFENSE."
+},
+{
+"en": "Neglects ATTACK and SPEED."
+},
+{
+"en": "Neglects ATTACK and SP. ATTACK."
+},
+{
+"en": "Neglects ATTACK and SP. DEFENSE."
+},
+{
+"en": "Neglects DEFENSE and SPEED."
+},
+{
+"en": "Neglects DEFENSE and SP. ATTACK."
+},
+{
+"en": "Neglects DEFENSE and SP. DEFENSE."
+},
+{
+"en": "Neglects SPEED and SP. ATTACK."
+},
+{
+"en": "Neglects SPEED and SP. DEFENSE."
+},
+{
+"en": "Neglects SP. ATTACK and SP. DEFENSE."
+},
+{
+"en": "Neglects HP."
+},
+{
+"en": "Neglects ATTACK."
+},
+{
+"en": "Neglects DEFENSE."
+},
+{
+"en": "Neglects SPEED."
+},
+{
+"en": "Neglects SP. ATTACK."
+},
+{
+"en": "Neglects SP. DEFENSE."
+},
+{
+"en": "Raises POKéMON in a well-balanced way."
+},
+{
+"en": "Round 1, Match 1"
+},
+{
+"en": "Round 1, Match 2"
+},
+{
+"en": "Round 1, Match 3"
+},
+{
+"en": "Round 1, Match 4"
+},
+{
+"en": "Round 1, Match 5"
+},
+{
+"en": "Round 1, Match 6"
+},
+{
+"en": "Round 1, Match 7"
+},
+{
+"en": "Round 1, Match 8"
+},
+{
+"en": "Round 2, Match 1"
+},
+{
+"en": "Round 2, Match 2"
+},
+{
+"en": "Round 2, Match 3"
+},
+{
+"en": "Round 2, Match 4"
+},
+{
+"en": "Semifinal Match 1"
+},
+{
+"en": "Semifinal Match 2"
+},
+{
+"en": "Final Match"
+},
+{
+"en": "Let the battle begin!"
+},
+{
+"en": "{STR_VAR_1} won using {STR_VAR_2}!"
+},
+{
+"en": "{STR_VAR_1} became the champ!"
+},
+{
+"en": "{STR_VAR_1} won by default!"
+},
+{
+"en": "{STR_VAR_1} won outright by default!"
+},
+{
+"en": "{STR_VAR_1} won without using a move!"
+},
+{
+"en": "{STR_VAR_1} won outright with no moves!"
+}
+]
