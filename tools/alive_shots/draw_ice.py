@@ -20,41 +20,38 @@ ICE_METATILES = [42, 92]  # empty, unused by any General map layout
 MB_ICE = 0x20
 PAL = 0
 
-def base(x, y):
-    # Blue-grey ice with a pale sheen running diagonally across it; the
-    # bands wrap at 16 px so neighbouring blocks join up.
-    d = (x + y) % 16
-    if d in (3, 4, 5):
-        return 2
-    if d in (2, 6) and (x % 2 == 0):
-        return 2
-    if d in (11, 12) and (x + y // 2) % 3 == 0:
-        return 4
+# Smooth ice: the plain block is flat blue-grey with one sparkle; the
+# cracked one adds a soft pale sheen and a hairline crack. Nothing crosses
+# a block's edge, so blocks join without seams in any order.
+PATCHES = (
+    (),
+    ((9.5, 4.0, 5.0, 1.6),),
+)
+
+def base(x, y, variant):
+    for (cx, cy, rx, ry) in PATCHES[variant]:
+        # Ellipses leaning down to the left, like light across a surface.
+        u, v = (x - cx) + (y - cy) * 0.5, (y - cy)
+        if (u / rx) ** 2 + (v / ry) ** 2 <= 1.0:
+            return 2
     return 3
 
 def shine(img, variant):
-    # A short white glint, along the sheen.
-    sx, sy = ((9, 1), (2, 9))[variant]
-    for i in range(3):
-        img[sy + i][sx - i] = 1
-    img[sy + 1][sx - 2] = 2
-    img[sy + 1][sx] = 2
+    if variant == 0:
+        img[4][4] = 1  # a single sparkle; the rest is clear, flat ice
+        return
+    img[3][9] = 1
+    img[3][10] = 1
+    img[4][8] = 1
 
 def crack(img):
-    # A thin crack, darker blue, lit along its lower edge.
-    pts = [(0, 13), (4, 12), (7, 10), (8, 8), (11, 7), (15, 6)]
-    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
-        steps = max(abs(x1 - x0), abs(y1 - y0))
-        for t in range(steps + 1):
-            x = x0 + (x1 - x0) * t // steps
-            y = y0 + (y1 - y0) * t // steps
-            img[y][x] = 4
-            if y + 1 < 16 and img[y + 1][x] != 4:
-                img[y + 1][x] = 1
-    img[11][6] = 4; img[12][7] = 4  # a small branch
+    # A hairline, a little darker than the ice.
+    for (x, y) in ((2, 13), (3, 13), (4, 12), (5, 12), (6, 11), (7, 10), (8, 10),
+                   (9, 9), (10, 9), (11, 8), (12, 8), (7, 11), (6, 12)):
+        img[y][x] = 4
 
 def metatile(variant):
-    img = [[base(x, y) for x in range(16)] for y in range(16)]
+    img = [[base(x, y, variant) for x in range(16)] for y in range(16)]
     shine(img, variant)
     if variant == 1:
         crack(img)
