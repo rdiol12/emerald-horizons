@@ -159,6 +159,9 @@ def main():
     if not people:
         sys.exit("no photos found in " + SRC)
     os.makedirs(OUT, exist_ok=True)
+    for f in os.listdir(OUT):            # poles of people no longer listed
+        if f.startswith("pole_") and f.endswith(".png"):
+            os.remove(os.path.join(OUT, f))
     crops = [crop(os.path.join(SRC, p["file"]), p["name"]) for p in people]
     pal = learn_palette(crops)
     with open(os.path.join(OUT, "nova_pole.pal"), "w") as f:
