@@ -1,8 +1,10 @@
 # Netplay
 
-Online multiplayer for the game: players see each other on the overworld, can
-challenge each other to battles or trade, and battle results feed a league
-leaderboard.
+Online multiplayer for the game: players see each other on the overworld and
+can trade and make deals. Turn-based battles between players are gone:
+fights are now real-time on the map ([field_combat.md](field_combat.md)), and
+real-time fights between players are next. The ladder below keeps its past
+results.
 
 ![Two players meeting, battling, trading and making a deal](images/netplay-overview.png)
 
@@ -87,14 +89,10 @@ new features add a row there):
   everyone in a channel, and the first to battle one claims it. See
   [shared_map.md](shared_map.md).
 
-**Co-op battles:** talk to another player → *Co-op battle*. If they accept,
-the two of you team up in a double battle (three Pokémon each) against two
-Battle Frontier trainers, picked from the session id so both games agree.
-Their Pokémon are set to the host's highest party level. It runs on the
-game's own Battle Tower link-multi mode over the network link; nothing is
-won or lost, and both parties are healed and put back afterwards.
-
-![Teaming up against two trainers](images/netplay-coop.png)
+**Battles between players** (talk to a player → *Battle*, *Double*, *Team
+battle* or *Co-op battle*, and the quick-match desk's *Battle*) were turn-based
+link battles and have been removed. An invite from an older game is turned
+down without asking.
 
 **L** opens the emote wheel (`docs/qol.md`): three pages of eight, sixteen emotes
 that pop up above your head and eight quick phrases (HI!, GG!, BATTLE?, TRADE?,

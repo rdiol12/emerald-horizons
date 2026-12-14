@@ -1,4 +1,5 @@
 #include "global.h"
+#include "field_combat.h"
 #include "qol.h"
 #include "trainer_look.h"
 #include "overworld.h"
@@ -1682,6 +1683,7 @@ static void DoCB1_Overworld(u16 newKeys, u16 heldKeys)
     struct FieldInput inputStruct;
 
     UpdatePlayerAvatarTransitionState();
+    FieldCombat_Update(); // real-time fights on the map (src/field_combat.c)
     FieldClearPlayerInput(&inputStruct);
     FieldGetPlayerInput(&inputStruct, newKeys, heldKeys);
     CancelSignPostMessageBox(&inputStruct);
@@ -1699,6 +1701,13 @@ static void DoCB1_Overworld(u16 newKeys, u16 heldKeys)
         {
             LockPlayerFieldControls();
             HideMapNamePopUpWindow();
+        }
+        else if (FieldCombat_ControlsPokemon())
+        {
+            // The D-pad moves the Pokémon that fights; the player follows it.
+            u16 held;
+            enum Direction dir = FieldCombat_GetTrainerStep(&held);
+            PlayerStep(dir, 0, held);
         }
         else
         {

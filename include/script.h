@@ -75,6 +75,8 @@ bool8 ScriptContext_IsEnabled(void);
 bool8 ScriptContext_RunScript(void);
 void ScriptContext_SetupScript(const u8 *ptr);
 void ScriptContext_ContinueScript(struct ScriptContext *ctx);
+void ScriptContext_Detach(struct ScriptContext *out);
+void ScriptContext_Resume(struct ScriptContext *ctx);
 void ScriptContext_Stop(void);
 void ScriptContext_Enable(void);
 void ScriptContext_ClearEarlyEnable(void);

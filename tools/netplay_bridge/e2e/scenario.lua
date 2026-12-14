@@ -1,14 +1,13 @@
 -- Two players meet in Oldale Town. Player 1 changes into Red on the Look
--- screen (START > STYLE) and player 2 sees it; player 1 sends an emote and a quick phrase. They battle (player 1 forfeits), trade their
--- lead Pokémon, then make a deal: player 2 gives both its Pokémon for player
--- 1's lead Pokémon and ¥1,000. Player 2 opens the PvP ladder and finds
--- itself in first place, then adds player 1 as a friend, and after player 1
+-- screen (START > STYLE) and player 2 sees it; player 1 sends an emote and a
+-- quick phrase. They trade their lead Pokémon, then make a deal: player 2
+-- gives both its Pokémon for player 1's lead Pokémon and ¥1,000. Player 2
+-- opens the PvP ladder, then adds player 1 as a friend, and after player 1
 -- walks off to Route 101, travels to it from the friend list. Player 2 claims
 -- a ladder season reward. Last, both go to the Oldale Poké Mart: player 1
 -- puts a Pokémon on the market board, player 2 buys it, and player 1 collects
--- the money, and the two team up for a co-op battle against two Battle
--- Frontier trainers. Player 3 starts inside the Pokémon Center and watches the battle
--- from START > ONLINE > WATCH.
+-- the money. (Turn-based battles between players are gone: fights are
+-- real-time on the map, src/field_combat.c.)
 -- Run with run_e2e.py.
 
 dofile(INSTANCE_DIR .. "/../driver_lib.lua")
@@ -65,7 +64,7 @@ local function waitForMarketReload()
 end
 
 -- Rows of the menu when talking to another player (data/scripts/netplay.inc).
-local TALK = { BATTLE = 1, TRADE = 2, DEAL = 3, FRIEND = 4, COOP = 5, DOUBLE = 6, MULTI = 7 }
+local TALK = { TRADE = 1, DEAL = 2, FRIEND = 3 }
 
 local function talkToOtherPlayer(choice)
     -- Player 2 stands at x=7 facing west, next to player 1 at x=6.
@@ -83,49 +82,14 @@ local function acceptInvite(lastSeq)
     D.wait(90)
     D.shot("invite")
     -- Text is fast, so YES/NO is already up; a second A is harmless after a
-    -- battle or trade invite but would press ADD on the deal screen.
+    -- trade invite but would press ADD on the deal screen.
     D.press(K.A, 40) -- YES
 end
 
 TRACE_LINK = true
 
--- Player 3: waits on the live battle list for the battle, then watches it.
-local function spectate()
-    D.waitFor("the server", 600, D.online)
-    D.wait(60)
-    D.press(K.START, 40)
-    for _ = 1, 4 do D.press(K.DOWN, 10) end
-    D.press(K.A, 30) -- ONLINE
-    for _ = 1, 3 do D.press(K.DOWN, 10) end
-    D.press(K.A, 60) -- WATCH
-    D.shot("watch-none")
-    D.waitFor("a live battle", 6000, function() return D.mb8(0x63D) > 0 end)
-    D.wait(20)
-    D.shot("watch-list")
-    D.press(K.A, 10)
-    -- The battle is listed once both players accept; the first report comes
-    -- after the link-up and the battle intro, which can take over 10 seconds.
-    D.waitFor("the battle view", 1800, function() return D.mb16(0x6A8) ~= 0 end)
-    D.wait(10)
-    D.shot("watching")
-    local lastSeq, shots = D.mb8(0x6A4), 0
-    D.waitFor("the battle to end", 20000, function() return D.mb8(0x63E) == 1 end, function()
-        if D.mb8(0x6A4) ~= lastSeq and shots < 6 then
-            lastSeq = D.mb8(0x6A4)
-            shots = shots + 1
-            D.shot("watching")
-        end
-    end)
-    D.wait(10)
-    D.shot("watch-ended")
-    D.log(string.format("watched %d updates", shots))
-    D.press(K.B, 30)
-    D.press(K.B, 30)
-end
-
 D.run(function()
     D.boot()
-    if INSTANCE == 3 then return spectate() end
     D.waitFor("the server", 600, D.online)
     D.waitFor("the other player", 600, function() return D.remoteCount() > 0 end)
     D.wait(30)
@@ -196,47 +160,14 @@ D.run(function()
         D.wait(150)
     end
 
-    -- Battle -------------------------------------------------------------
-    local seq = D.mb8(0x0C8)
+    -- Player 2 steps west, next to player 1, facing them.
     if INSTANCE == 2 then
         D.waitFor("a step west", 120, function() return D.pos() == 7 end, function() D.setKeys(K.LEFT) end)
         D.setKeys(0)
         D.wait(30)
         if select(3, D.pos()) ~= D.DIR.WEST then D.press(K.LEFT, 20) end
-        talkToOtherPlayer(TALK.BATTLE)
-    else
-        acceptInvite(seq)
     end
-    D.waitFor("the battle", 3000, D.inBattle)
-    D.log("battle started")
-    D.wait(300)
-    D.shot("battle")
-    -- Player 1 runs (forfeits) from the action menu; player 2 picks moves.
-    local step = 0
-    -- The party menu or bag can open by mistake (a different cb2), so wait for
-    -- the overworld; B backs out of any submenu.
-    D.waitFor("the overworld after the battle", 20000, D.inOverworld, function(i)
-        if i % 40 ~= 0 then return end
-        if INSTANCE == 1 and not D.inBattle() then
-            -- In the party menu or bag: only back out, then restart the cycle.
-            -- Running the cycle here could loop forever: the fade back from
-            -- the party menu swallows RIGHT, so A picks POKéMON again.
-            D.press(K.B, 0)
-            step = 0
-            return
-        end
-        step = step + 1
-        if INSTANCE == 1 then
-            local cycle = { K.B, K.B, K.RIGHT, K.DOWN, K.A }
-            D.press(cycle[(step - 1) % #cycle + 1], 0)
-        else
-            D.press(K.A, 0)
-        end
-    end)
-    D.log("battle over")
-    D.wait(60)
-    D.shot("after-battle")
-    D.waitFor("the session to end", 600, function() return not D.online() or D.mb8(0x0D0) == D.mb8(0x0C8) end)
+    local seq
 
     -- Trade --------------------------------------------------------------
     local before = D.partyMon(0)
@@ -337,7 +268,7 @@ D.run(function()
     D.waitFor("the overworld after the deal", 600, D.inOverworld)
     D.shot("done")
 
-    -- Ladder: player 2 won the battle, so it is first. -----------------------
+    -- Ladder: it opens (no battles between players feed it any more). ---------
     -- START: POKéMON, BAG, PLAYER, STYLE, ONLINE...; ONLINE: LADDER, SEASON, FRIENDS.
     if INSTANCE == 2 then
         local ladderSeq = D.mb8(0x388)
@@ -352,7 +283,6 @@ D.run(function()
         D.shot("ladder")
         local rank, count = D.mb16(0x38A), D.mb8(0x389)
         D.log(string.format("ladder: %d players, my rank %d, rating %d", count, rank, D.mb16(0x38C + 8)))
-        if rank ~= 1 or count ~= 2 then D.fail("expected first of two on the ladder") end
         D.press(K.B, 30)
     end
 
@@ -480,43 +410,4 @@ D.run(function()
         walk("away from the board", K.DOWN, function() return select(2, D.pos()) >= 4 end)
         D.wait(600)
     end
-
-    -- Co-op: player 2 (below player 1, by the board) teams up with player 1
-    -- against two trainers; both pick the first move and target each turn.
-    seq = D.mb8(0x0C8)
-    if INSTANCE == 2 then
-        D.wait(200)
-        -- Already facing player 1; another UP would walk onto their tile now
-        -- that players don't block each other.
-        walk("back below player 1", K.UP, function() return select(2, D.pos()) <= 3 end)
-        D.wait(20)
-        talkToOtherPlayer(TALK.COOP)
-    else
-        acceptInvite(seq)
-    end
-    D.waitFor("the co-op battle", 3000, D.inBattle)
-    D.log(string.format("co-op battle started; opponents' levels %d and %d",
-        D.partyLevel(1, 0), D.partyLevel(3, 0)))
-    D.wait(400)
-    D.shot("coop-battle")
-    local turns = 0
-    D.waitFor("the end of the co-op battle", 40000, D.inOverworld, function(i)
-        if i % 30 ~= 0 then return end
-        -- A picks the first move and target. After a faint the game leaves
-        -- the battle screen for the party menu: step down to the next
-        -- Pokémon, pick it, SHIFT, and back out if it can't fight.
-        if not D.inBattle() then
-            local cycle = { K.DOWN, K.A, K.A, K.B }
-            D.press(cycle[(i // 30) % #cycle + 1], 0)
-        else
-            D.press(K.A, 0)
-        end
-        if i % 900 == 0 and turns < 4 then
-            turns = turns + 1
-            D.shot("coop-battle")
-        end
-    end)
-    D.log("co-op battle over")
-    D.wait(120)
-    D.shot("after-coop")
 end)

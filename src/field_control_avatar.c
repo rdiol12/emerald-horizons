@@ -1,4 +1,5 @@
 #include "global.h"
+#include "field_combat.h"
 #include "shared_map.h"
 #include "alive.h"
 #include "injury.h"
@@ -182,6 +183,11 @@ int ProcessPlayerFieldInput(struct FieldInput *input)
 
     gMsgIsSignPost = FALSE;
     playerDirection = GetPlayerFacingDirection();
+    // A real-time fight is on (src/field_combat.c): only moving and the
+    // fight's own buttons, no scripts, warps or trainers spotting the player.
+    if (FieldCombat_IsActive())
+        return FieldCombat_ProcessInput(input);
+
     GetPlayerPosition(&position);
     metatileBehavior = MapGridGetMetatileBehaviorAt(position.x, position.y);
 
