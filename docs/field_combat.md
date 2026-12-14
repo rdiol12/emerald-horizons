@@ -82,6 +82,27 @@ can't work (Thunder Wave on a Pokémon that is already paralyzed). The box
 shows SLP, PSN, BRN, PAR or FRZ in place of the level, and an emote above
 the Pokémon shows what happened.
 
+### How a status looks on the map
+
+While the fight is on, a Pokémon with a status keeps showing it on the map:
+
+| Status | On the map |
+| --- | --- |
+| Poison | Tinted purple, pulsing (darker when badly poisoned); bubbles rise from it |
+| Burn | Tinted red, pulsing; puffs of smoke |
+| Paralysis | Flashes yellow and twitches about every 2/3 s; sparks |
+| Freeze | Icy blue and stands still, no walking animation; ice sparkles |
+| Frostbite | Pulsing icy blue; sparkles |
+| Sleep | A dark, sleepy shade, stands still, and a "..." now and then |
+| Confusion | Sways from side to side, with a "?" now and then |
+
+The tint is put over the map's own colors (time of day, weather) and taken
+off as soon as the status ends, the Pokémon switches out or faints, or the
+fight ends. Two Pokémon of the same species share colors on the map, so if
+both are out, a tint shows on both.
+
+![Status looks](images/field-combat-status.png)
+
 ## The rules
 
 They follow the single battles of the games:
@@ -168,3 +189,5 @@ python3 tools/field_combat_shots/run.py tools/field_combat_shots/trainer.lua out
 of his Pokémon. `status.lua` has a wild Oddish put Mudkip to sleep and paralyze
 it while Mudkip uses Swords Dance; `evolve.lua` has a Lv15 Torchic beat a
 Chansey and evolve into Combusken before it is back on the map.
+`status_looks.lua` gives both Pokémon poison, burn, paralysis, bad poison,
+sleep and freezing in turn and shoots how each looks.

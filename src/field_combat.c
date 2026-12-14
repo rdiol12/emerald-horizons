@@ -16,6 +16,7 @@
 #include "field_message_box.h"
 #include "field_player_avatar.h"
 #include "follower_helper.h"
+#include "field_weather.h"
 #include "fieldmap.h"
 #include "item.h"
 #include "main.h"
@@ -45,6 +46,7 @@
 #include "constants/field_effects.h"
 #include "constants/items.h"
 #include "constants/moves.h"
+#include "constants/rgb.h"
 #include "constants/songs.h"
 #include "constants/sound.h"
 #include "constants/trainer_types.h"
@@ -146,6 +148,9 @@ struct FieldCombatPrivate
     struct Fighter fighter[SIDE_COUNT];
     u16 turnTimer;
     u8 leveledMask;     // party slots that leveled up: they may evolve after
+    u8 tintedPal[SIDE_COUNT]; // 1 + the sprite palette tinted for a status, 0 if none
+    u8 pausedSprite[SIDE_COUNT]; // 1 + the sprite whose animation sleep or freezing stopped
+    u16 looksTimer;
     u8 nextMessage[48]; // shown when the current one is done
     u8 message[48];
 };
@@ -1073,6 +1078,27 @@ static void UnlockFacingWhenLanded(struct ObjectEvent *obj)
         obj->facingDirectionLocked = FALSE;
 }
 
+// One of the map's field effects (splash, dust, smoke...) on a Pokémon.
+static void StartEffectOn(struct ObjectEvent *target, u32 effect)
+{
+    u8 priority = gSprites[target->spriteId].oam.priority;
+    s16 x = target->currentCoords.x, y = target->currentCoords.y;
+
+    gFieldEffectArguments[0] = x;
+    gFieldEffectArguments[1] = y;
+    gFieldEffectArguments[2] = target->currentElevation;
+    gFieldEffectArguments[3] = priority;
+    if (effect == FLDEFF_ASH_PUFF)
+        gFieldEffectArguments[2] = 0x52; // subpriority: over the Pokémon
+    if (effect == FLDEFF_SPARKLE)
+    {
+        gFieldEffectArguments[0] = x - MAP_OFFSET;
+        gFieldEffectArguments[1] = y - MAP_OFFSET;
+        gFieldEffectArguments[2] = priority;
+    }
+    FieldEffectStart(effect);
+}
+
 // What a hit looks like on the map: a splash for Water moves, a puff of
 // dust for the rest, and sparkles when it is super effective.
 static void ShowHitEffect(struct ObjectEvent *target, enum Move move, uq4_12_t effectiveness)
@@ -1115,19 +1141,7 @@ static void ShowHitEffect(struct ObjectEvent *target, enum Move move, uq4_12_t e
         effect = FLDEFF_DUST;
         break;
     }
-    gFieldEffectArguments[0] = x;
-    gFieldEffectArguments[1] = y;
-    gFieldEffectArguments[2] = target->currentElevation;
-    gFieldEffectArguments[3] = priority;
-    if (effect == FLDEFF_ASH_PUFF)
-        gFieldEffectArguments[2] = 0x52; // subpriority: over the Pokémon
-    if (effect == FLDEFF_SPARKLE)
-    {
-        gFieldEffectArguments[0] = x - MAP_OFFSET;
-        gFieldEffectArguments[1] = y - MAP_OFFSET;
-        gFieldEffectArguments[2] = priority;
-    }
-    FieldEffectStart(effect);
+    StartEffectOn(target, effect);
     if (effectiveness > UQ_4_12(1.0) && effect != FLDEFF_SPARKLE)
     {
         gFieldEffectArguments[0] = x - MAP_OFFSET;
@@ -1406,6 +1420,157 @@ static void Flicker(u32 side)
         sCombat.playerFlicker = FLICKER_FRAMES;
     else
         sCombat.enemyFlicker = FLICKER_FRAMES;
+}
+
+// --- How a status looks on the map ----------------------------------------
+//
+// A Pokémon with a status keeps showing it while the fight is on: its
+// colors are tinted (purple poison, red burn, yellow sparks of paralysis,
+// icy blue, a dark sleepy shade), a matching effect pops up on it every
+// second or so, a sleeping or frozen one stops moving, and a confused one
+// sways with a "?" now and then.
+
+#define LOOKS_EVERY 64
+
+static u32 StatusTint(u32 status, u32 timer, u8 *coeff)
+{
+    u32 wave = (timer / 2) % 16;
+    wave = wave < 8 ? wave : 15 - wave; // 0..7..0, about once a second
+
+    if (status & STATUS1_PSN_ANY)
+    {
+        *coeff = 3 + wave / 2 + ((status & STATUS1_TOXIC_POISON) ? 2 : 0);
+        return RGB(20, 4, 26);
+    }
+    if (status & STATUS1_BURN)
+    {
+        *coeff = 3 + wave / 2;
+        return RGB(31, 6, 2);
+    }
+    if (status & STATUS1_PARALYSIS)
+    {
+        *coeff = (timer % 40) < 4 ? 12 : 3; // a flash of sparks
+        return RGB(31, 28, 0);
+    }
+    if (status & STATUS1_FREEZE)
+    {
+        *coeff = 9;
+        return RGB(18, 27, 31);
+    }
+    if (status & STATUS1_FROSTBITE)
+    {
+        *coeff = 3 + wave / 2;
+        return RGB(18, 27, 31);
+    }
+    if (status & STATUS1_SLEEP)
+    {
+        *coeff = 6;
+        return RGB(4, 4, 12);
+    }
+    *coeff = 0;
+    return 0;
+}
+
+// The palette back the way the map shows it (time of day, weather).
+static void UntintPalette(u32 paletteNum)
+{
+    CpuFastCopy(&gPlttBufferUnfaded[OBJ_PLTT_ID(paletteNum)], &gPlttBufferFaded[OBJ_PLTT_ID(paletteNum)], PLTT_SIZE_4BPP);
+    UpdateSpritePaletteWithWeather(paletteNum, FALSE);
+}
+
+static void ClearLooks(u32 side)
+{
+    if (sCombat.tintedPal[side] != 0)
+    {
+        if (!gPaletteFade.active)
+            UntintPalette(sCombat.tintedPal[side] - 1);
+        sCombat.tintedPal[side] = 0;
+    }
+    if (sCombat.pausedSprite[side] != 0)
+    {
+        struct Sprite *sprite = &gSprites[sCombat.pausedSprite[side] - 1];
+        sprite->animPaused = FALSE;
+        sprite->x2 = 0;
+        sCombat.pausedSprite[side] = 0;
+    }
+}
+
+static void ClearStatusLooks(void)
+{
+    ClearLooks(SIDE_ALLY);
+    ClearLooks(SIDE_FOE);
+}
+
+static void UpdateLooks(u32 side)
+{
+    struct ObjectEvent *obj = SideObject(side);
+    struct Sprite *sprite;
+    u32 status, color, timer = sCombat.looksTimer + side * (LOOKS_EVERY / 2);
+    u8 coeff, paletteNum;
+    bool32 confused;
+
+    if (obj == NULL || GetMonData(SideMon(side), MON_DATA_HP) == 0)
+    {
+        ClearLooks(side);
+        return;
+    }
+    sprite = &gSprites[obj->spriteId];
+    status = SideStatus(side);
+    confused = sCombat.fighter[side].confusion != 0;
+    paletteNum = sprite->oam.paletteNum;
+
+    // The tint, put on again each frame over the map's own colors.
+    if (sCombat.tintedPal[side] != 0 && sCombat.tintedPal[side] - 1 != paletteNum)
+        ClearLooks(side);
+    color = StatusTint(status, timer, &coeff);
+    if (coeff == 0)
+    {
+        if (sCombat.tintedPal[side] != 0)
+            ClearLooks(side);
+    }
+    else if (!gPaletteFade.active)
+    {
+        UntintPalette(paletteNum);
+        BlendPalettesFine(1, &gPlttBufferFaded[OBJ_PLTT_ID(paletteNum)], &gPlttBufferFaded[OBJ_PLTT_ID(paletteNum)], coeff, color);
+        sCombat.tintedPal[side] = paletteNum + 1;
+    }
+
+    // Asleep or frozen: it stands still. Paralyzed: it twitches. Confused: it sways.
+    if (status & (STATUS1_SLEEP | STATUS1_FREEZE))
+        sprite->animPaused = TRUE;
+    else if (sCombat.pausedSprite[side] != 0 && !obj->frozen)
+        sprite->animPaused = FALSE;
+    if (confused)
+        sprite->x2 = ((timer / 8) % 4 == 1) ? 1 : ((timer / 8) % 4 == 3) ? -1 : 0;
+    else if (status & STATUS1_PARALYSIS)
+        sprite->x2 = ((timer % 40) < 4) ? ((timer & 1) ? 1 : -1) : 0;
+    else if (sCombat.pausedSprite[side] != 0)
+        sprite->x2 = 0;
+    if (status != 0 || confused)
+        sCombat.pausedSprite[side] = obj->spriteId + 1;
+    else if (sCombat.pausedSprite[side] != 0)
+        sCombat.pausedSprite[side] = 0;
+
+    // Now and then, an effect on it.
+    if (timer % LOOKS_EVERY != 0 || !IsObjectFree(obj))
+        return;
+    if (status & STATUS1_PSN_ANY)
+        StartEffectOn(obj, FLDEFF_BUBBLES);
+    else if (status & STATUS1_BURN)
+        StartEffectOn(obj, FLDEFF_ASH_PUFF);
+    else if (status & (STATUS1_PARALYSIS | STATUS1_FREEZE | STATUS1_FROSTBITE))
+        StartEffectOn(obj, FLDEFF_SPARKLE);
+    else if ((status & STATUS1_SLEEP) && timer % (LOOKS_EVERY * 2) == 0)
+        Emote(side, FOLLOWER_EMOTION_PENSIVE);
+    if (confused && timer % (LOOKS_EVERY * 2) == LOOKS_EVERY)
+        Emote(side, FOLLOWER_EMOTION_CURIOUS);
+}
+
+static void UpdateStatusLooks(void)
+{
+    sCombat.looksTimer++;
+    UpdateLooks(SIDE_ALLY);
+    UpdateLooks(SIDE_FOE);
 }
 
 static void LoseHp(u32 side, u32 damage)
@@ -2452,6 +2617,7 @@ static void FinishCombat(void)
     bool32 lost = outcome == B_OUTCOME_LOST;
     u8 kind = gFieldCombat.kind;
 
+    ClearStatusLooks();
     CloseHud();
     UnfreezeObjectEvents();
     RestoreFollower();
@@ -2555,6 +2721,7 @@ void FieldCombat_Update(void)
         GiveScriptBack();
         return;
     case FIELD_COMBAT_STATE_ENDING:
+        ClearStatusLooks();
         UpdateFlicker();
         UpdateHpBars();
         UpdateMessages();
@@ -2593,6 +2760,7 @@ void FieldCombat_Update(void)
         return;
     UpdateFlicker();
     UpdateShake();
+    UpdateStatusLooks();
     UpdateHpBars();
 
     mon = PlayerMon();
