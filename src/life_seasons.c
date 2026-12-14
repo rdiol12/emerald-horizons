@@ -99,7 +99,12 @@ static const struct
 #define TREE_PAL     2
 #define LOOK_COLORS  8 // 0-3: tree colours 1-4, 4-7: grass colours 12-15
 #define BLEND_STEPS  32
-#define BLEND_DELAY  2 // frames per step
+// Frames per step: snow settles on the leaves over ~11 seconds and melts
+// off over ~9 (as on the ground, alive_weather.c); rain soaks them and a
+// sandstorm dusts them over ~3.
+#define DELAY_SNOW   22
+#define DELAY_THAW   17
+#define DELAY_OTHER  6
 
 enum
 {
@@ -142,6 +147,8 @@ static EWRAM_DATA struct
     u16 map;                 // MAP_GROUP << 8 | MAP_NUM the colours are for
     u8 step;                 // BLEND_STEPS: done
     u8 timer;
+    u8 delay;                // frames per step
+    u8 look;                 // LOOK_* blending to
     bool8 valid;
     bool8 fadedStale;        // the faded palette still needs the new colours
 } sLook = {0};
@@ -297,7 +304,8 @@ void Seasons_TintPrimaryPalettes(bool32 skipFaded)
     }
     if (!sLook.valid || sLook.map != CurrentMapId())
     {
-        GetLookColors(WeatherLook(GetSavedWeather()), sLook.target);
+        sLook.look = WeatherLook(GetSavedWeather());
+        GetLookColors(sLook.look, sLook.target);
         CpuCopy16(sLook.target, sLook.shown, sizeof(sLook.shown));
         sLook.step = BLEND_STEPS;
         sLook.map = CurrentMapId();
@@ -327,13 +335,14 @@ static void RefreshFaded(void)
 static void UpdateLook(void)
 {
     u16 target[LOOK_COLORS];
-    u32 i;
+    u32 i, look;
 
     if (!sLook.valid || sLook.map != CurrentMapId() || !IsSeasonalMap())
         return;
     // The weather the map is turning to (the old one may take a while to
     // die down: the last snowflakes fall for up to a minute).
-    GetLookColors(WeatherLook(gWeatherPtr->nextWeather), target);
+    look = WeatherLook(gWeatherPtr->nextWeather);
+    GetLookColors(look, target);
     for (i = 0; i < LOOK_COLORS; i++)
     {
         if (target[i] != sLook.target[i])
@@ -345,8 +354,15 @@ static void UpdateLook(void)
         CpuCopy16(target, sLook.target, sizeof(sLook.target));
         sLook.step = 0;
         sLook.timer = 0;
+        if (look == LOOK_SNOW)
+            sLook.delay = DELAY_SNOW;
+        else if (sLook.look == LOOK_SNOW)
+            sLook.delay = DELAY_THAW;
+        else
+            sLook.delay = DELAY_OTHER;
+        sLook.look = look;
     }
-    if (sLook.step < BLEND_STEPS && ++sLook.timer >= BLEND_DELAY)
+    if (sLook.step < BLEND_STEPS && ++sLook.timer >= sLook.delay)
     {
         sLook.timer = 0;
         sLook.step++;

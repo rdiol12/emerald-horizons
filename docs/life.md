@@ -54,9 +54,15 @@ autumn September to November, winter December to February.
   soaks them darker and richer, a sandstorm dusts them tan and a drought
   dries the grass out. When the weather changes while the player is on the
   map (a roaming front arrives or leaves, the winter snow starts, the Route
-  119 cycle turns), the colours blend to the new look over about a second.
-  The ground follows too (`alive_weather.c`): the snow blanket melts and
-  its drifts go when the snow stops, and puddles drain when the rain does.
+  119 cycle turns), the colours blend to the new look gradually: snow
+  whitens the leaves over about 11 seconds and melts off over about 9,
+  rain and sand take about 3. The ground follows too (`alive_weather.c`):
+  falling snow settles on the grass in scattered patches until it is
+  covered (then drifts pile up), and when it stops it melts in patches,
+  leaving pools of meltwater that dry up one by one about 10 seconds after
+  the last snow is gone. Rain puddles form one at a time and dry up the
+  same way when the rain stops. Arriving on a map where it is already
+  snowing or raining shows it settled at once.
 - **Snow.** In winter, outdoor maps with clear skies get light snow. Story
   weather, ash, sand, fog and the roaming rain fronts are left alone, so a
   rain front in winter shows bare, wet winter trees rather than snowy ones.

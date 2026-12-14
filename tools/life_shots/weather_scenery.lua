@@ -35,14 +35,22 @@ D.run(function()
     D.scene(13, MAPS.MAP_ROUTE102, 30, 9)
     D.wait(450)
     D.shot("summer-clear")
-    -- It starts to snow: the trees and grass turn white, the ground snows over.
+    -- It starts to snow: the leaves whiten and the ground snows over in
+    -- patches, over about 12 seconds.
     weatherNow(SNOW)
-    frames("live-snow", 30, 10)
+    frames("live-snow", 32, 30)
+    D.wait(120)
     D.shot("summer-snowing")
-    -- The snow stops: everything thaws back to summer green.
+    -- The snow stops: it melts in patches, meltwater pools form, and they
+    -- dry up one by one after a while.
     weatherNow(SUNNY)
-    frames("live-thaw", 30, 10)
+    frames("live-thaw", 45, 40)
     D.shot("summer-thawed")
+    -- A rain shower: puddles form one by one, and drain when it stops.
+    weatherNow(RAIN)
+    frames("live-rain", 16, 40)
+    weatherNow(SUNNY)
+    frames("live-dry", 14, 40)
 
     -- Winter: a rain front shows bare, wet trees, not snowy ones.
     season(4)
