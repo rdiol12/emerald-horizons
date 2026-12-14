@@ -8,12 +8,14 @@
 #include "event_object_lock.h"
 #include "event_object_movement.h"
 #include "event_scripts.h"
+#include "evolution_scene.h"
 #include "field_combat.h"
 #include "field_control_avatar.h"
 #include "field_camera.h"
 #include "field_effect.h"
 #include "field_message_box.h"
 #include "field_player_avatar.h"
+#include "follower_helper.h"
 #include "fieldmap.h"
 #include "item.h"
 #include "main.h"
@@ -37,6 +39,8 @@
 #include "wild_encounter_ow.h"
 #include "window.h"
 #include "constants/battle.h"
+#include "constants/battle_move_effects.h"
+#include "constants/battle_set_effect.h"
 #include "constants/event_objects.h"
 #include "constants/field_effects.h"
 #include "constants/items.h"
@@ -85,6 +89,21 @@
 #define ENEMY_COOLDOWN_BASE  48
 #define ENEMY_FIRST_ATTACK   45
 #define STRUGGLE_POWER       40
+#define TURN_FRAMES          120 // a "turn" for sleep, poison, burn and confusion: 2 seconds
+
+enum { SIDE_ALLY, SIDE_FOE, SIDE_COUNT };
+enum { STAGE_ATK, STAGE_DEF, STAGE_SPATK, STAGE_SPDEF, STAGE_SPEED, STAGE_ACC, STAGE_EVA, STAGE_COUNT };
+
+// What lasts while a Pokémon is out (switching out clears it, as in the
+// games). Sleep, poison, burn, paralysis and freezing are the Pokémon's own
+// status and last after the fight.
+struct Fighter
+{
+    s8 stages[STAGE_COUNT];
+    u8 confusion;   // turns left
+    u8 toxic;       // turns badly poisoned
+    u8 statusUses;  // the opponent's status moves this Pokémon (AI)
+};
 
 struct FieldCombatPrivate
 {
@@ -124,6 +143,10 @@ struct FieldCombatPrivate
     struct Coords16 trail[TRAIL_SIZE]; // where the player's Pokémon walked, newest at trailHead
     u8 trailHead;
     u8 trailLen;
+    struct Fighter fighter[SIDE_COUNT];
+    u16 turnTimer;
+    u8 leveledMask;     // party slots that leveled up: they may evolve after
+    u8 nextMessage[48]; // shown when the current one is done
     u8 message[48];
 };
 
@@ -143,6 +166,8 @@ static const struct WindowTemplate sHudWindowTemplate =
 
 static void EndCombat(u8 outcome);
 static void CloseHud(void);
+static void GiveScriptBack(void);
+static bool32 StartEvolutions(void);
 static void PickEnemyMove(void);
 
 // --- Pokémon -------------------------------------------------------------
@@ -189,16 +214,44 @@ static bool32 IsDamagingMove(enum Move move)
         && GetMoveCategory(move) != DAMAGE_CATEGORY_STATUS;
 }
 
-// The move in slot `slot`, or the next damaging one after it. MOVE_NONE:
-// it knows none, and attacks with a typeless 40-power hit.
+// The status moves that work in a real-time fight.
+static bool32 IsSupportedStatusMove(enum Move move)
+{
+    if (move == MOVE_NONE || move >= MOVES_COUNT || GetMoveCategory(move) != DAMAGE_CATEGORY_STATUS)
+        return FALSE;
+    switch (GetMoveEffect(move))
+    {
+    case EFFECT_NON_VOLATILE_STATUS:
+        return GetMoveNonVolatileStatus(move) != MOVE_EFFECT_NONE;
+    case EFFECT_CONFUSE:
+    case EFFECT_STAT_CHANGE:
+    case EFFECT_RESTORE_HP:
+    case EFFECT_SOFTBOILED:
+    case EFFECT_REST:
+        return TRUE;
+    default:
+        return FALSE;
+    }
+}
+
+static bool32 IsUsableSlot(struct Pokemon *mon, u32 slot)
+{
+    enum Move move = GetMonData(mon, MON_DATA_MOVE1 + slot);
+    if (!IsDamagingMove(move) && !IsSupportedStatusMove(move))
+        return FALSE;
+    return GetMonData(mon, MON_DATA_PP1 + slot) != 0;
+}
+
+// The move in slot `slot`, or the next usable one after it (it works here
+// and has PP left). MOVE_NONE: none: it struggles.
 static enum Move GetUsableMove(struct Pokemon *mon, u32 slot)
 {
     u32 i;
     for (i = 0; i < MAX_MON_MOVES; i++)
     {
-        enum Move move = GetMonData(mon, MON_DATA_MOVE1 + (slot + i) % MAX_MON_MOVES);
-        if (IsDamagingMove(move))
-            return move;
+        u32 s = (slot + i) % MAX_MON_MOVES;
+        if (IsUsableSlot(mon, s))
+            return GetMonData(mon, MON_DATA_MOVE1 + s);
     }
     return MOVE_NONE;
 }
@@ -214,32 +267,82 @@ static u32 MoveSlotOf(struct Pokemon *mon, enum Move move)
     return 0;
 }
 
-static enum Move RandomEnemyMove(struct Pokemon *mon)
+static void SpendPP(struct Pokemon *mon, enum Move move)
 {
-    return GetUsableMove(mon, Random() % MAX_MON_MOVES);
+    u32 slot, pp;
+    if (move == MOVE_NONE)
+        return;
+    slot = MoveSlotOf(mon, move);
+    pp = GetMonData(mon, MON_DATA_PP1 + slot);
+    if (pp != 0)
+    {
+        pp--;
+        SetMonData(mon, MON_DATA_PP1 + slot, &pp);
+    }
+}
+
+static bool32 TargetsUser(enum Move move)
+{
+    return move != MOVE_NONE && GetMoveTarget(move) == TARGET_USER;
 }
 
 static u32 MoveRange(enum Move move)
 {
-    if (move == MOVE_NONE || MoveMakesContact(move))
+    if (move == MOVE_NONE || (IsDamagingMove(move) && MoveMakesContact(move)))
         return RANGE_CONTACT;
+    if (TargetsUser(move))
+        return 0xFF; // on itself: anywhere
     return RANGE_RANGED;
+}
+
+static struct Pokemon *SideMon(u32 side)
+{
+    return side == SIDE_ALLY ? CurMon() : EnemyMon();
+}
+
+static u32 SideStatus(u32 side)
+{
+    return GetMonData(SideMon(side), MON_DATA_STATUS);
+}
+
+static bool32 MonHasType(struct Pokemon *mon, enum Type type)
+{
+    enum Species species = GetMonData(mon, MON_DATA_SPECIES);
+    return gSpeciesInfo[species].types[0] == type || gSpeciesInfo[species].types[1] == type;
+}
+
+// A stat at a stage from -6 to +6: x2/8 to x8/2.
+static u32 Staged(u32 value, s32 stage)
+{
+    if (stage >= 0)
+        return value * (2 + stage) / 2;
+    return value * 2 / (2 - stage);
+}
+
+static u32 EffectiveSpeed(u32 side)
+{
+    u32 speed = Staged(GetMonData(SideMon(side), MON_DATA_SPEED), sCombat.fighter[side].stages[STAGE_SPEED]);
+    if (SideStatus(side) & STATUS1_PARALYSIS)
+        speed /= 2;
+    return max(speed, 1);
 }
 
 // Faster Pokémon attack more often: 0.65x the cooldown at speed 200+,
 // 1.25x at speed 1.
-static u32 Cooldown(u32 base, struct Pokemon *mon, enum Move move)
+static u32 Cooldown(u32 base, u32 side, enum Move move)
 {
-    u32 speed = min(GetMonData(mon, MON_DATA_SPEED), 200);
+    u32 speed = min(EffectiveSpeed(side), 200);
     u32 power = move == MOVE_NONE ? STRUGGLE_POWER : GetMovePower(move);
     u32 frames = base + min(power, 150) / 4;
     return frames * (125 - speed * 60 / 200) / 100;
 }
 
-// The usual damage formula with STAB, type effectiveness and the 85-100%
-// roll. *effectiveness gets the type multiplier (UQ_4_12).
-static u32 CalcDamage(struct Pokemon *attacker, struct Pokemon *defender, enum Move move, uq4_12_t *effectiveness)
+// The usual damage formula with stat stages, burn, STAB, type
+// effectiveness and the 85-100% roll. *effectiveness gets the type
+// multiplier (UQ_4_12).
+static u32 CalcDamage(u32 atkSide, u32 defSide, enum Move move, uq4_12_t *effectiveness)
 {
+    struct Pokemon *attacker = SideMon(atkSide), *defender = SideMon(defSide);
     enum Species atkSpecies = GetMonData(attacker, MON_DATA_SPECIES);
     enum Species defSpecies = GetMonData(defender, MON_DATA_SPECIES);
     u32 level = GetMonData(attacker, MON_DATA_LEVEL);
@@ -255,12 +358,16 @@ static u32 CalcDamage(struct Pokemon *attacker, struct Pokemon *defender, enum M
         type = GetMoveType(move);
         special = GetMoveCategory(move) == DAMAGE_CATEGORY_SPECIAL;
     }
-    atk = GetMonData(attacker, special ? MON_DATA_SPATK : MON_DATA_ATK);
-    def = GetMonData(defender, special ? MON_DATA_SPDEF : MON_DATA_DEF);
+    atk = Staged(GetMonData(attacker, special ? MON_DATA_SPATK : MON_DATA_ATK),
+                 sCombat.fighter[atkSide].stages[special ? STAGE_SPATK : STAGE_ATK]);
+    def = Staged(GetMonData(defender, special ? MON_DATA_SPDEF : MON_DATA_DEF),
+                 sCombat.fighter[defSide].stages[special ? STAGE_SPDEF : STAGE_DEF]);
     if (def == 0)
         def = 1;
 
     damage = ((2 * level / 5 + 2) * power * atk / def) / 50 + 2;
+    if ((!special && (SideStatus(atkSide) & STATUS1_BURN)) || (special && (SideStatus(atkSide) & STATUS1_FROSTBITE)))
+        damage /= 2;
 
     if (type != TYPE_MYSTERY)
     {
@@ -280,10 +387,18 @@ static u32 CalcDamage(struct Pokemon *attacker, struct Pokemon *defender, enum M
     return max(damage, 1);
 }
 
-static bool32 RollAccuracy(enum Move move)
+// Accuracy with the attacker's accuracy and the target's evasion stages.
+static bool32 RollAccuracy(enum Move move, u32 atkSide, u32 defSide)
 {
-    u32 accuracy = move == MOVE_NONE ? 100 : GetMoveAccuracy(move);
-    return accuracy == 0 || Random() % 100 < accuracy;
+    u32 accuracy = move == MOVE_NONE ? 0 : GetMoveAccuracy(move);
+    s32 stage;
+
+    if (accuracy == 0 || TargetsUser(move))
+        return TRUE;
+    stage = sCombat.fighter[atkSide].stages[STAGE_ACC] - sCombat.fighter[defSide].stages[STAGE_EVA];
+    stage = max(-6, min(6, stage));
+    accuracy = stage >= 0 ? accuracy * (3 + stage) / 3 : accuracy * 3 / (3 - stage);
+    return Random() % 100 < accuracy;
 }
 
 // --- Messages and the HUD --------------------------------------------------
@@ -293,6 +408,30 @@ static void SetMessage(const u8 *text)
     StringCopyN(sCombat.message, text, sizeof(sCombat.message) - 1);
     sCombat.message[sizeof(sCombat.message) - 1] = EOS;
     sCombat.messageTimer = MESSAGE_FRAMES;
+    sCombat.nextMessage[0] = EOS;
+}
+
+// After the message showing now: "used X", then what it did.
+static void QueueMessage(const u8 *text)
+{
+    if (sCombat.messageTimer == 0)
+    {
+        SetMessage(text);
+        return;
+    }
+    StringCopyN(sCombat.nextMessage, text, sizeof(sCombat.nextMessage) - 1);
+    sCombat.nextMessage[sizeof(sCombat.nextMessage) - 1] = EOS;
+    sCombat.messageTimer = min(sCombat.messageTimer, MESSAGE_FRAMES / 2);
+}
+
+static void UpdateMessages(void)
+{
+    if (sCombat.messageTimer != 0 && --sCombat.messageTimer == 0 && sCombat.nextMessage[0] != EOS)
+    {
+        StringCopy(sCombat.message, sCombat.nextMessage);
+        sCombat.nextMessage[0] = EOS;
+        sCombat.messageTimer = MESSAGE_FRAMES;
+    }
 }
 
 static void BufferMonName(u8 *dest, struct Pokemon *mon, bool32 enemy)
@@ -305,6 +444,21 @@ static void BufferMonName(u8 *dest, struct Pokemon *mon, bool32 enemy)
     GetMonNickname(mon, dest);
 }
 
+// "Foe NAME" or the player's Pokémon's nickname, then `what`.
+static void SideMessage(u32 side, const u8 *what, bool32 queue)
+{
+    u8 text[64];
+    text[0] = EOS;
+    if (side == SIDE_FOE)
+        StringCopy(text, COMPOUND_STRING("Foe "));
+    BufferMonName(text + StringLength(text), SideMon(side), side == SIDE_FOE);
+    StringAppend(text, what);
+    if (queue)
+        QueueMessage(text);
+    else
+        SetMessage(text);
+}
+
 // "NAME: MOVE" and how effective it was.
 static void SetAttackMessage(struct Pokemon *attacker, bool32 enemy, enum Move move, bool32 hit, uq4_12_t effectiveness)
 {
@@ -315,7 +469,7 @@ static void SetAttackMessage(struct Pokemon *attacker, bool32 enemy, enum Move m
         StringCopy(text, COMPOUND_STRING("Foe "));
     BufferMonName(text + StringLength(text), attacker, enemy);
     StringAppend(text, COMPOUND_STRING(": "));
-    StringAppend(text, move == MOVE_NONE ? COMPOUND_STRING("TACKLE") : GetMoveName(move));
+    StringAppend(text, move == MOVE_NONE ? COMPOUND_STRING("STRUGGLE") : GetMoveName(move));
     if (!hit)
         StringAppend(text, COMPOUND_STRING(" missed"));
     else if (effectiveness == UQ_4_12(0.0))
@@ -362,6 +516,24 @@ static void DrawPartyDots(u8 windowId, u32 x, u32 y, u32 side)
     }
 }
 
+// " Lv30", or the status ("Linoone PSN") as the battle screen shows it.
+static u8 *AppendLevelOrStatus(u8 *dest, struct Pokemon *mon)
+{
+    u32 status = GetMonData(mon, MON_DATA_STATUS);
+    if (status & STATUS1_SLEEP)
+        return StringAppend(dest, COMPOUND_STRING(" SLP"));
+    if (status & STATUS1_PSN_ANY)
+        return StringAppend(dest, COMPOUND_STRING(" PSN"));
+    if (status & STATUS1_BURN)
+        return StringAppend(dest, COMPOUND_STRING(" BRN"));
+    if (status & STATUS1_PARALYSIS)
+        return StringAppend(dest, COMPOUND_STRING(" PAR"));
+    if (status & (STATUS1_FREEZE | STATUS1_FROSTBITE))
+        return StringAppend(dest, COMPOUND_STRING(" FRZ"));
+    dest = StringAppend(dest, COMPOUND_STRING(" Lv"));
+    return ConvertIntToDecimalStringN(dest, GetMonData(mon, MON_DATA_LEVEL), STR_CONV_MODE_LEFT_ALIGN, 3);
+}
+
 static u8 *AppendLevel(u8 *dest, struct Pokemon *mon)
 {
     dest = StringAppend(dest, COMPOUND_STRING(" Lv"));
@@ -404,7 +576,7 @@ static void DrawHud(void)
 
     // Line 1: the opponent, its party and its HP.
     BufferMonName(text, enemy, TRUE);
-    AppendLevel(text, enemy);
+    AppendLevelOrStatus(text, enemy);
     AddTextPrinterParameterized(windowId, FONT_SMALL, text, 2, 1, TEXT_SKIP_DRAW, NULL);
     if (gFieldCombat.kind == FIELD_COMBAT_TRAINER)
         DrawPartyDots(windowId, 82, 1, sCombat.enemySide);
@@ -412,7 +584,7 @@ static void DrawHud(void)
 
     // Line 2: the player's Pokémon, the party and its HP.
     BufferMonName(text, mon, FALSE);
-    AppendLevel(text, mon);
+    AppendLevelOrStatus(text, mon);
     AddTextPrinterParameterized(windowId, FONT_SMALL, text, 2, 13, TEXT_SKIP_DRAW, NULL);
     DrawPartyDots(windowId, 82, 13, B_TRAINER_PLAYER);
     DrawHpBar(windowId, 82, 18, min(sCombat.shownPlayerHp, GetMonData(mon, MON_DATA_MAX_HP)), GetMonData(mon, MON_DATA_MAX_HP));
@@ -435,8 +607,16 @@ static void DrawHud(void)
     {
         enum Move move = GetUsableMove(mon, gFieldCombat.moveSlot);
         StringCopy(text, COMPOUND_STRING("A:"));
-        StringAppend(text, move == MOVE_NONE ? COMPOUND_STRING("TACKLE") : GetMoveName(move));
-        StringAppend(text, COMPOUND_STRING("  R:Swap"));
+        StringAppend(text, move == MOVE_NONE ? COMPOUND_STRING("STRUGGLE") : GetMoveName(move));
+        if (move != MOVE_NONE)
+        {
+            u32 slot = MoveSlotOf(mon, move);
+            u8 *end = StringAppend(text, COMPOUND_STRING(" "));
+            end = ConvertIntToDecimalStringN(end, GetMonData(mon, MON_DATA_PP1 + slot), STR_CONV_MODE_LEFT_ALIGN, 2);
+            end = StringAppend(end, COMPOUND_STRING("/"));
+            ConvertIntToDecimalStringN(end, CalculatePPWithBonus(move, GetMonData(mon, MON_DATA_PP_BONUSES), slot), STR_CONV_MODE_LEFT_ALIGN, 2);
+        }
+        StringAppend(text, COMPOUND_STRING(" R:Swap"));
         AddTextPrinterParameterized(windowId, FONT_SMALL, text, 2, 25, TEXT_SKIP_DRAW, NULL);
     }
     PutWindowTilemap(windowId);
@@ -578,6 +758,7 @@ static bool32 SpawnEnemyNear(s16 x, s16 y, u8 elevation)
     sCombat.spawnedEnemy = TRUE;
     sCombat.participants = 0;
     sCombat.enemyWindup = 0;
+    memset(&sCombat.fighter[SIDE_FOE], 0, sizeof(sCombat.fighter[SIDE_FOE]));
     sCombat.enemyKnock = DIR_NONE;
     sCombat.shownEnemyHp = GetMonData(mon, MON_DATA_HP);
     PlayCry_Normal(GetMonData(mon, MON_DATA_SPECIES), 0);
@@ -596,6 +777,7 @@ static bool32 SendOutAt(u32 slot, s16 x, s16 y, u8 elevation, enum Direction fac
     gFieldCombat.moveSlot = 0;
     sCombat.participants |= 1 << slot;
     sCombat.allyStun = 0;
+    memset(&sCombat.fighter[SIDE_ALLY], 0, sizeof(sCombat.fighter[SIDE_ALLY]));
     sCombat.allyKnock = DIR_NONE;
     sCombat.shownPlayerHp = GetMonData(mon, MON_DATA_HP);
     if (facing != DIR_NONE)
@@ -896,20 +1078,66 @@ static void UnlockFacingWhenLanded(struct ObjectEvent *obj)
 static void ShowHitEffect(struct ObjectEvent *target, enum Move move, uq4_12_t effectiveness)
 {
     u8 priority = gSprites[target->spriteId].oam.priority;
+    s16 x = target->currentCoords.x, y = target->currentCoords.y;
+    enum Type type = move == MOVE_NONE ? TYPE_NORMAL : GetMoveType(move);
+    u32 effect;
 
-    gFieldEffectArguments[0] = target->currentCoords.x;
-    gFieldEffectArguments[1] = target->currentCoords.y;
+    switch (type)
+    {
+    case TYPE_WATER:
+        effect = FLDEFF_JUMP_BIG_SPLASH;
+        break;
+    case TYPE_GRASS:
+    case TYPE_BUG:
+        effect = FLDEFF_JUMP_TALL_GRASS; // flying leaves
+        break;
+    case TYPE_GROUND:
+    case TYPE_ROCK:
+    case TYPE_STEEL:
+        effect = FLDEFF_ROCK_CLIMB_DUST; // a big burst of dust
+        break;
+    case TYPE_FIRE:
+        effect = FLDEFF_ASH_PUFF; // smoke
+        break;
+    case TYPE_POISON:
+    case TYPE_GHOST:
+    case TYPE_PSYCHIC:
+    case TYPE_DARK:
+        effect = FLDEFF_BUBBLES;
+        break;
+    case TYPE_ELECTRIC:
+    case TYPE_ICE:
+    case TYPE_FAIRY:
+    case TYPE_DRAGON:
+        effect = FLDEFF_SPARKLE;
+        break;
+    default:
+        effect = FLDEFF_DUST;
+        break;
+    }
+    gFieldEffectArguments[0] = x;
+    gFieldEffectArguments[1] = y;
     gFieldEffectArguments[2] = target->currentElevation;
     gFieldEffectArguments[3] = priority;
-    FieldEffectStart(move != MOVE_NONE && GetMoveType(move) == TYPE_WATER ? FLDEFF_JUMP_BIG_SPLASH : FLDEFF_DUST);
-    if (effectiveness > UQ_4_12(1.0))
+    if (effect == FLDEFF_ASH_PUFF)
+        gFieldEffectArguments[2] = 0x52; // subpriority: over the Pokémon
+    if (effect == FLDEFF_SPARKLE)
     {
-        gFieldEffectArguments[0] = target->currentCoords.x - MAP_OFFSET;
-        gFieldEffectArguments[1] = target->currentCoords.y - MAP_OFFSET;
+        gFieldEffectArguments[0] = x - MAP_OFFSET;
+        gFieldEffectArguments[1] = y - MAP_OFFSET;
+        gFieldEffectArguments[2] = priority;
+    }
+    FieldEffectStart(effect);
+    if (effectiveness > UQ_4_12(1.0) && effect != FLDEFF_SPARKLE)
+    {
+        gFieldEffectArguments[0] = x - MAP_OFFSET;
+        gFieldEffectArguments[1] = y - MAP_OFFSET;
         gFieldEffectArguments[2] = priority;
         FieldEffectStart(FLDEFF_SPARKLE);
     }
 }
+
+static void Emote(u32 side, u8 emotion);
 
 // The "!" a trainer shows on spotting you: here, the opponent is about to hit.
 static void ShowWindupIcon(struct ObjectEvent *obj)
@@ -992,6 +1220,7 @@ static bool32 GiveExperience(struct Pokemon *enemy, bool32 trainer)
         {
             bool32 first = TRUE;
             leveled = TRUE;
+            sCombat.leveledMask |= 1 << i;
             while (MonTryLearningNewMove(mon, first) != MOVE_NONE)
                 first = FALSE;
         }
@@ -1159,35 +1388,300 @@ static void PlayHitSound(uq4_12_t effectiveness)
         PlaySE(SE_EFFECTIVE);
 }
 
-// Damage, knockback, sounds. TRUE if the defender fainted.
-static bool32 ApplyHit(struct Pokemon *attacker, struct Pokemon *defender, struct ObjectEvent *atkObj, struct ObjectEvent *defObj,
-                       enum Move move, bool32 enemy)
+static struct ObjectEvent *SideObject(u32 side)
 {
+    return side == SIDE_ALLY ? AllyObject() : EnemyObject();
+}
+
+static void Emote(u32 side, u8 emotion)
+{
+    struct ObjectEvent *obj = SideObject(side);
+    if (obj != NULL)
+        ObjectEventEmote(obj, emotion);
+}
+
+static void Flicker(u32 side)
+{
+    if (side == SIDE_ALLY)
+        sCombat.playerFlicker = FLICKER_FRAMES;
+    else
+        sCombat.enemyFlicker = FLICKER_FRAMES;
+}
+
+static void LoseHp(u32 side, u32 damage)
+{
+    struct Pokemon *mon = SideMon(side);
+    u32 hp = GetMonData(mon, MON_DATA_HP);
+    hp = damage >= hp ? 0 : hp - damage;
+    SetMonData(mon, MON_DATA_HP, &hp);
+    if (damage != 0)
+        Flicker(side);
+}
+
+// Either Pokémon out at 0 HP faints.
+static void CheckFaints(void)
+{
+    if (gFieldCombat.state != FIELD_COMBAT_STATE_ACTIVE)
+        return;
+    if (AllyObject() != NULL && GetMonData(CurMon(), MON_DATA_HP) == 0)
+        OnPlayerMonFainted(CurMon());
+    if (gFieldCombat.state == FIELD_COMBAT_STATE_ACTIVE && EnemyObject() != NULL && GetMonData(EnemyMon(), MON_DATA_HP) == 0)
+        OnEnemyFainted();
+}
+
+// --- Status ----------------------------------------------------------------
+
+// Sleep, poison, burn, freezing, frostbite or paralysis, unless it already
+// has one or its type keeps it off. TRUE if it took.
+static bool32 TryInflictStatus(u32 side, enum MoveEffect effect, bool32 queue)
+{
+    struct Pokemon *mon = SideMon(side);
+    u32 status;
+    const u8 *what;
+    u8 emotion;
+
+    if (SideObject(side) == NULL || GetMonData(mon, MON_DATA_HP) == 0 || (SideStatus(side) & STATUS1_ANY))
+        return FALSE;
+    switch (effect)
+    {
+    case MOVE_EFFECT_SLEEP:
+        status = STATUS1_SLEEP_TURN(1 + Random() % 3);
+        what = COMPOUND_STRING(" fell asleep!");
+        emotion = FOLLOWER_EMOTION_PENSIVE;
+        break;
+    case MOVE_EFFECT_POISON:
+    case MOVE_EFFECT_TOXIC:
+        if (MonHasType(mon, TYPE_POISON) || MonHasType(mon, TYPE_STEEL))
+            return FALSE;
+        status = effect == MOVE_EFFECT_TOXIC ? STATUS1_TOXIC_POISON : STATUS1_POISON;
+        what = effect == MOVE_EFFECT_TOXIC ? COMPOUND_STRING(" was badly poisoned!") : COMPOUND_STRING(" was poisoned!");
+        emotion = FOLLOWER_EMOTION_POISONED;
+        break;
+    case MOVE_EFFECT_BURN:
+        if (MonHasType(mon, TYPE_FIRE))
+            return FALSE;
+        status = STATUS1_BURN;
+        what = COMPOUND_STRING(" was burned!");
+        emotion = FOLLOWER_EMOTION_ANGRY;
+        break;
+    case MOVE_EFFECT_FREEZE:
+    case MOVE_EFFECT_FROSTBITE:
+        if (MonHasType(mon, TYPE_ICE))
+            return FALSE;
+        status = effect == MOVE_EFFECT_FREEZE ? STATUS1_FREEZE : STATUS1_FROSTBITE;
+        what = effect == MOVE_EFFECT_FREEZE ? COMPOUND_STRING(" was frozen solid!") : COMPOUND_STRING(" got frostbite!");
+        emotion = FOLLOWER_EMOTION_SAD;
+        break;
+    case MOVE_EFFECT_PARALYSIS:
+        if (MonHasType(mon, TYPE_ELECTRIC))
+            return FALSE;
+        status = STATUS1_PARALYSIS;
+        what = COMPOUND_STRING(" is paralyzed!");
+        emotion = FOLLOWER_EMOTION_SURPRISE;
+        break;
+    default:
+        return FALSE;
+    }
+    SetMonData(mon, MON_DATA_STATUS, &status);
+    sCombat.fighter[side].toxic = 0;
+    SideMessage(side, what, queue);
+    Emote(side, emotion);
+    return TRUE;
+}
+
+static bool32 TryConfuse(u32 side, bool32 queue)
+{
+    if (SideObject(side) == NULL || sCombat.fighter[side].confusion != 0)
+        return FALSE;
+    sCombat.fighter[side].confusion = 2 + Random() % 4;
+    SideMessage(side, COMPOUND_STRING(" is confused!"), queue);
+    Emote(side, FOLLOWER_EMOTION_CURIOUS);
+    return TRUE;
+}
+
+// Raises or lowers the stats an effect names. TRUE if any changed.
+static bool32 ChangeStages(u32 side, const struct AdditionalEffect *effect, bool32 up, bool32 queue)
+{
+    static const u8 *const sStatNames[STAGE_COUNT] = {
+        COMPOUND_STRING("ATTACK"), COMPOUND_STRING("DEFENSE"), COMPOUND_STRING("SP. ATK"), COMPOUND_STRING("SP. DEF"),
+        COMPOUND_STRING("SPEED"), COMPOUND_STRING("accuracy"), COMPOUND_STRING("evasion"),
+    };
+    u8 amounts[STAGE_COUNT];
+    s32 i, first = -1, count = 0;
+    u8 text[40];
+
+    if (SideObject(side) == NULL)
+        return FALSE;
+    amounts[STAGE_ATK] = effect->attack;
+    amounts[STAGE_DEF] = effect->defense;
+    amounts[STAGE_SPATK] = effect->spAtk;
+    amounts[STAGE_SPDEF] = effect->spDef;
+    amounts[STAGE_SPEED] = effect->speed;
+    amounts[STAGE_ACC] = effect->accuracy;
+    amounts[STAGE_EVA] = effect->evasion;
+    for (i = 0; i < STAGE_COUNT; i++)
+    {
+        s32 stage = sCombat.fighter[side].stages[i];
+        s32 next;
+        if (amounts[i] == 0)
+            continue;
+        next = up ? min(stage + amounts[i], 6) : max(stage - amounts[i], -6);
+        if (next == stage)
+            continue;
+        sCombat.fighter[side].stages[i] = next;
+        if (first < 0)
+            first = i;
+        count++;
+    }
+    if (first < 0)
+    {
+        SideMessage(side, up ? COMPOUND_STRING("'s stats won't go up!") : COMPOUND_STRING("'s stats won't go down!"), queue);
+        return FALSE;
+    }
+    StringCopy(text, COMPOUND_STRING("'s "));
+    StringAppend(text, count > 1 ? COMPOUND_STRING("stats") : sStatNames[first]);
+    StringAppend(text, up ? COMPOUND_STRING(" rose!") : COMPOUND_STRING(" fell!"));
+    SideMessage(side, text, queue);
+    Emote(side, up ? FOLLOWER_EMOTION_HAPPY : FOLLOWER_EMOTION_UPSET);
+    PlaySE(up ? SE_M_STAT_INCREASE : SE_M_STAT_DECREASE);
+    return TRUE;
+}
+
+// What a damaging move does on top of its damage: Ember's burn, Bite's
+// flinch, Crunch's lowered Defense, Close Combat's own drops.
+static void ApplySecondaryEffects(u32 atkSide, u32 defSide, enum Move move)
+{
+    u32 i, count = GetMoveAdditionalEffectCount(move);
+
+    for (i = 0; i < count; i++)
+    {
+        const struct AdditionalEffect *effect = GetMoveAdditionalEffectById(move, i);
+        u32 side = effect->self ? atkSide : defSide;
+        if (effect->chance != 0 && Random() % 100 >= effect->chance)
+            continue;
+        switch (effect->moveEffect)
+        {
+        case MOVE_EFFECT_SLEEP:
+        case MOVE_EFFECT_POISON:
+        case MOVE_EFFECT_BURN:
+        case MOVE_EFFECT_FREEZE:
+        case MOVE_EFFECT_PARALYSIS:
+        case MOVE_EFFECT_TOXIC:
+        case MOVE_EFFECT_FROSTBITE:
+            TryInflictStatus(side, effect->moveEffect, TRUE);
+            break;
+        case MOVE_EFFECT_CONFUSION:
+            TryConfuse(side, TRUE);
+            break;
+        case MOVE_EFFECT_FLINCH:
+            // It is knocked off balance for a moment longer.
+            if (side == SIDE_FOE)
+                sCombat.enemyStun = STUN_FRAMES * 3;
+            else
+                sCombat.allyStun = STUN_FRAMES * 3;
+            break;
+        case MOVE_EFFECT_STAT_PLUS:
+        case MOVE_EFFECT_STAT_MINUS:
+            ChangeStages(side, effect, effect->moveEffect == MOVE_EFFECT_STAT_PLUS, TRUE);
+            break;
+        default:
+            break;
+        }
+    }
+}
+
+// A status move: sleep and paralysis powders, Growl, Swords Dance, Recover...
+static void UseStatusMove(u32 atkSide, enum Move move)
+{
+    u32 defSide = atkSide == SIDE_ALLY ? SIDE_FOE : SIDE_ALLY;
+    struct Pokemon *mon = SideMon(atkSide);
+    u32 i, count, maxHp = GetMonData(mon, MON_DATA_MAX_HP), hp = GetMonData(mon, MON_DATA_HP);
+    bool32 worked = FALSE;
+
+    SetAttackMessage(mon, atkSide == SIDE_FOE, move, TRUE, UQ_4_12(1.0));
+    if (!TargetsUser(move) && !RollAccuracy(move, atkSide, defSide))
+    {
+        SideMessage(defSide, COMPOUND_STRING(" avoided it!"), TRUE);
+        return;
+    }
+    switch (GetMoveEffect(move))
+    {
+    case EFFECT_NON_VOLATILE_STATUS:
+        worked = TryInflictStatus(defSide, GetMoveNonVolatileStatus(move), TRUE);
+        break;
+    case EFFECT_CONFUSE:
+        worked = TryConfuse(defSide, TRUE);
+        break;
+    case EFFECT_STAT_CHANGE:
+        count = GetMoveAdditionalEffectCount(move);
+        for (i = 0; i < count; i++)
+        {
+            const struct AdditionalEffect *effect = GetMoveAdditionalEffectById(move, i);
+            u32 side = (effect->self || TargetsUser(move)) ? atkSide : defSide;
+            if (effect->moveEffect == STAT_CHANGE_EFFECT_PLUS || effect->moveEffect == MOVE_EFFECT_STAT_PLUS)
+                worked |= ChangeStages(side, effect, TRUE, TRUE);
+            else if (effect->moveEffect == STAT_CHANGE_EFFECT_MINUS || effect->moveEffect == MOVE_EFFECT_STAT_MINUS)
+                worked |= ChangeStages(side, effect, FALSE, TRUE);
+        }
+        return; // ChangeStages said what happened
+    case EFFECT_RESTORE_HP:
+    case EFFECT_SOFTBOILED:
+        if (hp < maxHp)
+        {
+            hp = min(hp + max(maxHp / 2, 1), maxHp);
+            SetMonData(mon, MON_DATA_HP, &hp);
+            SideMessage(atkSide, COMPOUND_STRING(" regained health!"), TRUE);
+            Emote(atkSide, FOLLOWER_EMOTION_HAPPY);
+            PlaySE(SE_USE_ITEM);
+            worked = TRUE;
+        }
+        break;
+    case EFFECT_REST:
+        if (hp < maxHp || (SideStatus(atkSide) & STATUS1_ANY))
+        {
+            u32 status = STATUS1_SLEEP_TURN(2);
+            SetMonData(mon, MON_DATA_HP, &maxHp);
+            SetMonData(mon, MON_DATA_STATUS, &status);
+            SideMessage(atkSide, COMPOUND_STRING(" slept and got healthy!"), TRUE);
+            Emote(atkSide, FOLLOWER_EMOTION_PENSIVE);
+            worked = TRUE;
+        }
+        break;
+    default:
+        break;
+    }
+    if (!worked)
+        QueueMessage(COMPOUND_STRING("But it failed!"));
+}
+
+// Damage, knockback, effects, sounds.
+static void UseDamagingMove(u32 atkSide, enum Move move)
+{
+    u32 defSide = atkSide == SIDE_ALLY ? SIDE_FOE : SIDE_ALLY;
+    struct Pokemon *attacker = SideMon(atkSide), *defender = SideMon(defSide);
+    struct ObjectEvent *atkObj = SideObject(atkSide), *defObj = SideObject(defSide);
     uq4_12_t effectiveness = UQ_4_12(1.0);
-    bool32 hit = RollAccuracy(move);
+    bool32 hit = RollAccuracy(move, atkSide, defSide);
+    u32 damage = 0;
 
     if (hit)
     {
-        u32 damage = CalcDamage(attacker, defender, move, &effectiveness);
-        u32 hp = GetMonData(defender, MON_DATA_HP);
-        hp = damage >= hp ? 0 : hp - damage;
-        SetMonData(defender, MON_DATA_HP, &hp);
+        damage = CalcDamage(atkSide, defSide, move, &effectiveness);
+        LoseHp(defSide, damage);
         if (damage != 0)
         {
             enum Direction away = DirectionToward(atkObj->currentCoords.x, atkObj->currentCoords.y,
                                                   defObj->currentCoords.x, defObj->currentCoords.y, FALSE);
             if (away == DIR_NONE)
                 away = atkObj->facingDirection;
-            if (enemy)
+            if (defSide == SIDE_ALLY)
             {
-                sCombat.playerFlicker = FLICKER_FRAMES;
                 sCombat.allyStun = STUN_FRAMES;
                 sCombat.allyKnock = away;
                 gFieldCombat.hitsTaken++;
             }
             else
             {
-                sCombat.enemyFlicker = FLICKER_FRAMES;
                 sCombat.enemyStun = STUN_FRAMES;
                 sCombat.enemyKnock = away;
                 sCombat.enemyWindup = 0; // a hit interrupts its wind-up
@@ -1196,11 +1690,131 @@ static bool32 ApplyHit(struct Pokemon *attacker, struct Pokemon *defender, struc
             if (effectiveness > UQ_4_12(1.0) || damage * 4 >= GetMonData(defender, MON_DATA_MAX_HP))
                 StartShake();
             ShowHitEffect(defObj, move, effectiveness);
+            // Fire thaws a frozen Pokémon.
+            if (move != MOVE_NONE && GetMoveType(move) == TYPE_FIRE && (SideStatus(defSide) & STATUS1_FREEZE))
+            {
+                u32 status = 0;
+                SetMonData(defender, MON_DATA_STATUS, &status);
+            }
         }
         PlayHitSound(effectiveness);
     }
-    SetAttackMessage(attacker, enemy, move, hit, effectiveness);
-    return GetMonData(defender, MON_DATA_HP) == 0;
+    SetAttackMessage(attacker, atkSide == SIDE_FOE, move, hit, effectiveness);
+    if (hit && damage != 0 && move != MOVE_NONE && GetMonData(defender, MON_DATA_HP) != 0)
+        ApplySecondaryEffects(atkSide, defSide, move);
+    if (move == MOVE_NONE && hit)
+    {
+        // Struggle: a quarter of its own HP.
+        LoseHp(atkSide, max(GetMonData(attacker, MON_DATA_MAX_HP) / 4, 1));
+        SideMessage(atkSide, COMPOUND_STRING(" is hit with recoil!"), TRUE);
+    }
+}
+
+// The move goes off: the attacker is in range and able to act.
+static void UseMove(u32 atkSide, enum Move move)
+{
+    SpendPP(SideMon(atkSide), move);
+    if (move != MOVE_NONE && GetMoveCategory(move) == DAMAGE_CATEGORY_STATUS)
+        UseStatusMove(atkSide, move);
+    else
+        UseDamagingMove(atkSide, move);
+    CheckFaints();
+}
+
+// Sleep, freezing, paralysis and confusion, when it goes to attack. FALSE:
+// it doesn't (the cooldown still runs).
+static bool32 CanAct(u32 side)
+{
+    u32 status = SideStatus(side);
+
+    if (status & STATUS1_SLEEP)
+    {
+        SideMessage(side, COMPOUND_STRING(" is fast asleep."), FALSE);
+        Emote(side, FOLLOWER_EMOTION_PENSIVE);
+        return FALSE;
+    }
+    if (status & STATUS1_FREEZE)
+    {
+        SideMessage(side, COMPOUND_STRING(" is frozen solid!"), FALSE);
+        return FALSE;
+    }
+    if ((status & STATUS1_PARALYSIS) && Random() % 4 == 0)
+    {
+        SideMessage(side, COMPOUND_STRING(" can't move!"), FALSE);
+        Emote(side, FOLLOWER_EMOTION_SURPRISE);
+        return FALSE;
+    }
+    if (sCombat.fighter[side].confusion != 0 && Random() % 3 == 0)
+    {
+        // A typeless 40-power hit on itself.
+        struct Pokemon *mon = SideMon(side);
+        u32 atk = Staged(GetMonData(mon, MON_DATA_ATK), sCombat.fighter[side].stages[STAGE_ATK]);
+        u32 def = max(Staged(GetMonData(mon, MON_DATA_DEF), sCombat.fighter[side].stages[STAGE_DEF]), 1);
+        u32 damage = ((2 * GetMonData(mon, MON_DATA_LEVEL) / 5 + 2) * 40 * atk / def) / 50 + 2;
+        LoseHp(side, damage);
+        SideMessage(side, COMPOUND_STRING(" hurt itself!"), FALSE);
+        Emote(side, FOLLOWER_EMOTION_CURIOUS);
+        PlaySE(SE_EFFECTIVE);
+        CheckFaints();
+        return FALSE;
+    }
+    return TRUE;
+}
+
+// Every TURN_FRAMES: sleep and confusion wear off, poison and burns hurt,
+// a frozen Pokémon may thaw.
+static void TickStatus(u32 side)
+{
+    struct Pokemon *mon = SideMon(side);
+    u32 status = SideStatus(side), maxHp = GetMonData(mon, MON_DATA_MAX_HP), damage = 0;
+    struct Fighter *fighter = &sCombat.fighter[side];
+
+    if (SideObject(side) == NULL || GetMonData(mon, MON_DATA_HP) == 0)
+        return;
+    if (status & STATUS1_SLEEP)
+    {
+        status--;
+        SetMonData(mon, MON_DATA_STATUS, &status);
+        if (!(status & STATUS1_SLEEP))
+            SideMessage(side, COMPOUND_STRING(" woke up!"), TRUE);
+    }
+    else if (status & STATUS1_FREEZE)
+    {
+        if (Random() % 5 == 0)
+        {
+            status &= ~STATUS1_FREEZE;
+            SetMonData(mon, MON_DATA_STATUS, &status);
+            SideMessage(side, COMPOUND_STRING(" thawed out!"), TRUE);
+        }
+    }
+    else if (status & STATUS1_TOXIC_POISON)
+    {
+        fighter->toxic = min(fighter->toxic + 1, 15);
+        damage = max(maxHp * fighter->toxic / 16, 1);
+    }
+    else if (status & STATUS1_POISON)
+    {
+        damage = max(maxHp / 8, 1);
+    }
+    else if (status & (STATUS1_BURN | STATUS1_FROSTBITE))
+    {
+        damage = max(maxHp / 16, 1);
+    }
+    if (damage != 0)
+    {
+        LoseHp(side, damage);
+        SideMessage(side, (status & STATUS1_PSN_ANY) ? COMPOUND_STRING(" is hurt by poison!")
+                                                     : COMPOUND_STRING(" is hurt by its burn!"), TRUE);
+        Emote(side, (status & STATUS1_PSN_ANY) ? FOLLOWER_EMOTION_POISONED : FOLLOWER_EMOTION_SAD);
+    }
+    if (fighter->confusion != 0 && --fighter->confusion == 0)
+        SideMessage(side, COMPOUND_STRING(" snapped out of it!"), TRUE);
+}
+
+// Asleep or frozen: it can't move at all.
+static bool32 IsImmobile(u32 side)
+{
+    return (SideStatus(side) & (STATUS1_SLEEP | STATUS1_FREEZE)) != 0;
 }
 
 static void PlayerAttack(void)
@@ -1219,7 +1833,9 @@ static void PlayerAttack(void)
                                                     : COMPOUND_STRING("Too far!"));
         return;
     }
-    sCombat.playerCooldown = Cooldown(PLAYER_COOLDOWN_BASE, mon, move);
+    sCombat.playerCooldown = Cooldown(PLAYER_COOLDOWN_BASE, SIDE_ALLY, move);
+    if (!CanAct(SIDE_ALLY))
+        return;
     if (IsObjectFree(ally))
     {
         enum Direction dir = DirectionToward(ally->currentCoords.x, ally->currentCoords.y,
@@ -1228,8 +1844,7 @@ static void PlayerAttack(void)
             dir = ally->facingDirection;
         ObjectEventSetHeldMovement(ally, GetFaceDirectionMovementAction(dir));
     }
-    if (ApplyHit(mon, EnemyMon(), ally, obj, move, FALSE))
-        OnEnemyFainted();
+    UseMove(SIDE_ALLY, move);
 }
 
 // The opponent's wind-up is over: it lands if the player's Pokémon is still
@@ -1240,28 +1855,26 @@ static void ResolveEnemyAttack(struct ObjectEvent *obj)
     struct ObjectEvent *ally = AllyObject();
     enum Move move = sCombat.enemyMove;
 
-    sCombat.enemyCooldown = Cooldown(ENEMY_COOLDOWN_BASE, EnemyMon(), move) + Random() % 24;
+    sCombat.enemyCooldown = Cooldown(ENEMY_COOLDOWN_BASE, SIDE_FOE, move) + Random() % 24;
     PickEnemyMove();
     if (mon == NULL || ally == NULL)
         return;
     if (Distance(obj, ally) > (s32)MoveRange(move))
     {
-        u8 text[48];
-        BufferMonName(text, mon, FALSE);
-        StringAppend(text, COMPOUND_STRING(" dodged!"));
-        SetMessage(text);
+        SpendPP(EnemyMon(), move);
+        SideMessage(SIDE_ALLY, COMPOUND_STRING(" dodged!"), FALSE);
         PlaySE(SE_M_TAIL_WHIP);
         return;
     }
-    if (ApplyHit(EnemyMon(), mon, obj, ally, move, TRUE))
-        OnPlayerMonFainted(mon);
+    if (move != MOVE_NONE && GetMoveCategory(move) == DAMAGE_CATEGORY_STATUS)
+        sCombat.fighter[SIDE_FOE].statusUses++;
+    UseMove(SIDE_FOE, move);
 }
 
 static void UpdateEnemy(void)
 {
     struct ObjectEvent *obj = EnemyObject();
     struct ObjectEvent *ally = AllyObject();
-    struct Pokemon *enemy = EnemyMon();
     s32 dist;
 
     if (obj == NULL)
@@ -1285,18 +1898,32 @@ static void UpdateEnemy(void)
     }
     if (ally == NULL || !IsObjectFree(obj))
         return; // nobody to fight while the player picks a Pokémon
+    if (IsImmobile(SIDE_FOE))
+    {
+        if (sCombat.enemyCooldown == 0)
+        {
+            sCombat.enemyCooldown = ENEMY_COOLDOWN_BASE;
+            CanAct(SIDE_FOE); // "fast asleep" / "frozen solid"
+        }
+        return;
+    }
 
     dist = Distance(obj, ally);
     if (dist > (s32)MoveRange(sCombat.enemyMove))
     {
         // Faster Pokémon close in at a run.
-        bool32 fast = GetMonData(enemy, MON_DATA_SPEED) > GetMonData(CurMon(), MON_DATA_SPEED);
-        StepToward(obj, ally, fast);
+        StepToward(obj, ally, EffectiveSpeed(SIDE_FOE) > EffectiveSpeed(SIDE_ALLY));
         return;
     }
-    FaceToward(obj, ally);
+    if (!TargetsUser(sCombat.enemyMove))
+        FaceToward(obj, ally);
     if (sCombat.enemyCooldown == 0 && IsObjectFree(obj))
     {
+        if (!CanAct(SIDE_FOE))
+        {
+            sCombat.enemyCooldown = Cooldown(ENEMY_COOLDOWN_BASE, SIDE_FOE, sCombat.enemyMove);
+            return;
+        }
         // It rears up: the hit lands WINDUP_FRAMES later.
         ObjectEventSetHeldMovement(obj, GetJumpInPlaceMovementAction(obj->facingDirection));
         ShowWindupIcon(obj);
@@ -1304,10 +1931,55 @@ static void UpdateEnemy(void)
     }
 }
 
-// Picks the move the opponent goes for next (after each attack).
+// A status move that would do nothing now: the target already has a status
+// or is confused, or it has used enough of them on this Pokémon.
+static bool32 IsPointlessStatusMove(enum Move move)
+{
+    if (move == MOVE_NONE || GetMoveCategory(move) != DAMAGE_CATEGORY_STATUS)
+        return FALSE;
+    if (sCombat.fighter[SIDE_FOE].statusUses >= 2)
+        return TRUE;
+    switch (GetMoveEffect(move))
+    {
+    case EFFECT_NON_VOLATILE_STATUS:
+        return (SideStatus(SIDE_ALLY) & STATUS1_ANY) != 0;
+    case EFFECT_CONFUSE:
+        return sCombat.fighter[SIDE_ALLY].confusion != 0;
+    case EFFECT_RESTORE_HP:
+    case EFFECT_SOFTBOILED:
+    case EFFECT_REST:
+        return GetMonData(EnemyMon(), MON_DATA_HP) * 2 > GetMonData(EnemyMon(), MON_DATA_MAX_HP);
+    default:
+        return FALSE;
+    }
+}
+
+// Picks the move the opponent goes for next (after each attack): a random
+// one it has PP for, not a pointless status move.
 static void PickEnemyMove(void)
 {
-    sCombat.enemyMove = RandomEnemyMove(EnemyMon());
+    struct Pokemon *mon = EnemyMon();
+    u32 i;
+
+    for (i = 0; i < 6; i++)
+    {
+        enum Move move = GetUsableMove(mon, Random() % MAX_MON_MOVES);
+        if (!IsPointlessStatusMove(move))
+        {
+            sCombat.enemyMove = move;
+            return;
+        }
+    }
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        enum Move move = GetMonData(mon, MON_DATA_MOVE1 + i);
+        if (IsDamagingMove(move) && IsUsableSlot(mon, i))
+        {
+            sCombat.enemyMove = move;
+            return;
+        }
+    }
+    sCombat.enemyMove = GetUsableMove(mon, 0);
 }
 
 static bool32 IsPlayerAt(s16 x, s16 y)
@@ -1340,7 +2012,7 @@ static void UpdateAlly(void)
         return;
     }
     UnlockFacingWhenLanded(ally);
-    if (sCombat.picking || !IsObjectFree(ally))
+    if (sCombat.picking || !IsObjectFree(ally) || IsImmobile(SIDE_ALLY))
         return;
 
     if (held & DPAD_UP)
@@ -1358,7 +2030,11 @@ static void UpdateAlly(void)
     y = ally->currentCoords.y;
     MoveCoords(dir, &x, &y);
     if (WithinLeash(x, y) && CanWalk(ally, dir))
-        ObjectEventSetHeldMovement(ally, GetWalkFastMovementAction(dir));
+    {
+        // Paralysis slows it to a walk.
+        ObjectEventSetHeldMovement(ally, (SideStatus(SIDE_ALLY) & STATUS1_PARALYSIS) ? GetWalkNormalMovementAction(dir)
+                                                                                     : GetWalkFastMovementAction(dir));
+    }
     else if (CanHopLedge(ally, dir, &x, &y) && WithinLeash(x, y))
         ObjectEventSetHeldMovement(ally, GetJump2MovementAction(dir));
     else if (IsPlayerAt(x, y) && CanLandAfter(ally, dir, &x, &y) && WithinLeash(x, y))
@@ -1469,8 +2145,8 @@ static void TryRun(void)
         SetMessage(COMPOUND_STRING("Can't escape!"));
         return;
     }
-    speed = mon ? GetMonData(mon, MON_DATA_SPEED) : 0;
-    enemySpeed = max(GetMonData(EnemyMon(), MON_DATA_SPEED), 1);
+    speed = mon ? EffectiveSpeed(SIDE_ALLY) : 0;
+    enemySpeed = EffectiveSpeed(SIDE_FOE);
     sCombat.runAttempts++;
     if (speed < enemySpeed && (speed * 128 / enemySpeed + 30 * sCombat.runAttempts) % 256 <= Random() % 256)
     {
@@ -1716,6 +2392,59 @@ static void EndCombat(u8 outcome)
     FreezeObjectEvents();
 }
 
+// --- Evolution after a fight ----------------------------------------------
+
+static enum Species EvolutionFor(u32 slot, bool32 *canStop)
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][slot];
+    *canStop = TRUE;
+    if (!(sCombat.leveledMask & (1u << slot)) || !IsLiveMon(mon))
+        return SPECIES_NONE; // fainted Pokémon don't evolve, as on the battle screen
+    return GetEvolutionTargetSpecies(mon, EVO_MODE_NORMAL, ITEM_NONE, NULL, canStop, CHECK_EVO);
+}
+
+// One evolution scene after another for the Pokémon that leveled up in the
+// fight, then back to the map.
+static void CB2_FieldCombatEvolutions(void)
+{
+    u32 i;
+
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        bool32 canStop;
+        enum Species species = EvolutionFor(i, &canStop);
+        sCombat.leveledMask &= ~(1u << i);
+        if (species == SPECIES_NONE)
+            continue;
+        GetEvolutionTargetSpecies(&gParties[B_TRAINER_PLAYER][i], EVO_MODE_NORMAL, ITEM_NONE, NULL, &canStop, DO_EVO);
+        gCB2_AfterEvolution = CB2_FieldCombatEvolutions;
+        if (gMain.callback2 == CB2_FieldCombatEvolutions)
+            EvolutionScene(&gParties[B_TRAINER_PLAYER][i], species, canStop, i);
+        else
+            BeginEvolutionScene(&gParties[B_TRAINER_PLAYER][i], species, canStop, i);
+        return;
+    }
+    SetMainCallback2(CB2_ReturnToField);
+}
+
+// TRUE if a Pokémon evolves now (the map fades out for it).
+static bool32 StartEvolutions(void)
+{
+    u32 i;
+    for (i = 0; i < PARTY_SIZE; i++)
+    {
+        bool32 canStop;
+        if (EvolutionFor(i, &canStop) != SPECIES_NONE)
+        {
+            LockPlayerFieldControls();
+            CB2_FieldCombatEvolutions();
+            return TRUE;
+        }
+    }
+    sCombat.leveledMask = 0;
+    return FALSE;
+}
+
 // Waits out the result, then gives the script back (or whites out).
 static void FinishCombat(void)
 {
@@ -1743,6 +2472,20 @@ static void FinishCombat(void)
         ScriptContext_SetupScript(EventScript_FieldWhiteOut);
         return;
     }
+    if (StartEvolutions())
+    {
+        // Back on the map afterwards, FieldCombat_Update goes on below.
+        gFieldCombat.state = FIELD_COMBAT_STATE_EVOLVING;
+        return;
+    }
+    GiveScriptBack();
+}
+
+// The script that started the fight goes on, with the result.
+static void GiveScriptBack(void)
+{
+    u8 outcome = gFieldCombat.outcome;
+    u8 kind = gFieldCombat.kind;
 
     if (!sCombat.hasScript)
         return;
@@ -1803,11 +2546,18 @@ void FieldCombat_Update(void)
     case FIELD_COMBAT_STATE_PENDING:
         TryActivate();
         return;
+    case FIELD_COMBAT_STATE_EVOLVING:
+        // Back on the map from the evolution scenes.
+        if (gMain.callback2 != CB2_Overworld || gPaletteFade.active || ScriptContext_IsEnabled())
+            return;
+        gFieldCombat.state = FIELD_COMBAT_STATE_OFF;
+        UnlockPlayerFieldControls();
+        GiveScriptBack();
+        return;
     case FIELD_COMBAT_STATE_ENDING:
         UpdateFlicker();
         UpdateHpBars();
-        if (sCombat.messageTimer != 0)
-            sCombat.messageTimer--;
+        UpdateMessages();
         if (++sCombat.hudTimer % HUD_REDRAW == 0)
             DrawHud();
         if (sCombat.endTimer != 0 && --sCombat.endTimer != 0)
@@ -1824,8 +2574,16 @@ void FieldCombat_Update(void)
         sCombat.playerCooldown--;
     if (sCombat.enemyCooldown != 0)
         sCombat.enemyCooldown--;
-    if (sCombat.messageTimer != 0)
-        sCombat.messageTimer--;
+    UpdateMessages();
+    if (++sCombat.turnTimer >= TURN_FRAMES)
+    {
+        sCombat.turnTimer = 0;
+        TickStatus(SIDE_ALLY);
+        TickStatus(SIDE_FOE);
+        CheckFaints();
+        if (gFieldCombat.state != FIELD_COMBAT_STATE_ACTIVE)
+            return;
+    }
 
     if (sCombat.hidFollower && GetFollowerObject() != NULL)
         GetFollowerObject()->invisible = TRUE;
