@@ -112,7 +112,7 @@ FEMALE_GFX = re.compile(r"WOMAN|GIRL|LASS|_F$|_F_|BEAUTY|TWIN|NURSE|PICNICKER|LA
 
 
 def is_person(gfx):
-    return gfx and not gfx.startswith("VAR_") and not gfx.startswith("SPECIES(") and gfx not in NOT_PEOPLE
+    return gfx and not gfx.startswith("VAR_") and not gfx.startswith("NOVA_") and not gfx.startswith("SPECIES(") and gfx not in NOT_PEOPLE
 
 
 def map_numbers():

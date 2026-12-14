@@ -73,3 +73,15 @@ NovaMemorial_Text_Butterflies:
 NovaMemorial_Text_Leave:
 	.string "Go back to OLDALE TOWN?$"
 
+NovaMemorial_EventScript_Pole01::
+	msgbox NovaMemorial_Text_Pole01, MSGBOX_SIGN
+	end
+
+NovaMemorial_Text_Pole01:
+	.string "SHANI LOUK, 22\p"
+	.string "Murdered at the Nova music festival\n"
+	.string "on October 7, 2023.\p"
+	.string "Red anemones rest at the foot of\n"
+	.string "the pole.\p"
+	.string "May their memory be a blessing.$"
+
