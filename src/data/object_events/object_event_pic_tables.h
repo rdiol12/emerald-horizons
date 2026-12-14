@@ -399,6 +399,18 @@ static const struct SpriteFrameImage sPicTable_RibbonPost[] = {
     obj_frame_tiles(gObjectEventPic_RibbonPost),
 };
 
+static const struct SpriteFrameImage sPicTable_NovaPole[] = {
+    obj_frame_tiles(gObjectEventPic_NovaPole),
+};
+
+static const struct SpriteFrameImage sPicTable_NovaShelter[] = {
+    obj_frame_tiles(gObjectEventPic_NovaShelter),
+};
+
+static const struct SpriteFrameImage sPicTable_NovaButterflies[] = {
+    obj_frame_tiles(gObjectEventPic_NovaButterflies),
+};
+
 static const struct SpriteFrameImage sPicTable_FieldDigSpot[] = {
     obj_frame_tiles(gObjectEventPic_FieldDigSpot),
 };

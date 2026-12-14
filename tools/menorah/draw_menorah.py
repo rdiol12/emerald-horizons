@@ -146,6 +146,7 @@ def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     sheet.save(OUT)
     main_memorial()
+    main_nova()
 
 
 # ---------------------------------------------------------------------------
@@ -275,6 +276,161 @@ def main_memorial():
     prev.paste(b.convert("RGB"), (0, 0))
     prev.paste(a.convert("RGB"), (40, 0))
     prev.resize((64 * 8, 32 * 8), Image.NEAREST).save("/tmp/memorial_big.png")
+
+
+# ---------------------------------------------------------------------------
+# The Nova festival memorial grove (tools/areas/nova.py): a memorial pole
+# with a framed photo, a small flag and red anemones; the concrete roadside
+# shelter covered in posters; and the banner of 40 butterflies, one for each
+# person taken hostage from the festival. The photos show no real faces.
+SKY, BLUE, NAVY, STEEL = 2, 3, 4, 12
+
+
+def grid_from(rows, cmap):
+    w = max(len(r) for r in rows)
+    return [[cmap.get(ch, CLEAR) for ch in row.ljust(w, ".")] for row in rows]
+
+
+def flag(img, x0, y0):
+    """A small Israeli flag, 13x9, top-left at x0, y0."""
+    rows = [
+        "ooooooooooooo",
+        "owwwwwwwwwwwo",
+        "oBBBBBBBBBBBo",
+        "owwwwwBwwwwwo",
+        "owwwBBwBBwwwo",
+        "owwwwwBwwwwwo",
+        "oBBBBBBBBBBBo",
+        "owwwwwwwwwwwo",
+        "ooooooooooooo",
+    ]
+    cmap = {"o": OUTLINE, "w": WHITE, "B": BLUE}
+    for dy, row in enumerate(rows):
+        for dx, ch in enumerate(row):
+            img[y0 + dy][x0 + dx] = cmap[ch]
+
+
+def anemone(img, x, y):
+    """A red anemone with a dark heart, centred at x, y, on a short stem."""
+    for dx, dy in ((0, -1), (-1, 0), (1, 0), (0, 1), (-1, -1), (1, -1), (-1, 1), (1, 1)):
+        if 0 <= x + dx < len(img[0]) and 0 <= y + dy < len(img):
+            img[y + dy][x + dx] = RED
+    img[y][x] = OUTLINE
+    for yy in range(y + 2, min(y + 4, len(img))):
+        img[yy][x] = OLIVE
+
+
+PORTRAIT = [
+    # 16x14: a soft figure (hair, face, shoulders), not anyone's real face
+    "ssssssssssssssss",
+    "sssssshhhhssssss",
+    "sssshhhhhhhhssss",
+    "ssshhhhhhhhhhsss",
+    "ssshhffffffhhsss",
+    "ssshffffffffhsss",
+    "ssshffffffffhsss",
+    "sssshffffffhssss",
+    "ssssssffffssssss",
+    "sssssccffccsssss",
+    "sssccccccccccsss",
+    "sscccccccccccccs",
+    "sccccccccccccccc",
+    "cccccccccccccccc",
+]
+
+
+def memorial_pole(portrait=None):
+    """A memorial pole (32x32): a framed photo on a post, a small flag on
+    top and red anemones at its foot. portrait: 16x14 rows of palette
+    indices for the photo; None draws a soft figure."""
+    w = h = 32
+    img = [[CLEAR] * w for _ in range(h)]
+    for y in range(1, 31):                      # the post
+        img[y][15] = GREY_L
+        img[y][16] = GREY_D
+    flag(img, 17, 1)
+    for y in range(9, 27):                      # the frame
+        for x in range(6, 26):
+            img[y][x] = OUTLINE if y in (9, 26) or x in (6, 25) else PALE
+    if portrait is None:
+        cmap = {"s": SKY, "h": DARK, "f": PALE, "c": STEEL}
+        portrait = [[cmap[ch] for ch in row] for row in PORTRAIT]
+    for dy, row in enumerate(portrait):
+        for dx, c in enumerate(row):
+            img[11 + dy][8 + dx] = c
+    for x in range(14, 18):                     # the foot
+        img[30][x] = OUTLINE
+        img[31][x] = OUTLINE
+    for x, y in ((10, 28), (13, 29), (19, 28), (22, 29), (8, 30)):
+        anemone(img, x, y)
+    return img
+
+
+def shelter():
+    w, h = 32, 32
+    img = [[CLEAR] * w for _ in range(h)]
+    for y in range(5, 30):
+        for x in range(2, 30):
+            edge = y in (5, 29) or x in (2, 29)
+            img[y][x] = OUTLINE if edge else (GREY_L if y < 8 else GREY if x < 26 else GREY_D)
+    for x in range(1, 31):          # the roof slab
+        img[5][x] = OUTLINE
+        img[6][x] = GREY_L
+        img[7][x] = OUTLINE
+    for y in range(17, 29):         # the doorway
+        for x in range(12, 19):
+            img[y][x] = OUTLINE if x in (12, 18) or y == 17 else NAVY
+    posters = [(4, 10, WHITE), (9, 9, YELLOW), (20, 9, WHITE), (25, 10, RED), (4, 19, RED), (21, 19, YELLOW),
+               (14, 10, SKY), (25, 20, WHITE)]
+    for px, py, c in posters:
+        for y in range(py, py + 6):
+            for x in range(px, px + 4):
+                if 2 < px and px + 3 < 29 and 7 < y < 29:
+                    img[y][x] = OUTLINE if x in (px, px + 3) or y in (py, py + 5) else c
+        if px + 3 < 29 and py + 2 < 29:
+            img[py + 2][px + 1] = GREY_D  # a little picture on each poster
+            img[py + 2][px + 2] = GREY_D
+    return img
+
+
+def butterfly_banner():
+    """64x32: forty butterflies on a white cloth between two posts."""
+    w, h = 64, 32
+    img = [[CLEAR] * w for _ in range(h)]
+    for y in range(1, 32):           # two posts
+        for x in (0, 1, 62, 63):
+            img[y][x] = OUTLINE if x in (0, 63) else OLIVE
+    for y in range(3, 28):           # the cloth
+        for x in range(2, 62):
+            img[y][x] = OUTLINE if y in (3, 27) else WHITE
+    colors = [RED, YELLOW, BLUE, GOLD, SKY, STEEL, RED, YELLOW, BLUE]
+    shape = ["cc.cc", ".cdc.", "cc.cc"]
+    for r in range(4):
+        for c in range(10):
+            bx, by = 3 + c * 6, 5 + r * 5 + (c % 2)
+            col = colors[(r * 4 + c) % len(colors)]
+            for dy, row in enumerate(shape):
+                for dx, ch in enumerate(row):
+                    if ch == "c":
+                        img[by + dy][bx + dx] = col
+                    elif ch == "d":
+                        img[by + dy][bx + dx] = OUTLINE
+    return img
+
+
+def main_nova():
+    d = os.path.dirname(OUT)
+    parts = [save(memorial_pole(), os.path.join(d, "nova_pole.png")),
+             save(shelter(), os.path.join(d, "nova_shelter.png")),
+             save(butterfly_banner(), os.path.join(d, "nova_butterflies.png"))]
+    prev = Image.new("RGB", (96, 32), (200, 170, 120))
+    x = 0
+    for im in parts:
+        rgba = im.convert("RGBA")
+        mask = Image.eval(im, lambda v: 255 if v else 0).convert("L")
+        prev.paste(rgba.convert("RGB"), (x, 0), mask)
+        x += im.size[0] + 8
+    prev.resize((96 * 8, 32 * 8), Image.NEAREST).save("/tmp/nova_big.png")
 
 
 if __name__ == "__main__":

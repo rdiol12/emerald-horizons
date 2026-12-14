@@ -7508,6 +7508,62 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RibbonPost = {
     .images = sPicTable_RibbonPost,
 };
 
+// The Nova festival memorial grove (tools/areas/nova.py): a memorial pole
+// with a framed photo, the roadside shelter and the butterfly cloth.
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NovaPole = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_FIELD_ABILITY,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_1,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = TRUE,
+    .compressed = FALSE,
+    .tracks = TRACKS_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Inanimate,
+    .images = sPicTable_NovaPole,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NovaShelter = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_FIELD_ABILITY,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_1,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = TRUE,
+    .compressed = FALSE,
+    .tracks = TRACKS_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Inanimate,
+    .images = sPicTable_NovaShelter,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NovaButterflies = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_FIELD_ABILITY,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 1024,
+    .width = 64,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_1,
+    .shadowSize = SHADOW_SIZE_L,
+    .inanimate = TRUE,
+    .compressed = FALSE,
+    .tracks = TRACKS_NONE,
+    .oam = &gObjectEventBaseOam_64x32,
+    .subspriteTables = sOamTables_64x32,
+    .anims = sAnimTable_Inanimate,
+    .images = sPicTable_NovaButterflies,
+};
+
 // The Market Hall and Auction House keepers (tools/markets/): the fat man's
 // and the gentleman's frames in their own colours (graphics/markets/).
 

@@ -440,6 +440,10 @@ enum
     OBJ_EVENT_GFX_MENORAH,
     OBJ_EVENT_GFX_MEMORIAL_STONE,
     OBJ_EVENT_GFX_RIBBON_POST,
+    // The Nova festival memorial grove (tools/areas/nova.py)
+    OBJ_EVENT_GFX_NOVA_POLE,
+    OBJ_EVENT_GFX_NOVA_SHELTER,
+    OBJ_EVENT_GFX_NOVA_BUTTERFLIES,
     NUM_OBJ_EVENT_GFX,
 };
 

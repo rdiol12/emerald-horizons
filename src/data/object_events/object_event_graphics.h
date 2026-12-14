@@ -406,6 +406,9 @@ const u32 gObjectEventPic_StormCache[] = INCGFX_U32("graphics/stormwild/cache.pn
 const u32 gObjectEventPic_Menorah[] = INCGFX_U32("graphics/menorah/menorah.png", ".4bpp", "-mwidth 8 -mheight 8");
 const u32 gObjectEventPic_MemorialStone[] = INCGFX_U32("graphics/menorah/memorial_stone.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u32 gObjectEventPic_RibbonPost[] = INCGFX_U32("graphics/menorah/ribbon_post.png", ".4bpp", "-mwidth 2 -mheight 4");
+const u32 gObjectEventPic_NovaPole[] = INCGFX_U32("graphics/menorah/nova_pole.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_NovaShelter[] = INCGFX_U32("graphics/menorah/nova_shelter.png", ".4bpp", "-mwidth 4 -mheight 4");
+const u32 gObjectEventPic_NovaButterflies[] = INCGFX_U32("graphics/menorah/nova_butterflies.png", ".4bpp", "-mwidth 8 -mheight 4");
 
 #if OW_FOLLOWERS_POKEBALLS
 const u32 gObjectEventPic_MasterBall[] = INCGFX_U32("graphics/object_events/pics/misc/ball_master.png", ".4bpp", "-mwidth 2 -mheight 4");

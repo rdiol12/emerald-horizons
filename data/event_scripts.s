@@ -382,6 +382,8 @@ gStdScripts_End::
 	.include "data/maps/StarfallIsle_Hotel/scripts.inc"
 	.include "data/maps/OnlineGuildHall/scripts.inc"
 	.include "data/maps/AmberwoodHollow/scripts.inc"
+	.include "data/scripts/areas/nova.inc"
+	.include "data/maps/NovaMemorial/scripts.inc"
 	.include "data/maps/Stormwild/scripts.inc"
 	.include "data/scripts/areas/solmara_flight.inc"
 	.include "data/scripts/areas/solmara_ship.inc"
