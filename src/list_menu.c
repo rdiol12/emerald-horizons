@@ -631,7 +631,7 @@ static void ListMenuErasePrintedCursor(struct ListMenu *list, u16 selectedRow)
         u8 height = GetMenuCursorDimensionByFont(list->template.fontId, 1);
         FillWindowPixelRect(list->template.windowId,
                             PIXEL_FILL(list->template.fillValue),
-                            RtlMenuCursorX(list->template.windowId, list->template.cursor_X, width),
+                            list->template.cursor_X,
                             selectedRow * yMultiplier + list->template.upText_Y,
                             width,
                             height);

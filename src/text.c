@@ -471,7 +471,41 @@ void AddSpriteTextPrinterParameterized6(u8 spriteId, u8 fontId, u8 left, u8 top,
 
 // Swaps in the translation of the text, and for Hebrew/Arabic text makes a copy
 // ready to draw right to left. Returns that heap copy (or NULL).
-static u8 *PrepareTextForPrinter(struct TextPrinterTemplate *printerTemplate, struct TextPrinter *printer)
+// Width of the line of prepared text that starts at str
+static u32 GetRtlLineWidth(const u8 *str, u32 fontId, u32 letterSpacing)
+{
+    u8 line[256];
+    u32 i;
+    for (i = 0; i < sizeof(line) - 1 && str[i] != EOS && str[i] != CHAR_NEWLINE
+                && str[i] != CHAR_PROMPT_SCROLL && str[i] != CHAR_PROMPT_CLEAR; i++)
+        line[i] = str[i];
+    line[i] = EOS;
+    return GetStringWidth(fontId, line, letterSpacing);
+}
+
+// Where right-to-left text ends on the right, so a glyph goes at rtlBase - currentX - width.
+// Messages and text that starts at the window's left edge are mirrored: they run from the
+// window's right edge. Anything else (labels in a layout, right-aligned or centred
+// text) keeps the box English text would use: it ends where that box ends.
+static void SetRtlLineBase(struct TextPrinter *printer, const u8 *line)
+{
+    u32 windowWidth = GetWindowAttribute(printer->printerTemplate.windowId, WINDOW_WIDTH) * 8;
+    u32 end;
+
+    if (printer->rtlMirror)
+    {
+        printer->rtlBase = windowWidth;
+        return;
+    }
+    end = printer->printerTemplate.x
+        + GetRtlLineWidth(line, printer->printerTemplate.fontId, printer->printerTemplate.letterSpacing);
+    // A translation wider than the window keeps its start (the right end) on screen
+    if (end > windowWidth)
+        end = windowWidth;
+    printer->rtlBase = printer->printerTemplate.x + end;
+}
+
+static u8 *PrepareTextForPrinter(struct TextPrinterTemplate *printerTemplate, struct TextPrinter *printer, u8 speed)
 {
     const u8 *str = printerTemplate->currentChar;
     const u8 *translated;
@@ -481,18 +515,18 @@ static u8 *PrepareTextForPrinter(struct TextPrinterTemplate *printerTemplate, st
     if (str == NULL)
         return NULL;
     translated = TranslateText(str);
-    if (IsTextLanguageRtl() && printerTemplate->type == WINDOW_TEXT_PRINTER
-     && (str == gText_SelectorArrow || str == gText_SelectorArrow2 || str == gText_SelectorArrow3))
-    {
-        // Menu cursors sit on the right and point left (see RtlMenuCursorX)
-        printer->rtl = TRUE;
-        printer->mirrorGlyphs = TRUE;
-    }
     if (StringHasRtlChars(translated))
     {
         if (printerTemplate->type == WINDOW_TEXT_PRINTER)
         {
+            u32 i;
             printer->rtl = TRUE;
+            printer->rtlMirror = (speed != 0 && speed != TEXT_SKIP_DRAW) || printerTemplate->x == 0;
+            for (i = 0; translated[i] != EOS && !printer->rtlMirror; i++)
+            {
+                if (translated[i] == CHAR_NEWLINE || translated[i] == CHAR_PROMPT_SCROLL || translated[i] == CHAR_PROMPT_CLEAR)
+                    printer->rtlMirror = TRUE;
+            }
             return RtlPrepareForPrinting(translated, FALSE);
         }
         return RtlPrepareForPrinting(translated, TRUE);
@@ -507,23 +541,13 @@ static u8 *PrepareTextForPrinter(struct TextPrinterTemplate *printerTemplate, st
     return buffer;
 }
 
-// Where a menu cursor drawn at x goes: mirrored to the right side in Hebrew/Arabic.
-u32 RtlMenuCursorX(u32 windowId, u32 x, u32 width)
-{
-    s32 mirrored;
-    if (!IsTextLanguageRtl())
-        return x;
-    mirrored = GetWindowAttribute(windowId, WINDOW_WIDTH) * 8 - x - width;
-    return mirrored < 0 ? 0 : mirrored;
-}
-
 bool32 AddTextPrinter(struct TextPrinterTemplate *printerTemplate, u8 speed, void (*callback)(struct TextPrinterTemplate *, u16))
 {
     if (!gFonts)
         return FALSE;
 
     struct TextPrinter sTempTextPrinter = {0};
-    u8 *rtlBuffer = PrepareTextForPrinter(printerTemplate, &sTempTextPrinter);
+    u8 *rtlBuffer = PrepareTextForPrinter(printerTemplate, &sTempTextPrinter, speed);
 
     sTempTextPrinter.active = TRUE;
     sTempTextPrinter.state = RENDER_STATE_HANDLE_CHAR;
@@ -531,6 +555,8 @@ bool32 AddTextPrinter(struct TextPrinterTemplate *printerTemplate, u8 speed, voi
     if (rtlBuffer != NULL)
         sTempTextPrinter.printerTemplate.currentChar = rtlBuffer;
     sTempTextPrinter.rtlBuffer = rtlBuffer;
+    if (sTempTextPrinter.rtl)
+        SetRtlLineBase(&sTempTextPrinter, sTempTextPrinter.printerTemplate.currentChar);
     sTempTextPrinter.callback = callback;
     sTempTextPrinter.textSpeed = speed;
 
@@ -1031,8 +1057,7 @@ u32 CopyGlyphToVRAM(struct TextPrinter *textPrinter)
 
 static s32 GetRtlDrawX(struct TextPrinter *textPrinter, u32 width)
 {
-    return (s32)GetWindowAttribute(textPrinter->printerTemplate.windowId, WINDOW_WIDTH) * 8
-         - textPrinter->printerTemplate.currentX - width;
+    return (s32)textPrinter->rtlBase - textPrinter->printerTemplate.currentX - width;
 }
 
 // Flips gCurGlyph left to right (menu cursors in Hebrew/Arabic)
@@ -1492,6 +1517,8 @@ static u16 RenderText(struct TextPrinter *textPrinter)
         switch (currChar)
         {
         case CHAR_NEWLINE:
+            if (textPrinter->rtl && textPrinter->printerTemplate.type == WINDOW_TEXT_PRINTER)
+                SetRtlLineBase(textPrinter, textPrinter->printerTemplate.currentChar);
             textPrinter->printerTemplate.currentX = textPrinter->printerTemplate.x;
             textPrinter->printerTemplate.currentY += (gFonts[textPrinter->printerTemplate.fontId].maxLetterHeight + textPrinter->printerTemplate.lineSpacing);
             if (textPrinter->printerTemplate.type == SPRITE_TEXT_PRINTER)

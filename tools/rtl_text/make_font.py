@@ -58,6 +58,15 @@ def build(hexdata, small):
             join_l = form in ('initial', 'medial')  # joins the letter after it (to its left)
             left = 0 if join_l else min(xs)
             right = w - 1 if join_r else max(xs)
+            # The joining stroke runs along row 10 to the cell edge: drop up to
+            # two columns of bare stroke on each joined side, so words are narrower
+            def bare(x):
+                return [y for y in range(16) if bm[y][x]] == [10]
+            for _ in range(2):
+                if join_l and right - left > 3 and bare(left) and bare(left + 1):
+                    left += 1
+                if join_r and right - left > 3 and bare(right) and bare(right - 1):
+                    right -= 1
         # one column of shadow, one of space, on sides that do not join
         gw = right - left + 1
         pad_l = 0 if join_l else 1
