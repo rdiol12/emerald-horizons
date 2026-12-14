@@ -233,13 +233,16 @@ A screen of the game can run at 120 frames a second, all of them real game frame
   the game writes x, y: how many quarter pixels (0–3) further right and down that layer is
   drawn. The player draws them like in-between frames (version 7), with `behind` 0. At
   120 Hz the motion table is in quarter pixels.
-- In the game (the map only, `Overworld_RunsAt120Hz`): every other VBlank is a half tick
-  that doesn't wake the main loop, so game logic, sound, link, random numbers and counters
-  keep 60 Hz. The frame the game has just built shows at the next VBlank; the half tick
-  between shows every sprite and the map half way from the frame on screen to it
-  (`LoadOamHalfStep` in src/sprite.c, `Overworld_HalfTick` in src/overworld.c), so it adds
-  no delay. Raster effects repeat their last frame (`ScanlineEffect_RepeatHBlankDmaTransfer`).
-  Other screens tell the hardware they are 60 Hz, and the player shows them at 60.
+- In the game (`VBlankIntr` in src/main.c): every screen supports 120 Hz except while linked
+  or while it runs an HBlank DMA raster effect of its own (the scanline effect code's can repeat
+  a frame: `ScanlineEffect_RepeatHBlankDmaTransfer`). The game still builds 60 frames a second;
+  every other VBlank is a half tick that doesn't wake the main loop and shows the frame the game
+  has just built (it goes on screen at the next VBlank) half way there: every sprite
+  (`LoadOamHalfStep` in src/sprite.c), the map's backgrounds (`Overworld_HalfTick`) and, on
+  other screens, any background whose new scroll waits in the GPU register buffer
+  (`HalfStepBgScroll` in src/gpu_regs.c). This adds no delay. A button pressed before a half
+  tick starts the next game frame there instead, so the game answers within 1/120 s. The sound
+  driver keeps its own steady 60 Hz beat, so music doesn't change.
 - `patches/0005-pokimon-120hz-refresh.patch`, `patches/wasm/0004-pokimon-120hz-refresh.patch`.
   The desktop players stay at 60 Hz. Savestates from before version 8 still load.
 

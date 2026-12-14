@@ -78,15 +78,49 @@ COMMON_DATA void *gAgbMainLoop_sp = NULL;
 
 static EWRAM_DATA u16 sTrainerId = 0;
 
-// Extended GBA v8: 120 Hz screens. The map runs 120 ticks a second when the
-// player wants 120 frames: every other VBlank is a half tick that only moves
-// what walks (Overworld_HalfTick) and doesn't wake the main loop, so sound,
-// link, random numbers, counters and all the rest stay at 60 Hz.
+// Extended GBA v8: 120 Hz screens, when the player wants 120 frames a second.
+// The game still runs 60 frames a second; the VBlank between two of them is a
+// half tick (HalfTick) that shows the frame the game has just built half way
+// there, in half pixels, and doesn't wake the main loop. A button pressed
+// before a half tick starts the next game frame right there instead, so the
+// game answers within 1/120 s. Sound keeps its own steady 60 Hz beat.
 static bool8 sPkxRefresh; // the hardware has 120 Hz screens
 static bool8 sFastRefresh; // the screen is at 120 Hz
-static bool8 sHalfTick; // this VBlank (and the frame after it) is a half tick
+static bool8 sHalfTick; // this VBlank is a half tick
+static bool8 sSoundOff; // at 120 Hz: this VBlank is between two of the sound driver's
 static u8 sRefreshSupport; // what the game last told the hardware it runs at
 static volatile bool8 sMainLoopWaiting;
+
+// Can the current screen show half ticks? Not with a raster effect of its own
+// (HBlank DMA outside the scanline effect code, which can repeat a frame), nor
+// while linked, where both sides must keep the same frames.
+static bool32 ScreenRunsAt120Hz(void)
+{
+    if (gWirelessCommType != 0 || IsOverworldLinkActive() || Netplay_IsLinkActive())
+        return FALSE;
+    if ((REG_DMA0CNT_H & DMA_ENABLE) && gScanlineEffect.state == 0)
+        return FALSE;
+    return TRUE;
+}
+
+// A button went down since the game last read them
+static bool32 NewButtonPressed(void)
+{
+    return (QoL_RemapKeys(REG_KEYINPUT ^ KEYS_MASK) & ~gMain.heldKeysRaw) != 0;
+}
+
+static void HalfTick(void)
+{
+    if (Overworld_IsFieldScreen())
+    {
+        Overworld_HalfTick();
+    }
+    else
+    {
+        LoadOamHalfStep();
+        HalfStepBgScroll();
+    }
+}
 
 //EWRAM_DATA void (**gFlashTimerIntrFunc)(void) = NULL;
 
@@ -396,16 +430,25 @@ static void VBlankIntr(void)
     {
         bool8 fast = (*(vu16 *)REG_ADDR_PKX_CONTROL & PKX_CONTROL_FAST_REFRESH) != 0;
         sHalfTick = fast && sFastRefresh && !sHalfTick;
+        sSoundOff = fast && sFastRefresh && !sSoundOff;
         sFastRefresh = fast;
+        // A button pressed: the next game frame now
+        if (sHalfTick && sMainLoopWaiting && NewButtonPressed())
+            sHalfTick = FALSE;
         if (sHalfTick)
         {
             ScanlineEffect_RepeatHBlankDmaTransfer();
             // Only between whole frames: not while the main loop runs late
-            if (sMainLoopWaiting && Overworld_RunsAt120Hz())
-                Overworld_HalfTick();
+            if (sMainLoopWaiting)
+                HalfTick();
+            if (!sSoundOff)
+            {
+                gPcmDmaCounter = gSoundInfo.pcmDmaCounter;
+                m4aSoundMain();
+            }
             return;
         }
-        Overworld_ClearHalfTick();
+        ClearBgFractions();
     }
 
     if (gWirelessCommType != 0)
@@ -426,9 +469,11 @@ static void VBlankIntr(void)
     CopyBufferedValuesToGpuRegs();
     ProcessDma3Requests();
 
-    gPcmDmaCounter = gSoundInfo.pcmDmaCounter;
-
-    m4aSoundMain();
+    if (!sSoundOff)
+    {
+        gPcmDmaCounter = gSoundInfo.pcmDmaCounter;
+        m4aSoundMain();
+    }
 
     if (!gTestRunnerEnabled && (!gMain.inBattle || !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_RECORDED))))
         AdvanceRandom();
@@ -437,7 +482,7 @@ static void VBlankIntr(void)
 
     if (sPkxRefresh)
     {
-        u8 support = Overworld_RunsAt120Hz() ? 2 : 1;
+        u8 support = ScreenRunsAt120Hz() ? 2 : 1;
         if (support != sRefreshSupport)
         {
             sRefreshSupport = support;
@@ -465,8 +510,8 @@ static void HBlankIntr(void)
 
 static void VCountIntr(void)
 {
-    // At 120 Hz: once every two frames, in the one before the main loop's next frame
-    if (sFastRefresh && !sHalfTick)
+    // At 120 Hz: once every two frames, in the one before the sound driver's next turn
+    if (sFastRefresh && !sSoundOff)
     {
         INTR_CHECK |= INTR_FLAG_VCOUNT;
         gMain.intrCheck |= INTR_FLAG_VCOUNT;

@@ -16,4 +16,9 @@ void ClearGpuRegBits(u8 regOffset, u16 mask);
 void EnableInterrupts(u16 mask);
 void DisableInterrupts(u16 mask);
 
+// 120 Hz screens (extended GBA v8)
+void HalfStepBgScroll(void);
+void SetBgFractions(const u16 *values);
+void ClearBgFractions(void);
+
 #endif //GUARD_GPU_REGS_H
