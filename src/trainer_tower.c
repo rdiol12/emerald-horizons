@@ -1,4 +1,5 @@
 #include "global.h"
+#include "field_combat.h"
 #include "battle.h"
 #include "battle_main.h"
 #include "battle_setup.h"
@@ -643,17 +644,6 @@ static void CB2_EndTrainerTowerBattle(void)
     SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
 }
 
-static void Task_DoTrainerTowerBattle(u8 taskId)
-{
-    if (IsBattleTransitionDone() == TRUE)
-    {
-        gMain.savedCallback = CB2_EndTrainerTowerBattle;
-        CleanupOverworldWindowsAndTilemaps();
-        SetMainCallback2(CB2_InitBattle);
-        DestroyTask(taskId);
-    }
-}
-
 static void DoTrainerTowerBattle(void)
 {
     gBattleTypeFlags = BATTLE_TYPE_TRAINER | BATTLE_TYPE_TRAINER_TOWER;
@@ -663,9 +653,8 @@ static void DoTrainerTowerBattle(void)
 
     TRAINER_BATTLE_PARAM.opponentA = 0;
     BuildEnemyParty();
-    CreateTask(Task_DoTrainerTowerBattle, 1);
-    PlayMapChosenOrBattleBGM(0);
-    BattleTransition_StartOnField(GetSpecialBattleTransition(B_TRANSITION_GROUP_TRAINER_HILL));
+    // Fought on the map (src/field_combat.c).
+    FieldCombat_StartLegacy(CB2_EndTrainerTowerBattle);
 }
 
 static void TrainerTowerGetChallengeType(void)

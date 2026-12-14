@@ -1,0 +1,7 @@
+{
+"TYPE": "النوع",
+"AGILE": "رشيق",
+"STRONG": "قوي",
+"{B_ATK_NAME_WITH_PREFIX} moves in AGILE style!\\nIt's quick, but lighter!": "{B_ATK_NAME_WITH_PREFIX} يتحرك بالأسلوب الرشيق!\\nسريع، لكن أخف!",
+"{B_ATK_NAME_WITH_PREFIX} moves in STRONG style!\\nIt's slow, but it hits hard!": "{B_ATK_NAME_WITH_PREFIX} يتحرك بالأسلوب القوي!\\nبطيء، لكنه يضرب بقوة!"
+}

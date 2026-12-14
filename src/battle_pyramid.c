@@ -111,7 +111,6 @@ static bool8 TrySetPyramidObjectEventPositionAtCoords(bool8, u8, u8, u8 *, u8, u
     #include "data/battle_frontier/battle_pyramid_open_level_wild_mons.h"
 #endif
 
-
 static const struct PyramidFloorTemplate sPyramidFloorTemplates[] =
 {
     {
@@ -1643,12 +1642,6 @@ void GenerateBattlePyramidWildMon(enum Species forceSpecies)
 }
 #endif
 
-u8 GetPyramidRunMultiplier(void)
-{
-    u8 id = GetPyramidFloorTemplateId();
-    return sPyramidFloorTemplates[id].runMultiplier;
-}
-
 u8 CurrentBattlePyramidLocation(void)
 {
     if (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR)
@@ -2172,33 +2165,6 @@ static void InitPyramidBagItems(enum FrontierLevelMode lvlMode)
 
     AddPyramidBagItem(ITEM_HYPER_POTION, 1);
     AddPyramidBagItem(ITEM_ETHER, 1);
-}
-
-u16 GetBattlePyramidPickupItemId(void)
-{
-    int rand;
-    u32 i;
-    enum FrontierLevelMode lvlMode = gSaveBlock2Ptr->frontier.lvlMode;
-    int round = (gSaveBlock2Ptr->frontier.pyramidWinStreaks[lvlMode] / FRONTIER_STAGES_PER_CHALLENGE);
-
-    if (round >= TOTAL_PYRAMID_ROUNDS)
-        round = TOTAL_PYRAMID_ROUNDS - 1;
-
-    rand = Random() % 100;
-
-    for (i = 0; i < ARRAY_COUNT(sPickupPercentages); i++)
-    {
-        if (sPickupPercentages[i] > rand)
-            break;
-    }
-
-    if (i >= PICKUP_ITEMS_PER_ROUND)
-        i = PICKUP_ITEMS_PER_ROUND - 1;
-
-    if (lvlMode != FRONTIER_LVL_50)
-        return sPickupItemsLvlOpen[round][i];
-    else
-        return sPickupItemsLvl50[round][i];
 }
 
 const u8 *GetBattlePyramidTrainerScript() {

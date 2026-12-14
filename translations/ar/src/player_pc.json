@@ -1,0 +1,19 @@
+{
+"WITHDRAW ITEM": "سحب غرض",
+"DEPOSIT ITEM": "إيداع غرض",
+"TOSS ITEM": "رمي غرض",
+"MAILBOX": "صندوق البريد",
+"Withdraw how many\\n{STR_VAR_1}?": "كم من {STR_VAR_1}\\nتريد سحبه؟",
+"Withdrew {STR_VAR_2}\\n{STR_VAR_1}.": "تم سحب {STR_VAR_2}\\nمن {STR_VAR_1}.",
+"There is no more\\nroom in the BAG.": "لا توجد مساحة\\nأخرى في الحقيبة.",
+"That's much too\\nimportant to toss\\nout!": "هذا مهم جدا\\nولا يجوز رميه!",
+"Take out items from the PC.": "إخراج الأغراض من الحاسوب.",
+"Store items in the PC.": "تخزين الأغراض في الحاسوب.",
+"Throw away items stored in the PC.": "رمي الأغراض المخزنة في الحاسوب.",
+"ITEM STORAGE": "مخزن الأغراض",
+"DECORATION": "الزينة",
+"TURN OFF": "إيقاف",
+"READ": "قراءة",
+"MOVE TO BAG": "نقل للحقيبة",
+"GIVE": "إعطاء"
+}

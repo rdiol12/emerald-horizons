@@ -1,0 +1,38 @@
+[
+{
+"en": "HUNT: {STR_VAR_1}, {STR_VAR_2}"
+},
+{
+"en": "Entered! R > SAFARI HUNT for standings."
+},
+{
+"en": "{STR_VAR_1} berries"
+},
+{
+"en": "{STR_VAR_1} pts ({STR_VAR_2}/10)"
+},
+{
+"en": "{STR_VAR_1} pts, won {STR_VAR_2}"
+},
+{
+"en": "CHAMPION, {STR_VAR_2} lost"
+},
+{
+"en": "{STR_VAR_1} badges, over"
+},
+{
+"en": "{STR_VAR_1} badges, {STR_VAR_2} lost"
+},
+{
+"en": "{STR_VAR_1} found"
+},
+{
+"en": "B{STR_VAR_1}F"
+},
+{
+"en": "JOIN ONLINE on the title screen"
+},
+{
+"en": "TREASURE HUNTERS"
+}
+]

@@ -11,7 +11,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { png, startPlayer, tick } from './headless.mjs';
+import { CHAT, png, startPlayer, tick } from './headless.mjs';
 
 const repo = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const shotsArg = process.argv.indexOf('--shots');
@@ -43,6 +43,19 @@ for (; frames < 9000; frames++) {
     }
 }
 console.log(`frames ${frames}, ${((Date.now() - t0) / frames).toFixed(2)} ms per frame for two games`);
+
+// Chat (docs/talk.md): what player 1's app says shows above player 1 on
+// player 2's game, through the app's Lua bridge (netplay_chat.lua).
+if (ok) {
+    players[0].net.send('SAY Hello from the app :heart:');
+    ok = false;
+    for (let i = 0; i < 600 && !ok; i++) {
+        await step();
+        ok = players.every((p) => p.emu.read8(CHAT + 0x0B) >= 1); // both games showed it
+    }
+    for (let i = 0; i < 20; i++) await step();
+    console.log(`chat line ${ok ? 'shown on both games' : 'never arrived'}`);
+}
 for (const p of players) {
     console.log(`p${p.n}: status ${p.bridge.status()}, ewram at heap 0x${p.emu.ewram.toString(16)}, sees ${p.remotes()} player(s)`);
     if (shots) writeFileSync(join(shots, `p${p.n}.png`), png(p.emu));

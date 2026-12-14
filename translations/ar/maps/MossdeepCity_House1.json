@@ -1,0 +1,6 @@
+{
+"Hmm!\\nYour {STR_VAR_1}…": "همم!\\n{STR_VAR_1} خاصتك…",
+"It likes {STR_VAR_1}S,\\ndoesn't it?\\pNo, I'm positive of it! It definitely\\nlikes {STR_VAR_1}S!": "إنه يحب {STR_VAR_1}، أليس كذلك؟\\pلا، أنا متأكد! إنه يحب {STR_VAR_1} بالتأكيد!",
+"It doesn't appear to like or dislike\\nany {POKEBLOCK}S.": "لا يبدو أنه يحب أو يكره أي {POKEBLOCK}.",
+"My husband can tell what kind of\\n{POKEBLOCK}S a POKéMON likes at a glance.": "زوجي يعرف أي نوع من {POKEBLOCK} يحبه البوكيمون من النظرة الأولى."
+}

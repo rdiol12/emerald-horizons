@@ -1,0 +1,20 @@
+{
+"Hi, I'm the Move Relearner.\\nWould you like to learn new moves?": "היי, אני מזכיר המהלכים. רוצה ללמוד מהלכים חדשים?",
+"Level Up Moves": "מהלכי רמה",
+"Egg Moves": "מהלכי ביצה",
+"TM Moves": "מהלכי TM",
+"Tutor Moves": "מהלכי מורה",
+"See ya!": "להתראות!",
+"Is there anything else I may do for you?": "יש עוד משהו שאוכל לעשות בשבילך?",
+"Please choose your Pokémon.": "בחר את הפוקימון שלך.",
+"You have no Pokémon.": "אין לך פוקימון.",
+"Sorry…\\nBut an Egg can't learn moves.": "מצטער… אבל ביצה לא יכולה ללמוד מהלכים.",
+"Sorry…\\pIt doesn't appear as if I have any move\\nI can teach that Pokémon.": "מצטער…\\pנראה שאין לי שום מהלך שאוכל ללמד את הפוקימון הזה.",
+"level up move": "מהלך רמה",
+"egg move": "מהלך ביצה",
+"TM move": "מהלך TM",
+"tutor move": "מהלך מורה",
+"move": "מהלך",
+"Which {STR_VAR_3} should I teach?": "איזה {STR_VAR_3} ללמד?",
+"Thank you for using our services.\\nPlease come again!": "תודה שהשתמשת בשירותים שלנו. בוא שוב!"
+}

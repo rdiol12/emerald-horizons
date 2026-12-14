@@ -1,0 +1,68 @@
+[
+{
+"en": "Stow CASE."
+},
+{
+"en": "Throw away this\\n{STR_VAR_1}?"
+},
+{
+"en": "The {STR_VAR_1}\\nwas thrown away."
+},
+{
+"en": "RED {POKEBLOCK}"
+},
+{
+"en": "BLUE {POKEBLOCK}"
+},
+{
+"en": "PINK {POKEBLOCK}"
+},
+{
+"en": "GREEN {POKEBLOCK}"
+},
+{
+"en": "YELLOW {POKEBLOCK}"
+},
+{
+"en": "PURPLE {POKEBLOCK}"
+},
+{
+"en": "INDIGO {POKEBLOCK}"
+},
+{
+"en": "BROWN {POKEBLOCK}"
+},
+{
+"en": "LITEBLUE {POKEBLOCK}"
+},
+{
+"en": "OLIVE {POKEBLOCK}"
+},
+{
+"en": "GRAY {POKEBLOCK}"
+},
+{
+"en": "BLACK {POKEBLOCK}"
+},
+{
+"en": "WHITE {POKEBLOCK}"
+},
+{
+"en": "GOLD {POKEBLOCK}"
+},
+{
+"en": "SPICY"
+},
+{
+"en": "DRY"
+},
+{
+"en": "SWEET"
+},
+{
+"en": "BITTER"
+},
+{
+"en": "SOUR"
+}
+]

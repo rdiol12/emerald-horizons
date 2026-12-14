@@ -1,0 +1,19 @@
+{
+"We're developing a device for talking\\nwith POKéMON.\\pBut we haven't had much success…": "نطور جهازا للتحدث مع البوكيمون.\\pلكننا لم ننجح كثيرا…",
+"I'm developing new kinds of\\nPOKé BALLS…\\pBut I haven't made much headway…": "أطور أنواعا جديدة من كرات بوكي…\\pلكنني لم أحرز تقدما كبيرا…",
+"We finally made new kinds of\\nPOKé BALLS!\\pThe REPEAT BALL makes it easier to\\ncatch POKéMON you've caught before.\\pThe TIMER BALL gets better at catching\\nPOKéMON the longer a battle runs.\\pBoth are proudly developed by\\nthe DEVON CORPORATION.\\pPlease give them a try!": "أخيرا صنعنا أنواعا جديدة من كرات بوكي!\\pكرة التكرار تسهل صيد البوكيمون الذي سبق أن صدته.\\pكرة المؤقت تصبح أفضل في الصيد كلما طالت المعركة.\\pكلتاهما من تطوير شركة ديفون بفخر.\\pجربهما من فضلك!",
+"I made the POKéNAV!\\pAs an engineer, I feel blessed to have\\nmade something so great!": "أنا من صنع بوكي ناف!\\pكمهندس، أشعر بالحظ لأنني صنعت شيئا رائعا كهذا!",
+"Oh, wow!\\nThat's a POKéNAV!\\pIt came about as a result of our\\nPRESIDENT's desire to learn about\\lthe feelings of POKéMON.\\pWould you like me to describe its\\nfeatures in detail?\\pNo, no. I think you'll find out just by\\ntrying the POKéNAV out.": "يا إلهي! هذا بوكي ناف!\\pظهر نتيجة رغبة رئيسنا في معرفة مشاعر البوكيمون.\\pهل تريدني أن أشرح ميزاته بالتفصيل؟\\pلا، لا. أظنك ستكتشفها بمجرد تجربة بوكي ناف.",
+"I'm trying to develop a device that\\nvisually reproduces the dreams of\\lPOKéMON…\\pBut it's not going well.": "أحاول تطوير جهاز يعرض أحلام البوكيمون بالصورة…\\pلكن الأمر لا يسير جيدا.",
+"I've been trying to develop a device\\nthat resurrects POKéMON from fossils…\\pAnd, it's working!": "كنت أحاول تطوير جهاز يعيد البوكيمون من الأحافير…\\pوهو يعمل!",
+"Wait! That thing you have there…\\nIs that a POKéMON fossil?\\pWould you like to bring that POKéMON\\nback to life?\\pI can with my newly developed\\nFOSSIL REGENERATOR.": "انتظر! ذلك الشيء الذي معك… هل هو أحفورة بوكيمون؟\\pهل تريد إعادة ذلك البوكيمون إلى الحياة؟\\pأستطيع ذلك بجهازي المطور حديثا، مجدد الأحافير.",
+"Oh, is that so?\\pDEVON's technological expertise\\nis outstanding, I tell you.": "أوه، حقا؟\\pخبرة ديفون التقنية رائعة، صدقني.",
+"Oh, now that's a surprise!\\nYou have not one, but two, fossils?\\pUnfortunately, my machine can only\\nregenerate one POKéMON at a time.\\pWould you like to pick one of your\\nfossils for regeneration?": "أوه، يا لها من مفاجأة! معك أحفورتان لا واحدة؟\\pللأسف، جهازي يستطيع تجديد بوكيمون واحد فقط في كل مرة.\\pهل تريد اختيار إحدى أحفورتيك للتجديد؟",
+"Excellent!\\nLet's do this right away.\\p{PLAYER} handed the {STR_VAR_1} to\\nthe DEVON RESEARCHER.": "ممتاز! لنبدأ فورا.\\pسلم {PLAYER} {STR_VAR_1} إلى باحث ديفون.",
+"The FOSSIL REGENERATOR, which I made,\\nis incredible.\\pBut it has one drawback--it takes\\na long time to work.\\pSo, uh… How about you go for a stroll\\nand look around for a while?": "مجدد الأحافير الذي صنعته رائع.\\pلكن له عيبا واحدا، فهو يحتاج وقتا طويلا ليعمل.\\pإذن… ما رأيك أن تتمشى وتتجول قليلا؟",
+"Thanks for waiting!\\pYour fossilized POKéMON has been\\nbrought back to life!\\pThe fossil was an ancient POKéMON.\\n{STR_VAR_2}, it was!": "شكرا لانتظارك!\\pلقد عاد بوكيمون الأحفورة إلى الحياة!\\pكانت الأحفورة لبوكيمون قديم. إنه {STR_VAR_2}!",
+"{PLAYER} received {STR_VAR_2} from\\nthe DEVON RESEARCHER.": "حصل {PLAYER} على {STR_VAR_2} من باحث ديفون.",
+"Uh-oh, you've got too many POKéMON.\\nYou have no room for this one.": "أوه لا، معك بوكيمون كثير. لا مكان لهذا.",
+"I'm trying to develop a new feature\\nfor the POKéNAV…\\pBut it's not going well.": "أحاول تطوير ميزة جديدة لبوكي ناف…\\pلكن الأمر لا يسير جيدا.",
+"Well, now what shall I work on\\ndeveloping next?\\pOur company allows us to make our\\ninspirations into reality.\\pOne couldn't ask for a better\\nenvironment as an engineer.": "حسنا، ماذا سأطور بعد ذلك؟\\pشركتنا تتيح لنا تحويل إلهامنا إلى واقع.\\pلا يمكن لمهندس أن يطلب بيئة أفضل."
+}

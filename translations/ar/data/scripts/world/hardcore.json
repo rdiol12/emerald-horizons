@@ -1,0 +1,13 @@
+{
+"I run the HARDCORE CHALLENGE.\\pThe rules are simple, and they're\\nforever:\\pOne. In each area, only the first\\nwild Pokémon you meet can be caught.\\pTwo. A Pokémon that faints is gone.\\nIt leaves your party for good.\\pThree. If your whole party faints,\\nyour run is over.\\pOnline, runs go on the HARDCORE\\nLADDER. Most badges, fewest losses!": "أنا مسؤول عن التحدي الصعب.\\pالقواعد بسيطة، وهي دائمة:\\pأولا. في كل منطقة، يمكنك أن تمسك أول بوكيمون بري تقابله فقط.\\pثانيا. البوكيمون الذي يغمى عليه يرحل. يغادر فريقك إلى الأبد.\\pثالثا. إذا أغمي على فريقك كله، تنتهي رحلتك.\\pعلى الإنترنت، تدخل الرحلات في سلم التحدي الصعب. أكثر الشارات وأقل الخسائر!",
+"Will you take the challenge?": "هل تقبل التحدي؟",
+"It can never be turned off.\\nAre you sure?": "لا يمكن إيقافه أبدا.\\nهل أنت متأكد؟",
+"Your HARDCORE run starts now!\\nGood luck out there…": "رحلتك الصعبة تبدأ الآن!\\nحظا موفقا هناك…",
+"Come back if you change your mind,\\nbefore your first badge.": "عد إذا غيرت رأيك، قبل شارتك الأولى.",
+"The challenge has to start before\\nyour first Gym Badge. Sorry!": "يجب أن يبدأ التحدي قبل شارة الصالة الأولى. آسف!",
+"You're on a HARDCORE run.\\nPokémon lost so far: {STR_VAR_1}.\\pRemember: first encounter only!": "أنت في رحلة صعبة.\\nالبوكيمون المفقود حتى الآن: {STR_VAR_1}.\\pتذكر: أول لقاء فقط!",
+"Your HARDCORE run ended…\\nPokémon lost: {STR_VAR_1}.\\pYou can keep playing as normal.": "انتهت رحلتك الصعبة…\\nالبوكيمون المفقود: {STR_VAR_1}.\\pيمكنك متابعة اللعب بشكل عادي.",
+"{STR_VAR_1} fainted in battle…\\pUnder HARDCORE rules, it has left\\nyour party for good.": "أغمي على {STR_VAR_1} في المعركة…\\pحسب قواعد التحدي الصعب، غادر فريقك إلى الأبد.",
+"{STR_VAR_1} and {STR_VAR_2} more fainted\\nin battle…\\pUnder HARDCORE rules, they have left\\nyour party for good.": "أغمي على {STR_VAR_1} و{STR_VAR_2} آخرين في المعركة…\\pحسب قواعد التحدي الصعب، غادروا فريقك إلى الأبد.",
+"Your whole party fainted…\\pYour HARDCORE run is over.\\nThe game goes on as normal.": "أغمي على فريقك كله…\\pانتهت رحلتك الصعبة.\\nتستمر اللعبة بشكل عادي."
+}

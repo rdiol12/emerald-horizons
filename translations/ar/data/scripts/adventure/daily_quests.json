@@ -1,0 +1,11 @@
+{
+"I've got a little favour to ask today.\\p{STR_VAR_1}!\\nI'll give you a {STR_VAR_2} for it.\\pWill you do it?": "أريد منك خدمة صغيرة اليوم.\\p{STR_VAR_1}!\\nسأعطيك {STR_VAR_2} مقابلها.\\pهل ستفعلها؟",
+"Thank you! Come back here when it's\\ndone. R > ADVENTURE shows how far\\lalong you are.": "شكرا لك! عد إلى هنا عندما تنتهي. R > المغامرة يوضح مدى تقدمك.",
+"Oh, okay. I'll be here all day if you\\nchange your mind.": "آه، حسنا. سأبقى هنا طوال اليوم إذا غيرت رأيك.",
+"How's it going?\\n{STR_VAR_1}…": "كيف حالك مع المهمة؟\\n{STR_VAR_1}…",
+"You did it! Here's your reward.": "لقد نجحت! هذه مكافأتك.",
+"{PLAYER} received a {STR_VAR_2}\\nand ¥{STR_VAR_3}!": "استلم {PLAYER} {STR_VAR_2}\\nو ¥{STR_VAR_3}!",
+"See you tomorrow! I'll have something\\nnew for you.": "أراك غدا! سيكون لدي شيء جديد لك.",
+"Thanks again for today! Come back\\ntomorrow for a new request.": "شكرا مجددا على اليوم! عد غدا لطلب جديد.",
+"You did it! But your BAG is full…\\nMake some room and come back.": "لقد نجحت! لكن حقيبتك ممتلئة…\\nافسح مكانا وعد."
+}

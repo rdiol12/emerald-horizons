@@ -1,0 +1,23 @@
+[
+{
+"en": "It's an Apricorn Tree!"
+},
+{
+"en": "There are no Apricorns…"
+},
+{
+"en": "…It's {STR_VAR_2} {STR_VAR_1}!\\nDo you want to pick the\\l{STR_VAR_1}?"
+},
+{
+"en": "{PLAYER} obtained\\n{STR_VAR_2} {STR_VAR_1}."
+},
+{
+"en": "{PLAYER} put away the\\n{STR_VAR_1} in\\lthe BAG's {STR_VAR_3} POCKET."
+},
+{
+"en": "The BAG's {STR_VAR_3} POCKET is full.\\p{PLAYER} gave up on the\\n{STR_VAR_1}…"
+},
+{
+"en": "{PLAYER} gave up on the\\n{STR_VAR_1}…"
+}
+]

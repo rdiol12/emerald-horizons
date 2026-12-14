@@ -1,0 +1,32 @@
+[
+{
+"en": "Welcome to my ART STUDIO! Anyone\\ncan paint here, it's by numbers!"
+},
+{
+"en": "What would you like to paint?"
+},
+{
+"en": "Each blank square has a dot of the\\ncolor it should be. Fill them in!\\pGet 90% right and the museum will\\nhang it, and pay you for it!"
+},
+{
+"en": "A: paint  L/R: color\\nSTART: finished!"
+},
+{
+"en": "Let's see… The {STR_VAR_2}…\\n{STR_VAR_1}% just right!"
+},
+{
+"en": "A masterpiece! It goes up in\\nthe gallery!"
+},
+{
+"en": "The museum paid ¥{STR_VAR_3}\\nfor your painting!"
+},
+{
+"en": "Every painting of yours hangs in the\\ngallery now! Take this, artist!"
+},
+{
+"en": "Not bad, but it needs 90% for the\\ngallery. Try again any time!"
+},
+{
+"en": "Keep painting!"
+}
+]

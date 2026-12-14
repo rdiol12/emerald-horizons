@@ -1,0 +1,6 @@
+{
+"{STR_VAR_1}'s effect wore off…": "ההשפעה של {STR_VAR_1} חלפה…",
+"{STR_VAR_1}'s effect wore off!\\nUse another?": "ההשפעה של {STR_VAR_1} חלפה! להשתמש באחר?",
+"{STR_VAR_1}'s effect wore off…\\nUse a {STR_VAR_2}?": "ההשפעה של {STR_VAR_1} חלפה… להשתמש ב{STR_VAR_2}?",
+"{PLAYER} used the\\n{STR_VAR_2}.": "{PLAYER} השתמש ב{STR_VAR_2}."
+}

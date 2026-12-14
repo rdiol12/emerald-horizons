@@ -1,0 +1,5 @@
+{
+"The door is locked.": "الباب مقفل.",
+"Use the BASEMENT KEY?": "هل تستخدم مفتاح القبو؟",
+"{PLAYER} used the BASEMENT KEY.\\pThe door opened!": "استخدم {PLAYER} مفتاح القبو.\\pانفتح الباب!"
+}

@@ -1,0 +1,65 @@
+[
+{
+"en": "I'm the STORM WARDEN. North of here\\na storm never leaves the STORMWILD.\\pRare POKéMON and lost supplies wait\\ninside. So do other trainers."
+},
+{
+"en": "Will you brave the storm?"
+},
+{
+"en": "Hold on. The gate's about to open!"
+},
+{
+"en": "Come back when you feel lucky."
+},
+{
+"en": "ENTER THE STORMWILD"
+},
+{
+"en": "BEST HAULS"
+},
+{
+"en": "HOW IT WORKS"
+},
+{
+"en": "Take up to three POKéMON and a pouch\\nof up to ten kinds of items.\\pThe rest of your bag stays here with\\nme, safe and sound.\\pThe storm closes in after 15 minutes.\\nOpen supply caches before others do.\\pOne beacon at a time lights up. Stand\\nby a lit one for 10 seconds and\\lwe'll pull you out with everything.\\pIf the storm catches you, or your team\\nall faints, or you leave another way,\\lyou lose your whole pouch, everything\\lyou found, and every POKéMON you\\lcaught in there.\\pLose a battle to another trainer and\\nthey take your best items and up to\\ltwo of your catches.\\pYour own POKéMON always come home."
+},
+{
+"en": "Your runs: {STR_VAR_2}. Got out: {STR_VAR_3}.\\nBest haul: ¥{STR_VAR_1}."
+},
+{
+"en": "Only {STR_VAR_1} POKéMON may go in. Leave\\nthe rest in a PC first."
+},
+{
+"en": "Your POKéMON can't fight! Heal them\\nfirst."
+},
+{
+"en": "Pick what goes in your pouch. Up to ten\\nkinds of items, twenty of each.\\pWhatever you take in, you can lose!"
+},
+{
+"en": "What will you bring? ({STR_VAR_1}/10 packed)\\nPress B when you're done."
+},
+{
+"en": "The rest of your bag stays with me.\\nReady to go in?"
+},
+{
+"en": "I've put it all back in your bag."
+},
+{
+"en": "The beacon flares! A rescue flight\\nis coming down through the storm…"
+},
+{
+"en": "The storm closes in! Lightning\\neverywhere!"
+},
+{
+"en": "You left the STORMWILD without\\nreaching a beacon!"
+},
+{
+"en": "Your last run in the STORMWILD was\\ncut short…"
+},
+{
+"en": "STORM WARDEN: Welcome back! Your bag\\nwas waiting for you, and it's all\\lyours to keep."
+},
+{
+"en": "STORM WARDEN: We found you out cold\\nby the gate. Here's the bag you left\\lwith me."
+}
+]

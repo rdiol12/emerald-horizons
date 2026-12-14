@@ -1,0 +1,13 @@
+{
+"I'm the DIVING TREASURE HUNTER!\\pI'm the awesome dude who makes\\ndeep-sea dives to gather treasures\\lresting at the bottom.": "أنا صائد الكنوز الغواص!\\pأنا الرجل الرائع الذي يغوص في أعماق البحر ليجمع الكنوز الراقدة في القاع.",
+"Tell me, have you seen any SHARDS of\\ntools made in ancient times?": "أخبرني، هل رأيت شظايا أدوات صنعت في العصور القديمة؟",
+"You haven't got any treasures\\nfor me…\\pIf you see any SHARDS, like the RED\\nSHARD, you've got to trade it with me!": "ليس معك كنوز لي…\\pإذا رأيت أي شظايا، مثل الشظية الحمراء، فعليك مبادلتها معي!",
+"Oh, hey! That…\\nThat's a SHARD! I'm looking for those!\\pOh, man, you've got to trade that\\nwith me! I'll give you something good!": "أوه، مهلا! تلك… تلك شظية! أبحث عن هذه!\\pيجب أن تبادلها معي! سأعطيك شيئا جيدا!",
+"What do you want to trade?": "ماذا تريد أن تبادل؟",
+"You'll trade your {STR_VAR_1} for\\nmy {STR_VAR_2}, then?": "إذن ستبادل {STR_VAR_1} الخاص بك مقابل {STR_VAR_2} الخاص بي؟",
+"It's a done deal!\\nUse that wisely!": "تمت الصفقة! استخدمه بحكمة!",
+"Do you want to trade something else?": "هل تريد مبادلة شيء آخر؟",
+"Whoops, your BAG's full.\\nGet rid of some items, friend!": "عفوا، حقيبتك ممتلئة. تخلص من بعض الأغراض يا صديقي!",
+"No? That's a downer.\\nWell, if you change your mind, come back.": "لا؟ يا للأسف. حسنا، إذا غيرت رأيك فعد.",
+"{CLEAR_TO 10}Wanted item{CLEAR_TO 124}Trade item\\n{CLEAR_TO 15}RED SHARD{CLEAR_TO 89}{LEFT_ARROW}{RIGHT_ARROW}{CLEAR_TO 123}FIRE STONE{CLEAR_TO 200}\\p{CLEAR_TO 10}Wanted item{CLEAR_TO 124}Trade item\\n{CLEAR_TO 6}YELLOW SHARD{CLEAR_TO 89}{LEFT_ARROW}{RIGHT_ARROW}{CLEAR_TO 115}THUNDERSTONE{CLEAR_TO 200}\\p{CLEAR_TO 10}Wanted item{CLEAR_TO 124}Trade item\\n{CLEAR_TO 12}BLUE SHARD{CLEAR_TO 89}{LEFT_ARROW}{RIGHT_ARROW}{CLEAR_TO 121}WATER STONE{CLEAR_TO 200}\\p{CLEAR_TO 10}Wanted item{CLEAR_TO 124}Trade item\\n{CLEAR_TO 8}GREEN SHARD{CLEAR_TO 89}{LEFT_ARROW}{RIGHT_ARROW}{CLEAR_TO 123}LEAF STONE": "{CLEAR_TO 10}المطلوب{CLEAR_TO 124}المقابل\\n{CLEAR_TO 15}شظية حمراء{CLEAR_TO 89}{LEFT_ARROW}{RIGHT_ARROW}{CLEAR_TO 123}حجر النار{CLEAR_TO 200}\\p{CLEAR_TO 10}المطلوب{CLEAR_TO 124}المقابل\\n{CLEAR_TO 6}شظية صفراء{CLEAR_TO 89}{LEFT_ARROW}{RIGHT_ARROW}{CLEAR_TO 115}حجر الرعد{CLEAR_TO 200}\\p{CLEAR_TO 10}المطلوب{CLEAR_TO 124}المقابل\\n{CLEAR_TO 12}شظية زرقاء{CLEAR_TO 89}{LEFT_ARROW}{RIGHT_ARROW}{CLEAR_TO 121}حجر الماء{CLEAR_TO 200}\\p{CLEAR_TO 10}المطلوب{CLEAR_TO 124}المقابل\\n{CLEAR_TO 8}شظية خضراء{CLEAR_TO 89}{LEFT_ARROW}{RIGHT_ARROW}{CLEAR_TO 123}حجر الورق"
+}

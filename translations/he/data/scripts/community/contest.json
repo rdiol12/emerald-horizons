@@ -1,0 +1,13 @@
+{
+"Which contest will you enter?": "באיזו תחרות תשתתף?",
+"COOLNESS": "קוליות",
+"BEAUTY": "יופי",
+"CUTENESS": "חמידות",
+"SMARTNESS": "חכמה",
+"TOUGHNESS": "חוסן",
+"Which POKéMON will you enter?\\nIt goes up against other players'.": "איזה פוקימון תרשום?\\nהוא יתחרה בפוקימון של שחקנים אחרים.",
+"An EGG can't enter a contest.": "ביצה לא יכולה להשתתף בתחרות.",
+"{STR_VAR_1} won the MASTER RANK\\nRIBBON!": "{STR_VAR_1} זכה בסרט\\nדרגת המאסטר!",
+"{STR_VAR_1} won again!\\nIt already has this RIBBON.": "{STR_VAR_1} ניצח שוב!\\nכבר יש לו את הסרט הזה.",
+"Better luck next time!\\nPOKéBLOCKS raise a POKéMON's condition.": "בהצלחה בפעם הבאה!\\nפוקיבלוקים משפרים את מצב הפוקימון."
+}

@@ -1,0 +1,13 @@
+{
+"Ahoy! You've the look of an explorer.\\pI've hidden treasure all over HOENN\\nin my day, more than I can dig up\\lwith these old bones.\\pEvery day I'll hand you one map.\\nFind the X and press A to dig!": "أهلا! تبدو مثل مستكشف.\\pأخفيت كنوزا في كل أنحاء هوين في أيامي، أكثر مما تستطيع عظامي العجوز استخراجه.\\pكل يوم سأعطيك خريطة واحدة. ابحث عن العلامة X واضغط A للحفر!",
+"A new day, a new map. Here, take\\ntoday's!": "يوم جديد، خريطة جديدة. تفضل خريطة اليوم!",
+"{PLAYER} received a TREASURE MAP!": "استلم {PLAYER} خريطة كنز!",
+"Still looking? Let's have another\\nlook at that map.": "ما زلت تبحث؟ لنلق نظرة أخرى على الخريطة.",
+"You can look at it again any time:\\nR, then ADVENTURE, TREASURE MAP.": "يمكنك النظر إليها في أي وقت:\\nR، ثم المغامرة، ثم خريطة الكنز.",
+"You dug up today's treasure! Come\\nback tomorrow for a new map.\\pWant to see the TREASURE HUNTERS?": "لقد استخرجت كنز اليوم! عد غدا لخريطة جديدة.\\pهل تريد رؤية صيادي الكنوز؟",
+"No treasure map for today yet.\\nThe old treasure hunter in DEWFORD\\lTOWN hands one out every day.": "لا توجد خريطة كنز لليوم بعد.\\nصياد الكنوز العجوز في بلدة ديوفورد يعطي واحدة كل يوم.",
+"{PLAYER} dug where the X was…\\pThere's something down there!": "حفر {PLAYER} حيث كانت العلامة X…\\pهناك شيء في الأسفل!",
+"{PLAYER} dug up an old treasure chest!": "استخرج {PLAYER} صندوق كنز قديما!",
+"Treasures found: {STR_VAR_2}.": "الكنوز المكتشفة: {STR_VAR_2}.",
+"The map is from another day…\\nNothing's left here to dig up.": "الخريطة من يوم آخر…\\nلم يبق شيء هنا للحفر."
+}

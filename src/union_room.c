@@ -42,7 +42,6 @@
 #include "trade.h"
 #include "trainer_card.h"
 #include "union_room.h"
-#include "union_room_battle.h"
 #include "union_room_chat.h"
 #include "union_room_player_avatar.h"
 #include "window.h"
@@ -1572,19 +1571,6 @@ static void CB2_ShowCard(void)
     BuildOamBuffer();
 }
 
-void StartUnionRoomBattle(u16 battleFlags)
-{
-    HealPlayerParty();
-    SavePlayerParty();
-    LoadPlayerBag();
-    gLinkPlayers[0].linkType = LINKTYPE_BATTLE;
-    gLinkPlayers[GetMultiplayerId()].id = GetMultiplayerId();
-    gLinkPlayers[GetMultiplayerId() ^ 1].id = GetMultiplayerId() ^ 1;
-    gMain.savedCallback = CB2_ReturnFromCableClubBattle;
-    gBattleTypeFlags = battleFlags;
-    PlayBattleBGM();
-}
-
 static void WarpForWirelessMinigame(u16 linkService, u16 x, u16 y)
 {
     VarSet(VAR_CABLE_CLUB_STATE, linkService);
@@ -1656,12 +1642,6 @@ static void Task_StartActivity(u8 taskId)
 
     switch (gPlayerCurrActivity)
     {
-    case ACTIVITY_BATTLE_SINGLE | IN_UNION_ROOM:
-    case ACTIVITY_ACCEPT | IN_UNION_ROOM:
-        CleanupOverworldWindowsAndTilemaps();
-        gMain.savedCallback = CB2_UnionRoomBattle;
-        InitChooseHalfPartyForBattle(3);
-        break;
     case ACTIVITY_BATTLE_SINGLE:
         CleanupOverworldWindowsAndTilemaps();
         CreateTrainerCardInBuffer(gBlockSendBuffer, TRUE);

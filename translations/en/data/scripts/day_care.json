@@ -1,0 +1,98 @@
+[
+{
+"en": "I'm the DAY-CARE MAN.\\pI help take care of the precious\\nPOKéMON of TRAINERS.\\pIf you'd like me to raise your POKéMON,\\nhave a word with my wife."
+},
+{
+"en": "Ah, it's you!\\pWe were raising your POKéMON,\\nand my goodness, were we surprised!\\pYour POKéMON had an EGG!\\pWe don't know how it got there,\\nbut your POKéMON had it.\\pYou do want it, yes?"
+},
+{
+"en": "Ah, it's you! Good to see you.\\nYour {STR_VAR_1}'s doing fine."
+},
+{
+"en": "Well then, I'll keep it.\\nThanks!"
+},
+{
+"en": "You have no room for it…\\nCome back when you've made room."
+},
+{
+"en": "{PLAYER} received the EGG from\\nthe DAY-CARE MAN."
+},
+{
+"en": "Take good care of it."
+},
+{
+"en": "By the way, about your {STR_VAR_1},\\nit seemed to be friendly with\\l{STR_VAR_2}'s {STR_VAR_3}.\\pI may even have seen it receiving\\na piece of MAIL."
+},
+{
+"en": "If you want to pick up your POKéMON,\\nhave a word with my wife."
+},
+{
+"en": "Ah, it's you! Your {STR_VAR_1} and\\n{STR_VAR_2} are doing fine."
+},
+{
+"en": "I really will keep it.\\nYou do want this, yes?"
+},
+{
+"en": "I'm the DAY-CARE LADY.\\pWe can raise POKéMON for you.\\pWould you like us to raise one?"
+},
+{
+"en": "Which POKéMON should we raise for\\nyou?"
+},
+{
+"en": "Fine, we'll raise your {STR_VAR_1}\\nfor a while.\\pCome back for it later."
+},
+{
+"en": "We can raise two of your POKéMON.\\nWould you like us to raise one more?"
+},
+{
+"en": "My husband was looking for you."
+},
+{
+"en": "Oh, fine, then.\\nCome again."
+},
+{
+"en": "You don't have enough money…"
+},
+{
+"en": "Will you take back the other one,\\ntoo?"
+},
+{
+"en": "Fine.\\nCome again."
+},
+{
+"en": "Ah, it's you! Good to see you.\\nYour POKéMON can only be doing good!"
+},
+{
+"en": "By level, your {STR_VAR_1} has\\ngrown by {STR_VAR_2}."
+},
+{
+"en": "Your POKéMON team is full.\\nMake room, then come see me."
+},
+{
+"en": "Which POKéMON will you take back?"
+},
+{
+"en": "If you want your {STR_VAR_1} back,\\nit will cost ¥{STR_VAR_2}."
+},
+{
+"en": "Perfect!\\nHere's your POKéMON."
+},
+{
+"en": "{PLAYER} took back {STR_VAR_1} from\\nthe DAY-CARE LADY."
+},
+{
+"en": "Oh? But you have just one\\nPOKéMON.\\pCome back another time."
+},
+{
+"en": "Will you take your POKéMON back?"
+},
+{
+"en": "If you leave me that POKéMON,\\nwhat will you battle with?\\pCome back another time."
+},
+{
+"en": "Huh?"
+},
+{
+"en": "Huh?\\nNow, now.\\pIf you leave that POKéMON with\\nme, you'll be left with just one.\\pYou will be better off if you catch\\nsome more, I dare say."
+}
+]

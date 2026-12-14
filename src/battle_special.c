@@ -8,6 +8,8 @@
 #include "battle_tower.h"
 #include "battle_transition.h"
 #include "event_data.h"
+#include "field_combat.h"
+#include "netplay_ext.h"
 #include "frontier_util.h"
 #include "new_game.h"
 #include "overworld.h"
@@ -18,7 +20,6 @@
 #include "constants/battle_frontier.h"
 #include "constants/battle_special.h"
 
-static void Task_StartBattleAfterTransition(u8 taskId);
 static void UNUSED FillEReaderTrainerWithPlayerData(void);
 static void CopyEReaderTrainerFarewellMessage(void);
 
@@ -30,7 +31,6 @@ void CB2_EndSpecialTrainerBattle(void)
 {
     s32 i;
 
-    RecordedBattle_SaveBattleOutcome();
     switch (gBattleScripting.specialTrainerBattleType)
     {
     case SPECIAL_BATTLE_SECRET_BASE:
@@ -59,16 +59,6 @@ void CB2_EndSpecialTrainerBattle(void)
     SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
 }
 
-static void Task_StartBattleAfterTransition(u8 taskId)
-{
-    if (IsBattleTransitionDone() == TRUE)
-    {
-        gMain.savedCallback = CB2_EndSpecialTrainerBattle;
-        SetMainCallback2(CB2_InitBattle);
-        DestroyTask(taskId);
-    }
-}
-
 void DoSpecialTrainerBattle(void)
 {
     s32 i;
@@ -82,9 +72,14 @@ void DoSpecialTrainerBattle(void)
             enum Item itemBefore = GetMonData(&gParties[B_TRAINER_PLAYER][i], MON_DATA_HELD_ITEM);
             SetMonData(&gSaveBlock1Ptr->playerParty[i], MON_DATA_HELD_ITEM, &itemBefore);
         }
-        CreateTask(Task_StartBattleAfterTransition, 1);
-        PlayMapChosenOrBattleBGM(0);
-        BattleTransition_StartOnField(GetSpecialBattleTransition(B_TRANSITION_GROUP_SECRET_BASE));
+        // The owner's team (or one downloaded, src/netplay_ext_features.c),
+        // fought on the map (src/field_combat.c).
+        {
+            const struct SecretBase *online = NetplayExt_GetBattleBase();
+            CreateSecretBaseEnemyParty((struct SecretBase *)(online != NULL ? online
+                                       : &gSaveBlock1Ptr->secretBases[VarGet(VAR_CURRENT_SECRET_BASE)]));
+        }
+        FieldCombat_StartLegacy(CB2_EndSpecialTrainerBattle);
         break;
     case SPECIAL_BATTLE_EREADER:
     #if FREE_BATTLE_TOWER_E_READER == FALSE
@@ -93,9 +88,7 @@ void DoSpecialTrainerBattle(void)
             CreateBattleTowerMon(&gParties[B_TRAINER_OPPONENT_A][i], &gSaveBlock2Ptr->frontier.ereaderTrainer.party[i]);
         gBattleTypeFlags = BATTLE_TYPE_TRAINER | BATTLE_TYPE_EREADER_TRAINER;
         TRAINER_BATTLE_PARAM.opponentA = 0;
-        CreateTask(Task_StartBattleAfterTransition, 1);
-        PlayMapChosenOrBattleBGM(0);
-        BattleTransition_StartOnField(GetSpecialBattleTransition(B_TRANSITION_GROUP_E_READER));
+        FieldCombat_StartLegacy(CB2_EndSpecialTrainerBattle);
     #endif //FREE_BATTLE_TOWER_E_READER
         break;
     case SPECIAL_BATTLE_MULTI:
@@ -146,15 +139,6 @@ static void UNUSED FillEReaderTrainerWithPlayerData(void)
         ConvertPokemonToBattleTowerPokemon(&gParties[B_TRAINER_PLAYER][i], &ereaderTrainer->party[i]);
 
     SetEReaderTrainerChecksum(ereaderTrainer);
-#endif //FREE_BATTLE_TOWER_E_READER
-}
-
-u8 GetEreaderTrainerFrontSpriteId(void)
-{
-#if FREE_BATTLE_TOWER_E_READER == FALSE
-    return gFacilityClassToPicIndex[gSaveBlock2Ptr->frontier.ereaderTrainer.facilityClass];
-#else
-    return 0;
 #endif //FREE_BATTLE_TOWER_E_READER
 }
 

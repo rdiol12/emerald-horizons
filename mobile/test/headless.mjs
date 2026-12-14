@@ -18,8 +18,10 @@ const { Emulator } = await import(join(mobile, 'www/emulator.js'));
 const { runBridge } = await import(join(mobile, 'www/bridge.js'));
 const wasmoon = require(join(mobile, 'node_modules/wasmoon/dist/index.js'));
 
-export const MB = parseInt(readFileSync(join(repo, 'pokeemerald.map'), 'utf8')
-    .match(/^\s+0x([0-9a-f]+)\s+gNetplayMailbox\s*$/m)[1], 16);
+const map = readFileSync(join(repo, 'pokeemerald.map'), 'utf8');
+export const MB = parseInt(map.match(/^\s+0x([0-9a-f]+)\s+gNetplayMailbox\s*$/m)[1], 16);
+// The chat mailbox (include/player_chat.h).
+export const CHAT = parseInt(map.match(/^\s+0x([0-9a-f]+)\s+gPlayerChatMailbox\s*$/m)[1], 16);
 
 export function loadCoreNode() {
     const dir = join(mobile, 'node_modules/@wasm-gaming/mgba-wasm/dist/mgba/');
@@ -90,6 +92,7 @@ const rom = new Uint8Array(readFileSync(join(repo, 'pokeemerald.gba')));
 const lua = (name) => readFileSync(join(repo, 'tools/netplay_bridge', name), 'utf8');
 const sources = {
     world: lua('netplay_world.lua'), bridge: lua('netplay_bridge.lua'), ext: lua('netplay_ext.lua'),
+    chat: lua('netplay_chat.lua'),
     host: readFileSync(join(mobile, 'www/host.lua'), 'utf8'),
 };
 const KEY = { a: 1, start: 8 };
@@ -99,7 +102,8 @@ export async function startPlayer(n, port, log = (m) => console.log(`p${n}: ${m}
     const emu = new Emulator(await loadCoreNode());
     emu.boot(rom);
     emu.screenshotPng = () => png(emu);
-    const bridge = await runBridge(emu, { ...sources, wasmoon, net: tcpNet(), log });
+    const net = tcpNet();
+    const bridge = await runBridge(emu, { ...sources, wasmoon, net, log });
     // The ROM has the real server's address built in; point the bridge here.
     emu.frameHooks.unshift({
         onFrame() {
@@ -109,7 +113,7 @@ export async function startPlayer(n, port, log = (m) => console.log(`p${n}: ${m}
             emu.write16(MB + 0x384, port);
         },
     });
-    const player = { n, emu, bridge, frame: 0, keys: 0 };
+    const player = { n, emu, bridge, net, frame: 0, keys: 0 };
     // One frame; the first 3000 boot straight into the overworld as TESTn
     // (the netplay test boot in src/netplay.c).
     player.step = () => {

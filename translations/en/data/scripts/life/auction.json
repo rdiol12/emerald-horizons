@@ -1,0 +1,74 @@
+[
+{
+"en": "Welcome to the AUCTION HOUSE! Trainers\\nall over the world bid on POKéMON here."
+},
+{
+"en": "Checking the AUCTION HOUSE…"
+},
+{
+"en": "AUCTION HOUSE: what would you like?"
+},
+{
+"en": "BROWSE"
+},
+{
+"en": "SELL"
+},
+{
+"en": "LEAVE"
+},
+{
+"en": "You won the auction! {STR_VAR_1}'s\\n{STR_VAR_2} is yours for ¥{STR_VAR_3}!"
+},
+{
+"en": "{STR_VAR_1} won your {STR_VAR_2}!\\nAfter the house's 5% you get ¥{STR_VAR_3}."
+},
+{
+"en": "{STR_VAR_1} outbid you on {STR_VAR_2}.\\nYour ¥{STR_VAR_3} bid is returned."
+},
+{
+"en": "Nobody bid on your {STR_VAR_2}, so\\nit's back with you."
+},
+{
+"en": "Your {STR_VAR_2} is back with you."
+},
+{
+"en": "Bid ¥{STR_VAR_2} on {STR_VAR_1}?\\nThe money is held until you're outbid."
+},
+{
+"en": "You're the top bidder on {STR_VAR_1}!"
+},
+{
+"en": "Take your {STR_VAR_1} off the\\nauction?"
+},
+{
+"en": "Which POKéMON will you put up?"
+},
+{
+"en": "What's the opening bid for\\n{STR_VAR_1}?"
+},
+{
+"en": "How long should the auction run?"
+},
+{
+"en": "1 HOUR"
+},
+{
+"en": "8 HOURS"
+},
+{
+"en": "24 HOURS"
+},
+{
+"en": "Put {STR_VAR_1} up from ¥{STR_VAR_2}\\nfor {STR_VAR_3}h?"
+},
+{
+"en": "{STR_VAR_1} is up for auction! Come\\nback to collect when it ends."
+},
+{
+"en": "EGGS can't be auctioned."
+},
+{
+"en": "That's your last POKéMON!"
+}
+]

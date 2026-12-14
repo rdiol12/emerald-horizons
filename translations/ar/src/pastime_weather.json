@@ -1,0 +1,22 @@
+{
+"Rain": "مطر",
+"Thunderstorm": "عاصفة رعدية",
+"Snow": "ثلج",
+"RAINSTORM": "عاصفة مطرية",
+"SNOW SQUALL": "عاصفة ثلجية",
+"ASSISTANT": "مساعد",
+"RESEARCHER": "باحث",
+"METEOROLOGIST": "خبير أرصاد",
+" reading taken! (": " تم أخذ القراءة! (",
+"Now": "الآن",
+"In ": "بعد ",
+"Stand in a front's weather to take a reading": "قف في طقس الجبهة الجوية لأخذ قراءة",
+"WEATHER FORECAST": "توقعات الطقس",
+"Readings to report{CLEAR_TO 152}": "قراءات للإبلاغ{CLEAR_TO 152}",
+"{COLOR GREEN}{SHADOW LIGHT_GREEN}LOGGED": "{COLOR GREEN}{SHADOW LIGHT_GREEN}مسجل",
+" now{CLEAR_TO 112}": " الآن{CLEAR_TO 112}",
+"Readings reported{CLEAR_TO 152}": "القراءات المبلغة{CLEAR_TO 152}",
+"Visit the WEATHER INSTITUTE on Route 119": "زر معهد الطقس في الطريق 119",
+"Log all four kinds for a bonus!": "سجل الأنواع الأربعة كلها لتنال مكافأة!",
+"Report readings at the WEATHER INSTITUTE": "أبلغ عن القراءات في معهد الطقس"
+}

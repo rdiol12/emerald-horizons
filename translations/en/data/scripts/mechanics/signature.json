@@ -1,0 +1,41 @@
+[
+{
+"en": "PROF. BIRCH has me reading old field\\nnotes about the HOENN starters.\\pCome back once you have three GYM\\nBADGES. I may have found something!"
+},
+{
+"en": "These notes are about the POKéMON\\nPROF. BIRCH gives new TRAINERS.\\pBring yours along and I'll tell you\\nwhat I found!"
+},
+{
+"en": "Oh, {STR_VAR_1}! Perfect timing.\\pThese old field notes say that long\\nago, POKéMON like {STR_VAR_1} had a\\lmove of their very own.\\pPeople built statues where they\\ntrained. A spirit still guards each\\lone, waiting for a worthy partner."
+},
+{
+"en": "The notes put {STR_VAR_1}'s statue in\\n{STR_VAR_3}.\\pBring {STR_VAR_1} there and see what\\nhappens. Then come tell me!"
+},
+{
+"en": "You beat the guardian? Then it's\\ntrue!\\pThe notes say the move is called\\n{STR_VAR_2}. Let's teach it!"
+},
+{
+"en": "Which POKéMON should learn it?"
+},
+{
+"en": "Amazing… A move nobody has seen in\\nhundreds of years! PROF. BIRCH will\\lbe so excited!"
+},
+{
+"en": "Not now? Come back any time."
+},
+{
+"en": "I'm writing up everything we learned\\nabout that move. Thank you!"
+},
+{
+"en": "An old stone statue of a {STR_VAR_2}.\\nIt's worn smooth by the years."
+},
+{
+"en": "{STR_VAR_1} stepped up to the statue…\\pThe statue's eyes are glowing!\\nIts guardian appeared!"
+},
+{
+"en": "The glow faded. The statue seems\\nto be at peace.\\p{STR_VAR_1} looks stronger somehow.\\nBetter tell PROF. BIRCH's aide!"
+},
+{
+"en": "The statue's eyes are still glowing.\\nThe guardian is waiting."
+}
+]

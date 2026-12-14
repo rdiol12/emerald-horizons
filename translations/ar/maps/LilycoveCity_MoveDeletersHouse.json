@@ -1,0 +1,7 @@
+{
+"Uh…\\nOh, yes, I'm the MOVE DELETER.\\pI can make POKéMON forget their moves.\\pWould you like me to do that?": "أم…\\nأوه، نعم، أنا ماسح الحركات.\\pأستطيع أن أجعل البوكيمون ينسى حركاته.\\pهل تريدني أن أفعل ذلك؟",
+"Which POKéMON should forget a move?": "أي بوكيمون يجب أن ينسى حركة؟",
+"{STR_VAR_1} knows only one move\\nso it can't be forgotten…": "{STR_VAR_1} يعرف حركة واحدة فقط، لذا لا يمكن نسيانها…",
+"Come again if there are moves that\\nneed to be forgotten.": "عد إذا كانت هناك حركات تحتاج إلى النسيان.",
+"Hm!\\pYour {STR_VAR_1} doesn't seem willing\\nto forget SURF.": "همم!\\p{STR_VAR_1} الخاص بك لا يبدو راغبا في نسيان ركوب الأمواج."
+}

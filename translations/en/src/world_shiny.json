@@ -1,0 +1,14 @@
+[
+{
+"en": "CHAIN BROKEN"
+},
+{
+"en": "Running away ends a chain."
+},
+{
+"en": "{STR_VAR_1} CHAIN x{STR_VAR_2}"
+},
+{
+"en": "Extra shiny rolls: +{STR_VAR_1}"
+}
+]

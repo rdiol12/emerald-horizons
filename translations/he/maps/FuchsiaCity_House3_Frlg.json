@@ -1,0 +1,6 @@
+{
+"Which move should be forgotten?": "איזה מהלך כדאי לשכוח?",
+"Hm! {STR_VAR_1}'s {STR_VAR_2}?\\nThat move should be forgotten?": "הממ! {STR_VAR_2} של {STR_VAR_1}? המהלך הזה צריך להישכח?",
+"It worked to perfection!\\p{STR_VAR_1} has forgotten\\n{STR_VAR_2} completely.": "זה עבד לעילא ולעילא!\\p{STR_VAR_1} שכח את {STR_VAR_2} לגמרי.",
+"What?\\nNo EGG should know any moves.": "מה? שום ביצה לא אמורה להכיר מהלכים."
+}

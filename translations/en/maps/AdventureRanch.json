@@ -1,0 +1,20 @@
+[
+{
+"en": "Welcome to the HOENN RANCH!\\pThe DAY CARE raises POKéMON. Here,\\nwe let them roam free and forage.\\pPut POKéMON in the last box of your\\nPC. I've named it RANCH for you.\\pThey'll live here and find things\\nwhile you're out: BERRIES, APRICORNS,\\lSHARDS… whatever they're good at.\\pEvery few hours, come and see me.\\nI'll hold on to a day's worth."
+},
+{
+"en": "The RANCH box in your PC is empty.\\pPut some POKéMON in it and they'll\\ncome and live here!"
+},
+{
+"en": "Your POKéMON are still out looking.\\nCome back in a few hours!"
+},
+{
+"en": "Welcome back! Your POKéMON found\\n{STR_VAR_1} things while you were away."
+},
+{
+"en": "It's all in your BAG. They'll keep\\nlooking while you're gone!"
+},
+{
+"en": "HOENN RANCH\\nPOKéMON in the RANCH box live here."
+}
+]

@@ -1,0 +1,22 @@
+{
+"Welcome to the NATURAL HISTORY\\nWING! I'm the curator.\\pWe're building a hall of fossils\\nand rare Pokémon. Can you help?": "أهلا بك في جناح التاريخ الطبيعي! أنا أمين المتحف.\\pنبني قاعة للأحافير والبوكيمون النادر. هل تستطيع المساعدة؟",
+"What have you brought for us?": "ماذا أحضرت لنا؟",
+"DONATE FOSSIL": "تبرع بأحفورة",
+"SHOW RARE POKéMON": "اعرض بوكيمون نادرا",
+"DONATE PHOTOS": "تبرع بصور",
+"Come back with more discoveries!": "عد بمزيد من الاكتشافات!",
+"Oh! Is that a {STR_VAR_1}?\\nMay the museum keep it?": "آه! هل هذا {STR_VAR_1}؟\\pهل يحتفظ به المتحف؟",
+"{PLAYER} donated the\\n{STR_VAR_1}!": "{PLAYER} تبرع بالغرض {STR_VAR_1}!",
+"Wonderful! We'll build a model of\\n{STR_VAR_2} from it for the hall.": "رائع! سنبني منه نموذجا عن {STR_VAR_2} للقاعة.",
+"You don't have a fossil we don't\\nalready have.\\pThey turn up in caves, digs and\\ndeep underground.": "ليس لديك أحفورة لا نملكها بالفعل.\\pتظهر في الكهوف والحفريات وأعماق الأرض.",
+"Show me a rare Pokémon: a legend,\\na shiny, an ULTRA BEAST…\\pDon't worry, it stays with you.\\nWe only take notes and sketches!": "أرني بوكيمون نادرا: أسطوريا، أو لامعا، أو وحشا فائقا…\\pلا تقلق، يبقى معك. نأخذ ملاحظات ورسومات فقط!",
+"The curator sketched {STR_VAR_1}\\nfor the rare Pokémon hall!": "رسم الأمين {STR_VAR_1} لقاعة البوكيمون النادر!",
+"Magnificent! Our model makers will\\nget to work right away.": "رائع! سيبدأ صانعو النماذج العمل فورا.",
+"A fine {STR_VAR_1}, but not a rare\\none, I'm afraid.": "{STR_VAR_1} جميل، لكنه ليس نادرا للأسف.",
+"We already have {STR_VAR_1} in\\nthe hall. Thank you, though!": "لدينا {STR_VAR_1} في القاعة بالفعل. شكرا لك مع ذلك!",
+"The rare Pokémon hall is full!\\nWhat a collection!": "قاعة البوكيمون النادر ممتلئة! يا لها من مجموعة!",
+"An EGG? We'll wait until it hatches,\\nthank you.": "بيضة؟ سننتظر حتى تفقس، شكرا لك.",
+"{STR_VAR_1} new photos! We'll hang them\\non the photo wall.": "{STR_VAR_1} صور جديدة! سنعلقها على جدار الصور.",
+"Take photos of Pokémon with\\nR > PHOTO, then bring them here!": "صور البوكيمون بزر R > PHOTO، ثم أحضرها إلى هنا!",
+"The museum is growing thanks to\\nyou. Please accept this.": "المتحف ينمو بفضلك. تفضل هذه من فضلك."
+}

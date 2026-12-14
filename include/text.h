@@ -134,9 +134,13 @@ struct TextPrinter
     u8 minLetterSpacing;
 
     u8 textSpeed;
-    u8 padding[3];
+    bool8 rtl;          // draws right to left (Hebrew/Arabic), see SetRtlLineBase
+    bool8 rtlMirror;    // ...from the window's right edge
+    bool8 mirrorGlyphs; // flips each glyph
 
     struct TextPrinter *nextPrinter;
+    u8 *rtlBuffer;      // the text being printed, prepared by src/rtl_text.c; freed with the printer
+    u16 rtlBase;        // right-to-left glyphs go at rtlBase - currentX - width
 
 };
 

@@ -1,0 +1,8 @@
+{
+"Would you like to save the game?": "רוצה לשמור את המשחק?",
+"There is already a saved file.\\nIs it okay to overwrite it?": "כבר יש קובץ שמור. לדרוס אותו?",
+"SAVING…\\nDON'T TURN OFF THE POWER.": "שומר… אל תכבה את המכשיר.",
+"{PLAYER} saved the game.": "{PLAYER} שמר את המשחק.",
+"WARNING!\\pThere is a different game file that\\nis already saved.\\pIf you save now, the other file's\\nadventure, including items and\\lPOKéMON, will be entirely lost.\\pAre you sure you want to save now\\nand overwrite the other save file?": "אזהרה!\\pכבר שמור קובץ משחק אחר.\\pאם תשמור עכשיו, ההרפתקה של הקובץ האחר, כולל החפצים והפוקימון, תאבד לגמרי.\\pבטוח שאתה רוצה לשמור עכשיו ולדרוס את הקובץ השמור האחר?",
+"Save error.\\pPlease exchange the\\nbackup memory.": "שגיאת שמירה.\\pנא להחליף את זיכרון הגיבוי."
+}

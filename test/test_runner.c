@@ -1,5 +1,7 @@
 #include <stdarg.h>
 #include "global.h"
+#include "battle.h"
+#include "config_changes.h"
 #include "fake_rtc.h"
 #include "gpu_regs.h"
 #include "load_save.h"
@@ -11,7 +13,6 @@
 #include "constants/characters.h"
 #include "test_runner.h"
 #include "test/test.h"
-#include "test/battle.h"
 
 #define TIMEOUT_SECONDS 60
 
@@ -29,7 +30,6 @@ enum {
 
 __attribute__((section(".persistent"))) struct PersistentTestRunnerState gPersistentTestRunnerState = {0};
 
-void TestRunner_Battle(const struct Test *);
 
 static bool32 MgbaOpen_(void);
 static void MgbaExit_(u8 exitCode);

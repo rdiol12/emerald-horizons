@@ -1,0 +1,53 @@
+[
+{
+"en": "WITHDRAW ITEM"
+},
+{
+"en": "DEPOSIT ITEM"
+},
+{
+"en": "TOSS ITEM"
+},
+{
+"en": "MAILBOX"
+},
+{
+"en": "Withdraw how many\\n{STR_VAR_1}?"
+},
+{
+"en": "Withdrew {STR_VAR_2}\\n{STR_VAR_1}."
+},
+{
+"en": "There is no more\\nroom in the BAG."
+},
+{
+"en": "That's much too\\nimportant to toss\\nout!"
+},
+{
+"en": "Take out items from the PC."
+},
+{
+"en": "Store items in the PC."
+},
+{
+"en": "Throw away items stored in the PC."
+},
+{
+"en": "ITEM STORAGE"
+},
+{
+"en": "DECORATION"
+},
+{
+"en": "TURN OFF"
+},
+{
+"en": "READ"
+},
+{
+"en": "MOVE TO BAG"
+},
+{
+"en": "GIVE"
+}
+]

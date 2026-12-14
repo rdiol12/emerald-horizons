@@ -689,27 +689,8 @@ NetplayExt_EventScript_DraftFailed:
 
 @ Replays -----------------------------------------------------------------
 
+@ Online battles are fought on the map now, so there are no recordings.
 NetplayExt_EventScript_Replays:
-	call NetplayExt_EventScript_Connecting
-	npx_request_or_fail NPX_REQ_REPLAY_LIST
-	special NetplayExt_CountRows
-	goto_if_eq VAR_RESULT, 0, NetplayExt_EventScript_NoReplays
-	message NetplayExt_Text_ReplayPick
-	waitmessage
-	npx_choose NPX_LIST_REPLAYS, PLAZA_REPLAYS
-	goto_if_eq VAR_RESULT, NPX_CHOSE_NOTHING, NetplayExt_EventScript_End
-	message NetplayExt_Text_ReplayLoading
-	waitmessage
-	special NetplayExt_DownloadReplay
-	goto_if_eq VAR_RESULT, FALSE, NetplayExt_EventScript_BadData
-	closemessage
-	special NetplayExt_PlayReplay
-	waitstate
-	msgbox NetplayExt_Text_ReplayOver, MSGBOX_DEFAULT
-	goto NetplayExt_EventScript_End
-	end
-
-NetplayExt_EventScript_NoReplays:
 	msgbox NetplayExt_Text_NoReplays, MSGBOX_DEFAULT
 	goto NetplayExt_EventScript_End
 	end
@@ -971,18 +952,9 @@ NetplayExt_Text_DraftNoMatch:
 	.string "Nobody else is drafting right now.\n"
 	.string "Your party is back.$"
 
-NetplayExt_Text_ReplayPick:
-	.string "Which battle would you like to watch?$"
-
-NetplayExt_Text_ReplayLoading:
-	.string "Loading the replay…$"
-
-NetplayExt_Text_ReplayOver:
-	.string "That was the replay.$"
-
 NetplayExt_Text_NoReplays:
-	.string "No replays yet. Every online battle\n"
-	.string "you play is saved here.$"
+	.string "Battles are fought out on the map\n"
+	.string "now, so there are no replays to watch.$"
 
 NetplayExt_Text_OptGuildladder:
 	.string "Guild ladder$"

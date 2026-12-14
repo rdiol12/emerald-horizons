@@ -1,0 +1,10 @@
+{
+"A huge {STR_VAR_1} stands in the way!\\nIt's an ALPHA, Lv. {STR_VAR_2}!": "{STR_VAR_1} ضخم يعترض الطريق!\\pإنه ألفا بمستوى Lv. {STR_VAR_2}!",
+"It looks restless…\\nTry to calm it?": "يبدو قلقا…\\pهل تحاول تهدئته؟",
+"Move slowly… Press A while the\\nmarker is in the zone, every time!": "تحرك ببطء… اضغط A عندما يكون المؤشر في المنطقة، في كل مرة!",
+"The {STR_VAR_1} relaxed and sniffed\\n{PLAYER}'s hand…": "استرخى {STR_VAR_1} وشم يد {PLAYER}…",
+"The ALPHA {STR_VAR_1} decided to\\ncome along with {PLAYER}!": "قرر {STR_VAR_1} الألفا أن يرافق {PLAYER}!",
+"There's no room in the party, so it\\nwas sent to the PC.": "لا مكان في الفريق، لذا أرسل إلى الحاسوب.",
+"…but there's no room for it in the\\nparty or the PC. It wandered off.": "…لكن لا مكان له في الفريق ولا في الحاسوب. فتاه بعيدا.",
+"The {STR_VAR_1} got startled!\\nIt attacks!": "فزع {STR_VAR_1}!\\pإنه يهاجم!"
+}

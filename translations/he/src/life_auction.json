@@ -1,0 +1,18 @@
+{
+"ENDING": "מסתיים",
+"SHINY": "נוצץ",
+"From ": "מ-",
+"Bids: ": "הצעות: ",
+"Ends in ": "מסתיים בעוד ",
+"YOUR AUCTION": "המכרז שלך",
+"YOU'RE WINNING!": "אתה מוביל!",
+"AUCTION HOUSE": "בית מכרזים",
+"No auctions right now.": "אין מכרזים כרגע.",
+"Your bid: ": "ההצעה שלך: ",
+"{UP_ARROW}{DOWN_ARROW} 100  {LEFT_ARROW}{RIGHT_ARROW} 1000  {A_BUTTON} BID": "{UP_ARROW}{DOWN_ARROW} 100  {LEFT_ARROW}{RIGHT_ARROW} 1000  {A_BUTTON} הצע",
+"{B_BUTTON} BACK": "{B_BUTTON} חזרה",
+"{A_BUTTON} TAKE BACK": "{A_BUTTON} משיכה",
+"Bids are in!": "ההצעות הגיעו!",
+"You have the top bid.": "ההצעה שלך מובילה.",
+"{A_BUTTON} BID  from ": "{A_BUTTON} הצע  מ-"
+}

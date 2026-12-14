@@ -873,52 +873,6 @@ void AnimTask_InvertScreenColor(u8 taskId)
 #define tColorR        data[5]
 #define tColorG        data[6]
 #define tColorB        data[7]
-void AnimTask_TintPalettes(u8 taskId)
-{
-    CMD_ARGS(flagsScenery, flagsAttacker, flagsTarget, duration, r, g, b);
-
-    enum BattlerId attackerBattler;
-    enum BattlerId targetBattler;
-    u8 paletteIndex;
-    u32 selectedPalettes = 0;
-
-    if (gTasks[taskId].tTimer == 0)
-    {
-        gTasks[taskId].tFlagsScenery = cmd->flagsScenery;
-        gTasks[taskId].tFlagsAttacker = cmd->flagsAttacker;
-        gTasks[taskId].tFlagsTarget = cmd->flagsTarget;
-        gTasks[taskId].tLength = cmd->duration;
-        gTasks[taskId].tColorR = cmd->r;
-        gTasks[taskId].tColorG = cmd->g;
-        gTasks[taskId].tColorB = cmd->b;
-    }
-
-    gTasks[taskId].tTimer++;
-    attackerBattler = gBattleAnimAttacker;
-    targetBattler = gBattleAnimTarget;
-
-    if (gTasks[taskId].tFlagsScenery & (1 << 8))
-        selectedPalettes = PALETTES_BG;
-
-    if (gTasks[taskId].tFlagsScenery & 1)
-    {
-        paletteIndex = IndexOfSpritePaletteTag(gSprites[gHealthboxSpriteIds[attackerBattler]].template->paletteTag);
-        selectedPalettes |= (1 << paletteIndex) << 16;
-    }
-
-    if (gTasks[taskId].tFlagsAttacker & (1 << 8))
-        selectedPalettes |= (1 << attackerBattler) << 16;
-
-    if (gTasks[taskId].tFlagsTarget & (1 << 8))
-        selectedPalettes |= (1 << targetBattler) << 16;
-
-    TintPlttBuffer(selectedPalettes, gTasks[taskId].tColorR, gTasks[taskId].tColorG, gTasks[taskId].tColorB);
-    if (gTasks[taskId].tTimer == gTasks[taskId].tLength)
-    {
-        UnfadePlttBuffer(selectedPalettes);
-        DestroyAnimVisualTask(taskId);
-    }
-}
 #undef tTimer
 #undef tLength
 #undef tFlagsScenery

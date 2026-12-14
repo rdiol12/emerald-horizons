@@ -1,0 +1,13 @@
+{
+"HUNT: {STR_VAR_1}, {STR_VAR_2}": "ציד: {STR_VAR_1}, {STR_VAR_2}",
+"Entered! R > SAFARI HUNT for standings.": "נרשמת! R > ציד ספארי לדירוג.",
+"{STR_VAR_1} berries": "{STR_VAR_1} פירות יער",
+"{STR_VAR_1} pts ({STR_VAR_2}/10)": "{STR_VAR_1} נק' ({STR_VAR_2}/10)",
+"{STR_VAR_1} pts, won {STR_VAR_2}": "{STR_VAR_1} נק', ניצחונות {STR_VAR_2}",
+"CHAMPION, {STR_VAR_2} lost": "אלוף, {STR_VAR_2} אבדו",
+"{STR_VAR_1} badges, over": "{STR_VAR_1} תגים, נגמר",
+"{STR_VAR_1} badges, {STR_VAR_2} lost": "{STR_VAR_1} תגים, {STR_VAR_2} אבדו",
+"{STR_VAR_1} found": "נמצאו {STR_VAR_1}",
+"JOIN ONLINE on the title screen": "הצטרפות אונליין במסך הפתיחה",
+"TREASURE HUNTERS": "ציידי אוצרות"
+}

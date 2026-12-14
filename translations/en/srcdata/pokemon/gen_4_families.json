@@ -1,0 +1,849 @@
+[
+{
+"en": "Turtwig",
+"max": 10
+},
+{
+"en": "Tiny Leaf",
+"max": 12
+},
+{
+"en": "The shell on its back is made of soil. \\nOn a very healthy Turtwig, the shell \\nshould feel moist. The leaf on its head\\nwilts if it is thirsty."
+},
+{
+"en": "Grotle",
+"max": 10
+},
+{
+"en": "Grove",
+"max": 12
+},
+{
+"en": "A Grotle that lives in the forest is said\\nto have its own secret springwater well. \\nIt carries fellow Pokémon there on \\nits back."
+},
+{
+"en": "Torterra",
+"max": 10
+},
+{
+"en": "Some Pokémon are born on a Torterra's\\nback and spend their entire life there.\\nAncient people imagined that beneath \\nthe ground, a gigantic Torterra dwelled."
+},
+{
+"en": "Chimchar",
+"max": 10
+},
+{
+"en": "Chimp",
+"max": 12
+},
+{
+"en": "Its fiery rear end is fueled by gas made\\nin its belly. Before going to sleep,\\nChimchar extinguish the flame on their\\ntails to prevent fires."
+},
+{
+"en": "Monferno",
+"max": 10
+},
+{
+"en": "Playful",
+"max": 12
+},
+{
+"en": "It carefully controls the intensity of\\nthe flame on its tail, so as to keep its\\nfoes at an adequate distance.\\nIts fiery tail is but one weapon."
+},
+{
+"en": "Infernape",
+"max": 10
+},
+{
+"en": "Its crown of fire is indicative of its\\nfiery nature. It uses a special kind of\\nmartial arts involving all of its limbs to\\ntake on any opponent."
+},
+{
+"en": "Piplup",
+"max": 10
+},
+{
+"en": "Penguin",
+"max": 12
+},
+{
+"en": "A poor walker, it often falls down. However,\\nits strong pride makes it puff up its chest\\nwithout a care. It's difficult to bond with\\nsince it won't listen to its Trainer."
+},
+{
+"en": "Prinplup",
+"max": 10
+},
+{
+"en": "Because every Prinplup considers itself\\nto be the most important, they can never\\nform a group. It searches for prey in\\nicy seas."
+},
+{
+"en": "Empoleon",
+"max": 10
+},
+{
+"en": "Emperor",
+"max": 12
+},
+{
+"en": "The three horns that extend from its\\nbeak attest to its power. It avoids\\nunnecessary disputes, but it will decimate\\nanything that threatens its pride."
+},
+{
+"en": "Starly",
+"max": 10
+},
+{
+"en": "Starling",
+"max": 12
+},
+{
+"en": "They flock around mountains and fields,\\nchasing after bug Pokémon. However,\\nthey bicker if the group grows too big.\\nTheir singing is noisy and annoying."
+},
+{
+"en": "Staravia",
+"max": 10
+},
+{
+"en": "Recognizing their own weakness, they\\nmaintain huge flocks. Fierce scuffles\\nbreak out between various flocks.\\nWhen alone, a Staravia cries noisily."
+},
+{
+"en": "Staraptor",
+"max": 10
+},
+{
+"en": "Predator",
+"max": 12
+},
+{
+"en": "When Staravia evolve into Staraptor,\\nthey leave the flock to live alone. It has\\na savage nature. It will courageously\\nchallenge foes that are much larger."
+},
+{
+"en": "Mega Staraptor is a top-class flier.\\nIt can easily soar through the sky while\\ngripping a Steelix that weighs more than\\n880 lbs."
+},
+{
+"en": "Bidoof",
+"max": 10
+},
+{
+"en": "Plump Mouse",
+"max": 12
+},
+{
+"en": "A comparison revealed that Bidoof's front\\nteeth grow at the same rate as Rattata's.\\nIt constantly gnaws on logs and rocks to\\nwhittle down its front teeth."
+},
+{
+"en": "Bibarel",
+"max": 10
+},
+{
+"en": "Beaver",
+"max": 12
+},
+{
+"en": "It makes its nest by damming streams\\nwith bark and mud. A river dammed by\\nBibarel will never overflow its banks,\\nwhich is appreciated by people nearby."
+},
+{
+"en": "Kricketot",
+"max": 10
+},
+{
+"en": "Cricket",
+"max": 12
+},
+{
+"en": "It shakes its head back to front,\\ncausing its antennae to hit each other\\nand sound like a xylophone.\\nThese sounds are fall hallmarks."
+},
+{
+"en": "Kricketune",
+"max": 10
+},
+{
+"en": "It signals its emotions with its melodies.\\nThere is a village that hosts a contest\\nbased on the amazingly variable cries\\nof this Pokémon."
+},
+{
+"en": "Shinx",
+"max": 10
+},
+{
+"en": "It rapidly contracts and relaxes its\\nmuscles to generate electricity. Its\\nbody shines if endangered. It flees\\nwhile the foe is momentarily blinded."
+},
+{
+"en": "Luxio",
+"max": 10
+},
+{
+"en": "Strong electricity courses through the\\ntips of its sharp claws. A light scratch\\nhas enough amperage to cause fainting\\nin foes."
+},
+{
+"en": "Luxray",
+"max": 10
+},
+{
+"en": "Gleam Eyes",
+"max": 12
+},
+{
+"en": "It has eyes which can see through\\nanything. Luxray's ability to see\\nthrough objects comes in handy when\\nit's scouting for danger."
+},
+{
+"en": "Cranidos",
+"max": 10
+},
+{
+"en": "Head Butt",
+"max": 12
+},
+{
+"en": "A lifelong jungle dweller from 100 million\\nyears ago, its skull is as hard as iron. \\nIt would snap obstructing trees with\\nheadbutts."
+},
+{
+"en": "Rampardos",
+"max": 10
+},
+{
+"en": "The result of repeated headbutts\\nis a skull grown thick and hard.\\nHowever, its brain has shrunk in size\\ncompared with Cranidos's."
+},
+{
+"en": "Shieldon",
+"max": 10
+},
+{
+"en": "Shield",
+"max": 12
+},
+{
+"en": "This Pokémon lived in primeval jungles.\\nFew enemies would have been willing to\\nsquare off against its heavily armored\\nface, so it's thought."
+},
+{
+"en": "Bastiodon",
+"max": 10
+},
+{
+"en": "Their rock-hard faces serve to protect\\nthem from any frontral attacks.\\nWhen attacked, they form a wall.\\nThey shielded their young in that way."
+},
+{
+"en": "Burmy",
+"max": 10
+},
+{
+"en": "If its cloak is even slightly damaged, it\\nwill immediately repair it with whatever is\\nnear at hand. The Pokémon within the cloak\\nis scrawny and vulnerable to the cold."
+},
+{
+"en": "It weaves a cloak together with sand, mud,\\nand silk it spits out. This earthen cloak\\nis ruined by wind and rain, so the Pokémon\\nhides away in caves and other such places."
+},
+{
+"en": "When confronted by a lack of other\\nmaterials, Burmy will create its cloak\\nusing dust and refuse. The cloak seems to\\nbe more comfortable than one would think."
+},
+{
+"en": "Wormadam",
+"max": 10
+},
+{
+"en": "Its appearance changes depending\\non where Burmy evolved. The materials\\non hand become a part of its body.\\nThe cloak is never shed."
+},
+{
+"en": "Its earthen skin is reasonably hard, it has\\nno problem repelling a Starly's pecking.\\nIt is said that a Wormadam that evolves\\non a cold day will have a thicker cloak."
+},
+{
+"en": "Its body, composed of refuse, blends in to\\nthe scenery enough to be inconspicuous.\\nThis seems to be the perfect way for it to\\nevade the detection of predators."
+},
+{
+"en": "Mothim",
+"max": 10
+},
+{
+"en": "Moth",
+"max": 12
+},
+{
+"en": "Combee",
+"max": 10
+},
+{
+"en": "Tiny Bee",
+"max": 12
+},
+{
+"en": "A Pokémon formed by three others.\\nIt constantly gathers honey from flowers\\nto please Vespiquen. At night, they\\ncluster to form a beehive and sleep."
+},
+{
+"en": "Vespiquen",
+"max": 10
+},
+{
+"en": "Beehive",
+"max": 12
+},
+{
+"en": "It houses its colony in cells in its body\\nand releases various pheromones to\\nmake those grubs do its bidding.\\nThere is only one in a colony."
+},
+{
+"en": "Pachirisu",
+"max": 10
+},
+{
+"en": "EleSquirrel",
+"max": 12
+},
+{
+"en": "A pair may be seen rubbing their cheek\\npouches together in an effort to share\\nstored electricity. It stores them with\\nberries in tree holes."
+},
+{
+"en": "Buizel",
+"max": 10
+},
+{
+"en": "Sea Weasel",
+"max": 12
+},
+{
+"en": "It inflates its flotation sac, keeping its\\nface above water in order to watch for\\nprey movement. It swims by rotating its\\ntwo tails like a screw."
+},
+{
+"en": "Floatzel",
+"max": 10
+},
+{
+"en": "Its flotation sac developed as a result\\nof pursuing aquatic prey. It can double\\nas a rubber raft. It assists in the rescues\\nof drowning people."
+},
+{
+"en": "Cherubi",
+"max": 10
+},
+{
+"en": "Cherry",
+"max": 12
+},
+{
+"en": "The small ball holds the nutrients needed\\nfor evolution. Apparently, it is also very\\nsweet and tasty. Pokémon like Starly and\\nTaillow try to peck it off."
+},
+{
+"en": "Cherrim",
+"max": 10
+},
+{
+"en": "Blossom",
+"max": 12
+},
+{
+"en": "It's motionless, save for the occasional\\nquiver. A rich array of Pokémon can be\\nfound gathered around it, drawn by the\\nscent exuded from Cherrim's folded petals."
+},
+{
+"en": "Cherrim takes this form on sunny days.\\nIts faint scent entices bug Pokémon to it.\\nIt immediately closes its petals and\\nbecomes immobile once the sun hides."
+},
+{
+"en": "Shellos",
+"max": 10
+},
+{
+"en": "Sea Slug",
+"max": 12
+},
+{
+"en": "It oozes a purple fluid to deter enemies.\\nWhile harmless, the fluid is awfully sticky.\\nApparently, there are more West Sea\\nShellos now than there were in the past."
+},
+{
+"en": "It's capable of spending a limited amount\\nof time on land until their skin dries out.\\nOne theory suggests that living in cold\\nseas causes Shellos to take on this form."
+},
+{
+"en": "Gastrodon",
+"max": 10
+},
+{
+"en": "It appears on shallow-water beaches to\\neat sand for nourishment. Should one\\nGastrodon encounter another of a\\ndifferent color, a fierce battle will ensue."
+},
+{
+"en": "Found more often on land than in the sea.\\nThey normally live in rocky seashores, but\\nwhen cloudy or rainy, they can sometimes\\nbe found on mountains, far from the sea."
+},
+{
+"en": "Drifloon",
+"max": 10
+},
+{
+"en": "Because of the way it floats aimlessly,\\nan old folktale calls it a “Signpost for\\nWandering Spirits.” Children holding\\nthem sometimes vanish."
+},
+{
+"en": "Drifblim",
+"max": 10
+},
+{
+"en": "Blimp",
+"max": 12
+},
+{
+"en": "Even while under careful observation,\\nlarge flocks of Drifblim flying at dusk\\nwill inexplicably disappear from view.\\nNo one knows where they go."
+},
+{
+"en": "Buneary",
+"max": 10
+},
+{
+"en": "Rabbit",
+"max": 12
+},
+{
+"en": "You can tell how it feels by the way\\nit rolls its ears. When it's scared,\\nboth ears are rolled up. When it senses\\ndanger, it perks them up."
+},
+{
+"en": "Lopunny",
+"max": 10
+},
+{
+"en": "An extremely cautious Pokémon.\\nIt is very conscious of its looks and\\nnever fails to groom its ears.\\nIt runs with sprightly jumps."
+},
+{
+"en": "Mega Evolution awakens its combative\\ninstincts. It has shed any fur that got in\\nthe way of its attacks.\\ncrescent."
+},
+{
+"en": "Glameow",
+"max": 10
+},
+{
+"en": "Catty",
+"max": 12
+},
+{
+"en": "It is a very fickle Pokémon, which is \\nvery popular among some. It claws its\\nTrainer's nose if it isn't fed and\\npurrs when affectionate."
+},
+{
+"en": "Purugly",
+"max": 10
+},
+{
+"en": "Tiger Cat",
+"max": 12
+},
+{
+"en": "It is a brazen brute that barges its way\\ninto another Pokémon's nest and claims\\nit as its own. It binds its body with its\\ntails to make itself look bigger."
+},
+{
+"en": "Stunky",
+"max": 10
+},
+{
+"en": "Skunk",
+"max": 12
+},
+{
+"en": "It protects itself by spraying a\\nnose-curling, stinky fluid from its rear\\nto repel attackers. The stench lingers\\nfor 24 hours."
+},
+{
+"en": "Skuntank",
+"max": 10
+},
+{
+"en": "It attacks by spraying a horribly smelly\\nfluid from the tip of its tail. The fluid\\nsmells worse the longer it is allowed\\nto fester."
+},
+{
+"en": "Bronzor",
+"max": 10
+},
+{
+"en": "Bronze",
+"max": 12
+},
+{
+"en": "Implements shaped like it were discovered\\nin ancient tombs. There are researchers\\nwho believe this Pokémon reflected like a\\nmirror in the distant past."
+},
+{
+"en": "Bronzong",
+"max": 10
+},
+{
+"en": "Bronze Bell",
+"max": 12
+},
+{
+"en": "In ages past, this Pokémon was revered as\\na bringer of rain. One caused a news stir\\nwhen it was dug up at a construction site\\nafter a 2000-year sleep."
+},
+{
+"en": "Chatot",
+"max": 10
+},
+{
+"en": "Music Note",
+"max": 12
+},
+{
+"en": "It mimics the cries of other Pokémon to\\ntrick them into thinking it's one of them.\\nThis way they won't attack it. It can\\nalso learn and speak human words."
+},
+{
+"en": "Spiritomb",
+"max": 10
+},
+{
+"en": "Forbidden",
+"max": 12
+},
+{
+"en": "A Pokémon that was formed by 108 spirits.\\nIts constant mischief and misdeeds\\nresulted in it being bound to an\\nOdd Keystone by a mysterious spell."
+},
+{
+"en": "Gible",
+"max": 10
+},
+{
+"en": "Land Shark",
+"max": 12
+},
+{
+"en": "It nests in horizontal holes warmed by\\ngeothermal heat. Foes who stray too\\nclose can expect to be pounced on\\nand bitten."
+},
+{
+"en": "Gabite",
+"max": 10
+},
+{
+"en": "Shiny objects are its passion. It can be\\nfound in its cave, scarcely moving,\\nits gaze fixed on the jewels it's amassed\\nor Carbink it has caught."
+},
+{
+"en": "Garchomp",
+"max": 10
+},
+{
+"en": "Mach",
+"max": 12
+},
+{
+"en": "When it folds up its body and extends its\\nwings, it looks like a jet plane. It is\\ncovered in fine scales that reduce drag,\\nenabling it to fly at high speeds."
+},
+{
+"en": "Excess energy melted its arms and wings\\ninto giant scythes, sending it mad with\\nrage. It swings its scythes wildly and\\nslices the ground to pieces."
+},
+{
+"en": "Garchomp has gained a new Mega-Evolved\\nform. It flies around foes at Mach speed\\nand cuts them to shreds with its sinister\\nwing claws."
+},
+{
+"en": "Riolu",
+"max": 10
+},
+{
+"en": "Emanation",
+"max": 12
+},
+{
+"en": "It can discern the physical and emotional\\nstates of people, Pokémon, and other\\nnatural things from the shape of their\\naura waves."
+},
+{
+"en": "Lucario",
+"max": 10
+},
+{
+"en": "Aura",
+"max": 12
+},
+{
+"en": "It understands human speech.\\nIt is said that no foe can remain invisible\\nto Lucario, since it can detect Auras.\\nEven foes it could not otherwise see."
+},
+{
+"en": "It readies itself to face its enemies by\\nfocusing its mental energies. Its fighting\\nstyle can be summed up in a single word:\\nheartless."
+},
+{
+"en": "By completely cloaking itself in its aura,\\nMega Lucario Z can parry all manner of\\nattacks, battling as if it were gracefully\\ndancing."
+},
+{
+"en": "Hippopotas",
+"max": 10
+},
+{
+"en": "Hippo",
+"max": 12
+},
+{
+"en": "Hippopotas shuts its nostrils tight when\\ntravelling through sand. Instead of\\nperspiration, it expels grains of sand\\nfrom its body."
+},
+{
+"en": "Hippowdon",
+"max": 10
+},
+{
+"en": "Heavyweight",
+"max": 12
+},
+{
+"en": "It is surprisingly quick to anger.\\nIt brandishes its gaping mouth in a\\ndisplay of fearsome strength and raises\\nvast quantities of sand while attacking."
+},
+{
+"en": "Skorupi",
+"max": 10
+},
+{
+"en": "Scorpion",
+"max": 12
+},
+{
+"en": "It grips prey with its tail claws and\\ninjects poison. It tenaciously hangs\\non until the poison takes.\\nIt can survive a year without food."
+},
+{
+"en": "Drapion",
+"max": 10
+},
+{
+"en": "Ogre Scorp",
+"max": 12
+},
+{
+"en": "Possessing a sturdy build, it takes\\npride in its strength. It has the power\\nin its clawed arms to make scrap\\nout of a car."
+},
+{
+"en": "Croagunk",
+"max": 10
+},
+{
+"en": "Toxic Mouth",
+"max": 12
+},
+{
+"en": "Croagunk rarely fights fairly. Inflating\\nits poison sacs, it fills the area with\\nan odd sound and hits flinching\\nopponents with a poison jab."
+},
+{
+"en": "Toxicroak",
+"max": 10
+},
+{
+"en": "Swaying and dodging the attacks\\nof its foes, it weaves its flexible body\\nin close, then lunges out with its\\npoisonous claws."
+},
+{
+"en": "Carnivine",
+"max": 10
+},
+{
+"en": "Bug Catcher",
+"max": 12
+},
+{
+"en": "Hanging from branches using its\\ntentacles, it looks like a plant.\\nIt attracts prey with its sweet-smelling\\nsaliva, then chomps down."
+},
+{
+"en": "Finneon",
+"max": 10
+},
+{
+"en": "Wing Fish",
+"max": 12
+},
+{
+"en": "Its double tail fins propel its energetic\\njumps. When it breaks the surface of the\\nsea, Wingull swoop down to grab it on\\nthe fly."
+},
+{
+"en": "Lumineon",
+"max": 10
+},
+{
+"en": "Neon",
+"max": 12
+},
+{
+"en": "Lumineon swimming in the darkness\\nof the deep sea look like stars shining\\nin the night sky. It competes for food\\nwith Lanturn."
+},
+{
+"en": "Snover",
+"max": 10
+},
+{
+"en": "Frost Tree",
+"max": 12
+},
+{
+"en": "During cold seasons, it migrates to the\\nmountain's lower reaches. Seemingly\\ncurious about people, they gather around\\nfootsteps they find on snowy mountains."
+},
+{
+"en": "Abomasnow",
+"max": 10
+},
+{
+"en": "It lives a quiet life on mountains that\\nare perpetually covered in snow. It hides\\nitself by whipping up blizzards.\\nIt is also known as “The Ice Monster.”"
+},
+{
+"en": "The sprouts on Abomasnow's back grow into\\ngreat shafts of ice when it Mega Evolves.\\nDislikes associating with others and\\nchooses to live quietly deep in mountains."
+},
+{
+"en": "Rotom",
+"max": 10
+},
+{
+"en": "Plasma",
+"max": 12
+},
+{
+"en": "Its body is composed of plasma and loves\\nto surprise others. One boy's invention led\\nto the development of many machines that\\ncan use of Rotom's unique capabilities."
+},
+{
+"en": "If the convection microwave oven is\\nnot working properly, then the Rotom\\ninhabiting it will become lethargic. It\\nmakes mischief by turning up the heat."
+},
+{
+"en": "It enjoys coming up with water-based\\npranks. The model of washing machine that\\nRotom can inspirit has been discontinued,\\nso they are now traded at high prices."
+},
+{
+"en": "In this form, Rotom likes to play freezing\\ncold pranks. You may find it's turned the\\nbath you just filled to solid ice!\\nIt battles by spewing cold air."
+},
+{
+"en": "The first appliance developed that Rotom\\ncoud inspirit was the electric fan. It uses\\nits power over wind in its pranks, happily\\nblowing any important documents it finds."
+},
+{
+"en": "The lawn mower is an appliance that led to\\nthe development of the Rotom Dex. It will\\nmow down grass and flowers, then swagger\\naround with pride at its accomplishments."
+},
+{
+"en": "Uxie",
+"max": 10
+},
+{
+"en": "Knowledge",
+"max": 12
+},
+{
+"en": "Known as ”The Being of Knowledge,”\\naccording to some sources, this Pokémon\\nprovided people with the intelligence\\nnecessary to solve various problems."
+},
+{
+"en": "Mesprit",
+"max": 10
+},
+{
+"en": "Although it slumbers at the bottom of a\\nlake, its spirit is said to leave its body\\nand flitter on the water surface. It\\ntaught humans of sorrow, pain, and joy."
+},
+{
+"en": "Azelf",
+"max": 10
+},
+{
+"en": "Willpower",
+"max": 12
+},
+{
+"en": "This Pokémon is said to have endowed\\nhumans with the determination needed to\\ndo things. It is thought that Uxie, Mesprit\\nand Azelf all came from the same egg."
+},
+{
+"en": "Dialga",
+"max": 10
+},
+{
+"en": "Temporal",
+"max": 12
+},
+{
+"en": "A Pokémon spoken of in legend.\\nIt completely controls the flow of time.\\nIt uses its power to travel at will\\nthrough the past and future."
+},
+{
+"en": "Radiant light caused Dialga to take on a\\nform bearing a striking resemblance to the\\ncreator Pokémon. It wields such a colossal\\nstrength that this might be its true form."
+},
+{
+"en": "Palkia",
+"max": 10
+},
+{
+"en": "Spatial",
+"max": 12
+},
+{
+"en": "Palkia has the ability to distort space.\\nIts total control over the boundaries of\\nspace enable it to transport itself to\\nfaraway places and other dimensions."
+},
+{
+"en": "It soars across the sky in a form that\\nresembles the creator of all things.\\nPerhaps this imitation of appearance is a\\nstrategy for gaining Arceus's powers."
+},
+{
+"en": "Heatran",
+"max": 10
+},
+{
+"en": "Lava Dome",
+"max": 12
+},
+{
+"en": "Boiling blood, like magma, circulates\\nthrough its body. It dwells in volcanic\\ncaves, using its cross-shaped feet\\nto crawl on ceilings and walls."
+},
+{
+"en": "It's said that if it goes all out, it\\ncan heat its body up to temperatures\\nover 1.8 million degrees Fahrenheit.\\nThis heat keeps enemies at bay."
+},
+{
+"en": "Regigigas",
+"max": 10
+},
+{
+"en": "Colossal",
+"max": 12
+},
+{
+"en": "There is an enduring legend that\\nstates this Pokémon shaped Regirock,\\nRegice, and Registeel out of clay, ice,\\nand magma."
+},
+{
+"en": "Giratina",
+"max": 10
+},
+{
+"en": "Renegade",
+"max": 12
+},
+{
+"en": "This Pokémon is said to live in a world\\non the reverse side of ours, where common\\nknowledge is distorted and strange.\\nIt was banished for its violence."
+},
+{
+"en": "Giratina loses its legs upon changing into\\nthis form. It's believed it hails from a\\nworld where the heavens and the earth\\nare as one."
+},
+{
+"en": "Cresselia",
+"max": 10
+},
+{
+"en": "Lunar",
+"max": 12
+},
+{
+"en": "Those who sleep holding one of\\nCresselia's feathers are assured of\\njoyful dreams. It is said to represent\\nthe crescent moon."
+},
+{
+"en": "Phione",
+"max": 10
+},
+{
+"en": "Sea Drifter",
+"max": 12
+},
+{
+"en": "When the water warms, they inflate the\\nflotation sac on their heads and drift\\nlanguidly on the sea in packs.\\nIt always returns to where it was born."
+},
+{
+"en": "Manaphy",
+"max": 10
+},
+{
+"en": "Seafaring",
+"max": 12
+},
+{
+"en": "Water makes up 80% of its body.\\nIt starts its life with a wondrous power\\nthat permits it to bond with any kind\\nof Pokémon."
+},
+{
+"en": "Darkrai",
+"max": 10
+},
+{
+"en": "Pitch-Black",
+"max": 12
+},
+{
+"en": "It chases people and Pokémon from its\\nterritory by causing them to experience\\ndeep, nightmarish slumbers. However,\\nit means no harm."
+},
+{
+"en": "Its dark power blocks out the sun,\\nplunging the surrounding area into\\ndarkness. There is no escaping its\\nevil eye."
+},
+{
+"en": "Shaymin",
+"max": 10
+},
+{
+"en": "Gratitude",
+"max": 12
+},
+{
+"en": "The flowers all over its body bloom if it is\\nlovingly hugged and senses gratitude. It\\ndissolves toxins in the air to transform\\nruined land into a lush field of flowers."
+},
+{
+"en": "Upon taking in the scent of a particular\\nrare flower, Shaymin is enveloped in light\\nand its tiny body transforms, confering\\nthe power of flight upon it."
+},
+{
+"en": "Arceus",
+"max": 10
+},
+{
+"en": "Alpha",
+"max": 12
+}
+]

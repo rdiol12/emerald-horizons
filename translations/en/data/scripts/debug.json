@@ -1,0 +1,215 @@
+[
+{
+"en": "Feature unavailable!\\nPlease define a usable flag in:\\l'include/config/overworld.h'!"
+},
+{
+"en": "Feature unavailable!\\nPlease define a usable flag in:\\l'include/config/battle.h'!"
+},
+{
+"en": "Feature unavailable!\\nPlease define a usable var in:\\l'include/config/battle.h'!"
+},
+{
+"en": "Storage boxes filled!"
+},
+{
+"en": "ATK EVs: {STR_VAR_1}, SPATK EVs: {STR_VAR_2}, SPEED EVs: {STR_VAR_3}"
+},
+{
+"en": "HP EVs: {STR_VAR_1}, DEF EVs: {STR_VAR_2}, SPDEF EVs: {STR_VAR_3}"
+},
+{
+"en": "ATK IVs: {STR_VAR_1}, SPATK IVs: {STR_VAR_2}, SPEED IVs: {STR_VAR_3}"
+},
+{
+"en": "HP IVs: {STR_VAR_1}, DEF IVs: {STR_VAR_2}, SPDEF IVs: {STR_VAR_3}"
+},
+{
+"en": "SaveBlock1 size: {STR_VAR_1}b/{STR_VAR_2}b.\\nFree space: {STR_VAR_3}b."
+},
+{
+"en": "SaveBlock2 size: {STR_VAR_1}b/{STR_VAR_2}b.\\nFree space: {STR_VAR_3}b."
+},
+{
+"en": "SaveBlock3 size: {STR_VAR_1}b/{STR_VAR_2}b.\\nFree space: {STR_VAR_3}b."
+},
+{
+"en": "{PKMN}Storage size: {STR_VAR_1}b/{STR_VAR_2}b.\\nFree space: {STR_VAR_3}b."
+},
+{
+"en": "ROM size: {STR_VAR_1}MB/32MB.\\nFree space: {STR_VAR_2}MB."
+},
+{
+"en": "You have no Pokémon nor Eggs."
+},
+{
+"en": "That's not a Pokémon Egg."
+},
+{
+"en": "You have no Pokémon at Daycare."
+},
+{
+"en": "You have only one Pokémon at Daycare."
+},
+{
+"en": "Your Pokémon at Daycare can't\\nhave babies together!"
+},
+{
+"en": "pokeemerald-expansion {STR_VAR_1}"
+},
+{
+"en": "Feature unavailable.\\nSet FNPC_ENABLE_NPC_FOLLOWERS to\\lTRUE in 'include/config/follower_npc.h'."
+},
+{
+"en": "This is a Follower NPC test."
+},
+{
+"en": "OW_BERRY_PESTS is disabled.\\nUnable to force pests onto berry trees."
+},
+{
+"en": "OW_BERRY_WEEDS is disabled.\\nUnable to force weeds onto berry trees."
+},
+{
+"en": "Single"
+},
+{
+"en": "Party-wide"
+},
+{
+"en": "Close"
+},
+{
+"en": "Poison"
+},
+{
+"en": "Paralysis"
+},
+{
+"en": "Sleep"
+},
+{
+"en": "Burn"
+},
+{
+"en": "Freeze"
+},
+{
+"en": "Frostbite"
+},
+{
+"en": "KO"
+},
+{
+"en": "Hardy"
+},
+{
+"en": "Lonely"
+},
+{
+"en": "Brave"
+},
+{
+"en": "Adamant"
+},
+{
+"en": "Naughty"
+},
+{
+"en": "Bold"
+},
+{
+"en": "Docile"
+},
+{
+"en": "Relaxed"
+},
+{
+"en": "Impish"
+},
+{
+"en": "Lax"
+},
+{
+"en": "Timid"
+},
+{
+"en": "Hasty"
+},
+{
+"en": "Serious"
+},
+{
+"en": "Jolly"
+},
+{
+"en": "Naive"
+},
+{
+"en": "Modest"
+},
+{
+"en": "Mild"
+},
+{
+"en": "Quiet"
+},
+{
+"en": "Bashful"
+},
+{
+"en": "Rash"
+},
+{
+"en": "Calm"
+},
+{
+"en": "Gentle"
+},
+{
+"en": "Sassy"
+},
+{
+"en": "Careful"
+},
+{
+"en": "Quirky"
+},
+{
+"en": "Follower Steps: {STR_VAR_1}.\\nFishing Chain: {STR_VAR_2}."
+},
+{
+"en": "{FONT_SMALL_NARROWER}Angel Adept Blind Bodice Clique\\nCoast Dunce Docile Enact Eosin\\lFurlong Focal Gnome Gondola Human\\lHoist Inlet Iodine Justin Jocose\\lKnoll Koala Linden Loads Milliner\\lModal Number Nodule Onset Oddball\\lPneumo Poncho Quanta Qophs Rhone\\lRoman Snout Sodium Tundra Tocsin\\lUncle Udder Vulcan Vocal Whale\\lWoman Xmas Xenon Yunnan Young\\lZloty Zodiac."
+},
+{
+"en": "{FONT_SMALL_NARROWER}Angel angel adept for the nuance loads\\nof the arena cocoa and quaalude. Blind\\lblind bodice for the submit oboe of the\\lclub snob and abbot. Clique clique\\lcoast for the pouch loco of the franc\\lassoc and accede. Dunce dunce docile\\lfor the loudness mastodon of the\\lloud statehood and huddle."
+},
+{
+"en": "{FONT_SMALL_NARROWER}Enact enact eosin for the quench coed\\nof the pique canoe and bleep. Furlong\\lfurlong focal for the genuflect\\lprofound of the motif aloof and offers.\\lGnome gnome gondola for the impugn\\llogos of the unplug analog and smuggle.\\lHuman human hoist for the buddhist\\lalcohol of the riyadh caliph and\\lbathhouse."
+},
+{
+"en": "{FONT_SMALL_NARROWER}Inlet inlet iodine for the quince\\nchampion of the ennui scampi and shiite.\\lJustin justin jocose for the djibouti\\lsojourn of the oranj raj and hajjis.\\lKnoll knoll koala for the banknote\\llookout of the dybbuk outlook and\\ltrekked. Linden linden loads for the\\lulna monolog of the consul menthol and\\lshallot."
+},
+{
+"en": "{FONT_SMALL_NARROWER}Milliner milliner modal for the alumna\\nsolomon of the album custom and summon.\\lNumber number nodule for the unmade\\leconomic of the shotgun bison and\\ltunnel. Onset onset oddball for the\\labandon podium of the antiquo tempo\\land moonlit. Pneumo pneumo poncho for\\lthe dauphin opossum of the holdup\\lbishop and supplies."
+},
+{
+"en": "{FONT_SMALL_NARROWER}Quanta quanta qophs for the inquest\\nsheqel of the cinq coq and suqqu. Rhone\\lrhone roman for the burnt porous of the\\llemur clamor and carrot. Snout snout\\lsodium for the ensnare bosom of the\\lgenus pathos and missing. Tundra\\ltundra tocsin for the nutmeg isotope\\lof the peasant ingot and ottoman."
+},
+{
+"en": "{FONT_SMALL_NARROWER}Uncle uncle udder for the dunes cloud\\nof the hindu thou and continuum. Vulcan\\lvulcan vocal for the alluvial ovoid of\\lthe yugoslav chekhov and revved. Whale\\lwhale woman for the meanwhile blowout\\lof the forepaw meadow and glowworm.\\lXmas xmas xenon for the bauxite\\ldoxology of the tableaux equinox and\\lexxon."
+},
+{
+"en": "{FONT_SMALL_NARROWER}Yunnan yunnan young for the dynamo\\ncoyote of the obloquy employ and\\lsayyid. Zloty zloty zodiac for the gizmo\\lozone of the franz laissez and buzzing."
+},
+{
+"en": "{FONT_SMALL_NARROWER}42 × 138 = 5796.\\nMr Jock, TV quiz PhD: bags 20% fewer\\llynx at a café; voilà, they're “worth”\\l♂1/♀1 = ¥1. That's 10 + 9 - 8 = 11\\lNintendo GBA can connect to a Nintendo\\lGameCube console! He claimed-though I don't\\lbelieve him-to have done so in an eyes-shut\\lstate…?"
+},
+{
+"en": "You currently do not have Fake RTC\\nenabled. Please enable it in include/\\lconfig/overworld.h"
+},
+{
+"en": "Time and date:\\n{STR_VAR_1}, {STR_VAR_2}:{STR_VAR_3}"
+},
+{
+"en": "Time of day: {STR_VAR_1}"
+}
+]

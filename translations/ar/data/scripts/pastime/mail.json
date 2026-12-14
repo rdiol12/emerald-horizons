@@ -1,0 +1,15 @@
+{
+"PIDGEY & WINGULL POST! Today's\\nroute is right here in town.\\pThree letters to hand out.\\nWill you be our courier?": "بريد بيدجي ووينغال! مسار اليوم هنا في البلدة.\\pثلاث رسائل للتوزيع.\\pهل ستكون ساعينا؟",
+"{PLAYER} got three letters!": "{PLAYER} حصل على ثلاث رسائل!",
+"Oh, a bird Pokémon! {STR_VAR_1} can\\nfly one letter over to {STR_VAR_2}.\\p{STR_VAR_1} took off with it!\\pHand out the other two, then come\\nback for your pay.": "آه، بوكيمون طائر! يستطيع {STR_VAR_1} أن يطير برسالة واحدة إلى {STR_VAR_2}.\\p{STR_VAR_1} انطلق بها!\\pوزع الرسالتين الأخريين، ثم عد لتأخذ أجرك.",
+"Hand them out around town, then\\ncome back for your pay.\\pGot a PIDGEY or a WINGULL? Bring\\none along and it'll help out!": "وزعها في أنحاء البلدة، ثم عد لتأخذ أجرك.\\pهل لديك بيدجي أو وينغال؟ أحضر واحدا معك وسيساعدك!",
+"Maybe tomorrow, then.": "ربما غدا إذن.",
+"PIDGEY & WINGULL POST! Today's\\nroute is in {STR_VAR_1}.\\pWe run one route a day, each day\\nin a different town.": "بريد بيدجي ووينغال! مسار اليوم في {STR_VAR_1}.\\pنوزع مسارا واحدا في اليوم، كل يوم في بلدة مختلفة.",
+"{STR_VAR_2} letter(s) left to hand out.\\nThe people are waiting!": "بقي {STR_VAR_2} رسالة للتوزيع.\\pالناس ينتظرون!",
+"That's all for today. Thanks again!\\nTomorrow's route is somewhere else.": "هذا كل شيء لليوم. شكرا مرة أخرى!\\pمسار الغد في مكان آخر.",
+"All delivered? Splendid work!": "تم توصيل كل شيء؟ عمل رائع!",
+"{PLAYER} got ¥{STR_VAR_1}!": "{PLAYER} حصل على ¥{STR_VAR_1}!",
+"And for a loyal courier, a stamp\\nof thanks!": "ولساعينا الوفي، ختم شكر!",
+"Mail? For me?\\n{PLAYER} handed over the letter.": "بريد؟ لي؟\\p{PLAYER} سلم الرسالة.",
+"That was the last letter!\\nBack to the postmaster for the pay.": "كانت تلك آخر رسالة!\\pعد إلى مدير البريد لتأخذ أجرك."
+}

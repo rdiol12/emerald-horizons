@@ -1,0 +1,18 @@
+{
+"Welcome back, manager!\\nThe STARFALL HOTEL awaits.\\pShall we go in?": "أهلا بعودتك أيها المدير!\\pفندق ستارفول ينتظرك.\\pهل ندخل؟",
+"Right this way!": "من هنا!",
+"Enjoy the island air, manager!": "استمتع بهواء الجزيرة أيها المدير!",
+"Manager! You've served {STR_VAR_1} of\\n{STR_VAR_2} guests today.\\pShall we check them out and collect\\ntoday's room money and tips?": "أيها المدير! خدمت اليوم {STR_VAR_1} من {STR_VAR_2} ضيفا.\\pهل نودعهم ونجمع أجرة الغرف والإكراميات؟",
+"The guests have checked out.\\nNew ones arrive tomorrow!": "غادر الضيوف.\\pيصل ضيوف جدد غدا!",
+"Manager! {STR_VAR_2} guests are in the\\nlobby, and nobody's been served yet.\\pTalk to them and bring what they\\nask for. Happy guests pay more!": "أيها المدير! {STR_VAR_2} ضيوف في الردهة، ولم يخدم أحد بعد.\\pتحدث إليهم وأحضر ما يطلبونه. الضيوف السعداء يدفعون أكثر!",
+"That's all for today, manager.\\nNew guests arrive tomorrow!": "هذا كل شيء لليوم أيها المدير.\\pيصل ضيوف جدد غدا!",
+"We're a {STR_VAR_3}-star hotel.\\nFor ¥{STR_VAR_1}, we can renovate to\\l{STR_VAR_2} stars. More guests, better rates!\\pShall we renovate?": "نحن فندق {STR_VAR_3} نجوم.\\pمقابل ¥{STR_VAR_1} نستطيع التجديد إلى {STR_VAR_2} نجوم. ضيوف أكثر وأسعار أفضل!\\pهل نجدد؟",
+"The STARFALL HOTEL is now a\\n{STR_VAR_2}-star hotel!": "فندق ستارفول أصبح الآن فندق {STR_VAR_2} نجوم!",
+"We can't afford that yet, manager.": "لا نستطيع تحمل ذلك بعد أيها المدير.",
+"Good luck out there, manager!": "حظا موفقا هناك أيها المدير!",
+"Give the {STR_VAR_1}?": "هل تعطي {STR_VAR_1}؟",
+"Thank you so much!\\nHere's a tip of ¥{STR_VAR_2} for the desk.": "شكرا جزيلا!\\pإليك إكرامية ¥{STR_VAR_2} للمكتب.",
+"STEVEN: And take this. A METAL COAT\\nfrom my collection. It's in your BAG.": "ستيفن: وخذ هذا. معطف معدني من مجموعتي. إنه في حقيبتك.",
+"You don't have a {STR_VAR_1}…\\nBetter find one!": "ليس لديك {STR_VAR_1}…\\pالأفضل أن تجد واحدا!",
+"Oh. Maybe later, then.": "آه. ربما لاحقا إذن."
+}

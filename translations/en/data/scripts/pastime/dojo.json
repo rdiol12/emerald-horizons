@@ -1,0 +1,44 @@
+[
+{
+"en": "Hoo-hah! Welcome to the BATTLE DOJO!\\pYou wear the {STR_VAR_1} belt and\\nhave {STR_VAR_2} Dojo Points."
+},
+{
+"en": "Train, or learn a move?"
+},
+{
+"en": "TRAIN"
+},
+{
+"en": "LEARN A MOVE"
+},
+{
+"en": "Five drills! Press A when the\\nneedle hits green. Hoo-hah!"
+},
+{
+"en": "You earned {STR_VAR_1} Dojo Points!\\nYou have {STR_VAR_2} now."
+},
+{
+"en": "Splendid! You've earned the\\n{STR_VAR_3} belt!"
+},
+{
+"en": "That's three sessions today.\\nRest up and come back tomorrow!"
+},
+{
+"en": "Which move shall I teach?"
+},
+{
+"en": "{STR_VAR_1} for {STR_VAR_3} Dojo Points.\\nAny {STR_VAR_2}-type Pokémon can\\llearn it. Which one?"
+},
+{
+"en": "Hoo-hah! Use it well!"
+},
+{
+"en": "{STR_VAR_1} is for the {STR_VAR_2}\\nbelt and up. Keep training!"
+},
+{
+"en": "{STR_VAR_1} costs {STR_VAR_3} Dojo\\nPoints. Keep training!"
+},
+{
+"en": "Train hard! Hoo-hah!"
+}
+]

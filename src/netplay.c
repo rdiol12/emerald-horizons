@@ -4,6 +4,7 @@
 #include "netplay.h"
 #include "hoenn_multi.h"
 #include "emote_wheel.h"
+#include "player_chat.h"
 #include "rovers.h"
 #include "battle.h"
 #include "battle_frontier.h"
@@ -427,6 +428,24 @@ static bool32 TryStartInviteScript(void)
 }
 
 // Called every overworld frame from DoCB1_Overworld. Returns TRUE if it started a script.
+bool32 Netplay_GetAvatarLocalId(u16 playerId, u8 *localId)
+{
+    u32 slot;
+
+    if (playerId == 0)
+        return FALSE;
+    for (slot = 0; slot < NETPLAY_MAX_REMOTES; slot++)
+    {
+        if (sAvatarIds[slot] == playerId && Netplay_GetRemoteSlot(slot)->id == playerId
+         && IsRemoteHere(Netplay_GetRemoteSlot(slot)))
+        {
+            *localId = LOCALID_NETPLAY_PLAYER_START + slot;
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
 bool32 Netplay_OverworldUpdate(void)
 {
     u32 i;
@@ -435,6 +454,7 @@ bool32 Netplay_OverworldUpdate(void)
     PublishLocalPlayer();
     for (i = 0; i < NETPLAY_MAX_REMOTES; i++)
         SyncAvatar(i);
+    PlayerChat_Update(); // chat balloons (src/player_chat.c)
 
     // Back from the battle or trade once the link has finished: the session is
     // over. The save after a link battle can leave the link open but idle.
@@ -542,7 +562,12 @@ void Netplay_SendInvite(void)
 {
     u8 type;
 
-    type = gSpecialVar_0x8004 == NETPLAY_KIND_DEAL ? NETPLAY_REQ_DEAL : NETPLAY_REQ_TRADE;
+    if (gSpecialVar_0x8004 == NETPLAY_KIND_DEAL)
+        type = NETPLAY_REQ_DEAL;
+    else if (gSpecialVar_0x8004 == NETPLAY_KIND_BATTLE)
+        type = NETPLAY_REQ_CHALLENGE; // a real-time fight on the map
+    else
+        type = NETPLAY_REQ_TRADE;
     sResponse = RESPONSE_NONE;
     sOutgoingSessionId = 0;
     QueueRequest(type, gSpecialVar_0x8007, 0, 0);
@@ -585,9 +610,11 @@ static void Task_WaitForResponse(u8 taskId)
 // VAR_0x8005: FALSE if they aren't here, so their name isn't known.
 void Netplay_BufferInvite(void)
 {
-    // Turn-based battles between players are gone (src/field_combat.c): an
-    // older game's battle invite is turned down without asking.
-    if (sInvite.pending && sInvite.kind != NETPLAY_KIND_TRADE && sInvite.kind != NETPLAY_KIND_DEAL)
+    // Battles between players are real-time on the map (src/field_combat.c);
+    // the turn-based kinds (co-op, double, team) are gone: those invites are
+    // turned down without asking.
+    if (sInvite.pending && sInvite.kind != NETPLAY_KIND_TRADE && sInvite.kind != NETPLAY_KIND_DEAL
+     && sInvite.kind != NETPLAY_KIND_BATTLE)
     {
         QueueRequest(NETPLAY_REQ_DECLINE, 0, sInvite.sessionId, 0);
         sInvite.pending = FALSE;
@@ -816,8 +843,9 @@ bool32 Netplay_TryTestBoot(u8 taskId)
 
 bool32 Netplay_IsLinkActive(void)
 {
-    // Deals talk over the rings directly; only battles and trades open a link.
-    return sSession.active && sSession.kind != NETPLAY_KIND_DEAL;
+    // Deals and real-time fights talk over the rings directly; only trades
+    // open a link.
+    return sSession.active && sSession.kind != NETPLAY_KIND_DEAL && sSession.kind != NETPLAY_KIND_BATTLE;
 }
 
 u8 Netplay_GetLinkRole(void)
@@ -868,6 +896,52 @@ static void PopPacket(void)
 {
     struct NetplayRing *ring = &gNetplayMailbox.rx;
     ring->tail = (ring->tail + 1) % NETPLAY_RING_SIZE;
+}
+
+// Sessions that don't link (real-time fights): src/field_combat.c sends and
+// reads its own packets. FALSE if the ring is full: try again next frame.
+bool32 Netplay_SendSessionPacket(u8 kind, u16 tag, const u16 *cmd)
+{
+    struct NetplayRing *ring = &gNetplayMailbox.tx;
+    u8 head = ring->head;
+
+    if (!SendPacket(kind, cmd))
+        return FALSE;
+    ring->packets[head].filler2 = tag;
+    return TRUE;
+}
+
+const struct NetplayPacket *Netplay_PeekSessionPacket(void)
+{
+    return PeekPacket();
+}
+
+void Netplay_PopSessionPacket(void)
+{
+    PopPacket();
+}
+
+bool32 Netplay_InFieldBattle(void)
+{
+    return sSession.active && sSession.kind == NETPLAY_KIND_BATTLE && IsOnline();
+}
+
+u16 Netplay_GetSessionPeerId(void)
+{
+    return sSession.peerId;
+}
+
+void Netplay_BufferSessionPeerName(u8 *dest)
+{
+    BufferRemoteName(dest, sSession.peerId);
+    if (dest[0] == EOS)
+        StringCopy(dest, COMPOUND_STRING("Your foe"));
+}
+
+void Netplay_ReportResult(u8 result)
+{
+    if (sSession.active && sSession.id != 0)
+        QueueRequest(NETPLAY_REQ_RESULT, 0, sSession.id, result);
 }
 
 static u32 FifoWindow(void)
@@ -1984,6 +2058,21 @@ static void ShowRemoteEmote(u16 peerId, u8 emote)
 
 static void OnEmoteChosen(u8 emote)
 {
+    if (emote == EMOTE_MIC)
+    {
+        ScriptUnfreezeObjectEvents();
+        UnlockPlayerFieldControls();
+        PlayerChat_ToggleMic(); // voice chat (docs/talk.md)
+        return;
+    }
+    if (emote == EMOTE_TYPE)
+    {
+        // SELECT: type a line instead (src/player_chat.c). Controls stay
+        // locked until the typing strip closes.
+        ScriptUnfreezeObjectEvents();
+        PlayerChat_StartTyping();
+        return;
+    }
     ScriptUnfreezeObjectEvents();
     UnlockPlayerFieldControls();
     if (emote == EMOTE_NONE)

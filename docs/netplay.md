@@ -89,15 +89,22 @@ new features add a row there):
   everyone in a channel, and the first to battle one claims it. See
   [shared_map.md](shared_map.md).
 
-**Battles between players** (talk to a player → *Battle*, *Double*, *Team
-battle* or *Co-op battle*, and the quick-match desk's *Battle*) were turn-based
-link battles and have been removed. An invite from an older game is turned
-down without asking.
+**Battles between players** are real-time fights on the map: talk to a
+player → *Battle*. Both send a Pokémon out where they stand and steer their
+own; see [field_combat.md](field_combat.md#fighting-another-player). The
+session is the server's `battle` kind (so results feed the ladder), but it
+opens no link: the two games talk with `NETPLAY_PACKET_PVP_*` packets. The
+turn-based kinds (*Double*, *Team battle*, *Co-op battle*, the quick-match
+desk) are gone, and their invites from an older game are turned down
+without asking.
 
 **L** opens the emote wheel (`docs/qol.md`): three pages of eight, sixteen emotes
 that pop up above your head and eight quick phrases (HI!, GG!, BATTLE?, TRADE?,
 THANKS!, BYE!, FOLLOW ME!, NICE!) that also show in a box with your name.
-Everyone on the same map sees them.
+Everyone on the same map sees them. **SELECT** on the wheel types a line
+on a strip at the bottom of the map, which shows in a balloon above your
+head; **START** switches your mic on for proximity voice chat
+([talk.md](talk.md)).
 
 The **market board** is on the back wall of every Hoenn Poké Mart (right of
 the counter; face the wall and press A). It lists Pokémon other trainers put
@@ -344,6 +351,8 @@ FRIEND ADD <player id>              (answered with FRIENDADD)
 FRIEND DEL <name> <trainer id>
 FRIENDS                             (answered with FRIEND lines, then FRIENDSEND)
 EMOTE <emote 0-31>                  (to everyone else on the map; bursts of more than 4 are dropped)
+SAY <text>                          (a chat line, to everyone on the map: docs/talk.md)
+TALK / HEAR 0|1 / VOICE <base64>    (talk page key, voice on/off, a voice frame: docs/talk.md)
 MARKET LIST <page>                  (answered with MITEM lines, then MARKETEND)
 MARKET SELL <species> <level> <price> <mon hex>   (answered with MLISTED)
 MARKET BUY <listing id>             (answered with MBOUGHT)
@@ -371,6 +380,9 @@ DECLINED <session id>
 ENDED <session id>
 LINK <session id> <hex>
 EMOTE <player id> <emote>
+SAY <player id> <text>
+TALKKEY <key> <web port>
+VOICE <player id> <volume> <pan> <base64>
 FRIENDADD <ok|full> <name>
 FRIEND <name> <tid> <player id or 0> <map group> <map num> <x> <y> <gfx> <busy 0|1>
 FRIENDSEND

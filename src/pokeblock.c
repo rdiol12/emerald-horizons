@@ -477,11 +477,6 @@ void OpenPokeblockCase(u8 caseId, void (*callback)(void))
     SetMainCallback2(CB2_InitPokeblockMenu);
 }
 
-void OpenPokeblockCaseInBattle(void)
-{
-    OpenPokeblockCase(PBLOCK_CASE_BATTLE, CB2_SetUpReshowBattleScreenAfterMenu2);
-}
-
 void OpenPokeblockCaseOnFeeder(void)
 {
     OpenPokeblockCase(PBLOCK_CASE_FEEDER, CB2_ReturnToField);

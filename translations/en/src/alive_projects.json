@@ -1,0 +1,41 @@
+[
+{
+"en": "flower garden"
+},
+{
+"en": "pond park"
+},
+{
+"en": "founder's plaza"
+},
+{
+"en": "market garden"
+},
+{
+"en": "city plaza"
+},
+{
+"en": "canopy garden"
+},
+{
+"en": "seaside promenade"
+},
+{
+"en": "beach park"
+},
+{
+"en": "Lovely day, isn't it?"
+},
+{
+"en": "Welcome to our new {STR_VAR_1}!\\nEveryone built it together.\\pThe biggest gift came from\\n{STR_VAR_2}. Bless them!"
+},
+{
+"en": "Welcome to our new {STR_VAR_1}!\\nEveryone built it together.\\pI look after it now. Isn't it\\nlovely?"
+},
+{
+"en": "We're building a {STR_VAR_1} here!\\nEvery TRAINER on the server helps.\\pIt's {STR_VAR_2}% funded. We still need\\n¥{STR_VAR_3}."
+},
+{
+"en": "We're building a {STR_VAR_1} here!\\pIt's {STR_VAR_2}% funded. We still need\\n¥{STR_VAR_3}."
+}
+]

@@ -43,6 +43,7 @@
 #include "mystery_gift_menu.h"
 #include "netplay.h"
 #include "guide.h"
+#include "rtl_text.h"
 
 /*
  * Main menu state machine
@@ -203,6 +204,7 @@ static void NewGameBirchSpeech_StartFadePlatformOut(u8, u8);
 static void Task_NewGameBirchSpeech_WaitForSpriteFadeInWelcome(u8);
 static void NewGameBirchSpeech_ClearWindow(u8);
 static void Task_NewGameBirchSpeech_ThisIsAPokemon(u8);
+static void Task_NewGameBirchSpeech_ChooseLanguage(u8);
 static void Task_NewGameBirchSpeech_MainSpeech(u8);
 static void NewGameBirchSpeech_WaitForThisIsPokemonText(struct TextPrinterTemplate *, u16);
 static void Task_NewGameBirchSpeech_AndYouAre(u8);
@@ -398,6 +400,8 @@ static const struct WindowTemplate sWindowTemplates_MainMenu[] =
     DUMMY_WIN_TEMPLATE
 };
 
+#define BIRCH_WIN_LANGUAGE 3
+
 static const struct WindowTemplate sNewGameBirchSpeechTextWindows[] =
 {
     {
@@ -427,7 +431,23 @@ static const struct WindowTemplate sNewGameBirchSpeechTextWindows[] =
         .paletteNum = 15,
         .baseBlock = 0x85
     },
+    [BIRCH_WIN_LANGUAGE] = {
+        .bg = 0,
+        .tilemapLeft = 3,
+        .tilemapTop = 3,
+        .width = 8,
+        .height = 6,
+        .paletteNum = 15,
+        .baseBlock = 0x130
+    },
     DUMMY_WIN_TEMPLATE
+};
+
+// The language a new game is played in (include/rtl_text.h)
+static const struct MenuAction sMenuActions_Language[] = {
+    {COMPOUND_STRING("English"), {NULL}},
+    {COMPOUND_STRING("עברית"), {NULL}},
+    {COMPOUND_STRING("العربية"), {NULL}},
 };
 
 static const u16 sMainMenuBgPal[] = INCGFX_U16("graphics/interface/main_menu_bg.pal", ".gbapal");
@@ -1355,11 +1375,35 @@ static void Task_NewGameBirchSpeech_WaitForSpriteFadeInWelcome(u8 taskId)
             PutWindowTilemap(0);
             CopyWindowToVram(0, COPYWIN_GFX);
             NewGameBirchSpeech_ClearWindow(0);
-            StringExpandPlaceholders(gStringVar4, gText_Birch_Welcome);
-            AddTextPrinterForMessage(TRUE);
-            gTasks[taskId].func = Task_NewGameBirchSpeech_ThisIsAPokemon;
+            // First the language: English, Hebrew or Arabic
+            AddTextPrinterParameterized(0, FONT_NORMAL, COMPOUND_STRING("Choose a language."), 0, 1, 0, NULL);
+            AddTextPrinterParameterized(0, FONT_NORMAL, COMPOUND_STRING("בחרו שפה.   اختر اللغة."), 0, 17, 0, NULL);
+            DrawMainMenuWindowBorder(&sNewGameBirchSpeechTextWindows[BIRCH_WIN_LANGUAGE], 0xF3);
+            FillWindowPixelBuffer(BIRCH_WIN_LANGUAGE, PIXEL_FILL(1));
+            PrintMenuTable(BIRCH_WIN_LANGUAGE, ARRAY_COUNT(sMenuActions_Language), sMenuActions_Language);
+            InitMenuInUpperLeftCornerNormal(BIRCH_WIN_LANGUAGE, ARRAY_COUNT(sMenuActions_Language), GetTextLanguage());
+            PutWindowTilemap(BIRCH_WIN_LANGUAGE);
+            CopyWindowToVram(BIRCH_WIN_LANGUAGE, COPYWIN_FULL);
+            gTasks[taskId].func = Task_NewGameBirchSpeech_ChooseLanguage;
         }
     }
+}
+
+static void Task_NewGameBirchSpeech_ChooseLanguage(u8 taskId)
+{
+    s8 choice = Menu_ProcessInputNoWrap();
+
+    if (choice == MENU_NOTHING_CHOSEN || choice == MENU_B_PRESSED)
+        return;
+
+    PlaySE(SE_SELECT);
+    SetTextLanguage(choice);
+    ClearStdWindowAndFrameToTransparent(BIRCH_WIN_LANGUAGE, TRUE);
+    ClearWindowTilemap(BIRCH_WIN_LANGUAGE);
+    FillWindowPixelBuffer(0, PIXEL_FILL(1));
+    StringExpandPlaceholders(gStringVar4, gText_Birch_Welcome);
+    AddTextPrinterForMessage(TRUE);
+    gTasks[taskId].func = Task_NewGameBirchSpeech_ThisIsAPokemon;
 }
 
 static void Task_NewGameBirchSpeech_ThisIsAPokemon(u8 taskId)

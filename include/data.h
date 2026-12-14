@@ -1,6 +1,7 @@
 #ifndef GUARD_DATA_H
 #define GUARD_DATA_H
 
+#include "rtl_text.h"
 #include "constants/moves.h"
 #include "constants/trainers.h"
 #include "constants/areas.h"
@@ -339,7 +340,7 @@ static inline const enum TrainerClassID GetTrainerClassFromId(u16 trainerId)
 
 static inline const u8 *GetTrainerClassNameFromId(u16 trainerId)
 {
-    return gTrainerClasses[GetTrainerClassFromId(trainerId)].name;
+    return TranslateText(gTrainerClasses[GetTrainerClassFromId(trainerId)].name);
 }
 
 static inline const u8 *GetTrainerNameFromId(u16 trainerId)

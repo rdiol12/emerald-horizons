@@ -1,0 +1,14 @@
+{
+"VISIT A SHOP": "زر متجرا",
+"MY SHOP": "متجري",
+"STOCK AN ITEM": "اعرض غرضا",
+"TAKE BACK": "استرد",
+"COLLECT MONEY": "اجمع المال",
+"ALL": "الكل",
+"{STR_VAR_1}, ¥{STR_VAR_2} each.\\nHow many would you like?": "{STR_VAR_1}، ¥{STR_VAR_2} للواحد.\\pكم تريد؟",
+"How many {STR_VAR_1} will you put\\non the shelf?": "كم من {STR_VAR_1} ستضع على الرف؟",
+"Which item will you sell?": "أي غرض ستبيع؟",
+"Which shelf will you empty?": "أي رف ستفرغ؟",
+"Your shelves are empty.": "رفوفك فارغة.",
+"There's no room in your BAG.": "لا مكان في حقيبتك."
+}

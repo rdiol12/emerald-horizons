@@ -1,0 +1,35 @@
+[
+{
+"en": "I run the HARDCORE CHALLENGE.\\pThe rules are simple, and they're\\nforever:\\pOne. In each area, only the first\\nwild Pokémon you meet can be caught.\\pTwo. A Pokémon that faints is gone.\\nIt leaves your party for good.\\pThree. If your whole party faints,\\nyour run is over.\\pOnline, runs go on the HARDCORE\\nLADDER. Most badges, fewest losses!"
+},
+{
+"en": "Will you take the challenge?"
+},
+{
+"en": "It can never be turned off.\\nAre you sure?"
+},
+{
+"en": "Your HARDCORE run starts now!\\nGood luck out there…"
+},
+{
+"en": "Come back if you change your mind,\\nbefore your first badge."
+},
+{
+"en": "The challenge has to start before\\nyour first Gym Badge. Sorry!"
+},
+{
+"en": "You're on a HARDCORE run.\\nPokémon lost so far: {STR_VAR_1}.\\pRemember: first encounter only!"
+},
+{
+"en": "Your HARDCORE run ended…\\nPokémon lost: {STR_VAR_1}.\\pYou can keep playing as normal."
+},
+{
+"en": "{STR_VAR_1} fainted in battle…\\pUnder HARDCORE rules, it has left\\nyour party for good."
+},
+{
+"en": "{STR_VAR_1} and {STR_VAR_2} more fainted\\nin battle…\\pUnder HARDCORE rules, they have left\\nyour party for good."
+},
+{
+"en": "Your whole party fainted…\\pYour HARDCORE run is over.\\nThe game goes on as normal."
+}
+]

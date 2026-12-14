@@ -686,9 +686,15 @@ import notify  # noqa: E402
 
 notify.install(Server)
 
+# Chat balloons and proximity voice: server/talk.py.
+import talk  # noqa: E402
+
+talk.install(Server)
+
 
 async def serve(host, port, db_path, http_port=0, public_host="", season_days=28):
     server = Server(League(db_path), season_days)
+    server.http_port = http_port
     world.attach(server, db_path)
     community.attach(server, db_path)
     notify.attach(server)

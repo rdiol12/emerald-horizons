@@ -1,0 +1,3 @@
+{
+"{COLOR RED}ERROR! {COLOR DARK_GRAY}Flash memory not detected!\\n\\nIf playing on an emulator, set your\\nsave type setting to\\nFlash 1Mb/128K and reload the ROM.\\n\\nIf playing on hardware, your cart\\ndoes not have a working flash chip.": "{COLOR RED}שגיאה! {COLOR DARK_GRAY}זיכרון פלאש לא זוהה!\\n\\nאם משחקים באמולטור, הגדר את\\nסוג השמירה ל-\\nFlash 1Mb/128K וטען את ה-ROM מחדש.\\n\\nאם משחקים על חומרה, בקסטה שלך\\nאין שבב פלאש תקין."
+}

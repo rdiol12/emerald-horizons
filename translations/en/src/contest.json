@@ -1,0 +1,143 @@
+[
+{
+"en": "Link standby!"
+},
+{
+"en": "Appeal no. {STR_VAR_1}!\\nWhich move will be played?"
+},
+{
+"en": "Appeal no. {STR_VAR_1}!\\nBut it can't participate!"
+},
+{
+"en": "{STR_VAR_1} appealed with\\n{STR_VAR_2}!"
+},
+{
+"en": "{STR_VAR_1} was watching\\nthe others.{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}"
+},
+{
+"en": "We're all out of\\nAppeal Time!{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}"
+},
+{
+"en": "The JUDGE looked at\\n{STR_VAR_1} expectantly.{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}"
+},
+{
+"en": "The appeal combo went\\nover well.{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}"
+},
+{
+"en": "The appeal combo went\\nover very well.{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}"
+},
+{
+"en": "The appeal combo went\\nover excellently.{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}"
+},
+{
+"en": "{STR_VAR_1} was too\\nnervous to move.{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}"
+},
+{
+"en": "But it couldn't improve\\nits condition…{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}"
+},
+{
+"en": "Its bad condition\\nresulted in a weak appeal.{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}"
+},
+{
+"en": "{STR_VAR_1} was\\nunaffected.{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}"
+},
+{
+"en": "{STR_VAR_1} disappointed\\nby repeating an appeal.{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}"
+},
+{
+"en": "{STR_VAR_1}'s {STR_VAR_3}\\nwent over great.{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}"
+},
+{
+"en": "{STR_VAR_1}'s {STR_VAR_3}\\ndidn't go over well here…{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}"
+},
+{
+"en": "{STR_VAR_1}'s {STR_VAR_3}\\ngot the crowd going.{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}"
+},
+{
+"en": "{STR_VAR_1} can't appeal\\nnext turn…{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}"
+},
+{
+"en": "It attracted the crowd's\\nattention.{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}"
+},
+{
+"en": "The crowd continues to\\nwatch {STR_VAR_3}.{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}"
+},
+{
+"en": "{STR_VAR_1}'s\\n{STR_VAR_2} is ignored.{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}{PAUSE 0x0F}"
+},
+{
+"en": "COOL"
+},
+{
+"en": "coolness"
+},
+{
+"en": "COOL Move"
+},
+{
+"en": "shyness"
+},
+{
+"en": "beauty"
+},
+{
+"en": "BEAUTY Move"
+},
+{
+"en": "anxiety"
+},
+{
+"en": "CUTE"
+},
+{
+"en": "cuteness"
+},
+{
+"en": "CUTE Move"
+},
+{
+"en": "laziness"
+},
+{
+"en": "SMART"
+},
+{
+"en": "smartness"
+},
+{
+"en": "SMART Move"
+},
+{
+"en": "hesitancy"
+},
+{
+"en": "TOUGH"
+},
+{
+"en": "toughness"
+},
+{
+"en": "TOUGH Move"
+},
+{
+"en": "fear"
+},
+{
+"en": "{STR_VAR_1} failed to\\nstand out at all…{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "{STR_VAR_1} didn't stand\\nout very much…{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "{STR_VAR_1} caught a\\nlittle attention.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "{STR_VAR_1} attracted a\\nlot of attention.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "{STR_VAR_1} commanded\\ntotal attention.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "{STR_VAR_1} hasn't made\\nits appeal.{PAUSE_UNTIL_PRESS}"
+}
+]

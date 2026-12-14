@@ -1,0 +1,32 @@
+[
+{
+"en": "STEVEN: Hm? {PLAYER}{KUN}, hi.\\nIt's been a while.\\pThere's something here that you can't\\nsee, right?\\pNow, if I were to use this device on\\nthe invisible obstacle…\\pNo, no. Rather than describing it,\\nI should just show you.\\lThat would be more fun.\\p{PLAYER}{KUN}, are your POKéMON ready for\\nbattle?"
+},
+{
+"en": "STEVEN: No?\\pI'll wait here, so you can get ready."
+},
+{
+"en": "STEVEN: {PLAYER}{KUN}, are your POKéMON\\nready for battle?"
+},
+{
+"en": "STEVEN: {PLAYER}{KUN}, show me your true\\npower as a TRAINER!"
+},
+{
+"en": "STEVEN used the DEVON SCOPE.\\pAn invisible POKéMON became completely\\nvisible!\\pThe startled POKéMON attacked!"
+},
+{
+"en": "STEVEN: I see…\\nYour battle style is intriguing.\\pYour POKéMON have obviously grown\\nsince I first met you in DEWFORD.\\pI'd like you to have this\\nDEVON SCOPE.\\pWho knows, there may be other\\nconcealed POKéMON."
+},
+{
+"en": "STEVEN: {PLAYER}{KUN}.\\pI enjoy seeing POKéMON and TRAINERS\\nwho strive together.\\pI think you're doing great.\\pWell, let's meet again somewhere."
+},
+{
+"en": "{PLAYER} used the DEVON SCOPE.\\pAn invisible POKéMON became completely\\nvisible!\\pThe startled POKéMON attacked!"
+},
+{
+"en": "ROUTE 120\\n{LEFT_ARROW} FORTREE CITY"
+},
+{
+"en": "{RIGHT_ARROW} ROUTE 121\\n{LEFT_ARROW} ROUTE 120"
+}
+]

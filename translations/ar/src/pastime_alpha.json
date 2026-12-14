@@ -1,0 +1,14 @@
+{
+"ROUTE 116": "الطريق 116",
+"ROUTE 114": "الطريق 114",
+"ROUTE 113": "الطريق 113",
+"ROUTE 119": "الطريق 119",
+"ROUTE 120": "الطريق 120",
+"Tamed{CLEAR_TO 56}": "مروض{CLEAR_TO 56}",
+"{CLEAR_TO 96}Battled{CLEAR_TO 152}": "{CLEAR_TO 96}قوتل{CLEAR_TO 152}",
+"{COLOR GREEN}{SHADOW LIGHT_GREEN}TAMED": "{COLOR GREEN}{SHADOW LIGHT_GREEN}مروض",
+"Gone today": "رحل اليوم",
+"{COLOR RED}{SHADOW LIGHT_RED}Roaming": "{COLOR RED}{SHADOW LIGHT_RED}يتجول",
+" - calm it to tame it": " - هدئه لتروضه",
+"Alphas come back every day": "الألفات تعود كل يوم"
+}

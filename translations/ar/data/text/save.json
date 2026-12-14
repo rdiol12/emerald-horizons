@@ -1,0 +1,8 @@
+{
+"Would you like to save the game?": "هل تريد حفظ اللعبة؟",
+"There is already a saved file.\\nIs it okay to overwrite it?": "يوجد ملف محفوظ بالفعل.\\nهل يمكن الكتابة فوقه؟",
+"SAVING…\\nDON'T TURN OFF THE POWER.": "جار الحفظ…\\nلا تطفئ الجهاز.",
+"{PLAYER} saved the game.": "حفظ {PLAYER} اللعبة.",
+"WARNING!\\pThere is a different game file that\\nis already saved.\\pIf you save now, the other file's\\nadventure, including items and\\lPOKéMON, will be entirely lost.\\pAre you sure you want to save now\\nand overwrite the other save file?": "تحذير!\\pيوجد ملف لعبة مختلف\\nمحفوظ بالفعل.\\pإذا حفظت الآن، فستضيع مغامرة\\nالملف الآخر بالكامل، بما فيها\\nالأغراض والبوكيمون.\\pهل أنت متأكد أنك تريد الحفظ الآن\\nوالكتابة فوق الملف الآخر؟",
+"Save error.\\pPlease exchange the\\nbackup memory.": "خطأ في الحفظ.\\pيرجى استبدال\\nذاكرة النسخ الاحتياطي."
+}

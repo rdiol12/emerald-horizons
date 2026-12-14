@@ -1,0 +1,14 @@
+{
+"Hello, hello! I host the VERDANTURF\\nLEVEL CUPS!\\pThree rounds in a row, and every\\nPOKéMON battles at the cup's level\\lor lower. Win all three to be the\\lchampion!\\pYour POKéMON go back to normal\\nafter the cup, and nobody gains EXP.": "أهلا بك! أنا مقدم كؤوس المستوى في فيردانترف!\\pثلاث جولات متتالية، وكل بوكيمون يقاتل بمستوى الكأس أو أقل. افز بالثلاث لتصبح البطل!\\pيعود بوكيمونك إلى طبيعته بعد الكأس، ولا أحد يكسب خبرة.",
+"Which cup will you enter?": "أي كأس ستدخل؟",
+"Will you enter this cup?": "هل ستدخل هذه الكأس؟",
+"Oh dear… None of your POKéMON may\\nenter this cup.": "يا للأسف… لا يمكن لأي من بوكيمونك دخول هذه الكأس.",
+"Your POKéMON are now level {STR_VAR_2}\\nor lower. Let the {STR_VAR_1} begin!": "أصبح بوكيمونك الآن بمستوى {STR_VAR_2} أو أقل. لتبدأ {STR_VAR_1}!",
+"ROUND ONE!\\n{PLAYER} versus {STR_VAR_3}!": "الجولة الأولى!\\p{PLAYER} ضد {STR_VAR_3}!",
+"On to the SEMIFINAL!\\n{PLAYER} versus {STR_VAR_3}!": "إلى نصف النهائي!\\p{PLAYER} ضد {STR_VAR_3}!",
+"This is it, the FINAL!\\n{PLAYER} versus {STR_VAR_3}!": "هذه هي النهائية!\\p{PLAYER} ضد {STR_VAR_3}!",
+"And the {STR_VAR_1} champion is…\\n{PLAYER}! Congratulations!": "وبطل {STR_VAR_1} هو…\\p{PLAYER}! مبروك!",
+"Your first win in this cup earns\\na special prize!": "فوزك الأول في هذه الكأس يمنحك جائزة خاصة!",
+"What a fight! Your POKéMON are back\\nto their usual levels. Come again!": "يا لها من معركة! عاد بوكيمونك إلى مستوياته المعتادة. عد مرة أخرى!",
+"The cups are always open!": "الكؤوس مفتوحة دائما!"
+}

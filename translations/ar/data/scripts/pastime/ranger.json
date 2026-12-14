@@ -1,0 +1,11 @@
+{
+"I'm the RANGER of FORTREE.\\nYou're a {STR_VAR_1}, right?\\pPokémon and people need our help!\\nWill you take a mission?": "أنا حارس فورتري.\\pأنت {STR_VAR_1}، أليس كذلك؟\\pالبوكيمون والناس يحتاجون إلى مساعدتنا! هل تقبل مهمة؟",
+"Come back to me when it's done.\\nGood luck, Ranger!": "عد إلي عندما تنهيها. حظا موفقا أيها الحارس!",
+"How's your mission going?": "كيف تسير مهمتك؟",
+"Mission complete? Great work!\\nThe region thanks you.": "أنجزت المهمة؟ عمل رائع! المنطقة تشكرك.",
+"You earned {STR_VAR_2} Ranger Points!": "ربحت {STR_VAR_2} نقطة حارس!",
+"You've been promoted to\\n{STR_VAR_1}! Take this!": "تمت ترقيتك إلى {STR_VAR_1}! خذ هذا!",
+"That's three missions today.\\nRest up, Ranger!": "هذه ثلاث مهمات اليوم.\\pارتح أيها الحارس!",
+"The lost {STR_VAR_1} ran up to you!\\nYou called the RANGER…": "ركض إليك {STR_VAR_1} التائه!\\pفاتصلت بالحارس…",
+"The {STR_VAR_1} is on its way home.\\nReport back to the RANGER!": "{STR_VAR_1} في طريقه إلى بيته.\\pأبلغ الحارس!"
+}

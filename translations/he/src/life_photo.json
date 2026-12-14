@@ -1,0 +1,22 @@
+{
+"Scenery": "נוף",
+"Facing you": "פונה אליך",
+"On the move": "בתנועה",
+"Side view": "מבט מהצד",
+"From behind": "מאחור",
+"No Pokémon\\nin this shot.": "אין פוקימון\\nבתמונה הזו.",
+"Close-up +{STR_VAR_1}": "תקריב +{STR_VAR_1}",
+"Distance +{STR_VAR_1}": "מרחק +{STR_VAR_1}",
+"Centered +200": "במרכז +200",
+"Off-center +100": "מחוץ למרכז +100",
+"Edge of shot": "בקצה התמונה",
+"Group +{STR_VAR_1}": "קבוצה +{STR_VAR_1}",
+"Rare! x3": "נדיר! x3",
+"Uncommon x2": "לא שכיח x2",
+"Shiny! x2": "נוצץ! x2",
+"SCORE {STR_VAR_1}": "ניקוד {STR_VAR_1}",
+"New best photo!": "התמונה הטובה ביותר!",
+"Shots left: {STR_VAR_1}": "תמונות שנותרו: {STR_VAR_1}",
+", shiny!": ", נוצץ!",
+"PHOTO ALBUM: best shots": "אלבום תמונות: הצילומים הטובים"
+}

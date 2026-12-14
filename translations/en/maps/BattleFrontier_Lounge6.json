@@ -1,0 +1,17 @@
+[
+{
+"en": "My POKéMON is a {STR_VAR_2}.\\nDo you know it?\\lIt's quite cute and rather nice.\\pThis little one, I could trade with\\npride!\\pWould you like to trade me a {STR_VAR_1}\\nfor my {STR_VAR_2}?"
+},
+{
+"en": "Oh, it's adorable!\\nThank you!\\lI promise I'll be good to it!\\pOh! I hope you'll be good to\\nmy {STR_VAR_2}, too!"
+},
+{
+"en": "Oh, I'm sorry!\\nI don't intend to trade for anything\\lbut a {STR_VAR_1}."
+},
+{
+"en": "Oh, you won't?\\nWell, that's fine, too.\\lPlease come visit us again."
+},
+{
+"en": "Giggle!\\nA SKITTY is so much cuter than I had\\limagined. I'm delighted!"
+}
+]

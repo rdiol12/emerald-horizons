@@ -1,0 +1,38 @@
+[
+{
+"en": "Welcome to the TRADING POST!\\nNew deals every day!"
+},
+{
+"en": "Here's what I've got today."
+},
+{
+"en": "Pleasure doing business!"
+},
+{
+"en": "We already made that deal today.\\nCome back tomorrow for new ones!"
+},
+{
+"en": "Looks like you don't have enough."
+},
+{
+"en": "Today I want a {STR_VAR_1}-type\\nPokémon. I'll give you a {STR_VAR_2}\\lfrom far away for it. Deal?"
+},
+{
+"en": "I've made today's swap already.\\nCome back tomorrow!"
+},
+{
+"en": "An Egg? I can't trade for that!"
+},
+{
+"en": "{STR_VAR_3} isn't a {STR_VAR_1} type.\\nThat's not what I'm after."
+},
+{
+"en": "{PLAYER} traded {STR_VAR_3}\\nfor {STR_VAR_2}!"
+},
+{
+"en": "Take good care of {STR_VAR_2}!\\nIt's holding a little gift."
+},
+{
+"en": "Come back tomorrow for new deals!"
+}
+]

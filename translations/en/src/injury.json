@@ -1,0 +1,107 @@
+[
+{
+"en": "ATK"
+},
+{
+"en": "DEF"
+},
+{
+"en": "SPE"
+},
+{
+"en": "SPA"
+},
+{
+"en": "SPD"
+},
+{
+"en": "EYE"
+},
+{
+"en": "FIN"
+},
+{
+"en": "TENTACLE"
+},
+{
+"en": "ARM"
+},
+{
+"en": "LEG"
+},
+{
+"en": "TAIL"
+},
+{
+"en": "WING"
+},
+{
+"en": "ANTENNA"
+},
+{
+"en": "EAR"
+},
+{
+"en": "HORN"
+},
+{
+"en": "BODY"
+},
+{
+"en": " was lost!\\nIt will never grow back.\\p"
+},
+{
+"en": " is down "
+},
+{
+"en": "% for good.\\nThe open wound weakens it even more.\\p"
+},
+{
+"en": "Rush it to a POKéMON CENTER\\nto have the wound treated!"
+},
+{
+"en": " is "
+},
+{
+"en": "% damaged!\\n"
+},
+{
+"en": "%.\\pHeal it at a POKéMON CENTER soon,\\nor the "
+},
+{
+"en": " will be lost!"
+},
+{
+"en": "That hard battle left {STR_VAR_1}\\nwith a scar. It will never fade."
+},
+{
+"en": "Oh no! {STR_VAR_1} lost its {STR_VAR_2},\\nand the wound is still open!\\pOur clinic can close the wound\\nfor ¥{STR_VAR_3}. Shall we treat it?"
+},
+{
+"en": "% damaged.\\nIt needs treatment right away!\\pOur clinic can treat it\\nfor ¥{STR_VAR_3}. Shall we treat it?"
+},
+{
+"en": "I'm sorry, you don't have enough\\nmoney for the treatment…"
+},
+{
+"en": "The wound has closed. {STR_VAR_1}'s\\n{STR_VAR_2} is gone, but it is out of danger."
+},
+{
+"en": "{STR_VAR_1}'s {STR_VAR_2} was treated.\\nIt will heal up completely!"
+},
+{
+"en": "\\pThe injury left a scar."
+},
+{
+"en": " wound open!"
+},
+{
+"en": "% hurt: "
+},
+{
+"en": "Lost: "
+},
+{
+"en": "Has a battle scar."
+}
+]

@@ -1,0 +1,10 @@
+{
+"Would you like to change {STR_VAR_1}'s\\nability to {STR_VAR_2}?": "هل تريد تغيير قدرة {STR_VAR_1}\\nإلى {STR_VAR_2}؟",
+"{STR_VAR_1}'s ability became\\n{STR_VAR_2}!{PAUSE_UNTIL_PRESS}": "أصبحت قدرة {STR_VAR_1}\\n{STR_VAR_2}!{PAUSE_UNTIL_PRESS}",
+"{STR_VAR_1}'s base points\\nwere all reset to zero!{PAUSE_UNTIL_PRESS}": "أعيدت كل نقاط {STR_VAR_1}\\nالأساسية إلى الصفر!{PAUSE_UNTIL_PRESS}",
+"Cannot send that mon to the box,\\nbecause it knows a HM move.{PAUSE_UNTIL_PRESS}": "لا يمكن إرسال هذا البوكيمون إلى الصندوق\\nلأنه يعرف حركة HM.{PAUSE_UNTIL_PRESS}",
+"Cannot send a mon that doesn't\\nbelong to you to the box.{PAUSE_UNTIL_PRESS}": "لا يمكن إرسال بوكيمون لا يخصك\\nإلى الصندوق.{PAUSE_UNTIL_PRESS}",
+"It might affect {STR_VAR_1}'s stats.\\nAre you sure you want to use it?": "قد يؤثر على إحصائيات {STR_VAR_1}.\\nهل أنت متأكد أنك تريد استخدامه؟",
+"{STR_VAR_1}'s stats may have changed due\\nto the effects of the {STR_VAR_2}!{PAUSE_UNTIL_PRESS}": "قد تغيرت إحصائيات {STR_VAR_1}\\nبتأثير {STR_VAR_2}!{PAUSE_UNTIL_PRESS}",
+"{STR_VAR_1}'s Dynamax Level\\nincreased by 1!{PAUSE_UNTIL_PRESS}": "ارتفع مستوى دايناماكس لدى {STR_VAR_1}\\nبمقدار 1!{PAUSE_UNTIL_PRESS}"
+}

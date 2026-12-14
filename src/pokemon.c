@@ -1,9 +1,11 @@
 #include "global.h"
+#include "rtl_text.h"
 #include "research.h"
 #include "stormwild.h"
 #include "world.h"
 #include "malloc.h"
 #include "mechanics.h"
+#include "berry.h"
 #include "breed_fusion.h"
 #include "apprentice.h"
 #include "battle.h"
@@ -1307,10 +1309,7 @@ enum TrainerPicID GetUnionRoomTrainerPic(void)
     u8 linkId;
     u32 arrId;
 
-    if (gBattleTypeFlags & BATTLE_TYPE_RECORDED_LINK)
-        linkId = gRecordedBattleMultiplayerId ^ 1;
-    else
-        linkId = GetMultiplayerId() ^ 1;
+    linkId = GetMultiplayerId() ^ 1;
 
     arrId = gLinkPlayers[linkId].trainerId % NUM_UNION_ROOM_CLASSES;
     arrId |= gLinkPlayers[linkId].gender * NUM_UNION_ROOM_CLASSES;
@@ -1322,10 +1321,7 @@ enum TrainerClassID GetUnionRoomTrainerClass(void)
     u8 linkId;
     u32 arrId;
 
-    if (gBattleTypeFlags & BATTLE_TYPE_RECORDED_LINK)
-        linkId = gRecordedBattleMultiplayerId ^ 1;
-    else
-        linkId = GetMultiplayerId() ^ 1;
+    linkId = GetMultiplayerId() ^ 1;
 
     arrId = gLinkPlayers[linkId].trainerId % NUM_UNION_ROOM_CLASSES;
     arrId |= gLinkPlayers[linkId].gender * NUM_UNION_ROOM_CLASSES;
@@ -3145,29 +3141,33 @@ enum Ability GetMonAbility(struct Pokemon *mon)
 void CreateSecretBaseEnemyParty(struct SecretBase *secretBaseRecord)
 {
     s32 i, j;
+    const struct SecretBase *base = secretBaseRecord;
 
     ZeroEnemyPartyMons();
-    *gBattleResources->secretBase = *secretBaseRecord;
+    // The battle screen keeps a copy (for the owner's name and picture);
+    // real-time fights on the map (src/field_combat.c) have none.
+    if (gBattleResources != NULL && gBattleResources->secretBase != NULL)
+        *gBattleResources->secretBase = *secretBaseRecord;
 
     for (i = 0; i < PARTY_SIZE; i++)
     {
-        if (gBattleResources->secretBase->party.species[i])
+        if (base->party.species[i])
         {
             CreateMonWithIVs(&gParties[B_TRAINER_OPPONENT_A][i],
-                gBattleResources->secretBase->party.species[i],
-                gBattleResources->secretBase->party.levels[i],
-                gBattleResources->secretBase->party.personality[i],
+                base->party.species[i],
+                base->party.levels[i],
+                base->party.personality[i],
                 OTID_STRUCT_RANDOM_NO_SHINY,
                 15);
-            SetMonData(&gParties[B_TRAINER_OPPONENT_A][i], MON_DATA_HELD_ITEM, &gBattleResources->secretBase->party.heldItems[i]);
+            SetMonData(&gParties[B_TRAINER_OPPONENT_A][i], MON_DATA_HELD_ITEM, &base->party.heldItems[i]);
 
             for (j = 0; j < NUM_STATS; j++)
-                SetMonData(&gParties[B_TRAINER_OPPONENT_A][i], MON_DATA_HP_EV + j, &gBattleResources->secretBase->party.EVs[i]);
+                SetMonData(&gParties[B_TRAINER_OPPONENT_A][i], MON_DATA_HP_EV + j, &base->party.EVs[i]);
 
             for (j = 0; j < MAX_MON_MOVES; j++)
             {
-                SetMonData(&gParties[B_TRAINER_OPPONENT_A][i], MON_DATA_MOVE1 + j, &gBattleResources->secretBase->party.moves[i * MAX_MON_MOVES + j]);
-                u32 pp = GetMovePP(gBattleResources->secretBase->party.moves[i * MAX_MON_MOVES + j]);
+                SetMonData(&gParties[B_TRAINER_OPPONENT_A][i], MON_DATA_MOVE1 + j, &base->party.moves[i * MAX_MON_MOVES + j]);
+                u32 pp = GetMovePP(base->party.moves[i * MAX_MON_MOVES + j]);
                 SetMonData(&gParties[B_TRAINER_OPPONENT_A][i], MON_DATA_PP1 + j, &pp);
             }
         }
@@ -3213,24 +3213,24 @@ const u8 *GetSpeciesName(enum Species species)
 {
     species = SanitizeSpeciesId(species);
     if (gSpeciesInfo[species].speciesName[0] == 0)
-        return gSpeciesInfo[SPECIES_NONE].speciesName;
-    return gSpeciesInfo[species].speciesName;
+        return TranslateText(gSpeciesInfo[SPECIES_NONE].speciesName);
+    return TranslateText(gSpeciesInfo[species].speciesName);
 }
 
 const u8 *GetSpeciesCategory(enum Species species)
 {
     species = SanitizeSpeciesId(species);
     if (gSpeciesInfo[species].categoryName[0] == 0)
-        return gSpeciesInfo[SPECIES_NONE].categoryName;
-    return gSpeciesInfo[species].categoryName;
+        return TranslateText(gSpeciesInfo[SPECIES_NONE].categoryName);
+    return TranslateText(gSpeciesInfo[species].categoryName);
 }
 
 const u8 *GetSpeciesPokedexDescription(enum Species species)
 {
     species = SanitizeSpeciesId(species);
     if (gSpeciesInfo[species].description == NULL)
-        return gSpeciesInfo[SPECIES_NONE].description;
-    return gSpeciesInfo[species].description;
+        return TranslateText(gSpeciesInfo[SPECIES_NONE].description);
+    return TranslateText(gSpeciesInfo[species].description);
 }
 
 u32 GetSpeciesHeight(enum Species species)
@@ -3954,23 +3954,6 @@ bool8 HealStatusConditions(struct Pokemon *mon, u32 healMask, enum BattlerId bat
             gBattleCommunication[MULTISTRING_CHOOSER] = B_MSG_CURED_FROSTBITE;
         status &= ~healMask;
         SetMonData(mon, MON_DATA_STATUS, &status);
-        if (gMain.inBattle && battler != MAX_BATTLERS_COUNT)
-        {
-            gBattleMons[battler].status1 &= ~healMask;
-            if ((healMask & STATUS1_SLEEP))
-            {
-                struct Pokemon *party = GetBattlerParty(battler);
-
-                for (u32 i = 0; i < PARTY_SIZE; i++)
-                {
-                    if (&party[i] == mon)
-                    {
-                        TryDeactivateSleepClause(battler, i);
-                        break;
-                    }
-                }
-            }
-        }
         return FALSE;
     }
     else
@@ -6603,12 +6586,132 @@ void UpdateDaysPassedSinceFormChange(u16 days)
     }
 }
 
+// A move's type for this Pokémon (Hidden Power, Weather Ball, plates and
+// so on). Battles happen on the map now, so there is no battle state to read.
+static enum Type GetMonDynamicMoveType(struct Pokemon *mon, enum Move move)
+{
+    enum Type moveType = GetMoveType(move);
+    enum BattleMoveEffects moveEffect = GetMoveEffect(move);
+    enum Species species = GetMonData(mon, MON_DATA_SPECIES);
+    enum Item heldItem = GetMonData(mon, MON_DATA_HELD_ITEM);
+    enum HoldEffect holdEffect = GetItemHoldEffect(heldItem);
+    enum Ability ability = GetMonAbility(mon);
+    enum Type types[3];
+
+    types[0] = GetSpeciesType(species, 0);
+    types[1] = GetSpeciesType(species, 1);
+    BreedFusion_SetBattlerTypes(&mon->box, species, types);
+
+    switch (moveEffect)
+    {
+    case EFFECT_WEATHER_BALL:
+        if (ability == ABILITY_MEGA_SOL)
+            return TYPE_FIRE;
+        switch (gWeatherPtr->currWeather)
+        {
+        case WEATHER_DROUGHT:
+            if (holdEffect != HOLD_EFFECT_UTILITY_UMBRELLA)
+                return TYPE_FIRE;
+            break;
+        case WEATHER_RAIN:
+        case WEATHER_RAIN_THUNDERSTORM:
+        case WEATHER_DOWNPOUR:
+            if (holdEffect != HOLD_EFFECT_UTILITY_UMBRELLA)
+                return TYPE_WATER;
+            break;
+        case WEATHER_SNOW:
+            return TYPE_ICE;
+        case WEATHER_SANDSTORM:
+            return TYPE_ROCK;
+        }
+        return moveType;
+    case EFFECT_HIDDEN_POWER:
+    {
+        u32 typeBits = ((GetMonData(mon, MON_DATA_HP_IV) & 1) << 0)
+                     | ((GetMonData(mon, MON_DATA_ATK_IV) & 1) << 1)
+                     | ((GetMonData(mon, MON_DATA_DEF_IV) & 1) << 2)
+                     | ((GetMonData(mon, MON_DATA_SPEED_IV) & 1) << 3)
+                     | ((GetMonData(mon, MON_DATA_SPATK_IV) & 1) << 4)
+                     | ((GetMonData(mon, MON_DATA_SPDEF_IV) & 1) << 5);
+        u32 hpTypes[NUMBER_OF_MON_TYPES] = {0};
+        u32 i, hpTypeCount = 0;
+
+        for (i = 0; i < NUMBER_OF_MON_TYPES; i++)
+        {
+            if (gTypesInfo[i].isHiddenPowerType)
+                hpTypes[hpTypeCount++] = i;
+        }
+        return hpTypes[((hpTypeCount - 1) * typeBits) / 63];
+    }
+    case EFFECT_CHANGE_TYPE_ON_ITEM:
+        if (holdEffect == GetMoveEffectArg_HoldEffect(move))
+            return GetItemSecondaryId(heldItem);
+        return moveType;
+    case EFFECT_REVELATION_DANCE:
+        return types[0];
+    case EFFECT_RAGING_BULL:
+        if (species == SPECIES_TAUROS_PALDEA_COMBAT || species == SPECIES_TAUROS_PALDEA_BLAZE || species == SPECIES_TAUROS_PALDEA_AQUA)
+            return GetSpeciesType(species, 1);
+        break;
+    case EFFECT_IVY_CUDGEL:
+        switch (species)
+        {
+        case SPECIES_OGERPON_WELLSPRING:
+        case SPECIES_OGERPON_WELLSPRING_TERA:
+        case SPECIES_OGERPON_HEARTHFLAME:
+        case SPECIES_OGERPON_HEARTHFLAME_TERA:
+        case SPECIES_OGERPON_CORNERSTONE:
+        case SPECIES_OGERPON_CORNERSTONE_TERA:
+            return GetSpeciesType(species, 1);
+        default:
+            break;
+        }
+        break;
+    case EFFECT_NATURAL_GIFT:
+        if (GetItemPocket(heldItem) == POCKET_BERRIES)
+            return gBerries[ItemIdToBerryType(heldItem)].naturalGiftType;
+        return moveType;
+    case EFFECT_TERRAIN_PULSE:
+        if (gWeatherPtr->currWeather == WEATHER_RAIN_THUNDERSTORM && B_THUNDERSTORM_TERRAIN)
+            return TYPE_ELECTRIC;
+        if ((gWeatherPtr->currWeather == WEATHER_FOG_HORIZONTAL || gWeatherPtr->currWeather == WEATHER_FOG_DIAGONAL)
+         && B_OVERWORLD_FOG >= GEN_8)
+            return TYPE_FAIRY;
+        return moveType;
+    case EFFECT_TERA_STARSTORM:
+        if (species == SPECIES_TERAPAGOS_STELLAR)
+            return TYPE_STELLAR;
+        return moveType;
+    default:
+        break;
+    }
+
+    if (IsSoundMove(move) && ability == ABILITY_LIQUID_VOICE)
+        return TYPE_WATER;
+    if (moveEffect == EFFECT_AURA_WHEEL && species == SPECIES_MORPEKO_HANGRY && ability != ABILITY_NORMALIZE)
+        return TYPE_DARK;
+    if (moveType == TYPE_NORMAL && ability != ABILITY_NORMALIZE && moveEffect != EFFECT_TERA_BLAST)
+    {
+        switch (ability)
+        {
+        case ABILITY_PIXILATE:    return TYPE_FAIRY;
+        case ABILITY_REFRIGERATE: return TYPE_ICE;
+        case ABILITY_AERILATE:    return TYPE_FLYING;
+        case ABILITY_GALVANIZE:   return TYPE_ELECTRIC;
+        case ABILITY_DRAGONIZE:   return TYPE_DRAGON;
+        default:                  break;
+        }
+    }
+    else if (ability == ABILITY_NORMALIZE)
+    {
+        return TYPE_NORMAL;
+    }
+    return moveType;
+}
+
 enum Type CheckDynamicMoveType(struct Pokemon *mon, enum Move move, enum BattlerId battler, enum MonState state)
 {
-    enum Type moveType = GetDynamicMoveType(mon, move, battler, GetBattlerAbility(battler), GetBattlerHoldEffect(battler), state);
-    if (moveType != TYPE_NONE)
-        return moveType;
-    return GetMoveType(move);
+    return GetMonDynamicMoveType(mon, move);
 }
 
 uq4_12_t GetDynamaxLevelHPMultiplier(u32 dynamaxLevel, bool32 inverseMultiplier)

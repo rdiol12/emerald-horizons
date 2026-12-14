@@ -1,15 +1,6 @@
 #ifndef GUARD_BATTLE_TRANSITION_H
 #define GUARD_BATTLE_TRANSITION_H
 
-void BattleTransition_StartOnField(u8 transitionId);
-void BattleTransition_Start(u8 transitionId);
-bool8 IsBattleTransitionDone(void);
-bool8 FldEff_PokeballTrail(void);
-void Task_BattleTransition_Intro(u8 taskId);
-void GetBg0TilesDst(u16 **tilemap, u16 **tileset);
-
-extern const struct SpritePalette gSpritePalette_Pokeball;
-
 enum MugshotColor
 {
     MUGSHOT_COLOR_NONE,

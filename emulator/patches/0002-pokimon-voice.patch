@@ -1,0 +1,976 @@
+diff --git a/include/mgba/internal/script/voice.h b/include/mgba/internal/script/voice.h
+new file mode 100644
+index 0000000..ad36c19
+--- /dev/null
++++ b/include/mgba/internal/script/voice.h
+@@ -0,0 +1,48 @@
++/* Pokimon: proximity voice chat for the netplay bridge.
++ *
++ * The script side (_voice in Lua) works in 20 ms frames of 8 kHz mu-law,
++ * base64 encoded, the format the netplay server relays. A frontend plugs in a
++ * microphone and speakers with mScriptVoiceSetBackend, pushes captured samples
++ * with mScriptVoicePushCapture and pulls the mixed voices with
++ * mScriptVoicePullPlayback, both from its own audio threads. */
++#ifndef M_SCRIPT_VOICE_H
++#define M_SCRIPT_VOICE_H
++
++#include <mgba-util/common.h>
++
++CXX_GUARD_START
++
++enum mScriptVoiceState {
++	mSCRIPT_VOICE_FAILED = -1,
++	mSCRIPT_VOICE_OFF = 0,
++	mSCRIPT_VOICE_STARTING = 1,
++	mSCRIPT_VOICE_LIVE = 2,
++};
++
++struct mScriptVoiceBackend {
++	void* context;
++	/* Called from the emulation thread. Start may finish later: report the
++	 * outcome with mScriptVoiceSetState. */
++	void (*start)(struct mScriptVoiceBackend*);
++	void (*stop)(struct mScriptVoiceBackend*);
++	/* Called once, from the emulation thread, when the first voice arrives:
++	 * open the speakers then. May be NULL. */
++	void (*listen)(struct mScriptVoiceBackend*);
++};
++
++struct mScriptContext;
++void mScriptContextAttachVoice(struct mScriptContext* context);
++
++void mScriptVoiceSetBackend(struct mScriptVoiceBackend* backend);
++void mScriptVoiceSetState(enum mScriptVoiceState state);
++/* Mono 16-bit samples at any rate; they are resampled to 8 kHz. */
++void mScriptVoicePushCapture(const int16_t* samples, size_t count, unsigned rate);
++/* Interleaved stereo 16-bit frames at any rate; adds the voices to `out`. */
++void mScriptVoicePullPlayback(int16_t* out, size_t frames, unsigned rate);
++/* Test backend: a tone stands in for the microphone, and playback only
++ * counts what arrives (see _voice.stats). */
++void mScriptVoiceUseTestBackend(void);
++
++CXX_GUARD_END
++
++#endif
+diff --git a/src/platform/headless-main.c b/src/platform/headless-main.c
+index 61110b1..f552f24 100644
+--- a/src/platform/headless-main.c
++++ b/src/platform/headless-main.c
+@@ -20,6 +20,7 @@
+ #ifdef ENABLE_SCRIPTING
+ #include <mgba/script.h>
+ #include <mgba/core/scripting.h>
++#include <mgba/internal/script/voice.h>
+ #endif
+ 
+ #include <mgba/feature/commandline.h>
+@@ -200,6 +201,10 @@ int main(int argc, char * argv[]) {
+ 		mScriptContextAttachImage(&scriptContext);
+ 		mScriptContextAttachLogger(&scriptContext, NULL);
+ 		mScriptContextAttachSocket(&scriptContext);
++		mScriptContextAttachVoice(&scriptContext);
++		if (getenv("MGBA_VOICE_TEST")) {
++			mScriptVoiceUseTestBackend();
++		}
+ #ifdef USE_JSON_C
+ 		mScriptContextAttachStorage(&scriptContext);
+ #endif
+diff --git a/src/platform/qt/CMakeLists.txt b/src/platform/qt/CMakeLists.txt
+index fc0c46c..f23f519 100644
+--- a/src/platform/qt/CMakeLists.txt
++++ b/src/platform/qt/CMakeLists.txt
+@@ -251,7 +251,8 @@ if(${QT}Multimedia_FOUND)
+ 	list(APPEND AUDIO_SRC
+ 		AudioProcessorQt.cpp
+ 		AudioDevice.cpp
+-		VideoDumper.cpp)
++		VideoDumper.cpp
++		VoiceQt.cpp)
+ 	if (WIN32 AND QT_STATIC)
+ 		list(APPEND QT_LIBRARIES ${QT}::QWindowsAudioPlugin ${QT}::DSServicePlugin ${QT}::QWindowsVistaStylePlugin ${QT}::QJpegPlugin
+                                  strmiids mfuuid mfplat mf ksguid dxva2 evr d3d9)
+diff --git a/src/platform/qt/VoiceQt.cpp b/src/platform/qt/VoiceQt.cpp
+new file mode 100644
+index 0000000..bfc9153
+--- /dev/null
++++ b/src/platform/qt/VoiceQt.cpp
+@@ -0,0 +1,224 @@
++/* Pokimon: microphone and speakers for the netplay bridge's proximity voice. */
++#include "VoiceQt.h"
++#include "moc_VoiceQt.cpp"
++
++#include "LogController.h"
++
++#if (QT_VERSION >= QT_VERSION_CHECK(6, 0, 0))
++#include <QAudioDevice>
++#include <QAudioSink>
++#include <QAudioSource>
++#include <QMediaDevices>
++#else
++#include <QAudioDeviceInfo>
++#include <QAudioInput>
++#include <QAudioOutput>
++#endif
++
++#include <QVector>
++
++#include <cstring>
++
++using namespace QGBA;
++
++static constexpr int PLAYBACK_RATE = 48000;
++
++VoicePlaybackDevice::VoicePlaybackDevice(QObject* parent)
++	: QIODevice(parent)
++{
++}
++
++qint64 VoicePlaybackDevice::bytesAvailable() const {
++	return 4096 + QIODevice::bytesAvailable();
++}
++
++qint64 VoicePlaybackDevice::readData(char* data, qint64 maxSize) {
++	size_t frames = maxSize / (2 * sizeof(int16_t));
++	if (!frames) {
++		return 0;
++	}
++	int16_t* out = reinterpret_cast<int16_t*>(data);
++	memset(out, 0, frames * 2 * sizeof(int16_t));
++	mScriptVoicePullPlayback(out, frames, m_format.sampleRate() > 0 ? m_format.sampleRate() : PLAYBACK_RATE);
++	return frames * 2 * sizeof(int16_t);
++}
++
++static QAudioFormat pcmFormat(int rate, int channels) {
++	QAudioFormat format;
++	format.setSampleRate(rate);
++	format.setChannelCount(channels);
++#if (QT_VERSION >= QT_VERSION_CHECK(6, 0, 0))
++	format.setSampleFormat(QAudioFormat::Int16);
++#else
++	format.setSampleSize(16);
++	format.setCodec("audio/pcm");
++	format.setByteOrder(QAudioFormat::Endian(QSysInfo::ByteOrder));
++	format.setSampleType(QAudioFormat::SignedInt);
++#endif
++	return format;
++}
++
++static bool isInt16(const QAudioFormat& format) {
++#if (QT_VERSION >= QT_VERSION_CHECK(6, 0, 0))
++	return format.sampleFormat() == QAudioFormat::Int16;
++#else
++	return format.sampleSize() == 16 && format.sampleType() == QAudioFormat::SignedInt;
++#endif
++}
++
++VoiceQt::VoiceQt(QObject* parent)
++	: QObject(parent)
++	, m_playback(this)
++{
++	m_backend.context = this;
++	m_backend.owner = this;
++	// These three are called on the emulation thread: hop to ours.
++	m_backend.start = [](mScriptVoiceBackend* b) {
++		VoiceQt* self = static_cast<Backend*>(b)->owner;
++		QMetaObject::invokeMethod(self, "startCapture", Qt::QueuedConnection);
++	};
++	m_backend.stop = [](mScriptVoiceBackend* b) {
++		VoiceQt* self = static_cast<Backend*>(b)->owner;
++		QMetaObject::invokeMethod(self, "stopCapture", Qt::QueuedConnection);
++	};
++	m_backend.listen = [](mScriptVoiceBackend* b) {
++		VoiceQt* self = static_cast<Backend*>(b)->owner;
++		QMetaObject::invokeMethod(self, "startPlayback", Qt::QueuedConnection);
++	};
++}
++
++VoiceQt::~VoiceQt() {
++	stopAll();
++}
++
++void VoiceQt::startCapture() {
++	if (m_in) {
++		mScriptVoiceSetState(mSCRIPT_VOICE_LIVE);
++		return;
++	}
++	QAudioFormat format = pcmFormat(16000, 1);
++#if (QT_VERSION >= QT_VERSION_CHECK(6, 0, 0))
++	QAudioDevice device = QMediaDevices::defaultAudioInput();
++	if (device.isNull()) {
++		LOG(QT, WARN) << tr("Voice chat: no microphone found");
++		mScriptVoiceSetState(mSCRIPT_VOICE_FAILED);
++		return;
++	}
++	if (!device.isFormatSupported(format)) {
++		format = device.preferredFormat();
++	}
++	if (!isInt16(format) && format.sampleFormat() != QAudioFormat::Float) {
++		format.setSampleFormat(QAudioFormat::Int16);
++	}
++	m_in = std::make_unique<QAudioSource>(device, format);
++#else
++	QAudioDeviceInfo device = QAudioDeviceInfo::defaultInputDevice();
++	if (device.isNull()) {
++		LOG(QT, WARN) << tr("Voice chat: no microphone found");
++		mScriptVoiceSetState(mSCRIPT_VOICE_FAILED);
++		return;
++	}
++	if (!device.isFormatSupported(format)) {
++		format = device.nearestFormat(format);
++	}
++	if (!isInt16(format)) {
++		LOG(QT, WARN) << tr("Voice chat: the microphone has no 16-bit format");
++		mScriptVoiceSetState(mSCRIPT_VOICE_FAILED);
++		return;
++	}
++	m_in = std::make_unique<QAudioInput>(device, format);
++#endif
++	m_inFormat = m_in->format();
++	m_inDevice = m_in->start();
++	if (!m_inDevice || m_in->error() != QAudio::NoError) {
++		LOG(QT, WARN) << tr("Voice chat: could not open the microphone");
++		m_in.reset();
++		m_inDevice = nullptr;
++		mScriptVoiceSetState(mSCRIPT_VOICE_FAILED);
++		return;
++	}
++	connect(m_inDevice, &QIODevice::readyRead, this, &VoiceQt::captureReady);
++	LOG(QT, INFO) << tr("Voice chat: microphone on (%1 Hz)").arg(m_inFormat.sampleRate());
++	mScriptVoiceSetState(mSCRIPT_VOICE_LIVE);
++	startPlayback();
++}
++
++void VoiceQt::captureReady() {
++	if (!m_inDevice) {
++		return;
++	}
++	QByteArray bytes = m_inDevice->readAll();
++	int channels = qMax(1, m_inFormat.channelCount());
++	QVector<int16_t> mono;
++#if (QT_VERSION >= QT_VERSION_CHECK(6, 0, 0))
++	if (m_inFormat.sampleFormat() == QAudioFormat::Float) {
++		const float* in = reinterpret_cast<const float*>(bytes.constData());
++		int frames = bytes.size() / (sizeof(float) * channels);
++		mono.resize(frames);
++		for (int i = 0; i < frames; ++i) {
++			float sum = 0;
++			for (int c = 0; c < channels; ++c) {
++				sum += in[i * channels + c];
++			}
++			mono[i] = qBound(-32768, int(sum / channels * 32767), 32767);
++		}
++		mScriptVoicePushCapture(mono.constData(), mono.size(), m_inFormat.sampleRate());
++		return;
++	}
++#endif
++	const int16_t* in = reinterpret_cast<const int16_t*>(bytes.constData());
++	int frames = bytes.size() / (sizeof(int16_t) * channels);
++	if (channels == 1) {
++		mScriptVoicePushCapture(in, frames, m_inFormat.sampleRate());
++		return;
++	}
++	mono.resize(frames);
++	for (int i = 0; i < frames; ++i) {
++		int sum = 0;
++		for (int c = 0; c < channels; ++c) {
++			sum += in[i * channels + c];
++		}
++		mono[i] = sum / channels;
++	}
++	mScriptVoicePushCapture(mono.constData(), mono.size(), m_inFormat.sampleRate());
++}
++
++void VoiceQt::stopCapture() {
++	if (m_in) {
++		m_in->stop();
++		m_in.reset();
++	}
++	m_inDevice = nullptr;
++}
++
++void VoiceQt::startPlayback() {
++	if (m_out) {
++		return;
++	}
++	QAudioFormat format = pcmFormat(PLAYBACK_RATE, 2);
++#if (QT_VERSION >= QT_VERSION_CHECK(6, 0, 0))
++	m_out = std::make_unique<QAudioSink>(QMediaDevices::defaultAudioOutput(), format);
++#else
++	m_out = std::make_unique<QAudioOutput>(format);
++	m_out->setCategory("voice");
++#endif
++	// Small buffer: voices should not lag far behind the game.
++	m_out->setBufferSize(PLAYBACK_RATE / 10 * 2 * sizeof(int16_t));
++	m_playback.setFormat(m_out->format());
++	if (!m_playback.isOpen()) {
++		m_playback.open(QIODevice::ReadOnly);
++	}
++	m_out->start(&m_playback);
++	if (m_out->error() != QAudio::NoError) {
++		LOG(QT, WARN) << tr("Voice chat: could not open the speakers");
++	}
++}
++
++void VoiceQt::stopAll() {
++	stopCapture();
++	if (m_out) {
++		m_out->stop();
++		m_out.reset();
++	}
++	mScriptVoiceSetState(mSCRIPT_VOICE_OFF);
++}
+diff --git a/src/platform/qt/VoiceQt.h b/src/platform/qt/VoiceQt.h
+new file mode 100644
+index 0000000..ac41e85
+--- /dev/null
++++ b/src/platform/qt/VoiceQt.h
+@@ -0,0 +1,71 @@
++/* Pokimon: microphone and speakers for the netplay bridge's proximity voice
++ * (the Lua _voice API, see include/mgba/internal/script/voice.h). */
++#pragma once
++
++#include <QAudioFormat>
++#include <QIODevice>
++#include <QObject>
++
++#include <memory>
++
++#include <mgba/internal/script/voice.h>
++
++class QAudioInput;
++class QAudioOutput;
++class QAudioSource;
++class QAudioSink;
++
++namespace QGBA {
++
++class VoicePlaybackDevice : public QIODevice {
++Q_OBJECT
++
++public:
++	VoicePlaybackDevice(QObject* parent = nullptr);
++	void setFormat(const QAudioFormat& format) { m_format = format; }
++	bool isSequential() const override { return true; }
++	qint64 bytesAvailable() const override;
++
++protected:
++	qint64 readData(char* data, qint64 maxSize) override;
++	qint64 writeData(const char*, qint64) override { return -1; }
++
++private:
++	QAudioFormat m_format;
++};
++
++class VoiceQt : public QObject {
++Q_OBJECT
++
++public:
++	VoiceQt(QObject* parent = nullptr);
++	~VoiceQt();
++
++	mScriptVoiceBackend* backend() { return &m_backend; }
++
++public slots:
++	void startCapture();
++	void stopCapture();
++	void startPlayback();
++	void stopAll();
++
++private:
++	void captureReady();
++
++	struct Backend : mScriptVoiceBackend {
++		VoiceQt* owner;
++	} m_backend;
++
++	QAudioFormat m_inFormat;
++#if (QT_VERSION >= QT_VERSION_CHECK(6, 0, 0))
++	std::unique_ptr<QAudioSource> m_in;
++	std::unique_ptr<QAudioSink> m_out;
++#else
++	std::unique_ptr<QAudioInput> m_in;
++	std::unique_ptr<QAudioOutput> m_out;
++#endif
++	QIODevice* m_inDevice = nullptr;
++	VoicePlaybackDevice m_playback;
++};
++
++}
+diff --git a/src/platform/qt/scripting/ScriptingController.cpp b/src/platform/qt/scripting/ScriptingController.cpp
+index 5f3d5a3..58d53e9 100644
+--- a/src/platform/qt/scripting/ScriptingController.cpp
++++ b/src/platform/qt/scripting/ScriptingController.cpp
+@@ -23,6 +23,7 @@
+ #include "Window.h"
+ 
+ #include <mgba/script.h>
++#include <mgba/internal/script/voice.h>
+ #include <mgba-util/math.h>
+ #include <mgba-util/string.h>
+ 
+@@ -71,6 +72,10 @@ ScriptingController::ScriptingController(ConfigController* config, QObject* pare
+ 
+ ScriptingController::~ScriptingController() {
+ 	clearController();
++#ifdef BUILD_QT_MULTIMEDIA
++	mScriptVoiceSetBackend(nullptr);
++	m_voice.stopAll();
++#endif
+ 	mScriptContextDeinit(&m_scriptContext);
+ 	mScriptGamepadDeinit(&m_gamepad);
+ }
+@@ -358,6 +363,11 @@ void ScriptingController::init() {
+ 	mScriptContextAttachImage(&m_scriptContext);
+ 	mScriptContextAttachInput(&m_scriptContext);
+ 	mScriptContextAttachSocket(&m_scriptContext);
++	mScriptContextAttachVoice(&m_scriptContext);
++#ifdef BUILD_QT_MULTIMEDIA
++	m_voice.stopAll();
++	mScriptVoiceSetBackend(m_voice.backend());
++#endif
+ #ifdef USE_JSON_C
+ 	mScriptContextAttachStorage(&m_scriptContext);
+ #endif
+diff --git a/src/platform/qt/scripting/ScriptingController.h b/src/platform/qt/scripting/ScriptingController.h
+index 6e938d4..72b0f80 100644
+--- a/src/platform/qt/scripting/ScriptingController.h
++++ b/src/platform/qt/scripting/ScriptingController.h
+@@ -18,6 +18,10 @@
+ 
+ #include <memory>
+ 
++#ifdef BUILD_QT_MULTIMEDIA
++#include "VoiceQt.h"
++#endif
++
+ class QKeyEvent;
+ class QTextDocument;
+ 
+@@ -105,6 +109,9 @@ private:
+ 	ConfigController* m_config = nullptr;
+ 
+ 	QTimer m_storageFlush;
++#ifdef BUILD_QT_MULTIMEDIA
++	VoiceQt m_voice;
++#endif
+ };
+ 
+ }
+diff --git a/src/script/CMakeLists.txt b/src/script/CMakeLists.txt
+index 19802c2..8442928 100644
+--- a/src/script/CMakeLists.txt
++++ b/src/script/CMakeLists.txt
+@@ -7,7 +7,8 @@ set(SOURCE_FILES
+ 	image.c
+ 	socket.c
+ 	stdlib.c
+-	types.c)
++	types.c
++	voice.c)
+ 
+ set(TEST_FILES
+ 	test/classes.c
+diff --git a/src/script/voice.c b/src/script/voice.c
+new file mode 100644
+index 0000000..e91f06d
+--- /dev/null
++++ b/src/script/voice.c
+@@ -0,0 +1,498 @@
++/* Pokimon: proximity voice chat for the netplay bridge. See voice.h. */
++#include <mgba/internal/script/voice.h>
++
++#include <mgba/script/context.h>
++#include <mgba/script/macros.h>
++#include <mgba-util/threading.h>
++
++#include <math.h>
++#include <stdio.h>
++#ifndef M_PI
++#define M_PI 3.14159265358979323846
++#endif
++#ifndef M_SQRT2
++#define M_SQRT2 1.41421356237309504880
++#endif
++#ifndef _WIN32
++#include <time.h>
++#endif
++
++#define VOICE_RATE 8000
++#define VOICE_FRAME 160
++#define CAPTURE_SIZE 4096
++#define CAPTURE_MAX_BACKLOG (VOICE_FRAME * 5)
++#define MIX_SIZE 8192
++#define JITTER (VOICE_FRAME * 5)
++#define MAX_AHEAD (VOICE_FRAME * 25)
++#define SPEAKERS 8
++#define VAD_THRESHOLD 393 /* about 0.012 of full scale, the same as the talk page */
++#define VAD_HANGOVER 15
++
++struct VoiceSpeaker {
++	uint32_t id;
++	uint64_t writePos;
++	uint64_t lastUsed;
++};
++
++static struct {
++	bool init;
++	Mutex mutex;
++	struct mScriptVoiceBackend* backend;
++	enum mScriptVoiceState state;
++	bool test;
++
++	int16_t capture[CAPTURE_SIZE];
++	size_t captureHead;
++	size_t captureCount;
++	int32_t captureSum;
++	int32_t captureSumN;
++	double capturePhase;
++	int vadHangover;
++
++	int32_t mix[MIX_SIZE][2];
++	uint64_t readPos;
++	double playPhase;
++	struct VoiceSpeaker speakers[SPEAKERS];
++	uint64_t playCalls;
++	bool listening;
++
++	uint32_t statFrames;
++	int32_t statPeak;
++	double testStart;
++	uint64_t testSamples;
++} _voice;
++
++static void _voiceInit(void) {
++	if (!_voice.init) {
++		MutexInit(&_voice.mutex);
++		_voice.init = true;
++	}
++}
++
++void mScriptVoiceSetBackend(struct mScriptVoiceBackend* backend) {
++	_voiceInit();
++	MutexLock(&_voice.mutex);
++	_voice.backend = backend;
++	_voice.state = mSCRIPT_VOICE_OFF;
++	_voice.test = false;
++	_voice.listening = false;
++	MutexUnlock(&_voice.mutex);
++}
++
++void mScriptVoiceSetState(enum mScriptVoiceState state) {
++	_voiceInit();
++	MutexLock(&_voice.mutex);
++	_voice.state = state;
++	if (state != mSCRIPT_VOICE_LIVE) {
++		_voice.captureCount = 0;
++	}
++	MutexUnlock(&_voice.mutex);
++}
++
++static void _pushSample(int16_t sample) {
++	size_t tail = (_voice.captureHead + _voice.captureCount) % CAPTURE_SIZE;
++	_voice.capture[tail] = sample;
++	if (_voice.captureCount < CAPTURE_SIZE) {
++		++_voice.captureCount;
++	} else {
++		_voice.captureHead = (_voice.captureHead + 1) % CAPTURE_SIZE;
++	}
++}
++
++static void _pushCaptureLocked(const int16_t* samples, size_t count, unsigned rate) {
++	if (!rate) {
++		return;
++	}
++	double step = (double) VOICE_RATE / rate;
++	size_t i;
++	for (i = 0; i < count; ++i) {
++		_voice.captureSum += samples[i];
++		++_voice.captureSumN;
++		_voice.capturePhase += step;
++		if (_voice.capturePhase >= 1.0) {
++			_voice.capturePhase -= 1.0;
++			_pushSample(_voice.captureSum / _voice.captureSumN);
++			_voice.captureSum = 0;
++			_voice.captureSumN = 0;
++		}
++	}
++}
++
++void mScriptVoicePushCapture(const int16_t* samples, size_t count, unsigned rate) {
++	_voiceInit();
++	MutexLock(&_voice.mutex);
++	if (_voice.state == mSCRIPT_VOICE_LIVE) {
++		_pushCaptureLocked(samples, count, rate);
++	}
++	MutexUnlock(&_voice.mutex);
++}
++
++void mScriptVoicePullPlayback(int16_t* out, size_t frames, unsigned rate) {
++	_voiceInit();
++	if (!rate) {
++		return;
++	}
++	MutexLock(&_voice.mutex);
++	double step = (double) VOICE_RATE / rate;
++	size_t i;
++	for (i = 0; i < frames; ++i) {
++		int32_t* a = _voice.mix[_voice.readPos % MIX_SIZE];
++		int32_t* b = _voice.mix[(_voice.readPos + 1) % MIX_SIZE];
++		int c;
++		for (c = 0; c < 2; ++c) {
++			int32_t v = out[i * 2 + c] + (int32_t) (a[c] + (b[c] - a[c]) * _voice.playPhase);
++			if (v > 32767) {
++				v = 32767;
++			} else if (v < -32768) {
++				v = -32768;
++			}
++			out[i * 2 + c] = v;
++		}
++		_voice.playPhase += step;
++		while (_voice.playPhase >= 1.0) {
++			_voice.playPhase -= 1.0;
++			a = _voice.mix[_voice.readPos % MIX_SIZE];
++			a[0] = 0;
++			a[1] = 0;
++			++_voice.readPos;
++		}
++	}
++	MutexUnlock(&_voice.mutex);
++}
++
++/* G.711 mu-law, the same tables the talk page and the phone app use. */
++static uint8_t _muEncode(int16_t pcm) {
++	int sign = 0;
++	int sample = pcm;
++	if (sample < 0) {
++		sample = -sample;
++		sign = 0x80;
++	}
++	if (sample > 32635) {
++		sample = 32635;
++	}
++	sample += 0x84;
++	int exponent = 7;
++	int mask;
++	for (mask = 0x4000; !(sample & mask) && exponent > 0; mask >>= 1) {
++		--exponent;
++	}
++	int mantissa = (sample >> (exponent + 3)) & 0x0F;
++	return ~(sign | (exponent << 4) | mantissa) & 0xFF;
++}
++
++static int16_t _muDecode(uint8_t mu) {
++	mu = ~mu;
++	int sign = mu & 0x80;
++	int exponent = (mu >> 4) & 7;
++	int mantissa = mu & 0x0F;
++	int sample = ((mantissa << 3) + 0x84) << exponent;
++	sample -= 0x84;
++	return sign ? -sample : sample;
++}
++
++static const char _b64[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
++
++static size_t _b64Encode(const uint8_t* in, size_t size, char* out) {
++	size_t o = 0;
++	size_t i;
++	for (i = 0; i < size; i += 3) {
++		uint32_t v = in[i] << 16;
++		if (i + 1 < size) {
++			v |= in[i + 1] << 8;
++		}
++		if (i + 2 < size) {
++			v |= in[i + 2];
++		}
++		out[o++] = _b64[(v >> 18) & 63];
++		out[o++] = _b64[(v >> 12) & 63];
++		out[o++] = i + 1 < size ? _b64[(v >> 6) & 63] : '=';
++		out[o++] = i + 2 < size ? _b64[v & 63] : '=';
++	}
++	out[o] = '\0';
++	return o;
++}
++
++static int _b64Value(char c) {
++	if (c >= 'A' && c <= 'Z') {
++		return c - 'A';
++	}
++	if (c >= 'a' && c <= 'z') {
++		return c - 'a' + 26;
++	}
++	if (c >= '0' && c <= '9') {
++		return c - '0' + 52;
++	}
++	if (c == '+') {
++		return 62;
++	}
++	if (c == '/') {
++		return 63;
++	}
++	return -1;
++}
++
++static size_t _b64Decode(const char* in, uint8_t* out, size_t max) {
++	size_t o = 0;
++	uint32_t acc = 0;
++	int bits = 0;
++	for (; *in && o < max; ++in) {
++		int v = _b64Value(*in);
++		if (v < 0) {
++			continue;
++		}
++		acc = (acc << 6) | v;
++		bits += 6;
++		if (bits >= 8) {
++			bits -= 8;
++			out[o++] = (acc >> bits) & 0xFF;
++		}
++	}
++	return o;
++}
++
++static double _now(void) {
++#ifndef _WIN32
++	struct timespec ts;
++	clock_gettime(CLOCK_MONOTONIC, &ts);
++	return ts.tv_sec + ts.tv_nsec / 1e9;
++#else
++	return 0;
++#endif
++}
++
++void mScriptVoiceUseTestBackend(void) {
++	_voiceInit();
++	MutexLock(&_voice.mutex);
++	_voice.backend = NULL;
++	_voice.test = true;
++	_voice.state = mSCRIPT_VOICE_OFF;
++	MutexUnlock(&_voice.mutex);
++}
++
++/* The test "microphone": a 440 Hz tone, produced as fast as real time. */
++static void _testCaptureLocked(void) {
++	double elapsed = _now() - _voice.testStart;
++	uint64_t due = (uint64_t) (elapsed * VOICE_RATE);
++	while (_voice.testSamples < due) {
++		int16_t s = (int16_t) (8000 * sin(_voice.testSamples * 2 * M_PI * 440 / VOICE_RATE));
++		_pushCaptureLocked(&s, 1, VOICE_RATE);
++		++_voice.testSamples;
++	}
++}
++
++static int32_t _voiceAvailable(void) {
++	_voiceInit();
++	return _voice.backend || _voice.test;
++}
++
++static void _voiceStart(void) {
++	_voiceInit();
++	MutexLock(&_voice.mutex);
++	struct mScriptVoiceBackend* backend = _voice.backend;
++	if (_voice.test) {
++		_voice.state = mSCRIPT_VOICE_LIVE;
++		_voice.testStart = _now();
++		_voice.testSamples = 0;
++	} else if (!backend) {
++		_voice.state = mSCRIPT_VOICE_FAILED;
++	} else if (_voice.state != mSCRIPT_VOICE_LIVE) {
++		_voice.state = mSCRIPT_VOICE_STARTING;
++	} else {
++		backend = NULL;
++	}
++	_voice.captureCount = 0;
++	_voice.vadHangover = 0;
++	MutexUnlock(&_voice.mutex);
++	if (backend && !_voice.test) {
++		backend->start(backend);
++	}
++}
++
++static void _voiceStop(void) {
++	_voiceInit();
++	MutexLock(&_voice.mutex);
++	struct mScriptVoiceBackend* backend = _voice.backend;
++	_voice.state = mSCRIPT_VOICE_OFF;
++	_voice.captureCount = 0;
++	MutexUnlock(&_voice.mutex);
++	if (backend && backend->stop) {
++		backend->stop(backend);
++	}
++}
++
++static int32_t _voiceState(void) {
++	_voiceInit();
++	return _voice.state;
++}
++
++static struct mScriptValue* _voiceRead(void) {
++	_voiceInit();
++	int16_t pcm[VOICE_FRAME];
++	bool have = false;
++	bool speaking = false;
++	MutexLock(&_voice.mutex);
++	if (_voice.state == mSCRIPT_VOICE_LIVE) {
++		if (_voice.test) {
++			_testCaptureLocked();
++		}
++		while (_voice.captureCount > CAPTURE_MAX_BACKLOG) {
++			_voice.captureHead = (_voice.captureHead + VOICE_FRAME) % CAPTURE_SIZE;
++			_voice.captureCount -= VOICE_FRAME;
++		}
++		if (_voice.captureCount >= VOICE_FRAME) {
++			int64_t energy = 0;
++			size_t i;
++			for (i = 0; i < VOICE_FRAME; ++i) {
++				pcm[i] = _voice.capture[(_voice.captureHead + i) % CAPTURE_SIZE];
++				energy += (int64_t) pcm[i] * pcm[i];
++			}
++			_voice.captureHead = (_voice.captureHead + VOICE_FRAME) % CAPTURE_SIZE;
++			_voice.captureCount -= VOICE_FRAME;
++			have = true;
++			if (sqrt((double) energy / VOICE_FRAME) >= VAD_THRESHOLD) {
++				_voice.vadHangover = VAD_HANGOVER;
++				speaking = true;
++			} else if (_voice.vadHangover > 0) {
++				--_voice.vadHangover;
++				speaking = true;
++			}
++		}
++	}
++	MutexUnlock(&_voice.mutex);
++	if (!have) {
++		return mScriptStringCreateFromASCII("");
++	}
++	if (!speaking) {
++		/* A silent frame: "-" tells the script to read again without sending. */
++		return mScriptStringCreateFromASCII("-");
++	}
++	uint8_t mu[VOICE_FRAME];
++	size_t i;
++	for (i = 0; i < VOICE_FRAME; ++i) {
++		mu[i] = _muEncode(pcm[i]);
++	}
++	char text[(VOICE_FRAME + 2) / 3 * 4 + 1];
++	_b64Encode(mu, VOICE_FRAME, text);
++	return mScriptStringCreateFromASCII(text);
++}
++
++static struct VoiceSpeaker* _speaker(uint32_t id) {
++	struct VoiceSpeaker* oldest = &_voice.speakers[0];
++	size_t i;
++	for (i = 0; i < SPEAKERS; ++i) {
++		struct VoiceSpeaker* s = &_voice.speakers[i];
++		if (s->lastUsed && s->id == id) {
++			return s;
++		}
++		if (s->lastUsed < oldest->lastUsed) {
++			oldest = s;
++		}
++	}
++	oldest->id = id;
++	oldest->writePos = 0;
++	return oldest;
++}
++
++static void _voicePlay(uint32_t id, float volume, float pan, const char* data) {
++	_voiceInit();
++	uint8_t mu[VOICE_FRAME * 2];
++	size_t size = _b64Decode(data ? data : "", mu, sizeof(mu));
++	if (!size) {
++		return;
++	}
++	if (volume < 0) {
++		volume = 0;
++	} else if (volume > 1) {
++		volume = 1;
++	}
++	if (pan < -1) {
++		pan = -1;
++	} else if (pan > 1) {
++		pan = 1;
++	}
++	/* Equal-power pan, as a StereoPannerNode does. */
++	float angle = (pan + 1) * (float) M_PI / 4;
++	float left = volume * cosf(angle) * (float) M_SQRT2;
++	float right = volume * sinf(angle) * (float) M_SQRT2;
++	if (left > 1) {
++		left = 1;
++	}
++	if (right > 1) {
++		right = 1;
++	}
++
++	MutexLock(&_voice.mutex);
++	struct mScriptVoiceBackend* wake = NULL;
++	if (!_voice.listening && _voice.backend && _voice.backend->listen) {
++		_voice.listening = true;
++		wake = _voice.backend;
++	}
++	++_voice.playCalls;
++	++_voice.statFrames;
++	int32_t peak = (int32_t) (volume * 100 + 0.5f);
++	if (peak > _voice.statPeak) {
++		_voice.statPeak = peak;
++	}
++	if (!_voice.test) {
++		struct VoiceSpeaker* s = _speaker(id);
++		s->lastUsed = _voice.playCalls;
++		if (s->writePos < _voice.readPos + VOICE_FRAME || s->writePos > _voice.readPos + MAX_AHEAD) {
++			s->writePos = _voice.readPos + JITTER;
++		}
++		size_t i;
++		for (i = 0; i < size; ++i) {
++			int16_t pcm = _muDecode(mu[i]);
++			int32_t* slot = _voice.mix[(s->writePos + i) % MIX_SIZE];
++			slot[0] += (int32_t) (pcm * left);
++			slot[1] += (int32_t) (pcm * right);
++		}
++		s->writePos += size;
++	}
++	MutexUnlock(&_voice.mutex);
++	if (wake) {
++		wake->listen(wake);
++	}
++}
++
++/* "frames peak": voice frames played since the last call and the loudest
++ * volume among them, in percent. Then both reset. */
++static struct mScriptValue* _voiceStats(void) {
++	_voiceInit();
++	char text[32];
++	MutexLock(&_voice.mutex);
++	snprintf(text, sizeof(text), "%u %d", (unsigned) _voice.statFrames, (int) _voice.statPeak);
++	_voice.statFrames = 0;
++	_voice.statPeak = 0;
++	MutexUnlock(&_voice.mutex);
++	return mScriptStringCreateFromASCII(text);
++}
++
++mSCRIPT_BIND_FUNCTION(mScriptVoiceAvailable_Binding, S32, _voiceAvailable, 0);
++mSCRIPT_BIND_VOID_FUNCTION(mScriptVoiceStart_Binding, _voiceStart, 0);
++mSCRIPT_BIND_VOID_FUNCTION(mScriptVoiceStop_Binding, _voiceStop, 0);
++mSCRIPT_BIND_FUNCTION(mScriptVoiceState_Binding, S32, _voiceState, 0);
++mSCRIPT_BIND_FUNCTION(mScriptVoiceRead_Binding, WSTR, _voiceRead, 0);
++mSCRIPT_BIND_VOID_FUNCTION(mScriptVoicePlay_Binding, _voicePlay, 4, U32, id, F32, volume, F32, pan, CHARP, data);
++mSCRIPT_BIND_FUNCTION(mScriptVoiceStats_Binding, WSTR, _voiceStats, 0);
++
++void mScriptContextAttachVoice(struct mScriptContext* context) {
++	mScriptContextExportNamespace(context, "_voice", (struct mScriptKVPair[]) {
++		mSCRIPT_KV_PAIR(available, &mScriptVoiceAvailable_Binding),
++		mSCRIPT_KV_PAIR(start, &mScriptVoiceStart_Binding),
++		mSCRIPT_KV_PAIR(stop, &mScriptVoiceStop_Binding),
++		mSCRIPT_KV_PAIR(state, &mScriptVoiceState_Binding),
++		mSCRIPT_KV_PAIR(read, &mScriptVoiceRead_Binding),
++		mSCRIPT_KV_PAIR(play, &mScriptVoicePlay_Binding),
++		mSCRIPT_KV_PAIR(stats, &mScriptVoiceStats_Binding),
++		mSCRIPT_KV_SENTINEL
++	});
++	mScriptContextSetDocstring(context, "_voice", "Pokimon proximity voice: microphone and voice playback in 20 ms 8 kHz mu-law frames, base64 encoded");
++	mScriptContextSetDocstring(context, "_voice.available", "1 if this build can use a microphone");
++	mScriptContextSetDocstring(context, "_voice.start", "Opens the microphone; watch _voice.state for the outcome");
++	mScriptContextSetDocstring(context, "_voice.stop", "Closes the microphone");
++	mScriptContextSetDocstring(context, "_voice.state", "-1 failed, 0 off, 1 starting, 2 live");
++	mScriptContextSetDocstring(context, "_voice.read", "The next captured frame as base64; \"-\" for a silent frame; \"\" when none is ready");
++	mScriptContextSetDocstring(context, "_voice.play", "Plays a frame from player id at a volume (0..1) and pan (-1..1)");
++	mScriptContextSetDocstring(context, "_voice.stats", "\"frames peak\" played since the last call");
++}

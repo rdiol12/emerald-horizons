@@ -1,0 +1,18 @@
+{
+"SCOTT: Well, hi, hi!\\n{PLAYER}{KUN}, {PLAYER}{KUN}!\\pSomething's come up, so I have to\\ndisembark, but am I glad to see you!\\pCongratulations, LEAGUE CHAMPION!\\pThere's a place I'd like to invite\\nsomeone like you.\\pIt's the…\\nBATTLE FRONTIER!\\pWhat's the place like?\\nYou'll understand when you see it!\\pI've spoken with the ship's CAPTAIN\\nabout this.\\pThe next time you take a ferry,\\nyou should be able to sail to\\lthe BATTLE FRONTIER.\\pOkay, {PLAYER}{KUN}, I'll be waiting for you\\nat the BATTLE FRONTIER!": "סקוט: הי, הי!\\n{PLAYER}{KUN}, {PLAYER}{KUN}!\\pקרה משהו, אז אני חייב לרדת, אבל כמה אני שמח לראות אותך!\\pמזל טוב, אלוף הליגה!\\pיש מקום שאני רוצה להזמין אליו מישהו כמוך.\\pזו…\\nחזית הקרב!\\pאיך המקום? תבין כשתראה אותו!\\pדיברתי על זה עם קפטן האונייה.\\pבפעם הבאה שתיקח מעבורת, אתה אמור להיות מסוגל להפליג לחזית הקרב.\\pבסדר, {PLAYER}{KUN}, אחכה לך בחזית הקרב!",
+"This ferry is built to plow through\\nfast-running currents.\\pWe hope you enjoy your voyage with us.\\nFeel free to explore the ship.": "המעבורת הזאת נבנתה לחתור דרך זרמים מהירים.\\pאנו מקווים שתיהנה מההפלגה איתנו.\\nהרגיש חופשי לסייר באונייה.",
+"We hope you enjoy your voyage on\\nour ferry.": "אנו מקווים שתיהנה מההפלגה במעבורת שלנו.",
+"We have made land in SLATEPORT CITY.\\nThank you for sailing with us.": "עגנו בעיר סלייטפורט.\\nתודה שהפלגת איתנו.",
+"We have made land in LILYCOVE CITY.\\nThank you for sailing with us.": "עגנו בעיר לילקוב.\\nתודה שהפלגת איתנו.",
+"It'll be some time before we make land,\\nI reckon.\\pYou can rest up in your cabin if you'd\\nlike. Your cabin's No. 2.\\pThe bed in there is soft and plushy.\\nI can attest to how comfy it is!": "יעבור עוד זמן עד שנעגון, אני מעריך.\\pאתה יכול לנוח בתא שלך אם תרצה. התא שלך הוא מספר 2.\\pהמיטה שם רכה ונעימה.\\nאני יכול להעיד כמה היא נוחה!",
+"We've arrived!": "הגענו!",
+"Go visit other cabins.\\nTRAINERS bored of the boat trip will\\lbe itching to battle.": "לך לבקר בתאים אחרים.\\nמאמנים שהשתעממו מההפלגה מתחשקים להילחם.",
+"Enjoy your cruise!": "שתהיה לך הפלגה נעימה!",
+"The horizon spreads beyond\\nthe porthole.": "האופק נפרש מעבר לצוהר.",
+"MR. BRINEY: Welcome aboard, {PLAYER}{KUN}!\\pThey made me honorary captain of\\nthe S.S. TIDAL!\\pYou can call me CAPTAIN BRINEY now!\\pYou know, I retired once before,\\nbut when I saw this majestic ship…\\pLet me just say, it stirred my sleeping\\nsoul as a sailor!": "מר בריני: ברוך הבא על הסיפון, {PLAYER}{KUN}!\\pמינו אותי לקפטן כבוד של האונייה ס.ס. טיידל!\\pאתה יכול לקרוא לי עכשיו קפטן בריני!\\pאתה יודע, כבר פרשתי פעם, אבל כשראיתי את האונייה המלכותית הזאת…\\pרק אגיד שהיא עוררה את נשמת הים הרדומה שבי!",
+"PEEKO: Pihyo pihyohyo…": "פיקו: פיהיו פיהיוהיו…",
+"Cabin 1": "תא 1",
+"Cabin 2": "תא 2",
+"Cabin 3": "תא 3",
+"Cabin 4": "תא 4"
+}

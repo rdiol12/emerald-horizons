@@ -3997,7 +3997,7 @@ u32 Pokedex_CreateCaughtMonSprite(enum Species species, s32 x, s32 y)
 {
     u32 spriteId;
 
-    SetMultiuseSpriteTemplateToPokemon(species, GetCatchingBattler());
+    SetMultiuseSpriteTemplateToPokemon(species, B_POSITION_OPPONENT_LEFT);
     spriteId = CreateSprite(&gMultiuseSpriteTemplate, x, y, 0);
     gSprites[spriteId].oam.priority = 0;
     gSprites[spriteId].callback = SpriteCallbackDummy;

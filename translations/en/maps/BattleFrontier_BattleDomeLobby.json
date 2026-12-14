@@ -1,0 +1,119 @@
+[
+{
+"en": "Where the strategies of TRAINERS\\nare put to the test!\\pWelcome to the BATTLE DOME!\\pI am your guide to the SINGLE BATTLE\\nTournament."
+},
+{
+"en": "Would you like to challenge\\nthe SINGLE BATTLE Tournament?"
+},
+{
+"en": "We hope to see you again."
+},
+{
+"en": "The SINGLE BATTLE Tournament\\nis exactly as the name suggests--\\la tournament of SINGLE BATTLES.\\pAll participating TRAINERS must\\nenter three POKéMON each.\\pIn each battle, one of the three\\nPOKéMON must be held in reserve.\\pThe other two POKéMON can battle\\none at a time.\\pChoose the two battling POKéMON after\\nexamining the opponent's trio.\\pYou win the tournament by defeating\\nfour TRAINERS.\\pBattle Points are awarded to\\nthe tournament winner.\\pIf you want to interrupt your\\ntournament, please save the game.\\pIf you don't save before interrupting,\\nyou will be disqualified."
+},
+{
+"en": "Before I show you to the BATTLE DOME,\\nI must save the data. Is that okay?"
+},
+{
+"en": "The tournament offers two levels\\nof challenge, Level 50 and Open Level.\\lWhich is your choice?"
+},
+{
+"en": "Now select the three POKéMON that\\nyou wish to enter, please."
+},
+{
+"en": "Excuse me!\\pYou don't have three eligible POKéMON.\\pAlso, the POKéMON must be holding\\ndifferent kinds of items.\\pEGGS{STR_VAR_1}."
+},
+{
+"en": "Please come see me when you are ready."
+},
+{
+"en": "Excuse me!\\pYou don't have three eligible POKéMON.\\pYou must have three different POKéMON\\nof Level 50 or less to enter.\\pThey also must be holding different\\nkinds of items.\\pEGGS{STR_VAR_1}."
+},
+{
+"en": "I will now show you to\\nthe BATTLE DOME."
+},
+{
+"en": "Excuse me!\\pYou didn't save before you quit your\\nchallenge last time.\\pBecause of that, your challenge so far\\nhas been disqualified. Sorry!"
+},
+{
+"en": "Congratulations for winning\\nyour Battle Tournament!"
+},
+{
+"en": "Here is your prize for your Battle\\nTournament victory."
+},
+{
+"en": "Oh, your BAG appears to be full.\\pPlease make room in your BAG, then come\\nsee me."
+},
+{
+"en": "Thank you for playing!"
+},
+{
+"en": "Your record will be saved.\\nPlease wait."
+},
+{
+"en": "We've been waiting for you!"
+},
+{
+"en": "Where the strategies of TRAINERS\\nare put to the test!\\pWelcome to the BATTLE DOME!\\pI am your guide to the DOUBLE BATTLE\\nTournament."
+},
+{
+"en": "Would you like to challenge\\nthe DOUBLE BATTLE Tournament?"
+},
+{
+"en": "The DOUBLE BATTLE Tournament\\nis exactly as the name suggests--\\la tournament of DOUBLE BATTLES.\\pAll participating TRAINERS must\\nenter three POKéMON each.\\pIn each battle, one of the three\\nPOKéMON must be held in reserve.\\pThe remaining two POKéMON must take\\npart in a DOUBLE BATTLE.\\pChoose the two battling POKéMON after\\nexamining the opponent's trio.\\pYou win the tournament by defeating\\nfour TRAINERS.\\pBattle Points are awarded to\\nthe tournament winner.\\pIf you want to interrupt your\\ntournament, please save the game.\\pIf you don't save before interrupting,\\nyou will be disqualified."
+},
+{
+"en": "They're the results of the last\\nLevel 50 SINGLE BATTLE Tournament."
+},
+{
+"en": "They're the results of the last\\nLevel 50 DOUBLE BATTLE Tournament."
+},
+{
+"en": "They're the results of the last\\nOpen Level SINGLE BATTLE Tournament."
+},
+{
+"en": "They're the results of the last\\nOpen Level DOUBLE BATTLE Tournament."
+},
+{
+"en": "Did you see it?\\nThe last Battle Tournament?\\pThe winner, {STR_VAR_1}, was seriously\\ntough.\\pYou should check out the results\\non the monitor beside the PC."
+},
+{
+"en": "The BATTLE FRONTIER…\\nI've long dreamed about a place like it."
+},
+{
+"en": "The BATTLE DOME\\nBecome the Unbeatable Superstar!"
+},
+{
+"en": "The ??????\\nUnder Construction!"
+},
+{
+"en": "When a TRAINER chains tournament\\nwins at the BATTLE DOME, he or she\\lgains a reputation as a star.\\pTough TRAINERS are drawn by that\\nreputation to the BATTLE DOME.\\pA true superstar is a TRAINER who\\ncan keep winning tournaments."
+},
+{
+"en": "I ran into one of the tournament\\nfavorites in the very first round.\\pOf course I got trashed…"
+},
+{
+"en": "I would've won if I'd kept this POKéMON\\nheld in reserve.\\pYou need to check your opponent's\\nPOKéMON carefully before choosing\\lyour battling POKéMON."
+},
+{
+"en": "Congratulations!\\pYou defeated the DOME ACE and won\\nthe Battle Tournament!"
+},
+{
+"en": "In recognition of your strategy--\\na thing of beauty it was, too--\\lwe award you these Battle Point(s)!"
+},
+{
+"en": "Would you like to record your\\nlast BATTLE DOME match on your\\lFRONTIER PASS?"
+},
+{
+"en": "The Battle Tournament rules\\nare listed."
+},
+{
+"en": "The tournament matchups are drawn up\\nbased on the toughness of POKéMON\\lheld by TRAINERS.\\pThe matchups avoid having tough\\nTRAINERS face each other right away."
+},
+{
+"en": "The tournament chart, or as we call it,\\nthe “Tree,” is available for viewing\\lin the Waiting Room from any guide.\\pThe Tournament Tree will provide\\nseveral kinds of data.\\pThe data on view includes the previous\\ntournament's results, the POKéMON held\\lby TRAINERS, and the battle styles of\\lTRAINERS."
+},
+{
+"en": "If battling POKéMON faint at the same\\ntime--a double KO--in a tournament\\lmatch, the REFEREES will review\\lthe match and declare the winner."
+}
+]

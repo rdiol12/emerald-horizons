@@ -140,11 +140,6 @@ u8 Mechanics_GetPersona(u32 personality)
     return ((personality * 0x2545F491u) >> 29) % PERSONA_COUNT;
 }
 
-const u8 *Mechanics_GetPersonaName(u8 persona)
-{
-    return sPersonas[persona].name;
-}
-
 // GetFollowerAction: shows the moods this personality has more often.
 void Mechanics_AdjustFollowerMoods(struct Pokemon *mon, u8 *weights)
 {

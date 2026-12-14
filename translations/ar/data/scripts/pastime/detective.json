@@ -1,0 +1,10 @@
+{
+"DETECTIVE AGENCY. Ah, a new\\nassistant! I have a case for you:\\p“{STR_VAR_1}”.\\nWill you take it?": "وكالة التحري. آه، مساعد جديد! عندي قضية لك:\\p“{STR_VAR_1}”.\\pهل تقبلها؟",
+"Go and ask around. Three witnesses\\nsaw something. Then tell me who\\ldid it!": "اذهب واسأل من حولك. ثلاثة شهود رأوا شيئا. ثم أخبرني من فعلها!",
+"“{STR_VAR_1}”…\\nYou've found {STR_VAR_2} of 3 clues.": "“{STR_VAR_1}”…\\pوجدت {STR_VAR_2} من 3 أدلة.",
+"So, who did it?": "إذن، من فعلها؟",
+"Case closed! Fine work, {PLAYER}!\\nYou're a {STR_VAR_3} now.": "أغلقت القضية! عمل رائع يا {PLAYER}!\\pأنت الآن {STR_VAR_3}.",
+"{STR_VAR_1}? No… That doesn't fit the\\nevidence. The trail's gone cold.\\pCome back and we'll open the case\\nagain from the start.": "{STR_VAR_1}؟ لا… هذا لا يطابق الأدلة. انقطع الأثر.\\pعد وسنفتح القضية من جديد من البداية.",
+"Every case solved! HOENN is safe,\\nthanks to you, ACE DETECTIVE!": "حلت كل القضايا! هوين آمنة بفضلك أيها المحقق الأول!",
+"A good detective never rushes.": "المحقق الجيد لا يتعجل أبدا."
+}

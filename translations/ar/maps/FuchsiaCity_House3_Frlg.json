@@ -1,0 +1,6 @@
+{
+"Which move should be forgotten?": "أي حركة يجب أن تنسى؟",
+"Hm! {STR_VAR_1}'s {STR_VAR_2}?\\nThat move should be forgotten?": "همم! {STR_VAR_2} عند {STR_VAR_1}؟ هل يجب أن تنسى تلك الحركة؟",
+"It worked to perfection!\\p{STR_VAR_1} has forgotten\\n{STR_VAR_2} completely.": "نجحت بإتقان!\\p{STR_VAR_1} نسي {STR_VAR_2} تماما.",
+"What?\\nNo EGG should know any moves.": "ماذا؟ لا ينبغي لأي بيضة أن تعرف حركات."
+}

@@ -1,0 +1,12 @@
+{
+"Welcome to my class! I teach what\\nevery Trainer should know.\\pPass a test with 4 right answers\\nout of 5. Pass all five to graduate!": "أهلا بك في صفي! أعلم ما يجب أن يعرفه كل مدرب.\\pاجتز اختبارا بنيل 4 إجابات صحيحة من 5. اجتز الخمسة لتتخرج!",
+"Which lesson today?": "أي درس اليوم؟",
+"The {STR_VAR_1} test. Pencils ready!": "اختبار {STR_VAR_1}. الأقلام جاهزة!",
+"Correct! Well done.": "صحيح! أحسنت.",
+"Not quite. The answer is\\n{STR_VAR_2}.": "ليس تماما. الإجابة هي {STR_VAR_2}.",
+"{STR_VAR_1} out of 5! You passed!\\nHere's a little prize.": "{STR_VAR_1} من 5! لقد نجحت!\\pإليك جائزة صغيرة.",
+"{STR_VAR_1} out of 5! You know this\\none by heart already.": "{STR_VAR_1} من 5! تحفظ هذا عن ظهر قلب.",
+"{STR_VAR_1} out of 5. You need 4 to\\npass. Study up and try again!": "{STR_VAR_1} من 5. تحتاج إلى 4 للنجاح. ادرس وحاول مجددا!",
+"That's every lesson! {PLAYER}\\ngraduates from the TRAINER'S SCHOOL!": "هذه كل الدروس! {PLAYER} يتخرج من مدرسة المدربين!",
+"Class dismissed!": "انتهى الدرس!"
+}

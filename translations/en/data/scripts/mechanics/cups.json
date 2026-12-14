@@ -1,0 +1,38 @@
+[
+{
+"en": "Hello, hello! I host the VERDANTURF\\nLEVEL CUPS!\\pThree rounds in a row, and every\\nPOKéMON battles at the cup's level\\lor lower. Win all three to be the\\lchampion!\\pYour POKéMON go back to normal\\nafter the cup, and nobody gains EXP."
+},
+{
+"en": "Which cup will you enter?"
+},
+{
+"en": "Will you enter this cup?"
+},
+{
+"en": "Oh dear… None of your POKéMON may\\nenter this cup."
+},
+{
+"en": "Your POKéMON are now level {STR_VAR_2}\\nor lower. Let the {STR_VAR_1} begin!"
+},
+{
+"en": "ROUND ONE!\\n{PLAYER} versus {STR_VAR_3}!"
+},
+{
+"en": "On to the SEMIFINAL!\\n{PLAYER} versus {STR_VAR_3}!"
+},
+{
+"en": "This is it, the FINAL!\\n{PLAYER} versus {STR_VAR_3}!"
+},
+{
+"en": "And the {STR_VAR_1} champion is…\\n{PLAYER}! Congratulations!"
+},
+{
+"en": "Your first win in this cup earns\\na special prize!"
+},
+{
+"en": "What a fight! Your POKéMON are back\\nto their usual levels. Come again!"
+},
+{
+"en": "The cups are always open!"
+}
+]

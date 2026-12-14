@@ -1,0 +1,13 @@
+{
+"I run the HARDCORE CHALLENGE.\\pThe rules are simple, and they're\\nforever:\\pOne. In each area, only the first\\nwild Pokémon you meet can be caught.\\pTwo. A Pokémon that faints is gone.\\nIt leaves your party for good.\\pThree. If your whole party faints,\\nyour run is over.\\pOnline, runs go on the HARDCORE\\nLADDER. Most badges, fewest losses!": "אני מנהל את אתגר הארדקור.\\pהחוקים פשוטים, והם לנצח:\\pאחד. בכל אזור אפשר לתפוס רק את פוקימון הבר הראשון שפוגשים.\\pשניים. פוקימון שמתעלף נעלם. הוא עוזב את הקבוצה שלך לתמיד.\\pשלושה. אם כל הקבוצה שלך מתעלפת, המסע שלך נגמר.\\pבאינטרנט, המסעות עולים לסולם הארדקור. הכי הרבה תגים, הכי פחות הפסדים!",
+"Will you take the challenge?": "תקבל את האתגר?",
+"It can never be turned off.\\nAre you sure?": "אי אפשר לכבות אותו לעולם. אתה בטוח?",
+"Your HARDCORE run starts now!\\nGood luck out there…": "מסע הארדקור שלך מתחיל עכשיו! בהצלחה שם בחוץ…",
+"Come back if you change your mind,\\nbefore your first badge.": "חזור אם תשנה את דעתך, לפני התג הראשון שלך.",
+"The challenge has to start before\\nyour first Gym Badge. Sorry!": "האתגר חייב להתחיל לפני תג המכון הראשון שלך. מצטער!",
+"You're on a HARDCORE run.\\nPokémon lost so far: {STR_VAR_1}.\\pRemember: first encounter only!": "אתה במסע הארדקור. פוקימון שאבדו עד עכשיו: {STR_VAR_1}.\\pזכור: רק המפגש הראשון!",
+"Your HARDCORE run ended…\\nPokémon lost: {STR_VAR_1}.\\pYou can keep playing as normal.": "מסע הארדקור שלך הסתיים… פוקימון שאבדו: {STR_VAR_1}.\\pאתה יכול להמשיך לשחק כרגיל.",
+"{STR_VAR_1} fainted in battle…\\pUnder HARDCORE rules, it has left\\nyour party for good.": "{STR_VAR_1} התעלף בקרב…\\pלפי חוקי הארדקור, הוא עזב את הקבוצה שלך לתמיד.",
+"{STR_VAR_1} and {STR_VAR_2} more fainted\\nin battle…\\pUnder HARDCORE rules, they have left\\nyour party for good.": "{STR_VAR_1} ועוד {STR_VAR_2} התעלפו בקרב…\\pלפי חוקי הארדקור, הם עזבו את הקבוצה שלך לתמיד.",
+"Your whole party fainted…\\pYour HARDCORE run is over.\\nThe game goes on as normal.": "כל הקבוצה שלך התעלפה…\\pמסע הארדקור שלך נגמר. המשחק ממשיך כרגיל."
+}

@@ -43,7 +43,6 @@
 #include "constants/trainers.h"
 #include "constants/event_objects.h"
 #include "constants/moves.h"
-#include "test/battle.h"
 
 // This file's functions.
 static void InitTowerChallenge(void);
@@ -906,8 +905,6 @@ static void SetNextTowerOpponent(void)
     }
 }
 
-
-
 void PutNewBattleTowerRecord(struct EmeraldBattleTowerRecord *newRecordEm)
 {
     u16 slotValues[6];
@@ -1577,10 +1574,13 @@ static void SetTowerInterviewData(void)
     StripExtCtrlCodes(text);
     StringCopy(gSaveBlock2Ptr->frontier.towerInterview.opponentName, text);
     GetBattleTowerTrainerLanguage(&gSaveBlock2Ptr->frontier.towerInterview.opponentLanguage, TRAINER_BATTLE_PARAM.opponentA);
-    gSaveBlock2Ptr->frontier.towerInterview.opponentSpecies = GetMonData(GetBattlerMon(1), MON_DATA_SPECIES);
-    gSaveBlock2Ptr->frontier.towerInterview.playerSpecies = GetMonData(GetBattlerMon(0), MON_DATA_SPECIES);
+    // Fights happen on the map now: the lead Pokémon on each side stand in for
+    // the ones that were out at the end of the battle.
+    gSaveBlock2Ptr->frontier.towerInterview.opponentSpecies = GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES);
+    gSaveBlock2Ptr->frontier.towerInterview.playerSpecies = GetMonData(&gPlayerParty[0], MON_DATA_SPECIES);
+    GetMonData(&gPlayerParty[0], MON_DATA_NICKNAME, text);
     for (i = 0; i < VANILLA_POKEMON_NAME_LENGTH + 1; i++)
-        gSaveBlock2Ptr->frontier.towerInterview.opponentMonNickname[i] = gBattleMons[0].nickname[i];
+        gSaveBlock2Ptr->frontier.towerInterview.opponentMonNickname[i] = text[i];
     gSaveBlock2Ptr->frontier.towerBattleOutcome = gBattleOutcome;
 }
 
@@ -1718,8 +1718,6 @@ static void AwardBattleTowerRibbons(void)
         }
     }
 }
-
-
 
 void TryHideBattleTowerReporter(void)
 {
@@ -1878,17 +1876,11 @@ void GetBattleTowerTrainerLanguage(u8 *dst, u16 trainerId)
     }
     else if (trainerId < TRAINER_RECORD_MIXING_APPRENTICE)
     {
-        if (gBattleTypeFlags & BATTLE_TYPE_RECORDED)
-            *dst = GetRecordedBattleRecordMixFriendLanguage();
-        else
-            *dst = gSaveBlock2Ptr->frontier.towerRecords[trainerId - TRAINER_RECORD_MIXING_FRIEND].language;
+        *dst = gSaveBlock2Ptr->frontier.towerRecords[trainerId - TRAINER_RECORD_MIXING_FRIEND].language;
     }
     else
     {
-        if (gBattleTypeFlags & BATTLE_TYPE_RECORDED)
-            *dst = GetRecordedBattleApprenticeLanguage();
-        else
-            *dst = gSaveBlock2Ptr->apprentices[trainerId - TRAINER_RECORD_MIXING_APPRENTICE].language;
+        *dst = gSaveBlock2Ptr->apprentices[trainerId - TRAINER_RECORD_MIXING_APPRENTICE].language;
     }
 }
 
@@ -2031,33 +2023,3 @@ static void FillTentTrainerParty_(u16 trainerId, u8 firstMonId, u8 monCount)
     }
 }
 
-void TrySetLinkBattleTowerEnemyPartyLevel(void)
-{
-    if (!TESTING)
-    {
-        if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_RECORDED_LINK))
-        {
-            u32 i;
-            u8 enemyLevel = SetFacilityPtrsGetLevel();
-
-            for (i = 0; i < PARTY_SIZE; i++)
-            {
-                enum Species species = GetMonData(&gParties[B_TRAINER_OPPONENT_A][i], MON_DATA_SPECIES);
-                if (species)
-                {
-                    SetMonData(&gParties[B_TRAINER_OPPONENT_A][i], MON_DATA_EXP, &gExperienceTables[gSpeciesInfo[species].growthRate][enemyLevel]);
-                    CalculateMonStats(&gParties[B_TRAINER_OPPONENT_A][i]);
-                }
-            }
-            for (i = 0; i < PARTY_SIZE; i++)
-            {
-                enum Species species = GetMonData(&gParties[B_TRAINER_OPPONENT_B][i], MON_DATA_SPECIES);
-                if (species)
-                {
-                    SetMonData(&gParties[B_TRAINER_OPPONENT_B][i], MON_DATA_EXP, &gExperienceTables[gSpeciesInfo[species].growthRate][enemyLevel]);
-                    CalculateMonStats(&gParties[B_TRAINER_OPPONENT_B][i]);
-                }
-            }
-        }
-    }
-}

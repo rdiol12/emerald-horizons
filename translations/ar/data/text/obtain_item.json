@@ -1,0 +1,17 @@
+{
+"Obtained the {STR_VAR_2}!": "حصلت على {STR_VAR_2}!",
+"The BAG is full…": "الحقيبة ممتلئة…",
+"{PLAYER} put away the {STR_VAR_2}\\nin the {STR_VAR_3} POCKET.": "وضع {PLAYER} {STR_VAR_2}\\nفي جيب {STR_VAR_3}.",
+"{PLAYER} found one {STR_VAR_2}!": "وجد {PLAYER} {STR_VAR_2}!",
+"Too bad!\\nThe BAG is full…": "يا للأسف!\\nالحقيبة ممتلئة…",
+"{PLAYER} put away the {STR_VAR_2}\\nin the BAG.": "وضع {PLAYER} {STR_VAR_2}\\nفي الحقيبة.",
+"Too bad! There's no room left for\\nanother {STR_VAR_2}…": "يا للأسف! لا يوجد مكان\\nمتبق لهذا الغرض {STR_VAR_2}…",
+"The {STR_VAR_2} was transferred\\nto the PC.": "تم نقل {STR_VAR_2}\\nإلى الحاسوب.",
+"Obtained {STR_VAR_1} {STR_VAR_2}!": "حصلت على {STR_VAR_1} {STR_VAR_2}!",
+"{PLAYER} found {STR_VAR_1} {STR_VAR_2}!": "وجد {PLAYER} {STR_VAR_1} {STR_VAR_2}!",
+"{PLAYER} put the COINS away in\\nthe COIN CASE.": "وضع {PLAYER} العملات\\nفي علبة العملات.",
+"{PLAYER} found\\n{STR_VAR_1} {STR_VAR_2}!": "وجد {PLAYER}\\n{STR_VAR_1} {STR_VAR_2}!",
+"{PLAYER} found\\n{STR_VAR_1} {STR_VAR_2}(s)!": "وجد {PLAYER}\\n{STR_VAR_1} {STR_VAR_2}!",
+"Too bad!\\nThe COIN CASE is full…": "يا للأسف!\\nعلبة العملات ممتلئة…",
+"Too bad!\\nThere's nothing to put them in…": "يا للأسف!\\nلا يوجد ما نضعها فيه…"
+}

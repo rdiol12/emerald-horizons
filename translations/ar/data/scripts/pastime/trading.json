@@ -1,0 +1,14 @@
+{
+"Welcome to the TRADING POST!\\nNew deals every day!": "أهلا بك في مركز التبادل!\\pصفقات جديدة كل يوم!",
+"Here's what I've got today.": "إليك ما عندي اليوم.",
+"Pleasure doing business!": "تشرفت بالتعامل معك!",
+"We already made that deal today.\\nCome back tomorrow for new ones!": "أبرمنا تلك الصفقة اليوم بالفعل.\\pعد غدا لصفقات جديدة!",
+"Looks like you don't have enough.": "يبدو أنه ليس معك ما يكفي.",
+"Today I want a {STR_VAR_1}-type\\nPokémon. I'll give you a {STR_VAR_2}\\lfrom far away for it. Deal?": "اليوم أريد بوكيمون من نوع {STR_VAR_1}. سأعطيك {STR_VAR_2} من بعيد مقابله. اتفقنا؟",
+"I've made today's swap already.\\nCome back tomorrow!": "أجريت مقايضة اليوم بالفعل.\\pعد غدا!",
+"An Egg? I can't trade for that!": "بيضة؟ لا أستطيع المبادلة بها!",
+"{STR_VAR_3} isn't a {STR_VAR_1} type.\\nThat's not what I'm after.": "{STR_VAR_3} ليس من نوع {STR_VAR_1}.\\pهذا ليس ما أبحث عنه.",
+"{PLAYER} traded {STR_VAR_3}\\nfor {STR_VAR_2}!": "{PLAYER} بادل {STR_VAR_3} مقابل {STR_VAR_2}!",
+"Take good care of {STR_VAR_2}!\\nIt's holding a little gift.": "اعتن جيدا بالبوكيمون {STR_VAR_2}!\\pإنه يحمل هدية صغيرة.",
+"Come back tomorrow for new deals!": "عد غدا لصفقات جديدة!"
+}

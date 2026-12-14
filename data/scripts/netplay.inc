@@ -9,14 +9,16 @@ Netplay_EventScript_TalkToPlayer::
 	goto_if_eq VAR_RESULT, TRUE, Online_EventScript_HideTag
 	message Netplay_Text_WhatToDo
 	waitmessage
-	@ Turn-based battles between players are gone: fights are real-time on
-	@ the map now (src/field_combat.c).
+	@ Battles between players are real-time fights on the map, right where
+	@ the two of them stand (src/field_combat.c).
+	dynmultipush Netplay_Text_Battle, NETPLAY_KIND_BATTLE
 	dynmultipush Netplay_Text_Trade, NETPLAY_KIND_TRADE
 	dynmultipush Netplay_Text_BuySell, NETPLAY_KIND_DEAL
 	dynmultipush Netplay_Text_AddFriend, NETPLAY_KIND_FRIEND
 	dynmultipush Netplay_Text_Cancel, NETPLAY_KIND_NONE
-	dynmultistack 0, 0, FALSE, 4, FALSE, NETPLAY_KIND_TRADE, DYN_MULTICHOICE_CB_NONE
+	dynmultistack 0, 0, FALSE, 5, FALSE, NETPLAY_KIND_BATTLE, DYN_MULTICHOICE_CB_NONE
 	switch VAR_RESULT
+	case NETPLAY_KIND_BATTLE, Netplay_EventScript_SendInvite
 	case NETPLAY_KIND_TRADE, Netplay_EventScript_SendInvite
 	case NETPLAY_KIND_DEAL, Netplay_EventScript_SendInvite
 	case NETPLAY_KIND_FRIEND, Netplay_EventScript_AddFriend
@@ -59,8 +61,15 @@ Netplay_EventScript_Invite::
 	special Netplay_BufferInvite
 	goto_if_eq VAR_RESULT, NETPLAY_KIND_NONE, Netplay_EventScript_ReleaseAll
 	goto_if_eq VAR_RESULT, NETPLAY_KIND_DEAL, Netplay_EventScript_DealInvite
+	goto_if_eq VAR_RESULT, NETPLAY_KIND_BATTLE, Netplay_EventScript_BattleInvite
 	playse SE_PIN
 	msgbox Netplay_Text_TradeInvite, MSGBOX_YESNO
+	goto Netplay_EventScript_AnswerInvite
+	end
+
+Netplay_EventScript_BattleInvite:
+	playse SE_PIN
+	msgbox Netplay_Text_BattleInvite, MSGBOX_YESNO
 	goto Netplay_EventScript_AnswerInvite
 	end
 
@@ -84,10 +93,20 @@ Netplay_EventScript_AnswerInvite:
 @ Only comes back here if linking failed; otherwise the trade starts.
 Netplay_EventScript_StartActivity:
 	goto_if_eq VAR_0x8004, NETPLAY_KIND_DEAL, Netplay_EventScript_Deal
+	goto_if_eq VAR_0x8004, NETPLAY_KIND_BATTLE, Netplay_EventScript_FieldBattle
 	message Netplay_Text_Linking
 	waitmessage
 	special Netplay_StartActivity
 	msgbox Netplay_Text_LinkFailed, MSGBOX_DEFAULT
+	releaseall
+	end
+
+@ A real-time fight with the other player, on the map: both send their
+@ Pokémon out where they stand. The script waits here until it is over.
+Netplay_EventScript_FieldBattle:
+	closemessage
+	special FieldCombat_StartPvp
+	waitstate
 	releaseall
 	end
 
@@ -165,6 +184,9 @@ Netplay_Text_WhatToDo:
 	.string "What would you like to do\n"
 	.string "with {STR_VAR_1}?$"
 
+Netplay_Text_Battle:
+	.string "Battle$"
+
 Netplay_Text_Trade:
 	.string "Trade$"
 
@@ -199,6 +221,10 @@ Netplay_Text_Declined:
 Netplay_Text_TradeInvite:
 	.string "{STR_VAR_1} wants to trade with you.\n"
 	.string "Accept?$"
+
+Netplay_Text_BattleInvite:
+	.string "{STR_VAR_1} wants to battle you\n"
+	.string "right here. Accept?$"
 
 Netplay_Text_Connecting:
 	.string "Connecting…$"

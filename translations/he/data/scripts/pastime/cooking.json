@@ -1,0 +1,11 @@
+{
+"Welcome to the LILYCOVE COOK-OFF!\\pYou're in the {STR_VAR_1} RANK.\\nCook a dish against three chefs!\\pBring the ingredients for one of\\nCAFÉ SOLEIL's dishes. Ready?": "ברוך הבא לתחרות הבישול של לילקוב!\\pאתה בדרגת {STR_VAR_1}. בשל מנה מול שלושה שפים!\\pהבא את המרכיבים לאחת המנות של קפה סוליי. מוכן?",
+"Which dish will you cook?": "איזו מנה תבשל?",
+"You don't have the ingredients\\nfor the {STR_VAR_2}.": "אין לך את המרכיבים ל{STR_VAR_2}.",
+"The {STR_VAR_2}! Chop, stir, plate:\\npress A when the needle is green!": "ה{STR_VAR_2}! חותכים, מערבבים, מגישים: לחץ A כשהמחוג ירוק!",
+"You're now in the {STR_VAR_1} RANK!": "אתה עכשיו בדרגת {STR_VAR_1}!",
+"Your best score is on the COOK-OFF\\nCHAMPS board online. Bon appétit!": "התוצאה הטובה שלך בלוח אלופי תחרות הבישול המקוון. בתיאבון!",
+"So close! Come back tomorrow and\\ntry again.": "כמעט! חזור מחר ונסה שוב.",
+"Today's COOK-OFF is over.\\nCome back tomorrow!": "תחרות הבישול של היום נגמרה. חזור מחר!",
+"The kitchen's always open!": "המטבח תמיד פתוח!"
+}

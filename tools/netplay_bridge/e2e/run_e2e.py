@@ -39,7 +39,7 @@ def mgba_flags():
                 break
     return defines + ["-I", os.path.join(base, "src", "include"), "-I", os.path.join(lib, "include"),
                       "-L", lib, "-Wl,-rpath," + lib, "-lmgba"]
-SYMBOLS = ["gNetplayMailbox", "gMain", "gParties", "CB2_Overworld", "BattleMainCB2",
+SYMBOLS = ["gNetplayMailbox", "gMain", "gParties", "CB2_Overworld",
            "gLink", "gLinkStatus", "gReceivedRemoteLinkPlayers", "gLinkCallback",
            "gReadyToCloseLink", "gPartiesCount", "gSaveBlock1Ptr", "gSaveBlock2Ptr",
            "sLockFieldControls"]

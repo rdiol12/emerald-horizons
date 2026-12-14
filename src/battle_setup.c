@@ -253,79 +253,25 @@ const struct RematchTrainer gRematchTable[REMATCH_TABLE_ENTRIES] =
 #define tState data[0]
 #define tTransition data[1]
 
-static void Task_BattleStart(u8 taskId)
-{
-    s16 *data = gTasks[taskId].data;
-
-    switch (tState)
-    {
-    case 0:
-        if (!FldEffPoison_IsActive()) // is poison not active?
-        {
-            BattleTransition_StartOnField(tTransition);
-            ClearMirageTowerPulseBlendEffect();
-            tState++; // go to case 1.
-        }
-        break;
-    case 1:
-        if (IsBattleTransitionDone() == TRUE)
-        {
-            PrepareForFollowerNPCBattle();
-            HoennMulti_PrepareBattle();
-            CleanupOverworldWindowsAndTilemaps();
-            SetMainCallback2(CB2_InitBattle);
-            RestartWildEncounterImmunitySteps();
-            ClearPoisonStepCounter();
-            DespawnOWEOnBattleStart();
-            DestroyTask(taskId);
-        }
-        break;
-    }
-}
-
+// Every battle that still sets itself up for the battle screen (the Safari
+// Zone, the Battle Pike and Pyramid, the Trainer Hill, rematches, battles
+// with a partner, Team Eclipse and ghost trainers, rovers...) is fought on
+// the map instead (src/field_combat.c); gMain.savedCallback still runs at the
+// end, as it did when the battle screen closed.
 static void CreateBattleStartTask(enum BattleTransition transition, u16 song)
 {
-    u8 taskId = CreateTask(Task_BattleStart, 1);
-
     Pastime_OnBattleStart();
     FieldAbility_OnBattleStart();
-    gTasks[taskId].tTransition = transition;
-    PlayMapChosenOrBattleBGM(song);
+    PrepareForFollowerNPCBattle();
+    RestartWildEncounterImmunitySteps();
+    ClearPoisonStepCounter();
+    FieldCombat_StartLegacy(gMain.savedCallback);
 }
 
-static void Task_BattleStart_Debug(u8 taskId)
-{
-    s16 *data = gTasks[taskId].data;
-
-    switch (tState)
-    {
-    case 0:
-        if (!FldEffPoison_IsActive()) // is poison not active?
-        {
-            BattleTransition_StartOnField(tTransition);
-            ClearMirageTowerPulseBlendEffect();
-            tState++; // go to case 1.
-        }
-        break;
-    case 1:
-        if (IsBattleTransitionDone() == TRUE)
-        {
-            CleanupOverworldWindowsAndTilemaps();
-            SetMainCallback2(CB2_InitBattle);
-            RestartWildEncounterImmunitySteps();
-            ClearPoisonStepCounter();
-            DestroyTask(taskId);
-        }
-        break;
-    }
-}
-
+// The debug menu's battles are map fights too.
 static void CreateBattleStartTask_Debug(u8 transition, u16 song)
 {
-    u8 taskId = CreateTask(Task_BattleStart_Debug, 1);
-
-    gTasks[taskId].tTransition = transition;
-    PlayMapChosenOrBattleBGM(song);
+    CreateBattleStartTask(transition, song);
 }
 
 #undef tState
@@ -399,7 +345,6 @@ void BattleSetup_StartMultiBattle(void)
     }
 }
 
-
 void BattleSetup_StartBattlePikeWildBattle(void)
 {
     DoBattlePikeWildBattle();
@@ -417,25 +362,6 @@ static void DoStandardWildBattle(bool32 isDouble)
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
     IncrementDailyWildBattles();
     TryUpdateGymLeaderRematchFromWild();
-}
-
-void DoStandardWildBattle_Debug(void)
-{
-    LockPlayerFieldControls();
-    FreezeObjectEvents();
-    StopPlayerAvatar();
-    gMain.savedCallback = CB2_EndWildBattle;
-    gBattleTypeFlags = 0;
-    if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
-    {
-        VarSet(VAR_TEMP_PLAYING_PYRAMID_MUSIC, 0);
-        gBattleTypeFlags |= BATTLE_TYPE_PYRAMID;
-    }
-    CreateBattleStartTask_Debug(GetWildBattleTransition(), 0);
-    //IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
-    //IncrementGameStat(GAME_STAT_WILD_BATTLES);
-    //IncrementDailyWildBattles();
-    //TryUpdateGymLeaderRematchFromWild();
 }
 
 void BattleSetup_StartRoamerBattle(void)
@@ -514,22 +440,18 @@ static void DoBattlePyramidTrainerHillBattle(void)
 }
 
 // Initiates battle where Wally catches Ralts
+// The catching demonstrations were shown on the battle screen; with battles
+// on the map there is nothing to show: Wally just catches it.
 void StartWallyTutorialBattle(void)
 {
-    CreateMaleMon(&gParties[B_TRAINER_OPPONENT_A][0], SPECIES_RALTS, 5);
-    LockPlayerFieldControls();
-    gMain.savedCallback = CB2_ReturnToFieldContinueScriptPlayMapMusic;
-    gBattleTypeFlags = BATTLE_TYPE_CATCH_TUTORIAL;
-    CreateBattleStartTask(B_TRANSITION_SLICE, 0);
+    gBattleOutcome = B_OUTCOME_CAUGHT;
+    ScriptContext_Enable();
 }
 
 void StartOldManTutorialBattle(void)
 {
-    CreateMaleMon(&gParties[B_TRAINER_OPPONENT_A][0], SPECIES_WEEDLE, 5);
-    LockPlayerFieldControls();
-    gMain.savedCallback = CB2_ReturnToFieldContinueScriptPlayMapMusic;
-    gBattleTypeFlags = BATTLE_TYPE_CATCH_TUTORIAL;
-    CreateBattleStartTask(B_TRANSITION_SLICE, 0);
+    gBattleOutcome = B_OUTCOME_CAUGHT;
+    ScriptContext_Enable();
 }
 
 void BattleSetup_StartScriptedWildBattle(void)
@@ -2070,20 +1992,6 @@ static void ClearTrainerWantRematchState(const struct RematchTrainer *table, u16
 #endif //FREE_MATCH_CALL
 }
 
-void ClearCurrentTrainerWantRematchVsSeeker(void)
-{
-#if FREE_MATCH_CALL == FALSE
-    if ((gBattleTypeFlags & BATTLE_TYPE_TRAINER) && FlagGet(I_VS_SEEKER_CHARGING) && (I_VS_SEEKER_CHARGING != 0))
-    {
-        for (u32 i = 0; i < REMATCH_TABLE_ENTRIES; i++)
-        {
-            if (gSaveBlock1Ptr->trainerRematches[i] == TRAINER_BATTLE_PARAM.opponentA)
-                gSaveBlock1Ptr->trainerRematches[i] = 0;
-        }
-    }
-#endif //FREE_MATCH_CALL
-}
-
 static u32 GetTrainerMatchCallFlag(u32 trainerId)
 {
     s32 i;
@@ -2321,10 +2229,3 @@ static void CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
     CreateNPCTrainerPartyFromTrainer(party, (const struct Trainer *)(&tempTrainer));
 }
 
-void CreateTrainerPartyForPlayer(void)
-{
-    Script_RequestEffects(SCREFF_V1);
-
-    gPartnerTrainerId = gSpecialVar_0x8004;
-    CreateNPCTrainerPartyFromTrainer(gParties[B_TRAINER_PLAYER], GetTrainerStructFromId(gSpecialVar_0x8004));
-}
