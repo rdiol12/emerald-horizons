@@ -1,0 +1,59 @@
+[
+{
+"en": "What would you like to do\\nwith {STR_VAR_1}?"
+},
+{
+"en": "Trade"
+},
+{
+"en": "Buy/Sell"
+},
+{
+"en": "Add friend"
+},
+{
+"en": "{STR_VAR_1} is now on your friend list!\\pSee where your friends are with\\nSTART {RIGHT_ARROW} ONLINE {RIGHT_ARROW} FRIENDS."
+},
+{
+"en": "Your friend list is full.\\nRemove someone first."
+},
+{
+"en": "The server didn't answer."
+},
+{
+"en": "Cancel"
+},
+{
+"en": "Waiting for {STR_VAR_1} to answer…\\nPress B to cancel."
+},
+{
+"en": "{STR_VAR_1} can't right now."
+},
+{
+"en": "{STR_VAR_1} wants to trade with you.\\nAccept?"
+},
+{
+"en": "Connecting…"
+},
+{
+"en": "{STR_VAR_1} is no longer waiting."
+},
+{
+"en": "Linking with the other player…"
+},
+{
+"en": "The link with the other player\\ncouldn't be made."
+},
+{
+"en": "{STR_VAR_1} wants to make a deal\\nwith POKéMON or money. Accept?"
+},
+{
+"en": "MARKET BOARD\\nTrainers buy and sell POKéMON here.\\pPick JOIN ONLINE on the title menu\\nto use it."
+},
+{
+"en": "The deal is done!"
+},
+{
+"en": "{STR_VAR_1} left the deal."
+}
+]

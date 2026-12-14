@@ -1,0 +1,23 @@
+[
+{
+"en": "Welcome to the {STR_VAR_1}!\\pVisit the three stalls around town\\nand get a stamp at each one.\\pYour card has {STR_VAR_2} of 3 stamps.\\nBring me a full card for a prize!"
+},
+{
+"en": "All three stamps! You've really\\nenjoyed the {STR_VAR_1}!"
+},
+{
+"en": "Thanks for coming! See you at the\\nnext festival!"
+},
+{
+"en": "Enjoy the {STR_VAR_1}!\\nSee you next season!"
+},
+{
+"en": "Happy {STR_VAR_2}!\\nHere, have {STR_VAR_1}!"
+},
+{
+"en": "Your stamp card got a stamp!"
+},
+{
+"en": "You've got our stamp already.\\nEnjoy the festival!"
+}
+]

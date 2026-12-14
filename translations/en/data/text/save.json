@@ -1,0 +1,20 @@
+[
+{
+"en": "Would you like to save the game?"
+},
+{
+"en": "There is already a saved file.\\nIs it okay to overwrite it?"
+},
+{
+"en": "SAVING…\\nDON'T TURN OFF THE POWER."
+},
+{
+"en": "{PLAYER} saved the game."
+},
+{
+"en": "WARNING!\\pThere is a different game file that\\nis already saved.\\pIf you save now, the other file's\\nadventure, including items and\\lPOKéMON, will be entirely lost.\\pAre you sure you want to save now\\nand overwrite the other save file?"
+},
+{
+"en": "Save error.\\pPlease exchange the\\nbackup memory."
+}
+]

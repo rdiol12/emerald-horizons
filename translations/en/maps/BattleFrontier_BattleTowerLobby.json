@@ -1,0 +1,197 @@
+[
+{
+"en": "I'll direct you to your BATTLE ROOM now."
+},
+{
+"en": "Congratulations!\\nYou've beaten all seven TRAINERS!\\p"
+},
+{
+"en": "For beating seven TRAINERS in a row,\\nyou have earned this fabulous prize!\\p"
+},
+{
+"en": "Thank you for playing!\\p"
+},
+{
+"en": "We've been waiting for you!\\p"
+},
+{
+"en": "Before entering a BATTLE ROOM, your\\nprogress will be saved. Please wait."
+},
+{
+"en": "You're finally about to face the\\n50th TRAINER.\\pFrom here on, every time you beat seven\\nTRAINERS in a row, your POKéMON will\\lreceive a commemorative RIBBON.\\pGood luck!"
+},
+{
+"en": "Here are some RIBBONS for beating\\nseven tough TRAINERS in a row.\\p{PLAYER} received some RIBBONS!"
+},
+{
+"en": "{PLAYER} put the RIBBONS on\\nthe challenger POKéMON."
+},
+{
+"en": "Excuse me, do you have a moment?\\pCan you describe your feelings when\\nyou're about to begin a BATTLE TOWER\\lmatch, or when you've either won or\\llost a match?"
+},
+{
+"en": "Okay, what are your feelings when\\nyou're about to begin a match?"
+},
+{
+"en": "What do you feel when you've won\\na match?"
+},
+{
+"en": "Can I hear about your feelings when\\nyou have lost a match?"
+},
+{
+"en": "Oh, so you don't think much about it?\\nYou're one cool customer."
+},
+{
+"en": "Hunh? You changed your mind?\\nI guess you're fickle."
+},
+{
+"en": "Okay, so that's how you feel?\\nThat's quite original.\\pThanks!"
+},
+{
+"en": "The number of matches you win in a row\\nis recorded.\\pI'd better not get beaten in\\nan embarrassing way!"
+},
+{
+"en": "Once you've entered the BATTLE TOWER,\\nyou can't leave until you either lose\\lor you beat seven TRAINERS in a row.\\pYou'd best be certain that you're up\\nto the challenge."
+},
+{
+"en": "Welcome to the BATTLE TOWER\\nDOUBLE BATTLE CORNER!\\pUnfortunately, the BATTLE ROOMS\\nare still under construction.\\pPlease come back when the work\\nis completed."
+},
+{
+"en": "Welcome to the BATTLE TOWER\\nMULTI BATTLE CORNER!\\pUnfortunately, the BATTLE ROOMS\\nare still under construction.\\pPlease come back when the work\\nis completed."
+},
+{
+"en": "We look forward to seeing you on\\nanother challenge!"
+},
+{
+"en": "The BATTLE ROOM offers two levels\\nof challenge, Level 50 and Open Level.\\lWhich is your choice?"
+},
+{
+"en": "Please select the POKéMON you wish\\nto enter."
+},
+{
+"en": "Before entering a BATTLE ROOM, your\\nprogress must be saved. Is that okay?"
+},
+{
+"en": "I will now show you to the\\n{STR_VAR_1} BATTLE ROOM."
+},
+{
+"en": "Shall I record your last BATTLE TOWER\\nmatch on your FRONTIER PASS?"
+},
+{
+"en": "Excuse me!\\pYou don't have {STR_VAR_2} eligible POKéMON.\\pYou must have {STR_VAR_2} different POKéMON\\nof Level 50 or less to enter.\\pThey also must be holding different\\nkinds of items.\\pEGGS{STR_VAR_1}."
+},
+{
+"en": "Excuse me!\\pYou don't have {STR_VAR_2} eligible POKéMON.\\pYou must have {STR_VAR_2} different POKéMON\\nto enter.\\pThey also must be holding different\\nkinds of items.\\pEGGS{STR_VAR_1}."
+},
+{
+"en": "Excuse me!\\pYou don't have three eligible POKéMON.\\pYou must have three different POKéMON\\nto enter.\\pThey also must be holding different\\nkinds of items.\\pEGGS{STR_VAR_1}."
+},
+{
+"en": "Excuse me!\\pYou don't have four eligible POKéMON.\\pYou must have four different POKéMON\\nof Level 50 or less to enter.\\pThey also must be holding different\\nkinds of items.\\pEGGS{STR_VAR_1}."
+},
+{
+"en": "Excuse me!\\pYou don't have four eligible POKéMON.\\pYou must have four different POKéMON\\nto enter.\\pThey also must be holding different\\nkinds of items.\\pEGGS{STR_VAR_1}."
+},
+{
+"en": "Excuse me!\\pYou don't have two eligible POKéMON.\\pYou must have two different POKéMON\\nof Level 50 or less to enter.\\pThey also must be holding different\\nkinds of items.\\pEGGS{STR_VAR_1}."
+},
+{
+"en": "Excuse me!\\pYou don't have two eligible POKéMON.\\pYou must have two different POKéMON\\nto enter.\\pThey also must be holding different\\nkinds of items.\\pEGGS{STR_VAR_1}."
+},
+{
+"en": "Where the talents of TRAINERS\\nare put to the test!\\pWelcome to the BATTLE TOWER!\\pI am your guide to the SINGLE\\nBATTLE ROOMS."
+},
+{
+"en": "Would you like to take the SINGLE\\nBATTLE ROOM challenge?"
+},
+{
+"en": "The BATTLE TOWER's SINGLE BATTLE\\nROOMS are facilities for conducting\\lSINGLE BATTLES with three POKéMON.\\pThere are many SINGLE BATTLE ROOMS\\nin the BATTLE TOWER for team battles.\\pIn each of the SINGLE BATTLE ROOMS,\\nseven TRAINERS await your challenge.\\pIf you manage to defeat all seven,\\nyou will earn Battle Points.\\pIf you want to interrupt your\\nchallenge, please save the game.\\pIf you don't save before interrupting,\\nyou will be disqualified."
+},
+{
+"en": "Now please select the three POKéMON\\nthat are to be entered."
+},
+{
+"en": "Where the talents of TRAINERS\\nare put to the test!\\pWelcome to the BATTLE TOWER!\\pI am your guide to the DOUBLE\\nBATTLE ROOMS."
+},
+{
+"en": "Would you like to take the DOUBLE\\nBATTLE ROOM challenge?"
+},
+{
+"en": "The BATTLE TOWER's DOUBLE BATTLE\\nROOMS are facilities for conducting\\lDOUBLE BATTLES with four POKéMON.\\pThere are many DOUBLE BATTLE ROOMS\\nin the BATTLE TOWER for team battles.\\pIn each of the DOUBLE BATTLE ROOMS,\\nseven TRAINERS await your challenge.\\pIf you manage to defeat all seven,\\nyou will earn Battle Points.\\pIf you want to interrupt your\\nchallenge, please save the game.\\pIf you don't save before interrupting,\\nyou will be disqualified."
+},
+{
+"en": "Now please select the four POKéMON\\nthat are to be entered."
+},
+{
+"en": "Where the talents of TRAINERS\\nare put to the test!\\pWelcome to the BATTLE TOWER!\\pI am your guide to the MULTI\\nBATTLE ROOMS."
+},
+{
+"en": "Would you like to take the MULTI\\nBATTLE ROOM challenge?"
+},
+{
+"en": "The BATTLE TOWER's MULTI BATTLE\\nROOMS are facilities for conducting\\lMULTI BATTLES.\\pFor MULTI BATTLES, you must partner\\nwith a TRAINER in the TOWER and enter\\lwith two POKéMON each.\\pInside the TOWER is a room named\\nthe BATTLE SALON where you may meet\\lother TRAINERS.\\pThere, you must find a TRAINER to act\\nas your partner in MULTI BATTLES.\\pOnce you have partnered up, you will\\nbe shown to a MULTI BATTLE ROOM.\\pIn the MULTI BATTLE ROOM, seven\\ntag teams await your challenge.\\pIf you manage to defeat all seven\\nteams, you will earn Battle Points.\\pIf you want to interrupt your\\nchallenge, please save the game.\\pIf you don't save before interrupting,\\nyou will be disqualified."
+},
+{
+"en": "Now please select the two POKéMON\\nthat are to be entered."
+},
+{
+"en": "Where the talents of TRAINERS\\nare put to the test!\\pWelcome to the BATTLE TOWER!\\pI am your guide to the LINK MULTI\\nBATTLE ROOMS."
+},
+{
+"en": "Would you like to take the LINK MULTI\\nBATTLE ROOM challenge?"
+},
+{
+"en": "The BATTLE TOWER's MULTI BATTLE\\nROOMS are facilities for conducting\\lMULTI BATTLES with a friend.\\pYou must link with your friend using\\nWireless Adapters or a Game Boy\\lAdvance Game Link cable.\\pYou must partner with your friend and\\nenter two different kinds of POKéMON.\\pThere are many MULTI BATTLE ROOMS\\nin the BATTLE TOWER for team battles.\\pIn a MULTI BATTLE ROOM, seven\\ntag teams await you and your friend\\lto make a tag-team challenge.\\pIf you manage to defeat all seven\\nteams, you will earn Battle Points.\\pPlease beware that unlike other ROOMS,\\nyou may not interrupt your challenge.\\pOnce you start, you must battle seven\\nMULTI BATTLES in a row nonstop."
+},
+{
+"en": "You have chosen the same kind of\\nPOKéMON as your friend.\\pPlease choose two POKéMON different\\nfrom your friend's, match the level\\lyou wish to enter, and register again."
+},
+{
+"en": "The LINK MULTI BATTLE ROOM challenge\\nis only for two linked players."
+},
+{
+"en": "Your friend has also selected\\nthe POKéMON {STR_VAR_1}."
+},
+{
+"en": "Your friend has also selected the\\nPOKéMON {STR_VAR_1} and {STR_VAR_2}."
+},
+{
+"en": "Your friend has chosen a different\\nbattle level."
+},
+{
+"en": "Your friend has chosen a different\\nbattle level.\\pYour friend has also selected\\nthe POKéMON {STR_VAR_1}."
+},
+{
+"en": "Your friend has chosen a different\\nbattle level.\\pYour friend has also selected the\\nPOKéMON {STR_VAR_1} and {STR_VAR_2}."
+},
+{
+"en": "Please choose two POKéMON different\\nfrom your friend's, match the level\\lyou wish to enter, and register again."
+},
+{
+"en": "I will save the game before\\nshowing you in. Please wait."
+},
+{
+"en": "Congratulations!\\nYou have defeated the SALON MAIDEN\\land swept seven TRAINERS!"
+},
+{
+"en": "In recognition of your infinite talent,\\nwe award you these Battle Point(s)."
+},
+{
+"en": "{PLAYER} obtained {STR_VAR_1} Battle Point(s)."
+},
+{
+"en": "The BATTLE TOWER rules are listed."
+},
+{
+"en": "The BATTLE TOWER is a facility where\\nfour types of battles are waged--\\lSINGLE BATTLE, DOUBLE BATTLE, MULTI\\lBATTLE, and LINK MULTI BATTLE.\\pFor each of these types, there are\\nseparate BATTLE ROOMS.\\pPlease speak with a guide offering\\nthe type of battle you wish to enter."
+},
+{
+"en": "Depending on the BATTLE ROOM you are\\nentering, you will be required to take\\la certain number of POKéMON.\\pThe SINGLE BATTLE mode requires\\nthree POKéMON.\\pThe DOUBLE BATTLE mode requires four,\\nand the MULTI modes both require two."
+},
+{
+"en": "The BATTLE SALON is where you must\\nfind a partner to form a tag team for\\lthe MULTI BATTLE ROOM challenge.\\pChoose the best partner for you by\\nexamining other TRAINERS'\\lPOKéMON and their moves.\\pYou may choose a new tag partner\\nafter winning seven straight matches."
+},
+{
+"en": "The LINK MULTI BATTLE Mode is for two\\nfriends to mount a challenge together.\\pYou and your friend must be linked with\\nWireless Adapters or a GBA Game Link\\lcable.\\pYou must choose two POKéMON at\\nthe registration counter.\\pThese POKéMON must be different\\nfrom those of your friend.\\pYou may not interrupt this challenge\\nin the middle, unlike other modes."
+}
+]

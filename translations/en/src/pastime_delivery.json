@@ -1,0 +1,119 @@
+[
+{
+"en": "OLDALE TOWN"
+},
+{
+"en": "PETALBURG CITY"
+},
+{
+"en": "RUSTBORO CITY"
+},
+{
+"en": "SLATEPORT CITY"
+},
+{
+"en": "MAUVILLE CITY"
+},
+{
+"en": "FALLARBOR TOWN"
+},
+{
+"en": "LILYCOVE CITY"
+},
+{
+"en": "a box of POKéBLOCKS"
+},
+{
+"en": "a crate of BERRIES"
+},
+{
+"en": "spare BIKE parts"
+},
+{
+"en": "a birthday cake"
+},
+{
+"en": "a stack of comics"
+},
+{
+"en": "a potted plant"
+},
+{
+"en": "a big bag of PokéFOOD"
+},
+{
+"en": "a rolled-up rug"
+},
+{
+"en": "PARCEL LATE!"
+},
+{
+"en": "Deliver it anyway for half pay."
+},
+{
+"en": "You're carrying "
+},
+{
+"en": "\\nfor "
+},
+{
+"en": ".\\pTime left: "
+},
+{
+"en": ".\\nWant to give up the job?"
+},
+{
+"en": ".\\pIt's late, but they'll still pay\\nhalf. Want to give up the job?"
+},
+{
+"en": "I've got "
+},
+{
+"en": "\\nfor the desk in "
+},
+{
+"en": ".\\pTime limit: "
+},
+{
+"en": ". It pays ¥"
+},
+{
+"en": ".\\nWill you take it?"
+},
+{
+"en": "Delivered in "
+},
+{
+"en": "!\\nEXPRESS! That's a bonus for you!"
+},
+{
+"en": ".\\nRight on time. Thank you!"
+},
+{
+"en": "…\\nLate, so half pay. Sorry!"
+},
+{
+"en": "\\p{PLAYER} got ¥"
+},
+{
+"en": "No parcel. Visit a PARCEL DESK!"
+},
+{
+"en": "To "
+},
+{
+"en": "{COLOR RED}{SHADOW LIGHT_RED}LATE"
+},
+{
+"en": "Left "
+},
+{
+"en": "Carrying "
+},
+{
+"en": "Parcels delivered{CLEAR_TO 128}"
+},
+{
+"en": "DELIVERY JOBS"
+}
+]

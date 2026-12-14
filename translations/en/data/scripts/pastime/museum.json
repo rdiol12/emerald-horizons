@@ -1,0 +1,62 @@
+[
+{
+"en": "Welcome to the NATURAL HISTORY\\nWING! I'm the curator.\\pWe're building a hall of fossils\\nand rare Pokémon. Can you help?"
+},
+{
+"en": "What have you brought for us?"
+},
+{
+"en": "DONATE FOSSIL"
+},
+{
+"en": "SHOW RARE POKéMON"
+},
+{
+"en": "DONATE PHOTOS"
+},
+{
+"en": "Come back with more discoveries!"
+},
+{
+"en": "Oh! Is that a {STR_VAR_1}?\\nMay the museum keep it?"
+},
+{
+"en": "{PLAYER} donated the\\n{STR_VAR_1}!"
+},
+{
+"en": "Wonderful! We'll build a model of\\n{STR_VAR_2} from it for the hall."
+},
+{
+"en": "You don't have a fossil we don't\\nalready have.\\pThey turn up in caves, digs and\\ndeep underground."
+},
+{
+"en": "Show me a rare Pokémon: a legend,\\na shiny, an ULTRA BEAST…\\pDon't worry, it stays with you.\\nWe only take notes and sketches!"
+},
+{
+"en": "The curator sketched {STR_VAR_1}\\nfor the rare Pokémon hall!"
+},
+{
+"en": "Magnificent! Our model makers will\\nget to work right away."
+},
+{
+"en": "A fine {STR_VAR_1}, but not a rare\\none, I'm afraid."
+},
+{
+"en": "We already have {STR_VAR_1} in\\nthe hall. Thank you, though!"
+},
+{
+"en": "The rare Pokémon hall is full!\\nWhat a collection!"
+},
+{
+"en": "An EGG? We'll wait until it hatches,\\nthank you."
+},
+{
+"en": "{STR_VAR_1} new photos! We'll hang them\\non the photo wall."
+},
+{
+"en": "Take photos of Pokémon with\\nR > PHOTO, then bring them here!"
+},
+{
+"en": "The museum is growing thanks to\\nyou. Please accept this."
+}
+]

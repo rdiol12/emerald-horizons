@@ -1,0 +1,2109 @@
+[
+{
+"en": "No Ability."
+},
+{
+"en": "Stench",
+"max": 16
+},
+{
+"en": "Moves may cause flinching."
+},
+{
+"en": "Drizzle",
+"max": 16
+},
+{
+"en": "Summons rain in battle."
+},
+{
+"en": "Speed Boost",
+"max": 16
+},
+{
+"en": "Speed raises every turn."
+},
+{
+"en": "Battle Armor",
+"max": 16
+},
+{
+"en": "Blocks critical hits."
+},
+{
+"en": "Sturdy",
+"max": 16
+},
+{
+"en": "Negates 1-hit KO attacks."
+},
+{
+"en": "Damp",
+"max": 16
+},
+{
+"en": "Prevents self-destruction."
+},
+{
+"en": "Limber",
+"max": 16
+},
+{
+"en": "Prevents paralysis."
+},
+{
+"en": "Sand Veil",
+"max": 16
+},
+{
+"en": "Ups evasion in a sandstorm."
+},
+{
+"en": "Static",
+"max": 16
+},
+{
+"en": "May paralyze on contact."
+},
+{
+"en": "Volt Absorb",
+"max": 16
+},
+{
+"en": "Restores if hit by Electric."
+},
+{
+"en": "Water Absorb",
+"max": 16
+},
+{
+"en": "Restores HP if hit by Water."
+},
+{
+"en": "Oblivious",
+"max": 16
+},
+{
+"en": "Cloud Nine",
+"max": 16
+},
+{
+"en": "Negates weather effects."
+},
+{
+"en": "Compound Eyes",
+"max": 16
+},
+{
+"en": "Boosts accuracy."
+},
+{
+"en": "Insomnia",
+"max": 16
+},
+{
+"en": "Prevents sleep."
+},
+{
+"en": "Color Change",
+"max": 16
+},
+{
+"en": "Changes type to foe's move."
+},
+{
+"en": "Immunity",
+"max": 16
+},
+{
+"en": "Prevents poisoning."
+},
+{
+"en": "Flash Fire",
+"max": 16
+},
+{
+"en": "Powers up Fire if hit by it."
+},
+{
+"en": "Shield Dust",
+"max": 16
+},
+{
+"en": "Blocks foes' added effects."
+},
+{
+"en": "Own Tempo",
+"max": 16
+},
+{
+"en": "Prevents confusion."
+},
+{
+"en": "Suction Cups",
+"max": 16
+},
+{
+"en": "Can't be forced to switch."
+},
+{
+"en": "Intimidate",
+"max": 16
+},
+{
+"en": "Lowers foes' Atk on entry."
+},
+{
+"en": "Shadow Tag",
+"max": 16
+},
+{
+"en": "Prevents the foes' escape."
+},
+{
+"en": "Rough Skin",
+"max": 16
+},
+{
+"en": "Damages foe on contact."
+},
+{
+"en": "Wonder Guard",
+"max": 16
+},
+{
+"en": "Only “supereffective” hits."
+},
+{
+"en": "Levitate",
+"max": 16
+},
+{
+"en": "Not hit by Ground attacks."
+},
+{
+"en": "Effect Spore",
+"max": 16
+},
+{
+"en": "Contact may psn/slp/par."
+},
+{
+"en": "Synchronize",
+"max": 16
+},
+{
+"en": "Passes on brn/par/psn."
+},
+{
+"en": "Clear Body",
+"max": 16
+},
+{
+"en": "Stats can't be lowered."
+},
+{
+"en": "Natural Cure",
+"max": 16
+},
+{
+"en": "Heals status upon switch."
+},
+{
+"en": "Lightning Rod",
+"max": 16
+},
+{
+"en": "Serene Grace",
+"max": 16
+},
+{
+"en": "Promotes added effects."
+},
+{
+"en": "Swift Swim",
+"max": 16
+},
+{
+"en": "Boosts Speed in rain."
+},
+{
+"en": "Chlorophyll",
+"max": 16
+},
+{
+"en": "Boosts Speed in sunlight."
+},
+{
+"en": "Illuminate",
+"max": 16
+},
+{
+"en": "Accuracy can't be lowered."
+},
+{
+"en": "Trace",
+"max": 16
+},
+{
+"en": "Copies a foe's Ability."
+},
+{
+"en": "Huge Power",
+"max": 16
+},
+{
+"en": "Doubles Attack."
+},
+{
+"en": "Poison Point",
+"max": 16
+},
+{
+"en": "May poison foe on contact."
+},
+{
+"en": "Inner Focus",
+"max": 16
+},
+{
+"en": "Prevents flinching."
+},
+{
+"en": "Magma Armor",
+"max": 16
+},
+{
+"en": "Water Veil",
+"max": 16
+},
+{
+"en": "Prevents burns."
+},
+{
+"en": "Magnet Pull",
+"max": 16
+},
+{
+"en": "Traps Steel-type foes."
+},
+{
+"en": "Soundproof",
+"max": 16
+},
+{
+"en": "Avoids sound-based moves."
+},
+{
+"en": "Rain Dish",
+"max": 16
+},
+{
+"en": "Slight HP recovery in rain."
+},
+{
+"en": "Sand Stream",
+"max": 16
+},
+{
+"en": "Summons a sandstorm."
+},
+{
+"en": "Pressure",
+"max": 16
+},
+{
+"en": "Raises foe's PP usage."
+},
+{
+"en": "Thick Fat",
+"max": 16
+},
+{
+"en": "Halves Fire and Ice damage."
+},
+{
+"en": "Early Bird",
+"max": 16
+},
+{
+"en": "Awakens twice as fast."
+},
+{
+"en": "Flame Body",
+"max": 16
+},
+{
+"en": "May burn foe on contact."
+},
+{
+"en": "Run Away",
+"max": 16
+},
+{
+"en": "Enables a sure getaway."
+},
+{
+"en": "Keen Eye",
+"max": 16
+},
+{
+"en": "Hyper Cutter",
+"max": 16
+},
+{
+"en": "Attack can't be lowered."
+},
+{
+"en": "Pickup",
+"max": 16
+},
+{
+"en": "May pick up items."
+},
+{
+"en": "Truant",
+"max": 16
+},
+{
+"en": "Moves only every two turns."
+},
+{
+"en": "Hustle",
+"max": 16
+},
+{
+"en": "Trades accuracy for power."
+},
+{
+"en": "Cute Charm",
+"max": 16
+},
+{
+"en": "May infatuate on contact."
+},
+{
+"en": "Plus",
+"max": 16
+},
+{
+"en": "Ups Sp. Atk with Minus."
+},
+{
+"en": "Minus",
+"max": 16
+},
+{
+"en": "Ups Sp. Atk with Plus."
+},
+{
+"en": "Forecast",
+"max": 16
+},
+{
+"en": "Changes with the weather."
+},
+{
+"en": "Sticky Hold",
+"max": 16
+},
+{
+"en": "Held item can't be removed."
+},
+{
+"en": "Shed Skin",
+"max": 16
+},
+{
+"en": "May heal status problems."
+},
+{
+"en": "Guts",
+"max": 16
+},
+{
+"en": "Boosts Attack if statused."
+},
+{
+"en": "Marvel Scale",
+"max": 16
+},
+{
+"en": "Ups Defense if statused."
+},
+{
+"en": "Liquid Ooze",
+"max": 16
+},
+{
+"en": "Damages HP-draining foes."
+},
+{
+"en": "Overgrow",
+"max": 16
+},
+{
+"en": "Ups Grass moves at low HP."
+},
+{
+"en": "Blaze",
+"max": 16
+},
+{
+"en": "Ups Fire moves at low HP."
+},
+{
+"en": "Torrent",
+"max": 16
+},
+{
+"en": "Ups Water moves at low HP."
+},
+{
+"en": "Swarm",
+"max": 16
+},
+{
+"en": "Ups Bug moves at low HP."
+},
+{
+"en": "Rock Head",
+"max": 16
+},
+{
+"en": "Prevents recoil damage."
+},
+{
+"en": "Drought",
+"max": 16
+},
+{
+"en": "Summons sunlight in battle."
+},
+{
+"en": "Arena Trap",
+"max": 16
+},
+{
+"en": "Prevents foes from fleeing."
+},
+{
+"en": "Vital Spirit",
+"max": 16
+},
+{
+"en": "White Smoke",
+"max": 16
+},
+{
+"en": "Pure Power",
+"max": 16
+},
+{
+"en": "Shell Armor",
+"max": 16
+},
+{
+"en": "Air Lock",
+"max": 16
+},
+{
+"en": "Tangled Feet",
+"max": 16
+},
+{
+"en": "Boosts evasion if confused."
+},
+{
+"en": "Motor Drive",
+"max": 16
+},
+{
+"en": "Ups Speed if hit by Electr."
+},
+{
+"en": "Rivalry",
+"max": 16
+},
+{
+"en": "Strong vs. opposite gender."
+},
+{
+"en": "Steadfast",
+"max": 16
+},
+{
+"en": "Flinching raises Speed."
+},
+{
+"en": "Snow Cloak",
+"max": 16
+},
+{
+"en": "Gluttony",
+"max": 16
+},
+{
+"en": "Eats Berries at half HP."
+},
+{
+"en": "Anger Point",
+"max": 16
+},
+{
+"en": "Maxes Attack when crit."
+},
+{
+"en": "Unburden",
+"max": 16
+},
+{
+"en": "Item loss boosts Speed."
+},
+{
+"en": "Heatproof",
+"max": 16
+},
+{
+"en": "Halves Fire-type damage."
+},
+{
+"en": "Simple",
+"max": 16
+},
+{
+"en": "Doubles stat changes."
+},
+{
+"en": "Dry Skin",
+"max": 16
+},
+{
+"en": "Heat hurts, Water restores."
+},
+{
+"en": "Download",
+"max": 16
+},
+{
+"en": "Ups offense based on foe."
+},
+{
+"en": "Iron Fist",
+"max": 16
+},
+{
+"en": "Powers up punching moves."
+},
+{
+"en": "Poison Heal",
+"max": 16
+},
+{
+"en": "Restores HP if poisoned."
+},
+{
+"en": "Adaptability",
+"max": 16
+},
+{
+"en": "Powers up same-type moves."
+},
+{
+"en": "Skill Link",
+"max": 16
+},
+{
+"en": "Maxes multistrike hits."
+},
+{
+"en": "Hydration",
+"max": 16
+},
+{
+"en": "Cures status in rain."
+},
+{
+"en": "Solar Power",
+"max": 16
+},
+{
+"en": "Sunlight boosts, but hurts."
+},
+{
+"en": "Quick Feet",
+"max": 16
+},
+{
+"en": "Boosts Speed if statused."
+},
+{
+"en": "Normalize",
+"max": 16
+},
+{
+"en": "Moves become Normal-type."
+},
+{
+"en": "Sniper",
+"max": 16
+},
+{
+"en": "Powers up critical hits."
+},
+{
+"en": "Magic Guard",
+"max": 16
+},
+{
+"en": "Only damaged by attacks."
+},
+{
+"en": "No Guard",
+"max": 16
+},
+{
+"en": "Ensures all attacks land."
+},
+{
+"en": "Stall",
+"max": 16
+},
+{
+"en": "Always last to use moves."
+},
+{
+"en": "Technician",
+"max": 16
+},
+{
+"en": "Powers up weak moves."
+},
+{
+"en": "Leaf Guard",
+"max": 16
+},
+{
+"en": "Blocks status in sunlight."
+},
+{
+"en": "Klutz",
+"max": 16
+},
+{
+"en": "Can't use held items."
+},
+{
+"en": "Mold Breaker",
+"max": 16
+},
+{
+"en": "Moves ignore Abilities."
+},
+{
+"en": "Super Luck",
+"max": 16
+},
+{
+"en": "Raises critical-hit ratio."
+},
+{
+"en": "Aftermath",
+"max": 16
+},
+{
+"en": "Fainting damages the foe."
+},
+{
+"en": "Anticipation",
+"max": 16
+},
+{
+"en": "Senses dangerous moves."
+},
+{
+"en": "Forewarn",
+"max": 16
+},
+{
+"en": "Determines a foe's move."
+},
+{
+"en": "Unaware",
+"max": 16
+},
+{
+"en": "Ignores foes' stat changes."
+},
+{
+"en": "Tinted Lens",
+"max": 16
+},
+{
+"en": "Ups “not very effective”."
+},
+{
+"en": "Filter",
+"max": 16
+},
+{
+"en": "Weakens “supereffective”."
+},
+{
+"en": "Slow Start",
+"max": 16
+},
+{
+"en": "Takes 5 turns to get going."
+},
+{
+"en": "Scrappy",
+"max": 16
+},
+{
+"en": "Normal & Fight. hit Ghosts."
+},
+{
+"en": "Storm Drain",
+"max": 16
+},
+{
+"en": "Ice Body",
+"max": 16
+},
+{
+"en": "Solid Rock",
+"max": 16
+},
+{
+"en": "Snow Warning",
+"max": 16
+},
+{
+"en": "Summons snow in battle."
+},
+{
+"en": "Honey Gather",
+"max": 16
+},
+{
+"en": "May gather Honey."
+},
+{
+"en": "Frisk",
+"max": 16
+},
+{
+"en": "Checks a foe's held item."
+},
+{
+"en": "Reckless",
+"max": 16
+},
+{
+"en": "Powers up recoil moves."
+},
+{
+"en": "Multitype",
+"max": 16
+},
+{
+"en": "Matches Plate or Z-Crystal."
+},
+{
+"en": "Flower Gift",
+"max": 16
+},
+{
+"en": "Sun ups allies' Atk & Sp.Def."
+},
+{
+"en": "Bad Dreams",
+"max": 16
+},
+{
+"en": "Damages sleeping foes."
+},
+{
+"en": "Pickpocket",
+"max": 16
+},
+{
+"en": "Steals foe's item if hit."
+},
+{
+"en": "Sheer Force",
+"max": 16
+},
+{
+"en": "Trades effects for power."
+},
+{
+"en": "Contrary",
+"max": 16
+},
+{
+"en": "Reverses stat changes."
+},
+{
+"en": "Unnerve",
+"max": 16
+},
+{
+"en": "Foes can't eat Berries."
+},
+{
+"en": "Defiant",
+"max": 16
+},
+{
+"en": "Stat-lowering ups Attack."
+},
+{
+"en": "Defeatist",
+"max": 16
+},
+{
+"en": "Halves offenses at half HP."
+},
+{
+"en": "Cursed Body",
+"max": 16
+},
+{
+"en": "Contact may disable move."
+},
+{
+"en": "Healer",
+"max": 16
+},
+{
+"en": "May cure ally's status."
+},
+{
+"en": "Friend Guard",
+"max": 16
+},
+{
+"en": "Reduces damage to allies."
+},
+{
+"en": "Weak Armor",
+"max": 16
+},
+{
+"en": "Hits change Def and Speed."
+},
+{
+"en": "Heavy Metal",
+"max": 16
+},
+{
+"en": "Doubles weight."
+},
+{
+"en": "Light Metal",
+"max": 16
+},
+{
+"en": "Halves weight."
+},
+{
+"en": "Multiscale",
+"max": 16
+},
+{
+"en": "Reduces damage at full HP."
+},
+{
+"en": "Toxic Boost",
+"max": 16
+},
+{
+"en": "Boosts Attack if poisoned."
+},
+{
+"en": "Flare Boost",
+"max": 16
+},
+{
+"en": "Boosts Sp. Atk if burned."
+},
+{
+"en": "Harvest",
+"max": 16
+},
+{
+"en": "May create another Berry."
+},
+{
+"en": "Telepathy",
+"max": 16
+},
+{
+"en": "Dodges ally's attacks."
+},
+{
+"en": "Moody",
+"max": 16
+},
+{
+"en": "Stats change every turn."
+},
+{
+"en": "Overcoat",
+"max": 16
+},
+{
+"en": "Poison Touch",
+"max": 16
+},
+{
+"en": "Contact moves may poison."
+},
+{
+"en": "Regenerator",
+"max": 16
+},
+{
+"en": "Restores HP upon switch."
+},
+{
+"en": "Big Pecks",
+"max": 16
+},
+{
+"en": "Defense can't be lowered."
+},
+{
+"en": "Sand Rush",
+"max": 16
+},
+{
+"en": "Ups Speed in a sandstorm."
+},
+{
+"en": "Wonder Skin",
+"max": 16
+},
+{
+"en": "May avoid status moves."
+},
+{
+"en": "Analytic",
+"max": 16
+},
+{
+"en": "Boosts power if last to act."
+},
+{
+"en": "Illusion",
+"max": 16
+},
+{
+"en": "Disguises as a partner."
+},
+{
+"en": "Imposter",
+"max": 16
+},
+{
+"en": "Transforms into the foe."
+},
+{
+"en": "Infiltrator",
+"max": 16
+},
+{
+"en": "Passes through barriers."
+},
+{
+"en": "Mummy",
+"max": 16
+},
+{
+"en": "Ability spreads on contact."
+},
+{
+"en": "Moxie",
+"max": 16
+},
+{
+"en": "Raises Attack after KOs."
+},
+{
+"en": "Justified",
+"max": 16
+},
+{
+"en": "Ups Attack if hit by Dark."
+},
+{
+"en": "Rattled",
+"max": 16
+},
+{
+"en": "Raises Speed when scared."
+},
+{
+"en": "Magic Bounce",
+"max": 16
+},
+{
+"en": "Reflects status moves."
+},
+{
+"en": "Sap Sipper",
+"max": 16
+},
+{
+"en": "Ups Attack if hit by Grass."
+},
+{
+"en": "Prankster",
+"max": 16
+},
+{
+"en": "Status moves have priority."
+},
+{
+"en": "Sand Force",
+"max": 16
+},
+{
+"en": "Powers up in a sandstorm."
+},
+{
+"en": "Iron Barbs",
+"max": 16
+},
+{
+"en": "Zen Mode",
+"max": 16
+},
+{
+"en": "Changes shape at half HP."
+},
+{
+"en": "Victory Star",
+"max": 16
+},
+{
+"en": "Boosts allies' accuracy."
+},
+{
+"en": "Turboblaze",
+"max": 16
+},
+{
+"en": "Teravolt",
+"max": 16
+},
+{
+"en": "Aroma Veil",
+"max": 16
+},
+{
+"en": "Allies can't be move-bound."
+},
+{
+"en": "Flower Veil",
+"max": 16
+},
+{
+"en": "Mist for Grass-type allies."
+},
+{
+"en": "Cheek Pouch",
+"max": 16
+},
+{
+"en": "Eating a Berry restores HP."
+},
+{
+"en": "Protean",
+"max": 16
+},
+{
+"en": "Changes type to used move."
+},
+{
+"en": "Fur Coat",
+"max": 16
+},
+{
+"en": "Halves physical damage."
+},
+{
+"en": "Magician",
+"max": 16
+},
+{
+"en": "Steals the foe's held item."
+},
+{
+"en": "Bulletproof",
+"max": 16
+},
+{
+"en": "Blocks ball and bomb moves."
+},
+{
+"en": "Competitive",
+"max": 16
+},
+{
+"en": "Stat-lowering ups Sp. Atk."
+},
+{
+"en": "Strong Jaw",
+"max": 16
+},
+{
+"en": "Boosts biting moves."
+},
+{
+"en": "Refrigerate",
+"max": 16
+},
+{
+"en": "Normal moves become Ice."
+},
+{
+"en": "Sweet Veil",
+"max": 16
+},
+{
+"en": "Protects allies from sleep."
+},
+{
+"en": "Stance Change",
+"max": 16
+},
+{
+"en": "Swaps Forme as it battles."
+},
+{
+"en": "Gale Wings",
+"max": 16
+},
+{
+"en": "Flying moves have priority."
+},
+{
+"en": "Mega Launcher",
+"max": 16
+},
+{
+"en": "Powers up pulse moves."
+},
+{
+"en": "Grass Pelt",
+"max": 16
+},
+{
+"en": "Grassy Terrain ups Defense."
+},
+{
+"en": "Symbiosis",
+"max": 16
+},
+{
+"en": "Passes held item to ally."
+},
+{
+"en": "Tough Claws",
+"max": 16
+},
+{
+"en": "Powers up contact moves."
+},
+{
+"en": "Pixilate",
+"max": 16
+},
+{
+"en": "Normal moves become Fairy."
+},
+{
+"en": "Gooey",
+"max": 16
+},
+{
+"en": "Contact lowers foe's Speed."
+},
+{
+"en": "Aerilate",
+"max": 16
+},
+{
+"en": "Normal moves become Flying."
+},
+{
+"en": "Parental Bond",
+"max": 16
+},
+{
+"en": "Parent & child each attack."
+},
+{
+"en": "Dark Aura",
+"max": 16
+},
+{
+"en": "Ups all Dark-type moves."
+},
+{
+"en": "Fairy Aura",
+"max": 16
+},
+{
+"en": "Ups all Fairy-type moves."
+},
+{
+"en": "Aura Break",
+"max": 16
+},
+{
+"en": "Reverses Aura Abilities."
+},
+{
+"en": "Primordial Sea",
+"max": 16
+},
+{
+"en": "Summons heavy rain."
+},
+{
+"en": "Desolate Land",
+"max": 16
+},
+{
+"en": "Summons extreme sunlight."
+},
+{
+"en": "Delta Stream",
+"max": 16
+},
+{
+"en": "Summons strong winds."
+},
+{
+"en": "Stamina",
+"max": 16
+},
+{
+"en": "Raises Defense when hit."
+},
+{
+"en": "Wimp Out",
+"max": 16
+},
+{
+"en": "Switches out at half HP."
+},
+{
+"en": "Emergency Exit",
+"max": 16
+},
+{
+"en": "Water Compaction",
+"max": 16
+},
+{
+"en": "Ups Defense if hit by Water."
+},
+{
+"en": "Merciless",
+"max": 16
+},
+{
+"en": "Critical hits poisoned foes."
+},
+{
+"en": "Shields Down",
+"max": 16
+},
+{
+"en": "Shell breaks at half HP."
+},
+{
+"en": "Stakeout",
+"max": 16
+},
+{
+"en": "Stronger on foe's switch in."
+},
+{
+"en": "Water Bubble",
+"max": 16
+},
+{
+"en": "Guards from Fire and burns."
+},
+{
+"en": "Steelworker",
+"max": 16
+},
+{
+"en": "Ups Steel-type moves."
+},
+{
+"en": "Berserk",
+"max": 16
+},
+{
+"en": "Boosts Sp. Atk at half HP."
+},
+{
+"en": "Slush Rush",
+"max": 16
+},
+{
+"en": "Long Reach",
+"max": 16
+},
+{
+"en": "Moves don't make contact."
+},
+{
+"en": "Liquid Voice",
+"max": 16
+},
+{
+"en": "Sound moves become Water."
+},
+{
+"en": "Triage",
+"max": 16
+},
+{
+"en": "Healing moves have priority."
+},
+{
+"en": "Galvanize",
+"max": 16
+},
+{
+"en": "Normal moves turn Electric."
+},
+{
+"en": "Surge Surfer",
+"max": 16
+},
+{
+"en": "Electric Terrain ups Speed."
+},
+{
+"en": "Schooling",
+"max": 16
+},
+{
+"en": "Forms a school at high HP."
+},
+{
+"en": "Disguise",
+"max": 16
+},
+{
+"en": "Shroud protects once."
+},
+{
+"en": "Battle Bond",
+"max": 16
+},
+{
+"en": "Changes form after a KO."
+},
+{
+"en": "Power Construct",
+"max": 16
+},
+{
+"en": "Changes Forme at half HP."
+},
+{
+"en": "Corrosion",
+"max": 16
+},
+{
+"en": "Can poison Steel & Poison."
+},
+{
+"en": "Comatose",
+"max": 16
+},
+{
+"en": "Always drowsing."
+},
+{
+"en": "Queenly Majesty",
+"max": 16
+},
+{
+"en": "Allies block priority moves."
+},
+{
+"en": "Innards Out",
+"max": 16
+},
+{
+"en": "Damages the foe if KO'd."
+},
+{
+"en": "Dancer",
+"max": 16
+},
+{
+"en": "Dances along with others."
+},
+{
+"en": "Battery",
+"max": 16
+},
+{
+"en": "Boosts ally's Sp. Atk."
+},
+{
+"en": "Fluffy",
+"max": 16
+},
+{
+"en": "Halves contact, heat hurts."
+},
+{
+"en": "Dazzling",
+"max": 16
+},
+{
+"en": "Soul-Heart",
+"max": 16
+},
+{
+"en": "Others fainting ups Sp. Atk."
+},
+{
+"en": "Tangling Hair",
+"max": 16
+},
+{
+"en": "Receiver",
+"max": 16
+},
+{
+"en": "Copies fainted ally Ability."
+},
+{
+"en": "Power Of Alchemy",
+"max": 16
+},
+{
+"en": "Beast Boost",
+"max": 16
+},
+{
+"en": "Raises best stat after KOs."
+},
+{
+"en": "RKS System",
+"max": 16
+},
+{
+"en": "Matches held memory's type."
+},
+{
+"en": "Electric Surge",
+"max": 16
+},
+{
+"en": "Makes the field electrified."
+},
+{
+"en": "Psychic Surge",
+"max": 16
+},
+{
+"en": "Makes the field weird."
+},
+{
+"en": "Misty Surge",
+"max": 16
+},
+{
+"en": "Makes the field misty."
+},
+{
+"en": "Grassy Surge",
+"max": 16
+},
+{
+"en": "Makes the field grassy."
+},
+{
+"en": "Full Metal Body",
+"max": 16
+},
+{
+"en": "Shadow Shield",
+"max": 16
+},
+{
+"en": "Prism Armor",
+"max": 16
+},
+{
+"en": "Neuroforce",
+"max": 16
+},
+{
+"en": "Ups “supereffective” hits."
+},
+{
+"en": "Intrepid Sword",
+"max": 16
+},
+{
+"en": "Dauntless Shield",
+"max": 16
+},
+{
+"en": "Libero",
+"max": 16
+},
+{
+"en": "Ball Fetch",
+"max": 16
+},
+{
+"en": "Fetches first failed Ball."
+},
+{
+"en": "Cotton Down",
+"max": 16
+},
+{
+"en": "Lowers others' Speed if hit."
+},
+{
+"en": "Propeller Tail",
+"max": 16
+},
+{
+"en": "Ignores foes' move-drawing."
+},
+{
+"en": "Mirror Armor",
+"max": 16
+},
+{
+"en": "Bounces stat-lowering."
+},
+{
+"en": "Gulp Missile",
+"max": 16
+},
+{
+"en": "Spits when hit after Dive."
+},
+{
+"en": "Stalwart",
+"max": 16
+},
+{
+"en": "Steam Engine",
+"max": 16
+},
+{
+"en": "Fire & Water hits up Speed."
+},
+{
+"en": "Punk Rock",
+"max": 16
+},
+{
+"en": "Boosts and resists sound."
+},
+{
+"en": "Sand Spit",
+"max": 16
+},
+{
+"en": "Summons a sandstorm if hit."
+},
+{
+"en": "Ice Scales",
+"max": 16
+},
+{
+"en": "Halves special damage."
+},
+{
+"en": "Ripen",
+"max": 16
+},
+{
+"en": "Doubles Berry effects."
+},
+{
+"en": "Ice Face",
+"max": 16
+},
+{
+"en": "Power Spot",
+"max": 16
+},
+{
+"en": "Powers up ally's moves."
+},
+{
+"en": "Mimicry",
+"max": 16
+},
+{
+"en": "Changes type on terrain."
+},
+{
+"en": "Screen Cleaner",
+"max": 16
+},
+{
+"en": "Nullifies barriers on entry."
+},
+{
+"en": "Steely Spirit",
+"max": 16
+},
+{
+"en": "Ups allies' Steel moves."
+},
+{
+"en": "Perish Body",
+"max": 16
+},
+{
+"en": "Foe faints in 3 turns if hit."
+},
+{
+"en": "Wandering Spirit",
+"max": 16
+},
+{
+"en": "Swaps Abilities on contact."
+},
+{
+"en": "Gorilla Tactics",
+"max": 16
+},
+{
+"en": "Ups Attack and locks move."
+},
+{
+"en": "Neutralizing Gas",
+"max": 16
+},
+{
+"en": "Nullifies others' Abilities."
+},
+{
+"en": "Pastel Veil",
+"max": 16
+},
+{
+"en": "Allies can't be poisoned."
+},
+{
+"en": "Hunger Switch",
+"max": 16
+},
+{
+"en": "Changes form every turn."
+},
+{
+"en": "Quick Draw",
+"max": 16
+},
+{
+"en": "Occasionally moves first."
+},
+{
+"en": "Unseen Fist",
+"max": 16
+},
+{
+"en": "Contact evades protection."
+},
+{
+"en": "Curious Medicine",
+"max": 16
+},
+{
+"en": "Removes ally stat changes."
+},
+{
+"en": "Transistor",
+"max": 16
+},
+{
+"en": "Ups Electric-type moves."
+},
+{
+"en": "Dragon's Maw",
+"max": 16
+},
+{
+"en": "Ups Dragon-type moves."
+},
+{
+"en": "Chilling Neigh",
+"max": 16
+},
+{
+"en": "Grim Neigh",
+"max": 16
+},
+{
+"en": "Raises Sp. Atk after KOs."
+},
+{
+"en": "As One",
+"max": 16
+},
+{
+"en": "Unnerve and Chilling Neigh."
+},
+{
+"en": "Unnerve and Grim Neigh."
+},
+{
+"en": "Lingering Aroma",
+"max": 16
+},
+{
+"en": "Seed Sower",
+"max": 16
+},
+{
+"en": "Makes field grassy if hit."
+},
+{
+"en": "Thermal Exchange",
+"max": 16
+},
+{
+"en": "Ups Attack if hit by Fire."
+},
+{
+"en": "Anger Shell",
+"max": 16
+},
+{
+"en": "Changes stats at half HP."
+},
+{
+"en": "Purifying Salt",
+"max": 16
+},
+{
+"en": "Guards from status & Ghost."
+},
+{
+"en": "Well-Baked Body",
+"max": 16
+},
+{
+"en": "Ups Defense if hit by Fire."
+},
+{
+"en": "Wind Rider",
+"max": 16
+},
+{
+"en": "Wind moves raise Attack."
+},
+{
+"en": "Guard Dog",
+"max": 16
+},
+{
+"en": "Raises Atk if intimidated."
+},
+{
+"en": "Rocky Payload",
+"max": 16
+},
+{
+"en": "Powers up Rock-type moves."
+},
+{
+"en": "Wind Power",
+"max": 16
+},
+{
+"en": "Gets charged if hit by wind."
+},
+{
+"en": "Zero to Hero",
+"max": 16
+},
+{
+"en": "Changes form upon switch."
+},
+{
+"en": "Commander",
+"max": 16
+},
+{
+"en": "Commands from ally Dondozo."
+},
+{
+"en": "Electromorphosis",
+"max": 16
+},
+{
+"en": "Becomes charged when hit."
+},
+{
+"en": "Protosynthesis",
+"max": 16
+},
+{
+"en": "Sunlight boosts best stat."
+},
+{
+"en": "Quark Drive",
+"max": 16
+},
+{
+"en": "Electr. field ups best stat."
+},
+{
+"en": "Good as Gold",
+"max": 16
+},
+{
+"en": "Immunity to status moves."
+},
+{
+"en": "Vessel of Ruin",
+"max": 16
+},
+{
+"en": "Reduces others' Sp. Atk."
+},
+{
+"en": "Sword of Ruin",
+"max": 16
+},
+{
+"en": "Reduces others' Defense."
+},
+{
+"en": "Tablets of Ruin",
+"max": 16
+},
+{
+"en": "Reduces others' Attack."
+},
+{
+"en": "Beads of Ruin",
+"max": 16
+},
+{
+"en": "Reduces others' Sp. Def."
+},
+{
+"en": "Orichalcum Pulse",
+"max": 16
+},
+{
+"en": "Summons sun and ups Atk."
+},
+{
+"en": "Hadron Engine",
+"max": 16
+},
+{
+"en": "Electr. Surge & ups Sp. Atk."
+},
+{
+"en": "Opportunist",
+"max": 16
+},
+{
+"en": "Copies a foe's stat boost."
+},
+{
+"en": "Cud Chew",
+"max": 16
+},
+{
+"en": "Eats Berry again next turn."
+},
+{
+"en": "Sharpness",
+"max": 16
+},
+{
+"en": "Powers up slicing moves."
+},
+{
+"en": "Supreme Overlord",
+"max": 16
+},
+{
+"en": "Fainted partners up power."
+},
+{
+"en": "Costar",
+"max": 16
+},
+{
+"en": "Copies ally's stat changes."
+},
+{
+"en": "Toxic Debris",
+"max": 16
+},
+{
+"en": "Lays poison spikes if hit."
+},
+{
+"en": "Armor Tail",
+"max": 16
+},
+{
+"en": "Earth Eater",
+"max": 16
+},
+{
+"en": "Restores if hit by Ground."
+},
+{
+"en": "Mycelium Might",
+"max": 16
+},
+{
+"en": "Status moves can't fail."
+},
+{
+"en": "Hospitality",
+"max": 16
+},
+{
+"en": "Restores ally's HP on entry."
+},
+{
+"en": "Mind's Eye",
+"max": 16
+},
+{
+"en": "Grants Foresight."
+},
+{
+"en": "Embody Aspect",
+"max": 16
+},
+{
+"en": "Terastal raises Speed."
+},
+{
+"en": "Terastal raises Attack."
+},
+{
+"en": "Terastal raises Sp. Def."
+},
+{
+"en": "Terastal raises Defense."
+},
+{
+"en": "Toxic Chain",
+"max": 16
+},
+{
+"en": "Attacks may badly poison."
+},
+{
+"en": "Supersweet Syrup",
+"max": 16
+},
+{
+"en": "Lowers foes' evasion once."
+},
+{
+"en": "Tera Shift",
+"max": 16
+},
+{
+"en": "Changes form on entry."
+},
+{
+"en": "Tera Shell",
+"max": 16
+},
+{
+"en": "Resists all types at full HP."
+},
+{
+"en": "Teraform Zero",
+"max": 16
+},
+{
+"en": "Zeroes weather and terrain."
+},
+{
+"en": "Poison Puppeteer",
+"max": 16
+},
+{
+"en": "Poisoning also confuses."
+},
+{
+"en": "Piercing Drill",
+"max": 16
+},
+{
+"en": "Dragonize",
+"max": 16
+},
+{
+"en": "Normal moves turn Dragon."
+},
+{
+"en": "Eelevate",
+"max": 16
+},
+{
+"en": "Levitate and Beast Boost."
+},
+{
+"en": "No special ability."
+},
+{
+"en": "Mega Sol",
+"max": 16
+},
+{
+"en": "Acts like under sun."
+},
+{
+"en": "Fire Mane",
+"max": 16
+},
+{
+"en": "Ups Fire-type moves."
+},
+{
+"en": "Spicy Spray",
+"max": 16
+},
+{
+"en": "Burns the foe when damaged."
+},
+{
+"en": "Aura Guard",
+"max": 16
+},
+{
+"en": "Unimplemented."
+}
+]

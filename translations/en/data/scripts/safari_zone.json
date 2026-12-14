@@ -1,0 +1,131 @@
+[
+{
+"en": "Would you like to exit the SAFARI\\nZONE right now?"
+},
+{
+"en": "Ding-dong! Time's up!\\nYour SAFARI Game is over."
+},
+{
+"en": "You've run out of SAFARI BALLS.\\nYour SAFARI Game is over."
+},
+{
+"en": "Would you like to place a {POKEBLOCK}\\non the {POKEBLOCK} FEEDER?"
+},
+{
+"en": "The {STR_VAR_1} you left\\nbefore is still here."
+},
+{
+"en": "The {STR_VAR_1} was placed\\non the {POKEBLOCK} FEEDER."
+},
+{
+"en": "Welcome to the SAFARI ZONE!\\pHere, you may witness many kinds of\\nPOKéMON rarely seen in HOENN.\\pAnd, you'll see them in their wild,\\nuntamed state in natural habitats.\\pWhat's more, we've thrown open the\\ngates to POKéMON TRAINERS.\\pYou're encouraged to catch POKéMON\\nfor keeps!\\pCome in and enjoy the SAFARI ZONE!"
+},
+{
+"en": "Welcome to the SAFARI ZONE!\\nIs it your first time here?"
+},
+{
+"en": "Come in and enjoy the SAFARI ZONE!"
+},
+{
+"en": "When you enter the SAFARI ZONE, you\\nstart with 30 SAFARI BALLS for\\lcatching POKéMON.\\pThe SAFARI Game is over when you run\\nout of SAFARI BALLS, or when you've\\lwalked 500 steps.\\pCome in and enjoy the SAFARI ZONE!"
+},
+{
+"en": "Welcome to the SAFARI ZONE!\\pAll you can catch for just ¥500!\\nWould you like to play a SAFARI Game?"
+},
+{
+"en": "Okay.\\nPlease play another time!"
+},
+{
+"en": "You don't have enough money.\\nSorry."
+},
+{
+"en": "That will be ¥500, please."
+},
+{
+"en": "Here are your SAFARI BALLS."
+},
+{
+"en": "{PLAYER} received 30 SAFARI BALLS."
+},
+{
+"en": "We'll let you know when your game\\nis over.\\pSo, until then, enjoy yourself, please!\\nOff you go on your wild excursion!"
+},
+{
+"en": "Excuse me!\\nYour PC BOX is full."
+},
+{
+"en": "Excuse me!\\nYou seem to be without a {POKEBLOCK} CASE.\\pYour SAFARI Game will be much more\\nfruitful if you use {POKEBLOCK}S.\\pPlease come back with a {POKEBLOCK} CASE.\\pYou may obtain a {POKEBLOCK} CASE from\\nthe LILYCOVE CONTEST HALL."
+},
+{
+"en": "You still have time left. Would you like\\nto exit the SAFARI ZONE now?"
+},
+{
+"en": "Please enjoy the rest of your wild\\nadventure!"
+},
+{
+"en": "Okay.\\pI'll take back your remaining SAFARI\\nBALLS.\\pThank you for playing.\\nWe hope to see you again."
+},
+{
+"en": "Good luck!\\pIf you need anything, don't hesitate\\nto tell me, please!"
+},
+{
+"en": "Did you know?\\pIf you put a {POKEBLOCK} in that square box,\\nPOKéMON gather around."
+},
+{
+"en": "I want to keep going deeper, but I\\nforgot to bring a BIKE.\\pSomething tells me that rare POKéMON\\nlive in the outlying areas."
+},
+{
+"en": "Sometimes, when I toss a {POKEBLOCK} at \\nPOKéMON, it gets ignored.\\pDo POKéMON have likes and dislikes\\nabout what they eat?"
+},
+{
+"en": "Gasp… Gasp…\\nI…made it out here…but…\\pI'm exhausted… I don't have the\\nenergy to catch POKéMON…"
+},
+{
+"en": "I'm on a mission to find WATER POKéMON\\nyou don't see in HOENN.\\pDo you have any idea where the lake is?"
+},
+{
+"en": "I'm going to catch a lot of rare POKéMON\\nhere and trade them with my friends!"
+},
+{
+"en": "I put a {POKEBLOCK} on the {POKEBLOCK} FEEDER.\\nBut it seems to have disappeared.\\pI guess POKéMON must have eaten it\\nwithout me noticing."
+},
+{
+"en": "SAFARI ZONE TRAINER TIP!\\pThrow {POKEBLOCK}S at wild POKéMON to make\\nthem less likely to flee."
+},
+{
+"en": "“Relieve your tired feet.”\\nREST HOUSE"
+},
+{
+"en": "I don't have any {POKEBLOCK}S, but I caught\\na good number of POKéMON.\\pYou can improve your chances of making\\na catch by getting closer to them\\lbefore throwing a SAFARI BALL."
+},
+{
+"en": "If you use {POKEBLOCK}S, wild POKéMON won't\\nbe so quick to run away.\\pIt's not much use to give {POKEBLOCK}S to\\nPOKéMON that don't flee easily."
+},
+{
+"en": "If you put a {POKEBLOCK} on the FEEDER,\\nPOKéMON are attracted to it.\\pI think POKéMON with the same sort of\\nnature are drawn by a certain {POKEBLOCK}."
+},
+{
+"en": "This area is still under construction.\\nIt's off-limits, sorry!"
+},
+{
+"en": "The SAFARI ZONE's expansion project\\nis finished now.\\pWe hope you will enjoy the new area."
+},
+{
+"en": "Wow! Whee! I haven't seen any of\\nthese POKéMON before!"
+},
+{
+"en": "The POKéMON in this area are all\\nnew to me.\\pAnd I'm allowed to catch these rare\\nPOKéMON! Too cool!"
+},
+{
+"en": "The POKéMON around here seem to be\\nfrom somewhere other than HOENN."
+},
+{
+"en": "I only have a couple SAFARI BALLS left.\\pI'm having a hard time trying to\\ndecide what I should catch."
+},
+{
+"en": "I heard that you can see PIKACHU here.\\nWhere might one be?"
+},
+{
+"en": "Oh, boo!\\nI can't seem to catch anything!\\pI'll end up wasting the admission\\nprice if I don't catch something!"
+}
+]

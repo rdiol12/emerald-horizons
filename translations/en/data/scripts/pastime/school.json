@@ -1,0 +1,32 @@
+[
+{
+"en": "Welcome to my class! I teach what\\nevery Trainer should know.\\pPass a test with 4 right answers\\nout of 5. Pass all five to graduate!"
+},
+{
+"en": "Which lesson today?"
+},
+{
+"en": "The {STR_VAR_1} test. Pencils ready!"
+},
+{
+"en": "Correct! Well done."
+},
+{
+"en": "Not quite. The answer is\\n{STR_VAR_2}."
+},
+{
+"en": "{STR_VAR_1} out of 5! You passed!\\nHere's a little prize."
+},
+{
+"en": "{STR_VAR_1} out of 5! You know this\\none by heart already."
+},
+{
+"en": "{STR_VAR_1} out of 5. You need 4 to\\npass. Study up and try again!"
+},
+{
+"en": "That's every lesson! {PLAYER}\\ngraduates from the TRAINER'S SCHOOL!"
+},
+{
+"en": "Class dismissed!"
+}
+]

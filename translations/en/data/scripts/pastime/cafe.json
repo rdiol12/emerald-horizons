@@ -1,0 +1,23 @@
+[
+{
+"en": "Bienvenue to CAFÉ SOLEIL!\\pBring me Berries and I'll cook\\nsomething to power up your team."
+},
+{
+"en": "What shall I cook?"
+},
+{
+"en": "Shall I cook it for you?"
+},
+{
+"en": "You're missing an ingredient or two.\\nBerry trees and shops have them!"
+},
+{
+"en": "Bon appétit! {PLAYER}'s team\\nshared the {STR_VAR_1}!"
+},
+{
+"en": "{STR_VAR_2}\\nIt kicks in at the start of battles."
+},
+{
+"en": "À bientôt!"
+}
+]

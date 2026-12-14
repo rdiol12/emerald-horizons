@@ -1,0 +1,68 @@
+[
+{
+"en": "JOBS"
+},
+{
+"en": "POKéMON JOB OFFICE! Send a Pokémon\\nout to work and it'll earn its keep!"
+},
+{
+"en": "SEND ON A JOB"
+},
+{
+"en": "SEE JOBS"
+},
+{
+"en": "BYE"
+},
+{
+"en": "Which job? Longer jobs pay more."
+},
+{
+"en": "BERRY FARM (1h)"
+},
+{
+"en": "DELIVERY (2h)"
+},
+{
+"en": "LIFEGUARD (2h)"
+},
+{
+"en": "POWER PLANT (4h)"
+},
+{
+"en": "CAVE SURVEY (4h)"
+},
+{
+"en": "NIGHT WATCH (8h)"
+},
+{
+"en": "{STR_VAR_1} takes {STR_VAR_2} hour(s).\\pBest for {STR_VAR_3}\\ntypes. Send one of your Pokémon?"
+},
+{
+"en": "{STR_VAR_1} set off for\\n{STR_VAR_2}!\\pCome back in {STR_VAR_3} hour(s)."
+},
+{
+"en": "Three of your Pokémon are already\\nout working. Let them finish first!"
+},
+{
+"en": "An EGG can't work, silly!"
+},
+{
+"en": "That's your only Pokémon that can\\nbattle! Keep it with you."
+},
+{
+"en": "Hard work makes strong Pokémon!"
+},
+{
+"en": "{STR_VAR_1} is back from\\n{STR_VAR_2}!\\pIt brought back\\n{STR_VAR_3}!"
+},
+{
+"en": "It was a natural at that job, so\\nit earned double!"
+},
+{
+"en": "{STR_VAR_1} grew to Lv. {STR_VAR_2}!"
+},
+{
+"en": "Your party was full, so it went\\nto the PC."
+}
+]

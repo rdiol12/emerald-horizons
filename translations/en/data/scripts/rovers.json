@@ -1,0 +1,155 @@
+[
+{
+"en": "Look at this week's ROVER LEAGUE?"
+},
+{
+"en": "Enter, play and watch the league at\\nthe ROVER LEAGUE STADIUM in LAUREL\\lCITY. The league ferry leaves from\\lSLATEPORT's harbor."
+},
+{
+"en": "Welcome to the ROVER LEAGUE\\nSTADIUM! Here's this week's bracket."
+},
+{
+"en": "Come back for the next round!"
+},
+{
+"en": "The league is played online.\\nConnect, then come back!"
+},
+{
+"en": "This is the HALL OF CHAMPIONS. Every\\nROVER LEAGUE winner is honored here."
+},
+{
+"en": "The quarterfinals are still on.\\nEnter the league in a rover's place?"
+},
+{
+"en": "You're in! Your quarterfinal is\\nagainst {STR_VAR_3}."
+},
+{
+"en": "Play your league match against\\n{STR_VAR_3} now?"
+},
+{
+"en": "You won the match and ¥{STR_VAR_2}!\\nOn to the next round!"
+},
+{
+"en": "You won the final and ¥{STR_VAR_2}!\\nYou're this week's ROVER LEAGUE\\lchampion!"
+},
+{
+"en": "You lost the match. There's always\\nnext week's league!"
+},
+{
+"en": "{STR_VAR_1} vs {STR_VAR_2} hasn't been\\nplayed yet. Watch it?\\pWhatever you see is the result!"
+},
+{
+"en": "{STR_VAR_1} goes through!"
+},
+{
+"en": "I'm {STR_VAR_1} the {STR_VAR_2}!\\nI'm traveling all over HOENN.\\pI've got {STR_VAR_3} badges so far."
+},
+{
+"en": "Want to battle me?"
+},
+{
+"en": "All right! Show me what you've got!"
+},
+{
+"en": "That was fun!\\nSee you on the road!"
+},
+{
+"en": "Maybe next time.\\nI've got Pokémon to catch!"
+},
+{
+"en": "This cave's a maze. Want to explore\\nthis floor together?"
+},
+{
+"en": "Great! I'll stick with you. Anything\\nthat jumps out, we take on together!"
+},
+{
+"en": "{STR_VAR_1}: That was fun exploring!\\nHere, you should have this."
+},
+{
+"en": "{STR_VAR_1}: Let's keep going!\\nI bet there's treasure down here."
+},
+{
+"en": "{STR_VAR_2} and {STR_VAR_3} are\\naround here too.\\pWant to team up and take them on\\ntogether?"
+},
+{
+"en": "All right, partner! Let's show\\nthem how it's done!"
+},
+{
+"en": "We make a good team!\\nLet's do that again sometime."
+},
+{
+"en": "Hey, it's you! Good to see you\\nout here, friend!"
+},
+{
+"en": "I made something for you.\\nHere, take it!"
+},
+{
+"en": "{STR_VAR_1}: There you are!\\pI've been training ever since you\\nbeat me. This time I'll win!"
+},
+{
+"en": "I'll keep training.\\nNext time it's my turn!"
+},
+{
+"en": "Want to trade, then?\\nI'd give my {STR_VAR_2} for a\\p{STR_VAR_3}-type Pokémon."
+},
+{
+"en": "Which one will you trade?"
+},
+{
+"en": "An Egg? I'd rather have\\na Pokémon I can battle with."
+},
+{
+"en": "{STR_VAR_2}? I'm only after\\n{STR_VAR_3}-type Pokémon."
+},
+{
+"en": "Then you'd have nobody left\\nto battle with!"
+},
+{
+"en": "Thanks! Take good care of it.\\nI'll train mine hard!"
+},
+{
+"en": "Shh! There's a wild Pokémon!"
+},
+{
+"en": "{STR_VAR_1} and {STR_VAR_2} are in the\\nmiddle of a battle!\\pWatch it?"
+},
+{
+"en": "{STR_VAR_1} is battling a wild\\n{STR_VAR_2}!\\pWatch it?"
+},
+{
+"en": "{STR_VAR_1} beat the wild {STR_VAR_2}!"
+},
+{
+"en": "The wild {STR_VAR_2} was too strong\\nfor {STR_VAR_1}!"
+},
+{
+"en": "You stop to watch…"
+},
+{
+"en": "{STR_VAR_1} won the battle!"
+},
+{
+"en": "{STR_VAR_2} won the battle!"
+},
+{
+"en": "A wild {STR_VAR_1} burst out and\\nattacked!"
+},
+{
+"en": "The rampaging {STR_VAR_1} attacks!\\pCatch it or knock it out to\\nclear the quest board's job!"
+},
+{
+"en": "QUEST BOARD\\nDangerous wild Pokémon around here."
+},
+{
+"en": "You collected ¥{STR_VAR_2} for the\\njobs you cleared!"
+},
+{
+"en": "See the traveling trainers'\\nrankings and news?"
+},
+{
+"en": "The Rover League's bracket is posted\\nonline. Connect to follow it!"
+},
+{
+"en": "The board is updated online.\\nConnect to see the latest jobs."
+}
+]

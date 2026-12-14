@@ -1,0 +1,125 @@
+[
+{
+"en": "TEAM AQUA's activities…\\nWe can't talk about them yet."
+},
+{
+"en": "I want to get going to SLATEPORT and\\nkick up a ruckus!"
+},
+{
+"en": "This is my first job after joining\\nTEAM AQUA. It's a little scary."
+},
+{
+"en": "TEAM AQUA's actions should bring\\nsmiles to people's faces!"
+},
+{
+"en": "MAY: Hi, {PLAYER}{KUN}, long time no see!\\pWhile I was searching for other\\nPOKéMON, my POKéMON grew stronger.\\pSo…\\nHow about a little battle?"
+},
+{
+"en": "MAY: {PLAYER}{KUN}, you've been busy\\ntraining, too, haven't you?\\pI think you deserve a reward!\\nThis is from me!"
+},
+{
+"en": "MAY: That's an ITEMFINDER.\\pTry it out. If there is an item that's\\nnot visible, it emits a sound.\\pOkay, {PLAYER}{KUN}, let's meet again!\\pI know it's a little silly coming from\\nme, but I think you should train a lot\\lharder for the next time."
+},
+{
+"en": "BRENDAN: Hey, {PLAYER}.\\nSo this is where you were.\\lHow's it going?\\pHave you been raising your POKéMON?\\nI'll check for you."
+},
+{
+"en": "BRENDAN: {PLAYER}, you've trained\\nwithout me noticing…\\pGood enough!\\nHere, take this."
+},
+{
+"en": "BRENDAN: That's an ITEMFINDER.\\pUse it to root around for items that\\naren't visible.\\pIf it senses something, it emits\\na sound.\\pAnyway, I'm off to look for new\\nPOKéMON."
+},
+{
+"en": "Wouldn't it be great to ride a BIKE\\nat full speed on CYCLING ROAD?"
+},
+{
+"en": "How do you like the way my raven-\\ncolored hair streams behind me?\\pI grew my hair out just for that."
+},
+{
+"en": "Oh, hey, you got that BIKE from RYDEL!\\pOh, it's glaringly obvious.\\nIt says right on your bike…\\pRYDEL, RYDEL, RYDEL, RYDEL, RYDEL,\\nRYDEL, RYDEL, RYDEL, RYDEL, RYDEL,\\pRYDEL, RYDEL, RYDEL, RYDEL, RYDEL,\\nRYDEL, RYDEL, RYDEL, RYDEL, RYDEL,\\pRYDEL, RYDEL, RYDEL, RYDEL, RYDEL,\\nRYDEL, RYDEL, RYDEL, RYDEL, RYDEL,\\pRYDEL, RYDEL, RYDEL, RYDEL, RYDEL,\\nRYDEL, RYDEL, RYDEL, RYDEL, RYDEL,\\pRYDEL, RYDEL, RYDEL, RYDEL, RYDEL…\\nThat name's everywhere.\\pYou should ride it around all over\\nthe place--it's good advertising!"
+},
+{
+"en": "The two roads, one above, one below…\\pA road each for people and POKéMON.\\nPerhaps that is right and fair."
+},
+{
+"en": "I don't have a BIKE, so I'll take\\na leisurely walk on the low road."
+},
+{
+"en": "Learning techniques will make BIKE\\nriding even more fun.\\pThere are some places that you can\\nreach only by using a BIKE technique."
+},
+{
+"en": "Which should I choose?\\pMake a beeline for MAUVILLE on\\nCYCLING ROAD, or take the low road\\land look for POKéMON?"
+},
+{
+"en": "Number of collisions:\\n… … {STR_VAR_1}!\\pTotal time:\\n… … {STR_VAR_2}!"
+},
+{
+"en": "Bravo! Splendid showing!\\pYour love of cycling comes from deep\\nwithin your heart.\\lYou've shaken me to my very soul!"
+},
+{
+"en": "Your technique is remarkable.\\pI suggest you speed up a bit while\\nstill avoiding collisions."
+},
+{
+"en": "I would consider you a work in\\nprogress.\\pStill, I hope you don't forget the\\nsheer pleasure of cycling."
+},
+{
+"en": "My word… Your cycling skills border\\non terrifying.\\pMost certainly, you need much more\\npractice riding."
+},
+{
+"en": "…I am aghast…\\pYou're perhaps not cut out for this\\nunfortunate cycling business.\\pYou ought to give serious thought to\\nreturning that BIKE to RYDEL."
+},
+{
+"en": "This is CYCLING ROAD.\\pIf you were to ride from MAUVILLE to\\nSLATEPORT on a MACH BIKE, you would\\lbe rated for the number of collisions\\land your total time."
+},
+{
+"en": "Regardless of the results, I count on\\nseeing more challenges from you.\\lAlways aim higher!"
+},
+{
+"en": "On this CYCLING ROAD, those riding\\nMACH BIKES are rated for their number\\lof collisions and their total times.\\pACRO BIKES do not qualify for rating.\\nThey are easy to turn, so it's not fair."
+},
+{
+"en": "ROUTE 110\\n{DOWN_ARROW} SLATEPORT CITY"
+},
+{
+"en": "SEASIDE CYCLING ROAD"
+},
+{
+"en": "“TEAM AQUA was here!”\\pSomeone painted that onto this sign,\\nbut then someone else painted over it.\\p“TEAM MAGMA rules!” is what it\\nsays now."
+},
+{
+"en": "ROUTE 110\\n{LEFT_ARROW} ROUTE 103"
+},
+{
+"en": "SEASIDE PARKING"
+},
+{
+"en": "ROUTE 110\\n{UP_ARROW} MAUVILLE CITY"
+},
+{
+"en": "TRAINER TIPS\\pThe foe can be made helpless by\\nparalyzing it or causing it to sleep.\\pIt is an important technique for\\nPOKéMON battles."
+},
+{
+"en": "TRAINER TIPS\\pThe items in the BAG can be reorganized\\nby pressing SELECT."
+},
+{
+"en": "“Three steps {RIGHT_ARROW} and two steps {UP_ARROW}\\nto reach the wondrous TRICK HOUSE.”"
+},
+{
+"en": "THE BEST RECORD TO DATE…\\pNo. of collisions: {STR_VAR_1}\\pElapsed time: {STR_VAR_2}"
+},
+{
+"en": "THE BEST RECORD TO DATE…\\pNo one seems to have taken the\\nchallenge. There is no record…"
+},
+{
+"en": "PROF. BIRCH: Oh, {PLAYER}{KUN}!\\nImagine seeing you here!\\pAnd where might my {RIVAL} be?"
+},
+{
+"en": "Oh, I see!\\nYou two are running separately.\\lWell, that's fine.\\pOh, yes, I heard that your POKéNAV\\nhad the MATCH CALL system installed.\\pWell, then, I should register you in\\nmy POKéNAV as well.\\pThat way, even when we're apart,\\nI can rate your POKéDEX anytime.\\p… … … … … …"
+},
+{
+"en": "Registered PROF. BIRCH\\nin the POKéNAV."
+},
+{
+"en": "PROF. BIRCH: {PLAYER}{KUN}…\\pPlease keep an eye out for my {RIVAL}.\\n… … … … … …\\pWell, I had better get going.\\nSee you again, {PLAYER}{KUN}!"
+}
+]

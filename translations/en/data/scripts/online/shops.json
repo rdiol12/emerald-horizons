@@ -1,0 +1,38 @@
+[
+{
+"en": "VISIT A SHOP"
+},
+{
+"en": "MY SHOP"
+},
+{
+"en": "STOCK AN ITEM"
+},
+{
+"en": "TAKE BACK"
+},
+{
+"en": "COLLECT MONEY"
+},
+{
+"en": "ALL"
+},
+{
+"en": "{STR_VAR_1}, ¥{STR_VAR_2} each.\\nHow many would you like?"
+},
+{
+"en": "How many {STR_VAR_1} will you put\\non the shelf?"
+},
+{
+"en": "Which item will you sell?"
+},
+{
+"en": "Which shelf will you empty?"
+},
+{
+"en": "Your shelves are empty."
+},
+{
+"en": "There's no room in your BAG."
+}
+]

@@ -1,0 +1,2282 @@
+[
+{
+"en": "SAPPHIRE"
+},
+{
+"en": "RUBY"
+},
+{
+"en": "EMERALD"
+},
+{
+"en": "AQUA"
+},
+{
+"en": "MAGMA"
+},
+{
+"en": "ARCHIE"
+},
+{
+"en": "MAXIE"
+},
+{
+"en": "KYOGRE"
+},
+{
+"en": "GROUDON"
+},
+{
+"en": "POKéMON"
+},
+{
+"en": "A Button"
+},
+{
+"en": "B Button"
+},
+{
+"en": "R Button"
+},
+{
+"en": "L Button"
+},
+{
+"en": "+ Control Pad"
+},
+{
+"en": "L Button  R Button"
+},
+{
+"en": "{DPAD_UPDOWN}PICK {A_BUTTON}OK"
+},
+{
+"en": "{A_BUTTON}NEXT"
+},
+{
+"en": "{A_BUTTON}NEXT {B_BUTTON}BACK"
+},
+{
+"en": "{DPAD_UPDOWN}PICK {A_BUTTON}NEXT {B_BUTTON}CANCEL"
+},
+{
+"en": "{DPAD_UPDOWN}PICK {A_BUTTON}{B_BUTTON}CANCEL"
+},
+{
+"en": "{A_BUTTON}EXIT"
+},
+{
+"en": "This is what we call a “POKéMON.”{PAUSE 96}\\p"
+},
+{
+"en": "????? POKéMON"
+},
+{
+"en": "CRY OF"
+},
+{
+"en": "SIZE COMPARED TO "
+},
+{
+"en": "Welcome to the HALL OF FAME!"
+},
+{
+"en": "Spotted POKéMON: {STR_VAR_1}!\\nOwned POKéMON: {STR_VAR_2}!\\pPROF. BIRCH's POKéDEX rating!\\pPROF. BIRCH: Let's see…\\p"
+},
+{
+"en": "The HALL OF FAME data is corrupted."
+},
+{
+"en": "HALL OF FAME No. {STR_VAR_1}"
+},
+{
+"en": "LEAGUE CHAMPION!\\nCONGRATULATIONS!"
+},
+{
+"en": "IDNo. /"
+},
+{
+"en": "IDNo."
+},
+{
+"en": "PROF. BIRCH is in trouble!\\nRelease a POKéMON and rescue him!"
+},
+{
+"en": "Do you choose this POKéMON?"
+},
+{
+"en": "FLY to where?"
+},
+{
+"en": "USE"
+},
+{
+"en": "TOSS"
+},
+{
+"en": "REGISTER"
+},
+{
+"en": "CONFIRM"
+},
+{
+"en": "Go back to the\\nprevious menu."
+},
+{
+"en": "{STR_VAR_1} COINS"
+},
+{
+"en": "CLOSE BAG"
+},
+{
+"en": "{STR_VAR_1}\\nis selected."
+},
+{
+"en": "You can't write\\nMAIL here."
+},
+{
+"en": "There is no\\nPOKéMON."
+},
+{
+"en": "Move the\\n{STR_VAR_1}\\nwhere?"
+},
+{
+"en": "The {STR_VAR_1} can't be held."
+},
+{
+"en": "Toss out how many\\n{STR_VAR_1}?"
+},
+{
+"en": "Threw away {STR_VAR_2}\\n{STR_VAR_1}."
+},
+{
+"en": "Is it okay to\\nthrow away {STR_VAR_2}\\n{STR_VAR_1}?"
+},
+{
+"en": "DAD's advice…\\n{PLAYER}, there's a time and place for\\leverything!{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "{PLAYER} used the\\n{STR_VAR_2}.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "But the effects of a REPEL\\nlingered from earlier.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "But the effects of a Lure\\nlingered from earlier.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "The BOX is full.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "the field"
+},
+{
+"en": "the battle"
+},
+{
+"en": "the POKéMON LIST"
+},
+{
+"en": "the shop"
+},
+{
+"en": "the PC"
+},
+{
+"en": "Return to\\n{STR_VAR_1}."
+},
+{
+"en": "ITEMS"
+},
+{
+"en": "POKé BALLS"
+},
+{
+"en": "TMs & HMs"
+},
+{
+"en": "BERRIES"
+},
+{
+"en": "KEY ITEMS"
+},
+{
+"en": "I'm sorry, but that item is sold out.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "SOLD OUT"
+},
+{
+"en": "IN BAG: {STR_VAR_1}"
+},
+{
+"en": "Quit shopping."
+},
+{
+"en": "{STR_VAR_1}? Certainly.\\nHow many would you like?"
+},
+{
+"en": "{STR_VAR_1}? And you wanted {STR_VAR_2}?\\nThat will be ¥{STR_VAR_3}."
+},
+{
+"en": "{STR_VAR_1}, is it?\\nThat'll be ¥{STR_VAR_2}. Do you want it?"
+},
+{
+"en": "You wanted {STR_VAR_1}?\\nThat'll be ¥{STR_VAR_2}. Will that be okay?"
+},
+{
+"en": "Here you go!\\nThank you very much."
+},
+{
+"en": "Thank you!\\nI'll send it to your home PC."
+},
+{
+"en": "Thanks!\\nI'll send it to your PC at home."
+},
+{
+"en": "You don't have enough money.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "You have no more room for this\\nitem.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "The space for {STR_VAR_1} is full.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "Is there anything else I can help\\nyou with?"
+},
+{
+"en": "Can I help you with anything else?"
+},
+{
+"en": "I'll throw in a PREMIER BALL, too.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "I'll throw in {STR_VAR_1} PREMIER BALLS, too.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "{STR_VAR_2}? Oh, no.\\nI can't buy that.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "{STR_VAR_2}?\\nHow many would you like to sell?"
+},
+{
+"en": "I can pay ¥{STR_VAR_1}.\\nWould that be okay?"
+},
+{
+"en": "Turned over the {STR_VAR_2}\\nand received ¥{STR_VAR_1}."
+},
+{
+"en": "It won't have any effect.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "Choose {PKMN} to fuse with."
+},
+{
+"en": "This can't be used on\\nthat POKéMON.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "{STR_VAR_1} can't be switched\\nout!{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "{STR_VAR_1} is already\\nin battle!{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "{STR_VAR_1} has already been\\nselected.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "{STR_VAR_1} has no energy\\nleft to battle!{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "You can't switch {STR_VAR_1}'s\\nPOKéMON with one of yours!{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "An EGG can't battle!{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "This can't be used until a new\\nBADGE is obtained.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "No more than {STR_VAR_1} POKéMON\\nmay enter.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "Send the removed MAIL to\\nyour PC?"
+},
+{
+"en": "The MAIL was sent to your PC.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "Your PC's MAILBOX is full.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "If the MAIL is removed, the\\nmessage will be lost. Okay?"
+},
+{
+"en": "MAIL must be removed before\\nholding an item.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "{STR_VAR_1} was given the\\n{STR_VAR_2} to hold.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "{STR_VAR_1} is already holding\\none {STR_VAR_2}.\\pWould you like to switch the\\ntwo items?"
+},
+{
+"en": "{STR_VAR_1} isn't holding\\nanything.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "Received the {STR_VAR_2}\\nfrom {STR_VAR_1}.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "MAIL was taken from the\\nPOKéMON.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "The {STR_VAR_2} was taken and\\nreplaced with the {STR_VAR_1}.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "This POKéMON is holding an\\nitem. It cannot hold MAIL.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "MAIL was transferred from\\nthe MAILBOX.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "The BAG is full. The POKéMON's\\nitem could not be removed.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "{STR_VAR_1} learned\\n{STR_VAR_2}!"
+},
+{
+"en": "{STR_VAR_1} learned\\n{STR_VAR_2}!{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "{STR_VAR_1} and {STR_VAR_2}\\nare not compatible.\\p{STR_VAR_2} can't be\\nlearned.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "{STR_VAR_1} wants to learn the\\nmove {STR_VAR_2}.\\pHowever, {STR_VAR_1} already\\nknows four moves.\\pShould a move be deleted and\\nreplaced with {STR_VAR_2}?"
+},
+{
+"en": "Stop trying to teach\\n{STR_VAR_2}?"
+},
+{
+"en": "{STR_VAR_1} did not learn the\\nmove {STR_VAR_2}.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "Which move should be forgotten?{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "1, {PAUSE 15}2, and{PAUSE 15}… {PAUSE 15}… {PAUSE 15}… {PAUSE 15}{PLAY_SE SE_BALL_BOUNCE_1}Poof!\\p{STR_VAR_1} forgot how to\\nuse {STR_VAR_2}.\\pAnd…{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "{STR_VAR_1} already knows\\n{STR_VAR_2}.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "{STR_VAR_1}'s HP was restored\\nby {STR_VAR_2} point(s).{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "{STR_VAR_1} was cured of its\\npoisoning.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "{STR_VAR_1} was cured of\\nparalysis.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "{STR_VAR_1} woke up.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "{STR_VAR_1}'s burn was healed.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "{STR_VAR_1}'s frostbite was healed.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "{STR_VAR_1} was thawed out.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "PP was restored.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "{STR_VAR_1} regained health.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "{STR_VAR_1} became healthy.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "{STR_VAR_1}'s PP increased.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "{STR_VAR_1} was elevated to\\nLv. {STR_VAR_2}."
+},
+{
+"en": "{STR_VAR_1} gained {STR_VAR_2} Exp. Points!{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "{STR_VAR_1} gained {STR_VAR_2} Exp. Points\\nand was elevated to Lv. {STR_VAR_3}!"
+},
+{
+"en": "{STR_VAR_1}'s base {STR_VAR_2}\\nstat was raised.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "{STR_VAR_1} turned friendly.\\nThe base {STR_VAR_2} fell!{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "{STR_VAR_1} adores you!\\nThe base {STR_VAR_2} fell!{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "{STR_VAR_1} turned friendly.\\nThe base {STR_VAR_2} can't fall!{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "{STR_VAR_1} snapped out of its\\nconfusion.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "{STR_VAR_1} got over its\\ninfatuation.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "{STR_VAR_1} transformed!{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "The {STR_VAR_1}\\nwas thrown away.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "Teach which POKéMON?"
+},
+{
+"en": "Choose a POKéMON."
+},
+{
+"en": "Move to where?"
+},
+{
+"en": "Use on which POKéMON?"
+},
+{
+"en": "Give to which POKéMON?"
+},
+{
+"en": "Do what with this {PKMN}?"
+},
+{
+"en": "There's nothing to CUT."
+},
+{
+"en": "You can't SURF here."
+},
+{
+"en": "You're already SURFING."
+},
+{
+"en": "Can't use that here."
+},
+{
+"en": "Restore which move?"
+},
+{
+"en": "Boost PP of which move?"
+},
+{
+"en": "Do what with an item?"
+},
+{
+"en": "No POKéMON for battle!"
+},
+{
+"en": "Not enough HP…"
+},
+{
+"en": "{STR_VAR_1} POKéMON are needed."
+},
+{
+"en": "POKéMON can't be the same."
+},
+{
+"en": "No identical hold items."
+},
+{
+"en": "The current is much too fast!"
+},
+{
+"en": "Do what with the MAIL?"
+},
+{
+"en": "Choose POKéMON or CANCEL."
+},
+{
+"en": "Choose POKéMON and confirm."
+},
+{
+"en": "Send which POKéMON to the PC?"
+},
+{
+"en": "Move item to where?"
+},
+{
+"en": "{STR_VAR_1}'s {STR_VAR_2} and\\n"
+},
+{
+"en": "{STR_VAR_1}'s {STR_VAR_2} were swapped!{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "Let's enjoy cycling!"
+},
+{
+"en": "This is in use already."
+},
+{
+"en": "{STR_VAR_1} is already holding\\none {STR_VAR_2}."
+},
+{
+"en": "Order which\\nappliance?"
+},
+{
+"en": "No use."
+},
+{
+"en": "ABLE"
+},
+{
+"en": "FIRST"
+},
+{
+"en": "SECOND"
+},
+{
+"en": "THIRD"
+},
+{
+"en": "NOT ABLE"
+},
+{
+"en": "ABLE!"
+},
+{
+"en": "NOT ABLE!"
+},
+{
+"en": "LEARNED"
+},
+{
+"en": "HAVE"
+},
+{
+"en": "DON'T HAVE"
+},
+{
+"en": "FOURTH"
+},
+{
+"en": "That POKéMON can't participate.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "Cancel participation?"
+},
+{
+"en": "Cancel the battle?"
+},
+{
+"en": "Return to the WAITING ROOM?"
+},
+{
+"en": "Cancel the challenge?"
+},
+{
+"en": "Want to escape from here and return\\nto {STR_VAR_1}?"
+},
+{
+"en": "Want to return to the healing spot\\nused last in {STR_VAR_1}?"
+},
+{
+"en": "That's your only\\nPOKéMON for battle."
+},
+{
+"en": "That POKéMON can't be traded\\nnow."
+},
+{
+"en": "That POKéMON can't be traded."
+},
+{
+"en": "An EGG can't be traded now."
+},
+{
+"en": "The other TRAINER's POKéMON\\ncan't be traded now."
+},
+{
+"en": "The other TRAINER can't accept\\nthat POKéMON now."
+},
+{
+"en": "You can't trade with that\\nTRAINER now."
+},
+{
+"en": "That isn't the type of POKéMON\\nthat the other TRAINER wants."
+},
+{
+"en": "That isn't an EGG."
+},
+{
+"en": "OT/"
+},
+{
+"en": "RENTAL POKéMON"
+},
+{
+"en": "POWER"
+},
+{
+"en": "ACCURACY"
+},
+{
+"en": "APPEAL"
+},
+{
+"en": "JAM"
+},
+{
+"en": "EXP. POINTS"
+},
+{
+"en": "NEXT LV."
+},
+{
+"en": "RIBBONS: {STR_VAR_1}"
+},
+{
+"en": "EVENTS"
+},
+{
+"en": "POKéMON INFO"
+},
+{
+"en": "POKéMON SKILLS"
+},
+{
+"en": "BATTLE MOVES"
+},
+{
+"en": "CONTEST MOVES"
+},
+{
+"en": "It looks like this EGG will\\ntake a long time to hatch."
+},
+{
+"en": "What will hatch from this?\\nIt will take some time."
+},
+{
+"en": "It moves occasionally.\\nIt should hatch soon."
+},
+{
+"en": "It's making sounds.\\nIt's about to hatch!"
+},
+{
+"en": "HM moves can't be\\nforgotten now."
+},
+{
+"en": "{DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5} nature,\\nmet at {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1},\\n{DYNAMIC 0}{DYNAMIC 4}{DYNAMIC 1}."
+},
+{
+"en": "{DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5} nature,\\nhatched at {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1},\\n{DYNAMIC 0}{DYNAMIC 4}{DYNAMIC 1}."
+},
+{
+"en": "{DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5} nature,\\nobtained in a trade."
+},
+{
+"en": "{DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5} nature,\\nobtained in a fateful\\nencounter at {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1}."
+},
+{
+"en": "{DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5} nature,\\nprobably met at {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1},\\n{DYNAMIC 0}{DYNAMIC 4}{DYNAMIC 1}."
+},
+{
+"en": "{DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5} nature"
+},
+{
+"en": "{DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5} nature,\\nmet somewhere at {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1}."
+},
+{
+"en": "{DYNAMIC 0}{DYNAMIC 2}{DYNAMIC 1}{DYNAMIC 5} nature,\\nhatched somewhere at {LV_2}{DYNAMIC 0}{DYNAMIC 3}{DYNAMIC 1}."
+},
+{
+"en": "An odd POKéMON EGG found\\nby the DAY CARE couple."
+},
+{
+"en": "A peculiar POKéMON EGG\\nobtained at the nice place."
+},
+{
+"en": "A peculiar POKéMON EGG\\nobtained in a trade."
+},
+{
+"en": "A POKéMON EGG obtained\\nat the hot springs."
+},
+{
+"en": "An odd POKéMON EGG\\nobtained from a traveler."
+},
+{
+"en": "'s BASE"
+},
+{
+"en": "Is it okay to delete {STR_VAR_1}\\nfrom the REGISTRY?"
+},
+{
+"en": "The registered data was deleted.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "There is no REGISTRY.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "DEL REGIST."
+},
+{
+"en": "PUT AWAY"
+},
+{
+"en": "Put out the selected decoration item."
+},
+{
+"en": "Store the chosen decoration in the PC."
+},
+{
+"en": "Throw away unwanted decorations."
+},
+{
+"en": "There are no decorations.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "DESK"
+},
+{
+"en": "CHAIR"
+},
+{
+"en": "PLANT"
+},
+{
+"en": "ORNAMENT"
+},
+{
+"en": "MAT"
+},
+{
+"en": "POSTER"
+},
+{
+"en": "DOLL"
+},
+{
+"en": "CUSHION"
+},
+{
+"en": "Place it here?"
+},
+{
+"en": "It can't be placed here."
+},
+{
+"en": "Cancel decorating?"
+},
+{
+"en": "No more decorations can be placed.\\nThe most that can be placed are {STR_VAR_1}."
+},
+{
+"en": "This can't be placed here.\\nIt must be on a DESK, etc."
+},
+{
+"en": "This decoration can't be placed in\\nyour own room."
+},
+{
+"en": "This decoration is in use.\\nIt can't be thrown away."
+},
+{
+"en": "This {STR_VAR_1} will be discarded.\\nIs that okay?"
+},
+{
+"en": "The decoration item was thrown away."
+},
+{
+"en": "Stop putting away decorations?"
+},
+{
+"en": "There is no decoration item here."
+},
+{
+"en": "Return this decoration to the PC?"
+},
+{
+"en": "The decoration was returned to the PC."
+},
+{
+"en": "There are no decorations in use.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "There are no items.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "There's no MAIL here.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "What would you like to do with\\n{STR_VAR_1}'s MAIL?"
+},
+{
+"en": "The message will be lost.\\nIs that okay?"
+},
+{
+"en": "The BAG is full.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "The MAIL was returned to the BAG\\nwith its message erased.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "COOLNESS CONTEST"
+},
+{
+"en": "BEAUTY CONTEST"
+},
+{
+"en": "CUTENESS CONTEST"
+},
+{
+"en": "SMARTNESS CONTEST"
+},
+{
+"en": "TOUGHNESS CONTEST"
+},
+{
+"en": "INFORMATION"
+},
+{
+"en": "YES"
+},
+{
+"en": "NO"
+},
+{
+"en": "LV. 50"
+},
+{
+"en": "OPEN LEVEL"
+},
+{
+"en": "BATTLE FRONTIER"
+},
+{
+"en": "SUPER"
+},
+{
+"en": "HYPER"
+},
+{
+"en": "SOMEONE'S PC"
+},
+{
+"en": "LANETTE'S PC"
+},
+{
+"en": "BILL'S PC"
+},
+{
+"en": "{PLAYER}'s PC"
+},
+{
+"en": "HALL OF FAME"
+},
+{
+"en": "LOG OFF"
+},
+{
+"en": "SINGLE"
+},
+{
+"en": "DOUBLE"
+},
+{
+"en": "MULTI"
+},
+{
+"en": "MULTI-LINK"
+},
+{
+"en": "POKéNAV"
+},
+{
+"en": "SAVE"
+},
+{
+"en": "EXIT"
+},
+{
+"en": "SOUTHERN ISLAND"
+},
+{
+"en": "BIRTH ISLAND"
+},
+{
+"en": "FARAWAY ISLAND"
+},
+{
+"en": "NAVEL ROCK"
+},
+{
+"en": "NORMAL TAG MATCH"
+},
+{
+"en": "VARIETY TAG MATCH"
+},
+{
+"en": "UNIQUE TAG MATCH"
+},
+{
+"en": "EXPERT TAG MATCH"
+},
+{
+"en": "POKéMON NATURE"
+},
+{
+"en": "POKéMON MOVES"
+},
+{
+"en": "UNDERPOWERED"
+},
+{
+"en": "WHEN IN DANGER"
+},
+{
+"en": "BATTLE POKéMON"
+},
+{
+"en": "BATTLE TRAINERS"
+},
+{
+"en": "ROOFTOP"
+},
+{
+"en": "BP"
+},
+{
+"en": "RANKING HALL"
+},
+{
+"en": "EXCHANGE SERVICE"
+},
+{
+"en": "Your party's full!{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "IN PARTY"
+},
+{
+"en": "Combine four words or phrases"
+},
+{
+"en": "and make your profile."
+},
+{
+"en": "Combine six words or phrases"
+},
+{
+"en": "and make a message."
+},
+{
+"en": "Find words that describe your"
+},
+{
+"en": "feelings right now."
+},
+{
+"en": "With four phrases,"
+},
+{
+"en": "Combine nine words or phrases"
+},
+{
+"en": "Change just one word or phrase"
+},
+{
+"en": "and improve the BARD's song."
+},
+{
+"en": "Your profile"
+},
+{
+"en": "Your feeling at the battle's start"
+},
+{
+"en": "What you say if you win a battle"
+},
+{
+"en": "What you say if you lose a battle"
+},
+{
+"en": "The answer"
+},
+{
+"en": "The MAIL message"
+},
+{
+"en": "The MAIL salutation"
+},
+{
+"en": "The new song"
+},
+{
+"en": "Combine two words or phrases"
+},
+{
+"en": "and make a trendy saying."
+},
+{
+"en": "The trendy saying"
+},
+{
+"en": "is as shown. Okay?"
+},
+{
+"en": "to teach her a good saying."
+},
+{
+"en": "Find words which fit"
+},
+{
+"en": "the TRAINER's image."
+},
+{
+"en": "The image:"
+},
+{
+"en": "Out of the listed choices,"
+},
+{
+"en": "select the answer to the quiz!"
+},
+{
+"en": "and create a quiz!"
+},
+{
+"en": "Pick a word or phrase and"
+},
+{
+"en": "set the quiz answer."
+},
+{
+"en": "The answer:"
+},
+{
+"en": "The quiz:"
+},
+{
+"en": "Apprentice's phrase:"
+},
+{
+"en": "Quit editing?"
+},
+{
+"en": "Stop giving the POKéMON MAIL?"
+},
+{
+"en": "and fill out the questionnaire."
+},
+{
+"en": "Let's reply to the interview!"
+},
+{
+"en": "All the text being edited will"
+},
+{
+"en": "be deleted. Is that okay?"
+},
+{
+"en": "The edited text will not be saved."
+},
+{
+"en": "Is that okay?"
+},
+{
+"en": "Please enter a phrase or word."
+},
+{
+"en": "The entire text can't be deleted."
+},
+{
+"en": "Only one phrase may be changed."
+},
+{
+"en": "The original song will be used."
+},
+{
+"en": "That's trendy already!"
+},
+{
+"en": "Combine two words or phrases."
+},
+{
+"en": "Quit giving information?"
+},
+{
+"en": "Create a quiz!"
+},
+{
+"en": "Set the answer!"
+},
+{
+"en": "Cancel the selection?"
+},
+{
+"en": "PROFILE"
+},
+{
+"en": "At the battle's start:"
+},
+{
+"en": "Upon winning a battle:"
+},
+{
+"en": "Upon losing a battle:"
+},
+{
+"en": "The BARD's Song"
+},
+{
+"en": "What's hip and happening?"
+},
+{
+"en": "Interview"
+},
+{
+"en": "Good saying"
+},
+{
+"en": "Fan's question"
+},
+{
+"en": "Apprentice's phrase"
+},
+{
+"en": "QUESTIONNAIRE"
+},
+{
+"en": "You cannot quit here."
+},
+{
+"en": "This section must be completed."
+},
+{
+"en": "{DYNAMIC 0}'s quiz"
+},
+{
+"en": "After you have read the quiz"
+},
+{
+"en": "question, press the A Button."
+},
+{
+"en": "The quiz answer is?"
+},
+{
+"en": "Would you like to quit this quiz"
+},
+{
+"en": "challenge?"
+},
+{
+"en": "Is this quiz OK?"
+},
+{
+"en": "Select the answer!"
+},
+{
+"en": "The lyrics can't be deleted."
+},
+{
+"en": "POKéMON CENTER"
+},
+{
+"en": "Coolness "
+},
+{
+"en": "Beauty "
+},
+{
+"en": "Cuteness "
+},
+{
+"en": "Smartness "
+},
+{
+"en": "Toughness "
+},
+{
+"en": "Save failed. Checking the backup\\nmemory… Please wait.\\n{COLOR RED}“Time required: about 1 minute”"
+},
+{
+"en": "The backup memory is damaged, or\\nthe internal battery has run dry.\\nYou can still play, but not save."
+},
+{
+"en": "{COLOR RED}“Game play cannot be continued.\\nReturning to the title screen…”"
+},
+{
+"en": "Check completed.\\nAttempting to save again.\\nPlease wait."
+},
+{
+"en": "Save completed.\\n{COLOR RED}“Game play cannot be continued.\\nReturning to the title screen.”"
+},
+{
+"en": "Save completed.\\n{COLOR RED}“Please press the A Button.”"
+},
+{
+"en": "FERRY"
+},
+{
+"en": "SECRET BASE"
+},
+{
+"en": "HIDEOUT"
+},
+{
+"en": "Reset RTC?\\nA: Confirm, B: Cancel"
+},
+{
+"en": "Present time in game"
+},
+{
+"en": "Previous time in game"
+},
+{
+"en": "Please reset the time."
+},
+{
+"en": "The clock has been reset.\\nData will be saved. Please wait."
+},
+{
+"en": "Save completed."
+},
+{
+"en": "Save failed…"
+},
+{
+"en": "There is no save file, so the time\\ncan't be set."
+},
+{
+"en": "The in-game clock adjustment system\\nis now useable."
+},
+{
+"en": "spicy"
+},
+{
+"en": "dry"
+},
+{
+"en": "sweet"
+},
+{
+"en": "bitter"
+},
+{
+"en": "sour"
+},
+{
+"en": "KNOCKOUT"
+},
+{
+"en": "MIXED"
+},
+{
+"en": "first"
+},
+{
+"en": "second"
+},
+{
+"en": "third"
+},
+{
+"en": "{STR_VAR_1} survived the poisoning.\\nThe poison faded away!\\p"
+},
+{
+"en": "MARCO"
+},
+{
+"en": "NAME: "
+},
+{
+"en": "{STR_VAR_1}'s TRAINER CARD"
+},
+{
+"en": "HALL OF FAME DEBUT  "
+},
+{
+"en": "LINK BATTLES"
+},
+{
+"en": "LINK CABLE BATTLES"
+},
+{
+"en": "POKéMON TRADES"
+},
+{
+"en": "UNION TRADES & BATTLES"
+},
+{
+"en": "BERRY CRUSH"
+},
+{
+"en": "Waiting for the other TRAINER to\\nfinish reading your TRAINER CARD."
+},
+{
+"en": "{POKEBLOCK}S W/FRIENDS"
+},
+{
+"en": "WON CONTESTS W/FRIENDS"
+},
+{
+"en": "BATTLE POINTS WON"
+},
+{
+"en": "{STR_VAR_1}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}BP"
+},
+{
+"en": "W/{COLOR RED}{SHADOW LIGHT_RED}{STR_VAR_1}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}  STRAIGHT/{COLOR RED}{SHADOW LIGHT_RED}{STR_VAR_2}"
+},
+{
+"en": "BATTLE DOME"
+},
+{
+"en": "BATTLE PALACE"
+},
+{
+"en": "BATTLE PIKE"
+},
+{
+"en": "{STR_VAR_1} SINGLE"
+},
+{
+"en": "{STR_VAR_1} DOUBLE"
+},
+{
+"en": "{STR_VAR_1} MULTI"
+},
+{
+"en": "{STR_VAR_1} LINK"
+},
+{
+"en": "Give"
+},
+{
+"en": "No need"
+},
+{
+"en": "Announcing the results!"
+},
+{
+"en": "The preliminary results!"
+},
+{
+"en": "Round 2 results!"
+},
+{
+"en": "{STR_VAR_1}'s {STR_VAR_2} won!"
+},
+{
+"en": "UPPER"
+},
+{
+"en": "lower"
+},
+{
+"en": "OTHERS"
+},
+{
+"en": "SYMBOLS"
+},
+{
+"en": "Quit chatting?"
+},
+{
+"en": "Register text where?"
+},
+{
+"en": "Register text here?"
+},
+{
+"en": "Input text."
+},
+{
+"en": "{DYNAMIC 0} joined the chat!"
+},
+{
+"en": "{DYNAMIC 0} left the chat."
+},
+{
+"en": "Exiting the chat…"
+},
+{
+"en": "The LEADER, {DYNAMIC 0}, has\\nleft, ending the chat."
+},
+{
+"en": "The registered text has been changed.\\nIs it okay to save the game?"
+},
+{
+"en": "{DYNAMIC 0} saved the game."
+},
+{
+"en": "If the LEADER leaves, the chat\\nwill end. Is that okay?"
+},
+{
+"en": "HELLO"
+},
+{
+"en": "TRADE"
+},
+{
+"en": "BATTLE"
+},
+{
+"en": "LET'S"
+},
+{
+"en": "OK!"
+},
+{
+"en": "SORRY"
+},
+{
+"en": "YAY{EMOJI_BIGSMILE}"
+},
+{
+"en": "THANK YOU"
+},
+{
+"en": "BYE-BYE!"
+},
+{
+"en": "{STR_VAR_1} hatched from the EGG!"
+},
+{
+"en": "Would you like to nickname the newly\\nhatched {STR_VAR_1}?"
+},
+{
+"en": "Are you ready to BERRY-CRUSH?\\nPlease pick a BERRY for use.\\p"
+},
+{
+"en": "Please wait while each member\\nchooses a BERRY."
+},
+{
+"en": "{PAUSE_MUSIC}{PLAY_BGM MUS_LEVEL_UP}You ended up with {STR_VAR_1} units of\\nsilky-smooth BERRY POWDER.{RESUME_MUSIC}\\pYour total amount of BERRY POWDER\\nis {STR_VAR_2}.\\p"
+},
+{
+"en": "Recording your game results in the\\nsave file.\\lPlease wait."
+},
+{
+"en": "Want to play BERRY CRUSH again?"
+},
+{
+"en": "You have no BERRIES.\\nThe game will be canceled."
+},
+{
+"en": "A member dropped out.\\nThe game will be canceled."
+},
+{
+"en": "Time's up.\\pGood BERRY POWDER could not be\\nmade…\\p"
+},
+{
+"en": "{STR_VAR_1} BERRY"
+},
+{
+"en": "Pressing Speed:"
+},
+{
+"en": "Silkiness:"
+},
+{
+"en": " Times/sec."
+},
+{
+"en": "No. of Presses Rankings"
+},
+{
+"en": "Crushing Results"
+},
+{
+"en": "Neatness Rankings"
+},
+{
+"en": "Cooperative Rankings"
+},
+{
+"en": "Pressing-Power Rankings"
+},
+{
+"en": "Pressing-Speed Rankings"
+},
+{
+"en": "{STR_VAR_1} PLAYERS"
+},
+{
+"en": "Symbols Earned"
+},
+{
+"en": "Battle Record"
+},
+{
+"en": "Battle Points"
+},
+{
+"en": "Check BATTLE FRONTIER MAP."
+},
+{
+"en": "Check TRAINER CARD."
+},
+{
+"en": "View recorded battle."
+},
+{
+"en": "Put away the FRONTIER PASS."
+},
+{
+"en": "Your current Battle Points."
+},
+{
+"en": "Your collected Symbols."
+},
+{
+"en": "Battle Tower - Ability Symbol"
+},
+{
+"en": "Battle Dome - Tactics Symbol"
+},
+{
+"en": "Battle Palace - Spirits Symbol"
+},
+{
+"en": "Battle Arena - Guts Symbol"
+},
+{
+"en": "Battle Factory - Knowledge Symbol"
+},
+{
+"en": "Battle Pike - Luck Symbol"
+},
+{
+"en": "Battle Pyramid - Brave Symbol"
+},
+{
+"en": "There is no Battle Record."
+},
+{
+"en": "KO opponents and aim for the top!\\nYour ability will be tested."
+},
+{
+"en": "Keep winning at the tournament!\\nYour tactics will be tested."
+},
+{
+"en": "Watch your POKéMON battle!\\nYour spirit will be tested."
+},
+{
+"en": "Win battles with teamed-up POKéMON!\\nYour guts will be tested."
+},
+{
+"en": "Aim for victory using rental POKéMON!\\nYour knowledge will be tested."
+},
+{
+"en": "Select one of three paths to battle!\\nYour luck will be tested."
+},
+{
+"en": "Aim for the top with exploration!\\nYour bravery will be tested."
+},
+{
+"en": "POWDER"
+},
+{
+"en": "DODRIO BERRY-PICKING RECORDS"
+},
+{
+"en": "BERRIES picked:"
+},
+{
+"en": "Best score:"
+},
+{
+"en": "BERRIES picked in a row with\\nfive players:"
+},
+{
+"en": "Announcing BERRY-PICKING results!"
+},
+{
+"en": "Announcing rankings!"
+},
+{
+"en": "Announcing prizes!"
+},
+{
+"en": "The first-place winner gets\\nthis {DYNAMIC 0}!"
+},
+{
+"en": "You can't hold any more!"
+},
+{
+"en": "It filled its storage space."
+},
+{
+"en": "Want to play again?"
+},
+{
+"en": "Somebody dropped out.\\nThe link will be canceled."
+},
+{
+"en": "POKéMON JUMP RECORDS"
+},
+{
+"en": "Jumps in a row:"
+},
+{
+"en": "EXCELLENTS in a row:"
+},
+{
+"en": "Awesome score! You've\\nwon {DYNAMIC 1} {DYNAMIC 0}!"
+},
+{
+"en": "{PLAYER}'s Link Contest Results"
+},
+{
+"en": "Friend"
+},
+{
+"en": "POKeMON"
+},
+{
+"en": "{PLAYER}'s Single Battle Room Results"
+},
+{
+"en": "{PLAYER}'s Double Battle Room Results"
+},
+{
+"en": "{PLAYER}'s Multi Battle Room Results"
+},
+{
+"en": "{PLAYER}'s Link Multi Battle Room Results"
+},
+{
+"en": "{PLAYER}'s Single Battle Tourney Results"
+},
+{
+"en": "{PLAYER}'s Double Battle Tourney Results"
+},
+{
+"en": "{PLAYER}'s Single Battle Hall Results"
+},
+{
+"en": "{PLAYER}'s Double Battle Hall Results"
+},
+{
+"en": "{PLAYER}'s Battle Choice Results"
+},
+{
+"en": "{PLAYER}'s Set KO Tourney Results"
+},
+{
+"en": "{PLAYER}'s Battle Swap Single Results"
+},
+{
+"en": "{PLAYER}'s Battle Swap Double Results"
+},
+{
+"en": "{PLAYER}'s Battle Quest Results"
+},
+{
+"en": "OPEN LV."
+},
+{
+"en": "Win streak: {STR_VAR_1}"
+},
+{
+"en": "CURRENT"
+},
+{
+"en": "RECORD"
+},
+{
+"en": "PREV."
+},
+{
+"en": "Rental/Swap"
+},
+{
+"en": "Total"
+},
+{
+"en": "Clear streak: {STR_VAR_1}"
+},
+{
+"en": "Championships: {STR_VAR_1}"
+},
+{
+"en": "Rooms cleared: {STR_VAR_1}"
+},
+{
+"en": "Times cleared:{CLEAR 5}{STR_VAR_1}"
+},
+{
+"en": "KOs in a row: {STR_VAR_1}"
+},
+{
+"en": "Times: {STR_VAR_1}"
+},
+{
+"en": "Floors cleared: {STR_VAR_1}"
+},
+{
+"en": "Win streak: {STR_VAR_2}"
+},
+{
+"en": "Clear streak: {STR_VAR_2}"
+},
+{
+"en": "Rooms cleared: {STR_VAR_2}"
+},
+{
+"en": "KOs in a row: {STR_VAR_2}"
+},
+{
+"en": "Floors cleared: {STR_VAR_2}"
+},
+{
+"en": " and {STR_VAR_2} of the POKéMON species\\nyou caught are inelegible"
+},
+{
+"en": ".\\pThese include "
+},
+{
+"en": " are inelegible"
+},
+{
+"en": "YES\\nNO"
+},
+{
+"en": "PEEKABOO!"
+},
+{
+"en": "Communication error…\\nPlease check all connections,\\nthen turn the power OFF and ON."
+},
+{
+"en": "Communication error…"
+},
+{
+"en": "Move closer to your link partner(s).\\nAvoid obstacles between partners."
+},
+{
+"en": "A Button: Registration Counter"
+},
+{
+"en": "A Button: Title Screen"
+},
+{
+"en": "{STR_VAR_1}P LINK"
+},
+{
+"en": "COPPER"
+},
+{
+"en": "DAY"
+},
+{
+"en": "Days"
+},
+{
+"en": "Game time"
+},
+{
+"en": "RTC time"
+},
+{
+"en": "Updated time"
+},
+{
+"en": "RETIRE"
+},
+{
+"en": "REST"
+},
+{
+"en": "DEXNAV"
+},
+{
+"en": "SAFARI BALLS\\nStock: {STR_VAR_1}"
+},
+{
+"en": "{STR_VAR_1}/{STR_VAR_2}\\nBALLS  {STR_VAR_3}"
+},
+{
+"en": "Battle Pyramid\\n{STR_VAR_1}"
+},
+{
+"en": "Floor 1"
+},
+{
+"en": "Floor 2"
+},
+{
+"en": "Floor 3"
+},
+{
+"en": "Floor 4"
+},
+{
+"en": "Floor 5"
+},
+{
+"en": "Floor 6"
+},
+{
+"en": "Floor 7"
+},
+{
+"en": "Peak"
+},
+{
+"en": "Link standby…\\n… … B Button: Cancel"
+},
+{
+"en": "Press the A Button to load event.\\n… … B Button: Cancel"
+},
+{
+"en": "Loading event…"
+},
+{
+"en": "Don't remove the Game Link cable.\\nDon't turn off the power."
+},
+{
+"en": "The event was safely loaded."
+},
+{
+"en": "Loading error.\\nEnding session."
+},
+{
+"en": "HOENN"
+},
+{
+"en": "NATIONAL"
+},
+{
+"en": "PLAYER: {CLEAR 16}{COLOR RED}{SHADOW LIGHT_RED}{PLAYER}{COLOR DARK_GRAY}{SHADOW LIGHT_GRAY}\\n\\nThis document certifies\\nthat you have successfully\\ncompleted your\\n{STR_VAR_1} POKéDEX.\\n\\n{CLEAR_TO 66}{COLOR RED}{SHADOW LIGHT_RED}GAME FREAK"
+},
+{
+"en": "KANTO"
+},
+{
+"en": "{STR_VAR_2} will be\\nsent to {STR_VAR_1}."
+},
+{
+"en": "Bye-bye, {STR_VAR_2}!"
+},
+{
+"en": "{STR_VAR_1} sent over {STR_VAR_3}."
+},
+{
+"en": "Take good care of {STR_VAR_3}!"
+},
+{
+"en": "MAX. HP"
+},
+{
+"en": "Mixing records…"
+},
+{
+"en": "Record mixing completed.\\nThank you for waiting."
+},
+{
+"en": "Select the first POKéMON."
+},
+{
+"en": "Select the second POKéMON."
+},
+{
+"en": "Select the third POKéMON."
+},
+{
+"en": "RENT"
+},
+{
+"en": "Are these three POKéMON OK?"
+},
+{
+"en": "Can't select same {PKMN}."
+},
+{
+"en": "Select POKéMON to swap."
+},
+{
+"en": "Select POKéMON to accept."
+},
+{
+"en": "SWAP"
+},
+{
+"en": "RECHOOSE"
+},
+{
+"en": "Quit swapping?"
+},
+{
+"en": "{PKMN} FOR SWAP"
+},
+{
+"en": "Accept this POKéMON?"
+},
+{
+"en": "Same {PKMN} in party already."
+},
+{
+"en": "Wireless Communication Status"
+},
+{
+"en": "People trading:"
+},
+{
+"en": "People battling:"
+},
+{
+"en": "People in the UNION ROOM:"
+},
+{
+"en": "People communicating:"
+},
+{
+"en": "{DYNAMIC 0} players"
+},
+{
+"en": "{DYNAMIC 1} players"
+},
+{
+"en": "{DYNAMIC 2} players"
+},
+{
+"en": "{DYNAMIC 3} players"
+},
+{
+"en": "WONDER CARDS"
+},
+{
+"en": "WONDER NEWS"
+},
+{
+"en": "WIRELESS COMMUNICATION"
+},
+{
+"en": "FRIEND"
+},
+{
+"en": "RECEIVE"
+},
+{
+"en": "SEND"
+},
+{
+"en": "A variety of events will be imported\\nover Wireless Communication."
+},
+{
+"en": "Read the WONDER CARDS in your\\npossession."
+},
+{
+"en": "Read the NEWS that arrived."
+},
+{
+"en": "Return to the title screen."
+},
+{
+"en": "You don't have a WONDER CARD,\\nso a new CARD will be input."
+},
+{
+"en": "You don't have any WONDER NEWS,\\nso new NEWS will be input."
+},
+{
+"en": "Where should the WONDER CARD\\nbe accessed?"
+},
+{
+"en": "Where should the WONDER NEWS\\nbe accessed?"
+},
+{
+"en": "Communication standby…\\nB Button: Cancel"
+},
+{
+"en": "Communicating…"
+},
+{
+"en": "Communication completed."
+},
+{
+"en": "Communication error."
+},
+{
+"en": "Communication has been canceled."
+},
+{
+"en": "Throw away the WONDER CARD\\nand input a new CARD?"
+},
+{
+"en": "You haven't received the CARD's gift\\nyet. Input a new CARD anyway?"
+},
+{
+"en": "A WONDER CARD has been received\\nfrom {STR_VAR_1}."
+},
+{
+"en": "A WONDER NEWS item has been\\nreceived from {STR_VAR_1}."
+},
+{
+"en": "A new WONDER CARD has been\\nreceived."
+},
+{
+"en": "A new WONDER NEWS item has been\\nreceived."
+},
+{
+"en": "A new STAMP has been received."
+},
+{
+"en": "A new TRAINER has arrived."
+},
+{
+"en": "You already had that\\nWONDER CARD."
+},
+{
+"en": "You already had that\\nWONDER NEWS item."
+},
+{
+"en": "You already had that\\nSTAMP."
+},
+{
+"en": "There's no more room for adding\\nSTAMPS."
+},
+{
+"en": "Your record has been uploaded via\\nWIRELESS COMMUNICATION."
+},
+{
+"en": "You can't accept a WONDER CARD\\nfrom this TRAINER."
+},
+{
+"en": "You can't accept WONDER NEWS\\nfrom this TRAINER."
+},
+{
+"en": "Nothing was sent over…"
+},
+{
+"en": "What would you like to do\\nwith the WONDER CARDS?"
+},
+{
+"en": "What would you like to do\\nwith the WONDER NEWS?"
+},
+{
+"en": "Sending your WONDER CARD…"
+},
+{
+"en": "Sending your WONDER NEWS item…"
+},
+{
+"en": "Your WONDER CARD has been sent\\nto {STR_VAR_1}."
+},
+{
+"en": "Your WONDER NEWS item has been\\nsent to {STR_VAR_1}."
+},
+{
+"en": "A STAMP has been sent to {STR_VAR_1}."
+},
+{
+"en": "A GIFT has been sent to {STR_VAR_1}."
+},
+{
+"en": "The other TRAINER has the same\\nWONDER CARD already."
+},
+{
+"en": "The other TRAINER has the same\\nWONDER NEWS already."
+},
+{
+"en": "The other TRAINER has the same\\nSTAMP already."
+},
+{
+"en": "The other TRAINER canceled\\ncommunication."
+},
+{
+"en": "You can't send a MYSTERY GIFT to\\nthis TRAINER."
+},
+{
+"en": "If you throw away the CARD,\\nits event won't happen. Okay?"
+},
+{
+"en": "Is it okay to discard this\\nNEWS item?"
+},
+{
+"en": "You haven't received the\\nGIFT. Is it okay to discard?"
+},
+{
+"en": "Data will be saved.\\nPlease wait."
+},
+{
+"en": "Save completed.\\nPlease press the A Button."
+},
+{
+"en": "The WONDER CARD was thrown away."
+},
+{
+"en": "The WONDER NEWS was thrown away."
+},
+{
+"en": "{DPAD_UPDOWN}PICK {A_BUTTON}OK {B_BUTTON}EXIT"
+},
+{
+"en": "{DPAD_UPDOWN}PICK {A_BUTTON}OK {B_BUTTON}CANCEL"
+},
+{
+"en": "{PLAYER}'s BATTLE RESULTS"
+},
+{
+"en": "TOTAL RECORD W:{STR_VAR_1} L:{STR_VAR_2} D:{STR_VAR_3}"
+},
+{
+"en": "{CLEAR_TO 83}WIN{CLEAR_TO 128}LOSE{CLEAR_TO 176}DRAW"
+},
+{
+"en": "The two seem to get along\\nvery well."
+},
+{
+"en": "The two seem to get along."
+},
+{
+"en": "\\pThey're different kinds, so their EGG\\nwill be a FUSION of the two!"
+},
+{
+"en": "The two don't seem to like\\neach other much."
+},
+{
+"en": "The two prefer to play with other\\nPOKéMON than each other."
+},
+{
+"en": "TIME BOARD"
+},
+{
+"en": "TIME CLEARED "
+},
+{
+"en": "Teach which {STR_VAR_3} to\\n{STR_VAR_1}?"
+},
+{
+"en": "Teach {STR_VAR_2}?"
+},
+{
+"en": "Teach {STR_VAR_2}?\\nThis will consume one {STR_VAR_3}."
+},
+{
+"en": "{STR_VAR_1} is trying to learn\\n{STR_VAR_2}.\\pBut {STR_VAR_1} can't learn more\\nthan four moves.\\pDelete an older move to make\\nroom for {STR_VAR_2}?"
+},
+{
+"en": "{PAUSE 32}1, {PAUSE 15}2, and {PAUSE 15}… {PAUSE 15}… {PAUSE 15}… {PAUSE 15}{PLAY_SE SE_BALL_BOUNCE_1}Poof!\\p"
+},
+{
+"en": "{STR_VAR_1} forgot {STR_VAR_3}.\\pAnd…\\p{STR_VAR_1} learned {STR_VAR_2}."
+},
+{
+"en": "{STR_VAR_1} did not learn the\\nmove {STR_VAR_2}."
+},
+{
+"en": "Give up trying to teach a new\\nmove to {STR_VAR_1}?"
+},
+{
+"en": "Stop trying to learn new\\nmoves for {STR_VAR_1}?"
+},
+{
+"en": "Which move should be\\nforgotten?\\p"
+},
+{
+"en": "PP/"
+},
+{
+"en": "POWER/"
+},
+{
+"en": "ACCURACY/"
+},
+{
+"en": "Clear all save data areas?"
+},
+{
+"en": "Clearing data…\\nPlease wait."
+},
+{
+"en": "Is this the correct time?"
+},
+{
+"en": "Communication standby…\\nAwaiting another player to choose."
+},
+{
+"en": "The battle was refused.{PAUSE 60}"
+},
+{
+"en": "Refused the battle.{PAUSE 60}"
+},
+{
+"en": "NO WEATHER"
+},
+{
+"en": "SUNNY2"
+},
+{
+"en": "LIGHTNING"
+},
+{
+"en": "VOLCANO ASH"
+},
+{
+"en": "FOG2"
+},
+{
+"en": "CLOUDY"
+},
+{
+"en": "SUNNY3"
+},
+{
+"en": "HEAVY RAIN"
+},
+{
+"en": "SEAFLOOR2"
+},
+{
+"en": "DEL. ALL"
+},
+{
+"en": "OK"
+},
+{
+"en": "QUIZ"
+},
+{
+"en": "ANSWER"
+},
+{
+"en": "BERRY"
+},
+{
+"en": "The Exp. Share has been turned on.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "The Exp. Share has been turned off.{PAUSE_UNTIL_PRESS}"
+},
+{
+"en": "BOULDERBADGE"
+},
+{
+"en": "CASCADEBADGE"
+},
+{
+"en": "THUNDERBADGE"
+},
+{
+"en": "RAINBOWBADGE"
+},
+{
+"en": "SOULBADGE"
+},
+{
+"en": "MARSHBADGE"
+},
+{
+"en": "VOLCANOBADGE"
+},
+{
+"en": "EARTHBADGE"
+},
+{
+"en": "OAK: It's important to get to know\\nyour POKéMON thoroughly.\\p"
+},
+{
+"en": "This is a list of your POKéMON,\\n{PLAYER}.\\pOpen this to check the skills\\nand moves of your POKéMON.\\pYou also choose POKéMON here if\\nyou want to use an item on one.{PAUSE_UNTIL_PRESS}"
+}
+]

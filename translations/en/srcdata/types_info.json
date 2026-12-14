@@ -1,0 +1,101 @@
+[
+{
+"en": "a move"
+},
+{
+"en": "Normal",
+"max": 8
+},
+{
+"en": "a NORMAL move"
+},
+{
+"en": "Fighting",
+"max": 8
+},
+{
+"en": "a FIGHTING move"
+},
+{
+"en": "Flying",
+"max": 8
+},
+{
+"en": "a FLYING move"
+},
+{
+"en": "a POISON move"
+},
+{
+"en": "Ground",
+"max": 8
+},
+{
+"en": "a GROUND move"
+},
+{
+"en": "a ROCK move"
+},
+{
+"en": "Bug",
+"max": 8
+},
+{
+"en": "a BUG move"
+},
+{
+"en": "Ghost",
+"max": 8
+},
+{
+"en": "a GHOST move"
+},
+{
+"en": "Steel",
+"max": 8
+},
+{
+"en": "a STEEL move"
+},
+{
+"en": "a ??? move"
+},
+{
+"en": "Fire",
+"max": 8
+},
+{
+"en": "a FIRE move"
+},
+{
+"en": "a WATER move"
+},
+{
+"en": "a GRASS move"
+},
+{
+"en": "an ELECTRIC move"
+},
+{
+"en": "a PSYCHIC move"
+},
+{
+"en": "an ICE move"
+},
+{
+"en": "a DRAGON move"
+},
+{
+"en": "a DARK move"
+},
+{
+"en": "a FAIRY move"
+},
+{
+"en": "Stellar",
+"max": 8
+},
+{
+"en": "a STELLAR move"
+}
+]

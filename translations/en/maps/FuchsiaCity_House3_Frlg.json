@@ -1,0 +1,14 @@
+[
+{
+"en": "Which move should be forgotten?"
+},
+{
+"en": "Hm! {STR_VAR_1}'s {STR_VAR_2}?\\nThat move should be forgotten?"
+},
+{
+"en": "It worked to perfection!\\p{STR_VAR_1} has forgotten\\n{STR_VAR_2} completely."
+},
+{
+"en": "What?\\nNo EGG should know any moves."
+}
+]

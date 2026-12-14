@@ -1,0 +1,50 @@
+[
+{
+"en": "Pet it to\\nmake friends!"
+},
+{
+"en": "Bond growing.\\nKeep at it!"
+},
+{
+"en": "Next heart: may\\nhang on with 1 HP."
+},
+{
+"en": "May hang on\\nwith 1 HP."
+},
+{
+"en": "More EXP, may\\nshake off status."
+},
+{
+"en": "Best friends!\\nMore crits too."
+},
+{
+"en": "Hold A and rub to pet. SELECT: treat.\\nL/R: switch Pokémon. B: done."
+},
+{
+"en": "Pets left: {STR_VAR_2}\\nTreats left: {STR_VAR_3}"
+},
+{
+"en": "{STR_VAR_1} is happy, but it has had\\nenough petting for today."
+},
+{
+"en": "{STR_VAR_1} leans into your hand!"
+},
+{
+"en": "Treat: {LEFT_ARROW}{STR_VAR_2} x{STR_VAR_3}{RIGHT_ARROW}\\nA: give it  B: cancel"
+},
+{
+"en": "{STR_VAR_1} is full. Try again\\ntomorrow!"
+},
+{
+"en": "{STR_VAR_1} loved the {STR_VAR_2}!\\nIt's its favorite flavor!"
+},
+{
+"en": "{STR_VAR_1} ate the {STR_VAR_2},\\nbut it made a face."
+},
+{
+"en": "{STR_VAR_1} happily ate\\nthe {STR_VAR_2}."
+},
+{
+"en": "You don't have any BERRIES to\\ngive as a treat."
+}
+]

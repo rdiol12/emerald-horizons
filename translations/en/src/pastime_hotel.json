@@ -1,0 +1,80 @@
+[
+{
+"en": "Mr. Bellamy"
+},
+{
+"en": "Ms. Rosa"
+},
+{
+"en": "Hiker Bo"
+},
+{
+"en": "Granny Fay"
+},
+{
+"en": "Little Mia"
+},
+{
+"en": "Sailor Jim"
+},
+{
+"en": "Camper Liz"
+},
+{
+"en": "Master Ito"
+},
+{
+"en": "Young Rex"
+},
+{
+"en": "Mrs. Plum"
+},
+{
+"en": "Painter Leo"
+},
+{
+"en": "Dr. Kemp"
+},
+{
+"en": ": A fine hotel. I'll tell\\nthe DEVON board about it."
+},
+{
+"en": ": What lovely service!\\nI'll be back next year."
+},
+{
+"en": ": Ah, the manager. I hear\\nthe LAVA COOKIES here are rare…\\pCould I trouble you for one?"
+},
+{
+"en": ": Excuse me, manager!\\nCould I get a {STR_VAR_1}, please?"
+},
+{
+"en": "Rooms: ¥"
+},
+{
+"en": "   Tips: ¥"
+},
+{
+"en": "\\n{PLAYER} collected ¥"
+},
+{
+"en": "STARFALL HOTEL{CLEAR_TO 112}"
+},
+{
+"en": " star"
+},
+{
+"en": " stars"
+},
+{
+"en": "Guests served{CLEAR_TO 112}"
+},
+{
+"en": "Earned{CLEAR_TO 112}¥"
+},
+{
+"en": "Today's guests have checked out."
+},
+{
+"en": "POKéMON HOTEL"
+}
+]

@@ -1,0 +1,401 @@
+[
+{
+"en": "{STR_VAR_1} began poking you in the\\nstomach."
+},
+{
+"en": "{STR_VAR_1} is happy but shy."
+},
+{
+"en": "{STR_VAR_1} is coming along happily."
+},
+{
+"en": "{STR_VAR_1} is composed."
+},
+{
+"en": "{STR_VAR_1} seems to be feeling\\ngreat about walking with you!"
+},
+{
+"en": "{STR_VAR_1} is glowing with health."
+},
+{
+"en": "{STR_VAR_1} looks very happy."
+},
+{
+"en": "{STR_VAR_1} put in extra effort."
+},
+{
+"en": "{STR_VAR_1} is smelling the scents\\nof the surrounding air."
+},
+{
+"en": "{STR_VAR_1} is jumping for joy!"
+},
+{
+"en": "{STR_VAR_1} is still feeling great!"
+},
+{
+"en": "Your POKéMON has caught the scent of\\nsmoke."
+},
+{
+"en": "{STR_VAR_1} is poking at your belly."
+},
+{
+"en": "Your POKéMON stretched out its body\\nand is relaxing."
+},
+{
+"en": "{STR_VAR_1} looks like it wants to\\nlead!"
+},
+{
+"en": "{STR_VAR_1} is doing its best to\\nkeep up with you."
+},
+{
+"en": "{STR_VAR_1} is happily cuddling up\\nto you!"
+},
+{
+"en": "{STR_VAR_1} is full of life!"
+},
+{
+"en": "{STR_VAR_1} seems to be very happy!"
+},
+{
+"en": "{STR_VAR_1} is so happy that it\\ncan't stand still!"
+},
+{
+"en": "{STR_VAR_1} nodded slowly."
+},
+{
+"en": "{STR_VAR_1} is very eager!"
+},
+{
+"en": "{STR_VAR_1} is wandering around and\\nlistening to the different sounds."
+},
+{
+"en": "{STR_VAR_1} looks very interested."
+},
+{
+"en": "{STR_VAR_1} is somehow forcing\\nitself to keep going."
+},
+{
+"en": "{STR_VAR_1} gave you a sunny look!"
+},
+{
+"en": "{STR_VAR_1} gives you a happy look\\nand a smile."
+},
+{
+"en": "Your POKéMON is smelling the scent\\nof flowers."
+},
+{
+"en": "{STR_VAR_1} seems very happy to see\\nyou!"
+},
+{
+"en": "{STR_VAR_1} faced this way and\\ngrinned."
+},
+{
+"en": "{STR_VAR_1} happily cuddled up to\\nyou!"
+},
+{
+"en": "Your POKéMON seems happy about the\\ngreat weather."
+},
+{
+"en": "{STR_VAR_1} is very composed and\\nsure of itself!"
+},
+{
+"en": "{STR_VAR_1} is steadily poking at\\nthe ground."
+},
+{
+"en": "{STR_VAR_1} is standing guard."
+},
+{
+"en": "{STR_VAR_1} is staring patiently at\\nnothing at all."
+},
+{
+"en": "{STR_VAR_1} is wandering around."
+},
+{
+"en": "Your POKéMON yawned loudly!"
+},
+{
+"en": "Your POKéMON is looking around\\nrestlessly."
+},
+{
+"en": "{STR_VAR_1} is looking this way and\\nsmiling."
+},
+{
+"en": "{STR_VAR_1} is gazing around\\nrestlessly."
+},
+{
+"en": "{STR_VAR_1} let out a battle cry."
+},
+{
+"en": "{STR_VAR_1} danced a wonderful\\ndance!"
+},
+{
+"en": "{STR_VAR_1} is very eager."
+},
+{
+"en": "{STR_VAR_1} is staring intently into\\nthe distance."
+},
+{
+"en": "{STR_VAR_1} is on the lookout!"
+},
+{
+"en": "{STR_VAR_1} looked off into the\\ndistance and barked!"
+},
+{
+"en": "{STR_VAR_1} is dizzy."
+},
+{
+"en": "{STR_VAR_1} is stepping on your\\nfeet!"
+},
+{
+"en": "{STR_VAR_1} seems a little tired."
+},
+{
+"en": "{STR_VAR_1} is not happy."
+},
+{
+"en": "{STR_VAR_1} is going to fall down!\\n"
+},
+{
+"en": "{STR_VAR_1} seems to be about to\\nfall over!"
+},
+{
+"en": "{STR_VAR_1} is trying very hard to\\nkeep up with you…"
+},
+{
+"en": "{STR_VAR_1} is nervous."
+},
+{
+"en": "{STR_VAR_1} seems unhappy somehow…"
+},
+{
+"en": "{STR_VAR_1} is making an unhappy\\nface."
+},
+{
+"en": "…Your POKéMON seems a little\\ncold."
+},
+{
+"en": "{STR_VAR_1} let out a roar!"
+},
+{
+"en": "{STR_VAR_1} is making a face like\\nit's angry!"
+},
+{
+"en": "{STR_VAR_1} seems to be angry for\\nsome reason."
+},
+{
+"en": "Your POKéMON turned to face the\\nother way, showing a defiant face."
+},
+{
+"en": "{STR_VAR_1} cried out."
+},
+{
+"en": "{STR_VAR_1} is looking down\\nsteadily."
+},
+{
+"en": "{STR_VAR_1} is surveying the area."
+},
+{
+"en": "{STR_VAR_1} is peering down."
+},
+{
+"en": "{STR_VAR_1} is somehow fighting off\\nsleep…"
+},
+{
+"en": "{STR_VAR_1} seems to be wandering\\naround."
+},
+{
+"en": "{STR_VAR_1} is looking around\\nabsentmindedly."
+},
+{
+"en": "{STR_VAR_1} yawned very loudly!"
+},
+{
+"en": "{STR_VAR_1} is relaxing comfortably."
+},
+{
+"en": "{STR_VAR_1} is staring steadfastly\\nat your face."
+},
+{
+"en": "{STR_VAR_1} is staring intently at\\nyour face."
+},
+{
+"en": "{STR_VAR_1} is focusing its\\nattention on you."
+},
+{
+"en": "{STR_VAR_1} is staring into the\\ndepths."
+},
+{
+"en": "{STR_VAR_1} is sniffing at the\\nground."
+},
+{
+"en": "Your POKéMON is staring intently at\\nnothing."
+},
+{
+"en": "{STR_VAR_1} is concentrating."
+},
+{
+"en": "{STR_VAR_1} faced this way and\\nnodded."
+},
+{
+"en": "{STR_VAR_1} seems a bit nervous…"
+},
+{
+"en": "{STR_VAR_1} is looking at your\\nfootprints."
+},
+{
+"en": "{STR_VAR_1} is staring straight into\\nyour eyes."
+},
+{
+"en": "{STR_VAR_1} suddenly started walking\\ncloser!"
+},
+{
+"en": "{STR_VAR_1} cheeks are becoming\\nrosy!"
+},
+{
+"en": "Woah! {STR_VAR_1} suddenly hugged\\nyou!"
+},
+{
+"en": "Woah! {STR_VAR_1} is suddenly\\nplayful!"
+},
+{
+"en": "{STR_VAR_1} is rubbing against your\\nlegs!"
+},
+{
+"en": "{STR_VAR_1} blushes."
+},
+{
+"en": "Ah! {STR_VAR_1} cuddles you!"
+},
+{
+"en": "{STR_VAR_1} got closer to you."
+},
+{
+"en": "{STR_VAR_1} is keeping close to your\\nfeet."
+},
+{
+"en": "{STR_VAR_1} is in danger of falling\\nover!"
+},
+{
+"en": "{STR_VAR_1} bumped into you!"
+},
+{
+"en": "{STR_VAR_1} doesn't seem to be used\\nto its own name yet."
+},
+{
+"en": "Your POKéMON stumbled and nearly\\nfell!"
+},
+{
+"en": "{STR_VAR_1} feels something and is\\nhowling!"
+},
+{
+"en": "{STR_VAR_1} seems refreshed!"
+},
+{
+"en": "{STR_VAR_1} suddenly turned around\\nand started barking!"
+},
+{
+"en": "{STR_VAR_1} suddenly turned around!"
+},
+{
+"en": "Your POKéMON was surprised that you\\nsuddenly spoke to it!"
+},
+{
+"en": "Sniff sniff, something smells really\\ngood!"
+},
+{
+"en": "{STR_VAR_1} feels refreshed."
+},
+{
+"en": "{STR_VAR_1} is wobbling and seems\\nabout to fall over."
+},
+{
+"en": "{STR_VAR_1} is in danger of falling\\nover."
+},
+{
+"en": "{STR_VAR_1} is walking along\\ncautiously."
+},
+{
+"en": "{STR_VAR_1} is getting tense with\\nnervous energy."
+},
+{
+"en": "{STR_VAR_1} sensed something strange\\nand was surprised!"
+},
+{
+"en": "{STR_VAR_1} is scared and snuggled\\nup to you!"
+},
+{
+"en": "{STR_VAR_1} is feeling an unusual\\npresence…"
+},
+{
+"en": "{STR_VAR_1} seems to be very\\nsurprised that it is raining!"
+},
+{
+"en": "Your POKéMON is looking around\\nrestlessly for something."
+},
+{
+"en": "Your POKéMON wasn't watching where\\nit was going and ran into you!"
+},
+{
+"en": "Sniff, sniff! Is there something\\nnearby?"
+},
+{
+"en": "{STR_VAR_1} is rolling a pebble\\naround playfully."
+},
+{
+"en": "{STR_VAR_1} is wandering around and\\nsearching for something."
+},
+{
+"en": "{STR_VAR_1} is sniffing at you."
+},
+{
+"en": "{STR_VAR_1} seems to be a little\\nhesitant…"
+},
+{
+"en": "{STR_VAR_1} is showing off its\\nagility!"
+},
+{
+"en": "{STR_VAR_1} is moving around\\nhappily!"
+},
+{
+"en": "Woah! {STR_VAR_1} suddenly started\\ndancing in happiness!"
+},
+{
+"en": "{STR_VAR_1} is steadily keeping up\\nwith you!"
+},
+{
+"en": "{STR_VAR_1} seems to want to play\\nwith you."
+},
+{
+"en": "{STR_VAR_1} is happy skipping about."
+},
+{
+"en": "{STR_VAR_1} is singing and humming."
+},
+{
+"en": "{STR_VAR_1} is nipping at your feet!"
+},
+{
+"en": "{STR_VAR_1} turns around and looks\\nat you."
+},
+{
+"en": "{STR_VAR_1} is working hard to show\\noff its mighty power!"
+},
+{
+"en": "Whoa! {STR_VAR_1} suddenly danced in\\nhappiness!"
+},
+{
+"en": "{STR_VAR_1} is cheerful!"
+},
+{
+"en": "{STR_VAR_1} is jumping around in a\\ncarefree way!"
+},
+{
+"en": "Your POKéMON seems to be smelling a\\nnostalgically familiar scent…"
+},
+{
+"en": "{STR_VAR_1} is very happy about the\\nrain."
+},
+{
+"en": "{STR_VAR_1} is shivering with the\\neffects of being poisoned."
+}
+]

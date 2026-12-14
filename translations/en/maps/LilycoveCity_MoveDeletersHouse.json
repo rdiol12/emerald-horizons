@@ -1,0 +1,17 @@
+[
+{
+"en": "Uh…\\nOh, yes, I'm the MOVE DELETER.\\pI can make POKéMON forget their moves.\\pWould you like me to do that?"
+},
+{
+"en": "Which POKéMON should forget a move?"
+},
+{
+"en": "{STR_VAR_1} knows only one move\\nso it can't be forgotten…"
+},
+{
+"en": "Come again if there are moves that\\nneed to be forgotten."
+},
+{
+"en": "Hm!\\pYour {STR_VAR_1} doesn't seem willing\\nto forget SURF."
+}
+]

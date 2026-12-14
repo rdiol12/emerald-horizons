@@ -1,0 +1,101 @@
+[
+{
+"en": "PLAYFUL"
+},
+{
+"en": "{STR_VAR_1} is bouncing around you.\\nIt wants to play!"
+},
+{
+"en": "{STR_VAR_1} spins in a circle and\\nlooks very pleased with itself."
+},
+{
+"en": "{STR_VAR_1} tagged you!\\nIt's your turn to be it!"
+},
+{
+"en": "SHY"
+},
+{
+"en": "{STR_VAR_1} looked away when you\\nturned around…"
+},
+{
+"en": "{STR_VAR_1} is hiding behind you\\nfrom everyone else."
+},
+{
+"en": "{STR_VAR_1} peeks at you, then\\nquickly looks at its feet."
+},
+{
+"en": "PROUD"
+},
+{
+"en": "{STR_VAR_1} puffs out its chest.\\nIt knows it looks good."
+},
+{
+"en": "{STR_VAR_1} holds its head high for\\neveryone to see."
+},
+{
+"en": "{STR_VAR_1} seems to think it's the\\nreal star of this team."
+},
+{
+"en": "LAZY"
+},
+{
+"en": "{STR_VAR_1} lets out a huge yawn."
+},
+{
+"en": "{STR_VAR_1} would like a nap.\\nA long one."
+},
+{
+"en": "{STR_VAR_1} is dragging its feet.\\nAre we there yet?"
+},
+{
+"en": "CURIOUS"
+},
+{
+"en": "{STR_VAR_1} is sniffing at\\neverything around here."
+},
+{
+"en": "{STR_VAR_1} wants to know what's\\nover there. And there. And there."
+},
+{
+"en": "{STR_VAR_1} found something!\\nIt's… a pebble. A very nice pebble."
+},
+{
+"en": "BRAVE"
+},
+{
+"en": "{STR_VAR_1} is fired up!\\nIt wants a battle!"
+},
+{
+"en": "{STR_VAR_1} stands in front of you,\\nready for anything."
+},
+{
+"en": "{STR_VAR_1} isn't scared of\\nanything. Well, almost anything."
+},
+{
+"en": "GENTLE"
+},
+{
+"en": "{STR_VAR_1} nuzzles up against you."
+},
+{
+"en": "{STR_VAR_1} is watching out for\\nthe little POKéMON nearby."
+},
+{
+"en": "{STR_VAR_1} gives you a soft,\\nhappy look."
+},
+{
+"en": "GRUMPY"
+},
+{
+"en": "{STR_VAR_1} grumbles about\\nsomething. Probably you."
+},
+{
+"en": "{STR_VAR_1} pretends not to care…\\nbut it's still right behind you."
+},
+{
+"en": "{STR_VAR_1} huffs. It's not in the\\nmood today. Or any day."
+},
+{
+"en": "{STR_VAR_1} has a {STR_VAR_2}\\npersonality. You can just tell!"
+}
+]

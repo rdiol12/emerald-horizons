@@ -1,0 +1,26 @@
+[
+{
+"en": "DETECTIVE AGENCY. Ah, a new\\nassistant! I have a case for you:\\p“{STR_VAR_1}”.\\nWill you take it?"
+},
+{
+"en": "Go and ask around. Three witnesses\\nsaw something. Then tell me who\\ldid it!"
+},
+{
+"en": "“{STR_VAR_1}”…\\nYou've found {STR_VAR_2} of 3 clues."
+},
+{
+"en": "So, who did it?"
+},
+{
+"en": "Case closed! Fine work, {PLAYER}!\\nYou're a {STR_VAR_3} now."
+},
+{
+"en": "{STR_VAR_1}? No… That doesn't fit the\\nevidence. The trail's gone cold.\\pCome back and we'll open the case\\nagain from the start."
+},
+{
+"en": "Every case solved! HOENN is safe,\\nthanks to you, ACE DETECTIVE!"
+},
+{
+"en": "A good detective never rushes."
+}
+]

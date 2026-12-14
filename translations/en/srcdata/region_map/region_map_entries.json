@@ -1,0 +1,546 @@
+[
+{
+"en": "LITTLEROOT TOWN",
+"max": 16
+},
+{
+"en": "LAVARIDGE TOWN",
+"max": 16
+},
+{
+"en": "VERDANTURF TOWN",
+"max": 16
+},
+{
+"en": "SOOTOPOLIS CITY",
+"max": 16
+},
+{
+"en": "ROUTE 101",
+"max": 16
+},
+{
+"en": "ROUTE 102",
+"max": 16
+},
+{
+"en": "ROUTE 103",
+"max": 16
+},
+{
+"en": "ROUTE 104",
+"max": 16
+},
+{
+"en": "ROUTE 105",
+"max": 16
+},
+{
+"en": "ROUTE 106",
+"max": 16
+},
+{
+"en": "ROUTE 107",
+"max": 16
+},
+{
+"en": "ROUTE 108",
+"max": 16
+},
+{
+"en": "ROUTE 110",
+"max": 16
+},
+{
+"en": "ROUTE 115",
+"max": 16
+},
+{
+"en": "ROUTE 117",
+"max": 16
+},
+{
+"en": "ROUTE 118",
+"max": 16
+},
+{
+"en": "ROUTE 121",
+"max": 16
+},
+{
+"en": "ROUTE 122",
+"max": 16
+},
+{
+"en": "ROUTE 123",
+"max": 16
+},
+{
+"en": "ROUTE 124",
+"max": 16
+},
+{
+"en": "ROUTE 125",
+"max": 16
+},
+{
+"en": "ROUTE 126",
+"max": 16
+},
+{
+"en": "ROUTE 127",
+"max": 16
+},
+{
+"en": "ROUTE 128",
+"max": 16
+},
+{
+"en": "ROUTE 129",
+"max": 16
+},
+{
+"en": "ROUTE 130",
+"max": 16
+},
+{
+"en": "ROUTE 131",
+"max": 16
+},
+{
+"en": "ROUTE 133",
+"max": 16
+},
+{
+"en": "MT. CHIMNEY",
+"max": 16
+},
+{
+"en": "{AQUA} HIDEOUT",
+"max": 16
+},
+{
+"en": "VICTORY ROAD",
+"max": 16
+},
+{
+"en": "MIRAGE ISLAND",
+"max": 16
+},
+{
+"en": "CAVE OF ORIGIN",
+"max": 16
+},
+{
+"en": "INSIDE OF TRUCK",
+"max": 16
+},
+{
+"en": "ROUTE 10",
+"max": 16
+},
+{
+"en": "ROUTE 1",
+"max": 16
+},
+{
+"en": "ROUTE 2",
+"max": 16
+},
+{
+"en": "ROUTE 3",
+"max": 16
+},
+{
+"en": "ROUTE 5",
+"max": 16
+},
+{
+"en": "ROUTE 6",
+"max": 16
+},
+{
+"en": "ROUTE 7",
+"max": 16
+},
+{
+"en": "ROUTE 8",
+"max": 16
+},
+{
+"en": "ROUTE 9",
+"max": 16
+},
+{
+"en": "ROUTE 11",
+"max": 16
+},
+{
+"en": "ROUTE 12",
+"max": 16
+},
+{
+"en": "ROUTE 13",
+"max": 16
+},
+{
+"en": "ROUTE 14",
+"max": 16
+},
+{
+"en": "ROUTE 15",
+"max": 16
+},
+{
+"en": "ROUTE 16",
+"max": 16
+},
+{
+"en": "ROUTE 17",
+"max": 16
+},
+{
+"en": "ROUTE 18",
+"max": 16
+},
+{
+"en": "ROUTE 19",
+"max": 16
+},
+{
+"en": "ROUTE 20",
+"max": 16
+},
+{
+"en": "ROUTE 21",
+"max": 16
+},
+{
+"en": "ROUTE 22",
+"max": 16
+},
+{
+"en": "ROUTE 23",
+"max": 16
+},
+{
+"en": "ROUTE 24",
+"max": 16
+},
+{
+"en": "ROUTE 25",
+"max": 16
+},
+{
+"en": "VIRIDIAN FOREST",
+"max": 16
+},
+{
+"en": "S.S. ANNE",
+"max": 16
+},
+{
+"en": "UNDERGROUND PATH",
+"max": 16
+},
+{
+"en": "POKéMON MANSION",
+"max": 16
+},
+{
+"en": "CERULEAN CAVE",
+"max": 16
+},
+{
+"en": "KINDLE ROAD",
+"max": 16
+},
+{
+"en": "TREASURE BEACH",
+"max": 16
+},
+{
+"en": "CAPE BRINK",
+"max": 16
+},
+{
+"en": "BOND BRIDGE",
+"max": 16
+},
+{
+"en": "THREE ISLE PORT",
+"max": 16
+},
+{
+"en": "FIVE ISLE MEADOW",
+"max": 16
+},
+{
+"en": "MEMORIAL PILLAR",
+"max": 16
+},
+{
+"en": "OUTCAST ISLAND",
+"max": 16
+},
+{
+"en": "GREEN PATH",
+"max": 16
+},
+{
+"en": "WATER PATH",
+"max": 16
+},
+{
+"en": "RUIN VALLEY",
+"max": 16
+},
+{
+"en": "TRAINER TOWER",
+"max": 16
+},
+{
+"en": "CANYON ENTRANCE",
+"max": 16
+},
+{
+"en": "TANOBY RUINS",
+"max": 16
+},
+{
+"en": "SEVII ISLE 22",
+"max": 16
+},
+{
+"en": "SEVII ISLE 23",
+"max": 16
+},
+{
+"en": "SEVII ISLE 24",
+"max": 16
+},
+{
+"en": "MT. EMBER",
+"max": 16
+},
+{
+"en": "BERRY FOREST",
+"max": 16
+},
+{
+"en": "ICEFALL CAVE",
+"max": 16
+},
+{
+"en": "DOTTED HOLE",
+"max": 16
+},
+{
+"en": "LOST CAVE",
+"max": 16
+},
+{
+"en": "PATTERN BUSH",
+"max": 16
+},
+{
+"en": "TANOBY CHAMBERS",
+"max": 16
+},
+{
+"en": "THREE ISLE PATH",
+"max": 16
+},
+{
+"en": "TANOBY KEY",
+"max": 16
+},
+{
+"en": "MONEAN CHAMBER",
+"max": 16
+},
+{
+"en": "LIPTOO CHAMBER",
+"max": 16
+},
+{
+"en": "WEEPTH CHAMBER",
+"max": 16
+},
+{
+"en": "DILFORD CHAMBER",
+"max": 16
+},
+{
+"en": "SCUFIB CHAMBER",
+"max": 16
+},
+{
+"en": "RIXY CHAMBER",
+"max": 16
+},
+{
+"en": "VIAPOIS CHAMBER",
+"max": 16
+},
+{
+"en": "SPECIAL AREA",
+"max": 16
+},
+{
+"en": "AQUA HIDEOUT",
+"max": 16
+},
+{
+"en": "ARTISAN CAVE",
+"max": 16
+},
+{
+"en": "MARINE CAVE",
+"max": 16
+},
+{
+"en": "TERRA CAVE",
+"max": 16
+},
+{
+"en": "STARFALL ISLE",
+"max": 16
+},
+{
+"en": "ELDERWOOD FOREST",
+"max": 16
+},
+{
+"en": "EMBER SPRINGS",
+"max": 16
+},
+{
+"en": "SKYROPE CANYON",
+"max": 16
+},
+{
+"en": "FROSTVEIN CAVE",
+"max": 16
+},
+{
+"en": "SUNSCAR DESERT",
+"max": 16
+},
+{
+"en": "HOLLOWMERE",
+"max": 16
+},
+{
+"en": "MIREBOUGH MARSH",
+"max": 16
+},
+{
+"en": "CORALLINE REEF",
+"max": 16
+},
+{
+"en": "ABYSSIA",
+"max": 16
+},
+{
+"en": "GULLWING POINT",
+"max": 16
+},
+{
+"en": "WHISPERSTEM VALLEY",
+"max": 16
+},
+{
+"en": "COBBLEROCK",
+"max": 16
+},
+{
+"en": "VOLTSPIRE PLANT",
+"max": 16
+},
+{
+"en": "NIMBUS ISLES",
+"max": 16
+},
+{
+"en": "MT. FROSTCROWN",
+"max": 16
+},
+{
+"en": "SNOWDRIFT VILLAGE",
+"max": 16
+},
+{
+"en": "HOENN METRO",
+"max": 16
+},
+{
+"en": "WONDERWILD PARK",
+"max": 16
+},
+{
+"en": "PRISM CAVERNS",
+"max": 16
+},
+{
+"en": "MIRAGE OASIS",
+"max": 16
+},
+{
+"en": "VERDANT RIVER",
+"max": 16
+},
+{
+"en": "IRONMOOR PRISON",
+"max": 16
+},
+{
+"en": "HAVEN RESERVE",
+"max": 16
+},
+{
+"en": "LAUREL CITY",
+"max": 16
+},
+{
+"en": "ROUTE 201",
+"max": 16
+},
+{
+"en": "ROUTE 202",
+"max": 16
+},
+{
+"en": "ROUTE 203",
+"max": 16
+},
+{
+"en": "ROUTE 204",
+"max": 16
+},
+{
+"en": "ROUTE 205",
+"max": 16
+},
+{
+"en": "ROUTE 206",
+"max": 16
+},
+{
+"en": "ROUTE 207",
+"max": 16
+},
+{
+"en": "ROUTE 208",
+"max": 16
+},
+{
+"en": "SOLMARA LEAGUE",
+"max": 16
+},
+{
+"en": "STORMWILD",
+"max": 16
+}
+]

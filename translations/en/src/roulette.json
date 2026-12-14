@@ -1,0 +1,35 @@
+[
+{
+"en": "The minimum wager at this table\\nis {STR_VAR_1}. Do you want to play?"
+},
+{
+"en": "Special rate table right now!"
+},
+{
+"en": "Place your wager with the + Control\\nPad, then press the A Button."
+},
+{
+"en": "It's a hit!"
+},
+{
+"en": "Jackpot!"
+},
+{
+"en": "Nothing doing!"
+},
+{
+"en": "You've won {STR_VAR_1} COINS!"
+},
+{
+"en": "No COINS left…"
+},
+{
+"en": "Keep playing?"
+},
+{
+"en": "The ROULETTE board will be cleared."
+},
+{
+"en": "Your COIN CASE is full!\\nCoins can be exchanged for prizes."
+}
+]

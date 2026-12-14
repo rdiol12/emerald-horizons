@@ -1,0 +1,29 @@
+[
+{
+"en": "I've got a little favour to ask today.\\p{STR_VAR_1}!\\nI'll give you a {STR_VAR_2} for it.\\pWill you do it?"
+},
+{
+"en": "Thank you! Come back here when it's\\ndone. R > ADVENTURE shows how far\\lalong you are."
+},
+{
+"en": "Oh, okay. I'll be here all day if you\\nchange your mind."
+},
+{
+"en": "How's it going?\\n{STR_VAR_1}…"
+},
+{
+"en": "You did it! Here's your reward."
+},
+{
+"en": "{PLAYER} received a {STR_VAR_2}\\nand ¥{STR_VAR_3}!"
+},
+{
+"en": "See you tomorrow! I'll have something\\nnew for you."
+},
+{
+"en": "Thanks again for today! Come back\\ntomorrow for a new request."
+},
+{
+"en": "You did it! But your BAG is full…\\nMake some room and come back."
+}
+]

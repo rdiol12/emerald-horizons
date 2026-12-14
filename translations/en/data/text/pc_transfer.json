@@ -1,0 +1,20 @@
+[
+{
+"en": "{STR_VAR_2} was transferred to\\nSOMEONE'S PC.\\pIt was placed in \\nBOX “{STR_VAR_1}.”"
+},
+{
+"en": "BOX “{STR_VAR_3}” on\\nSOMEONE'S PC was full.\\p{STR_VAR_2} was transferred to\\nBOX “{STR_VAR_1}.”"
+},
+{
+"en": "{STR_VAR_2} was sent to\\n{B_PC_CREATOR_NAME} PC.\\pIt was placed in \\nBOX “{STR_VAR_1}”."
+},
+{
+"en": "{PLAYER} obtained\\nthe {STR_VAR_1}!"
+},
+{
+"en": "There's no more room for POKéMON!\\pThe POKéMON BOXES are full and\\ncan't accept any more!"
+},
+{
+"en": "Do you want to give a nickname to\\nthis {STR_VAR_1}?"
+}
+]

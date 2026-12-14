@@ -1,0 +1,266 @@
+[
+{
+"en": "Talking to the server…"
+},
+{
+"en": "What would you like to do?"
+},
+{
+"en": "You aren't in a guild yet.\\nFound one, or join a friend's?"
+},
+{
+"en": "First pick your guild's tag: 2 to 4\\nletters shown next to members' names.\\pThen give your guild a name."
+},
+{
+"en": "You founded ({STR_VAR_1}) {STR_VAR_2}!\\nInvite your friends to join."
+},
+{
+"en": "Which guild would you like to join?"
+},
+{
+"en": "Join ({STR_VAR_1}) {STR_VAR_2}?"
+},
+{
+"en": "You joined ({STR_VAR_1}) {STR_VAR_2}!"
+},
+{
+"en": "Nobody has founded a guild yet.\\nWhy not be the first?"
+},
+{
+"en": "Leave your guild?\\nYou can join another one after."
+},
+{
+"en": "You left the guild."
+},
+{
+"en": "Which title would you like to show\\nabove your name?"
+},
+{
+"en": "Other players now see you as\\n{STR_VAR_1}!"
+},
+{
+"en": "Wonder Trade sends a POKéMON to a\\nrandom player for a random one.\\pYou won't know what you get until it\\narrives. Send one?"
+},
+{
+"en": "Send {STR_VAR_1} off on a Wonder Trade?"
+},
+{
+"en": "{STR_VAR_3} was sent off!\\nAnother trainer sent one back…"
+},
+{
+"en": "You received {STR_VAR_2} from\\n{STR_VAR_1}!"
+},
+{
+"en": "{STR_VAR_3} was sent off!\\pNobody else is trading right now.\\nCheck back later for your POKéMON."
+},
+{
+"en": "Your POKéMON is still waiting for a\\ntrade partner. Check back later!"
+},
+{
+"en": "EGGS can't be sent."
+},
+{
+"en": "The bounty board. Post a reward for a\\nPOKéMON, or claim someone's reward."
+},
+{
+"en": "{STR_VAR_1} filled your bounty!\\nYou received {STR_VAR_2}!"
+},
+{
+"en": "Which bounty?"
+},
+{
+"en": "{STR_VAR_3} will pay ¥{STR_VAR_2} for\\n{STR_VAR_1}. Hand one in?"
+},
+{
+"en": "That's not the POKéMON they want."
+},
+{
+"en": "Bounty claimed! You were paid\\n¥{STR_VAR_2}."
+},
+{
+"en": "That's your bounty for {STR_VAR_1}.\\nTake it down and get the money back?"
+},
+{
+"en": "Your bounty was taken down and\\n¥{STR_VAR_2} was refunded."
+},
+{
+"en": "There are no bounties up right now."
+},
+{
+"en": "Which POKéMON do you want?\\n(ones you've seen but not caught)"
+},
+{
+"en": "How big a reward for {STR_VAR_1}?"
+},
+{
+"en": "Your bounty is up! ¥{STR_VAR_2} for\\n{STR_VAR_1}."
+},
+{
+"en": "Mail and gifts. Read your mail,\\nor send some to a friend?"
+},
+{
+"en": "Which mail would you like to read?"
+},
+{
+"en": "{STR_VAR_1} wrote:\\n“{STR_VAR_2}”"
+},
+{
+"en": "It came with {STR_VAR_3}!"
+},
+{
+"en": "There's no new mail."
+},
+{
+"en": "Your BAG is too full for the gift.\\nMake some room first."
+},
+{
+"en": "Who would you like to write to?"
+},
+{
+"en": "What would you like to say?"
+},
+{
+"en": "Send a gift with it?"
+},
+{
+"en": "How much money?"
+},
+{
+"en": "Which item would you like to send?"
+},
+{
+"en": "Your mail to {STR_VAR_1} was sent!"
+},
+{
+"en": "There's nobody to write to yet.\\nPlayers online and guildmates show up."
+},
+{
+"en": "Share your secret base with other\\nplayers, or visit theirs?"
+},
+{
+"en": "Your secret base and team are shared!\\nOthers can visit and battle them."
+},
+{
+"en": "You don't have a secret base yet.\\nUse SECRET POWER to make one."
+},
+{
+"en": "Whose base would you like to visit?"
+},
+{
+"en": "{STR_VAR_1}'s base. Go in and look\\naround, or battle their team now?"
+},
+{
+"en": "Their base is where yours is, so it\\ncan't be visited. Battle them instead!"
+},
+{
+"en": "{STR_VAR_1}'s team is waiting for you!"
+},
+{
+"en": "You beat {STR_VAR_1}'s team!"
+},
+{
+"en": "{STR_VAR_1}'s team was too strong…"
+},
+{
+"en": "Nobody has shared a base yet."
+},
+{
+"en": "That couldn't be loaded.\\nIt may be from another version."
+},
+{
+"en": "Welcome to the online BATTLE TOWER!\\pEach floor is another player's team.\\nLose once and the climb is over.\\pYour next floor: {STR_VAR_1}.\\nYour best: {STR_VAR_2} floors cleared."
+},
+{
+"en": "Your current party will be your team,\\nand the team others meet in the TOWER."
+},
+{
+"en": "Floor {STR_VAR_1}!\\n{STR_VAR_2}'s team awaits!"
+},
+{
+"en": "Floor cleared!"
+},
+{
+"en": "Go on to the next floor?"
+},
+{
+"en": "Your climb is saved. Come back to\\ntake on the next floor!"
+},
+{
+"en": "Your climb is over.\\nBest: {STR_VAR_2} floors cleared."
+},
+{
+"en": "Draft three of today's POKéMON and\\nbattle another drafter. Start?"
+},
+{
+"en": "Pick a POKéMON for your team."
+},
+{
+"en": "Looking for another drafter…\\nPress B to stop."
+},
+{
+"en": "Nobody else is drafting right now.\\nYour party is back."
+},
+{
+"en": "Which battle would you like to watch?"
+},
+{
+"en": "Loading the replay…"
+},
+{
+"en": "That was the replay."
+},
+{
+"en": "No replays yet. Every online battle\\nyou play is saved here."
+},
+{
+"en": "Guild ladder"
+},
+{
+"en": "Leave guild"
+},
+{
+"en": "Found a guild"
+},
+{
+"en": "Join a guild"
+},
+{
+"en": "See the board"
+},
+{
+"en": "Post a bounty"
+},
+{
+"en": "Read mail"
+},
+{
+"en": "Send mail"
+},
+{
+"en": "No gift"
+},
+{
+"en": "Money"
+},
+{
+"en": "An item"
+},
+{
+"en": "Share my base"
+},
+{
+"en": "Visit a base"
+},
+{
+"en": "Go inside"
+},
+{
+"en": "Battle now"
+},
+{
+"en": "Climb"
+},
+{
+"en": "Records"
+}
+]

@@ -1,0 +1,26 @@
+[
+{
+"en": "Don't they have set dates for their\\nclear-out sales?\\pI watch TV, but they never show any\\ncommercials."
+},
+{
+"en": "Yes! I've been waiting a long time for\\nthis clear-out sale.\\pThey have items that you can only get\\nhere. I'm going to load up, that I am!"
+},
+{
+"en": "Ohh… I'm bone-dry thirsty!"
+},
+{
+"en": "It's a VENDING MACHINE.\\nWhich drink would you like?"
+},
+{
+"en": "Clang!\\pA can of {STR_VAR_1} dropped down."
+},
+{
+"en": "Clang!\\pScore! An extra can of {STR_VAR_1}\\ndropped down!"
+},
+{
+"en": "Not enough money…"
+},
+{
+"en": "Decided against buying a drink."
+}
+]

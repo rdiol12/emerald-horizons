@@ -1,0 +1,14 @@
+[
+{
+"en": "{PLAYER} handed over the\\n{STR_VAR_1}."
+},
+{
+"en": "{PLAYER} found a {STR_VAR_1}!"
+},
+{
+"en": "There's a name on it: {STR_VAR_2},\\n{STR_VAR_3}.\\pSomeone there must be missing it."
+},
+{
+"en": "It's {STR_VAR_2}'s {STR_VAR_1}!\\nBetter take it back to {STR_VAR_3}."
+}
+]

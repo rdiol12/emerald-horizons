@@ -1,0 +1,14 @@
+[
+{
+"en": "{STR_VAR_1}'s effect wore off…"
+},
+{
+"en": "{STR_VAR_1}'s effect wore off!\\nUse another?"
+},
+{
+"en": "{STR_VAR_1}'s effect wore off…\\nUse a {STR_VAR_2}?"
+},
+{
+"en": "{PLAYER} used the\\n{STR_VAR_2}."
+}
+]
