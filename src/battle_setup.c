@@ -268,39 +268,10 @@ static void CreateBattleStartTask(enum BattleTransition transition, u16 song)
     FieldCombat_StartLegacy(gMain.savedCallback);
 }
 
-static void Task_BattleStart_Debug(u8 taskId)
-{
-    s16 *data = gTasks[taskId].data;
-
-    switch (tState)
-    {
-    case 0:
-        if (!FldEffPoison_IsActive()) // is poison not active?
-        {
-            BattleTransition_StartOnField(tTransition);
-            ClearMirageTowerPulseBlendEffect();
-            tState++; // go to case 1.
-        }
-        break;
-    case 1:
-        if (IsBattleTransitionDone() == TRUE)
-        {
-            CleanupOverworldWindowsAndTilemaps();
-            SetMainCallback2(CB2_InitBattle);
-            RestartWildEncounterImmunitySteps();
-            ClearPoisonStepCounter();
-            DestroyTask(taskId);
-        }
-        break;
-    }
-}
-
+// The debug menu's battles are map fights too.
 static void CreateBattleStartTask_Debug(u8 transition, u16 song)
 {
-    u8 taskId = CreateTask(Task_BattleStart_Debug, 1);
-
-    gTasks[taskId].tTransition = transition;
-    PlayMapChosenOrBattleBGM(song);
+    CreateBattleStartTask(transition, song);
 }
 
 #undef tState

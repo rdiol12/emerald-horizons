@@ -276,9 +276,10 @@ CableClub_EventScript_CableClubUnlockedRecordCorner::
 	case MULTI_B_PRESSED, CableClub_EventScript_AbortLink
 	end
 
+@ Battles are fought out on the map now, so the Colosseum is closed.
 CableClub_EventScript_Colosseum::
-	copyvar VAR_0x8007, VAR_LAST_TALKED
-	goto CableClub_EventScript_SelectBattleMode
+	msgbox CableClub_Text_BattlesOnTheMap, MSGBOX_DEFAULT
+	goto CableClub_EventScript_SelectCableClubRoom
 	end
 
 CableClub_EventScript_SelectBattleMode::
@@ -990,16 +991,8 @@ CableClub_EventScript_WirelessTrade::
 	end
 
 CableClub_EventScript_WirelessBattleSelect::
-	message CableClub_Text_PlayWhichBattleMode
-	waitmessage
-	multichoice 0, 0, MULTI_BATTLE_MODE, FALSE
-	switch VAR_RESULT
-	case 0, CableClub_EventScript_WirelessSingleBattle
-	case 1, CableClub_EventScript_WirelessDoubleBattle
-	case 2, CableClub_EventScript_WirelessMultiBattle
-	case 3, CableClub_EventScript_WirelessBattleInfo
-	case 4, CableClub_EventScript_AbortLink
-	case MULTI_B_PRESSED, CableClub_EventScript_AbortLink
+	msgbox CableClub_Text_BattlesOnTheMap, MSGBOX_DEFAULT
+	goto CableClub_EventScript_DirectCornerSelectService
 	end
 
 CableClub_EventScript_WirelessSingleBattle::
