@@ -14,7 +14,6 @@
 #include "sound.h"
 #include "sprite.h"
 #include "task.h"
-#include "test/battle.h"
 #include "test_runner.h"
 #include "trig.h"
 #include "util.h"

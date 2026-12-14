@@ -58,7 +58,6 @@
 #include "string_util.h"
 #include "strings.h"
 #include "task.h"
-#include "test/battle.h"
 #include "test_runner.h"
 #include "text.h"
 #include "trainer_util.h"

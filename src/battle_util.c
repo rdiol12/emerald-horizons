@@ -55,7 +55,6 @@
 #include "constants/trainers.h"
 #include "constants/weather.h"
 #include "constants/pokemon.h"
-#include "test/battle.h"
 
 static void MulByTypeEffectiveness(struct DamageContext *ctx, uq4_12_t *modifier, enum Type defType);
 struct Pokemon* GetBattlerMon(enum BattlerId battler);
@@ -1852,27 +1851,6 @@ bool32 IsSleepClauseEnabled(void)
 
 bool32 AreMultiPartiesFullTeams(void)
 {
-#if TESTING
-    u8 *partySizes = gBattleTestRunnerState->data.partySizes;
-    bool32 fullTeam = FALSE;
-
-    if (partySizes[B_TRAINER_PLAYER] && partySizes[B_TRAINER_PARTNER]
-        && (partySizes[B_TRAINER_PLAYER] > MULTI_PARTY_SIZE || partySizes[B_TRAINER_PARTNER] > MULTI_PARTY_SIZE))
-    {
-        fullTeam = TRUE;
-    }
-    if (partySizes[B_TRAINER_OPPONENT_A] && partySizes[B_TRAINER_OPPONENT_B]
-        && (partySizes[B_TRAINER_OPPONENT_A] > MULTI_PARTY_SIZE || partySizes[B_TRAINER_OPPONENT_B] > MULTI_PARTY_SIZE))
-    {
-        fullTeam = TRUE;
-    }
-
-    if (!fullTeam)
-    {
-        gSpecialVar_Result = FALSE;
-        return FALSE;
-    }
-#else
     enum DifficultyLevel difficulty = GetCurrentDifficultyLevel();
 
     if (B_MULTI_HALF_TEAMS)
@@ -1895,7 +1873,6 @@ bool32 AreMultiPartiesFullTeams(void)
         gSpecialVar_Result = FALSE;
         return FALSE;
     }
-#endif
 
     gSpecialVar_Result = TRUE;
     return TRUE;

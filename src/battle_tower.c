@@ -43,7 +43,6 @@
 #include "constants/trainers.h"
 #include "constants/event_objects.h"
 #include "constants/moves.h"
-#include "test/battle.h"
 
 // This file's functions.
 static void InitTowerChallenge(void);
