@@ -151,6 +151,7 @@ struct FieldCombatPrivate
     u8 tintedPal[SIDE_COUNT]; // 1 + the sprite palette tinted for a status, 0 if none
     u8 pausedSprite[SIDE_COUNT]; // 1 + the sprite whose animation sleep or freezing stopped
     u16 looksTimer;
+    u8 stumbleEmote[SIDE_COUNT]; // frames before a stumble shows "?" again
     u8 nextMessage[48]; // shown when the current one is done
     u8 message[48];
 };
@@ -1191,6 +1192,7 @@ static void ShowHitEffect(struct ObjectEvent *target, enum Move move, uq4_12_t e
 }
 
 static void Emote(u32 side, u8 emotion);
+static enum Direction ConfusedStep(u32 side, enum Direction dir);
 
 // The "!" a trainer shows on spotting you: here, the opponent is about to hit.
 static void ShowWindupIcon(struct ObjectEvent *obj)
@@ -1608,6 +1610,10 @@ static void UpdateLooks(u32 side)
 static void UpdateStatusLooks(void)
 {
     sCombat.looksTimer++;
+    if (sCombat.stumbleEmote[SIDE_ALLY] != 0)
+        sCombat.stumbleEmote[SIDE_ALLY]--;
+    if (sCombat.stumbleEmote[SIDE_FOE] != 0)
+        sCombat.stumbleEmote[SIDE_FOE]--;
     UpdateLooks(SIDE_ALLY);
     UpdateLooks(SIDE_FOE);
 }
@@ -2115,7 +2121,12 @@ static void UpdateEnemy(void)
     dist = Distance(obj, ally);
     if (dist > (s32)MoveRange(sCombat.enemyMove))
     {
-        // Faster Pokémon close in at a run.
+        // Faster Pokémon close in at a run; a confused one stumbles about.
+        if (sCombat.fighter[SIDE_FOE].confusion != 0 && Random() % 3 == 0)
+        {
+            TryStep(obj, ConfusedStep(SIDE_FOE, DIR_SOUTH + Random() % 4), FALSE);
+            return;
+        }
         StepToward(obj, ally, EffectiveSpeed(SIDE_FOE) > EffectiveSpeed(SIDE_ALLY));
         return;
     }
@@ -2200,6 +2211,20 @@ static bool32 CanLandAfter(struct ObjectEvent *obj, enum Direction dir, s16 *x, 
 }
 
 // The D-pad moves the player's Pokémon, never past the leash.
+// Confused, it stumbles: now and then it lurches a step in a random
+// direction instead of where it meant to go, with a "?" over its head.
+static enum Direction ConfusedStep(u32 side, enum Direction dir)
+{
+    if (sCombat.fighter[side].confusion == 0 || dir == DIR_NONE || Random() % 3 != 0)
+        return dir;
+    if (sCombat.stumbleEmote[side] == 0)
+    {
+        Emote(side, FOLLOWER_EMOTION_CURIOUS);
+        sCombat.stumbleEmote[side] = 50;
+    }
+    return DIR_SOUTH + Random() % 4;
+}
+
 static void UpdateAlly(void)
 {
     struct ObjectEvent *ally = AllyObject();
@@ -2229,6 +2254,7 @@ static void UpdateAlly(void)
         dir = DIR_EAST;
     if (dir == DIR_NONE)
         return;
+    dir = ConfusedStep(SIDE_ALLY, dir);
 
     x = ally->currentCoords.x;
     y = ally->currentCoords.y;

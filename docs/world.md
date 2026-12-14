@@ -90,6 +90,8 @@ Night-only visitors (shown from 8 pm, `DayNight_UpdateFlags` in
 
 ## Roaming weather
 
+![The rainstorm over Route 118, the sandstorm over Route 117 and the snow squall over Route 116 (tools/world_shots/weather_gif.lua)](images/weather.gif)
+
 Three weather fronts drift across Hoenn, one map per hour of the clock
 (`src/world_weather.c`): a **rainstorm** (Route 101 → Lilycove via Routes 103,
 110, 118–121), a **sandstorm** (Route 117 → Route 114 via Route 111–113 and

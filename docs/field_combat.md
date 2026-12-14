@@ -103,7 +103,7 @@ While the fight is on, a Pokémon with a status keeps showing it on the map:
 | Freeze | Icy blue and stands still, no walking animation; ice sparkles |
 | Frostbite | Pulsing icy blue; sparkles |
 | Sleep | A dark, sleepy shade, stands still, and a "..." now and then |
-| Confusion | Sways from side to side, with a "?" now and then |
+| Confusion | Sways from side to side and stumbles: about 1 step in 3 goes in a random direction, whatever you press, with a "?" over its head. A confused opponent staggers about too |
 
 The tint is put over the map's own colors (time of day, weather) and taken
 off as soon as the status ends, the Pokémon switches out or faints, or the
@@ -202,4 +202,8 @@ it while Mudkip uses Swords Dance; `evolve.lua` has a Lv15 Torchic beat a
 Chansey and evolve into Combusken before it is back on the map.
 `status_looks.lua` gives both Pokémon poison, burn, paralysis, bad poison,
 sleep and freezing in turn and shoots how each looks; `ledge.lua` has
-Mudkip tackle a wild Geodude off the Route 102 ledge.
+Mudkip tackle a wild Geodude off the Route 102 ledge; `regional.lua` fights
+in Amberwood Hollow and on Starfall Isle with the regional forms (the GIF
+below).
+
+![Real-time fights in Amberwood Hollow and on Starfall Isle](images/field-combat-regional.gif)
