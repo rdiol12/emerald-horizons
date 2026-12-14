@@ -42,7 +42,9 @@ the phone for the landscape layout. ▶▶ is fast forward (offline is best for
 it). The game saves to the phone whenever it saves in game. ☰ opens the
 menu: **Export save** (a `.sav` file, to keep or move), **Import save** (a
 `.sav` from mGBA, Delta, Pizza Boy and others), **Restart game** and
-**Change ROM**, **Widescreen** (on by default, see emulator/README.md) and
+**Change ROM**, **FPS** (60 is the game's normal speed, 120 runs it twice as
+fast, Unlimited as fast as the phone can, without sound; tap to switch, it is
+remembered), **Widescreen** (on by default, see emulator/README.md) and
 **Notifications** (see below). While you're online, **💬** opens a slim
 typing bar under the game for a chat line that shows above your head; the
 mic for proximity voice is switched in the game (**L**, then **START**)

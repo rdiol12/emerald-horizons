@@ -8,6 +8,12 @@ const EWRAM_SIZE = 0x40000;
 const STATE_EWRAM = 0x21000; // where a GBA savestate keeps EWRAM
 const AUDIO_TARGET = 0.09; // seconds of audio kept queued
 const MAX_FRAMES_PER_TICK = 4;
+// Frame rate choices (the menu's FPS setting). The GBA draws about 60 frames
+// a second, so 120 runs the game twice as fast; 0 is unlimited: as many
+// frames as the device can run, without sound.
+export const FPS_CHOICES = [60, 120, 0];
+const NATIVE_FPS = 60;
+const UNLIMITED_SHARE = 0.75; // of the time between two screen refreshes
 
 export async function loadCore(vendorUrl) {
     if (typeof globalThis.createMgbaModule !== 'function') {
@@ -35,7 +41,9 @@ export class Emulator {
         this.keys = 0;
         this.tapped = 0; // pressed since the last frame, even if let go already
         this.sentKeys = -1;
-        this.speed = 1;
+        this.speed = 1; // fast forward (▶▶) multiplier
+        this.fps = NATIVE_FPS; // the FPS setting, 0 = unlimited
+        this.lastTick = 0;
         this.running = false;
         this.frame = 0;
         this.audio = null;
@@ -331,6 +339,7 @@ export class Emulator {
         if (this.running) return;
         this.running = true;
         this.wallStart = 0;
+        this.lastTick = 0;
         const tick = (now) => {
             if (!this.running) return;
             requestAnimationFrame(tick);
@@ -344,13 +353,18 @@ export class Emulator {
     }
 
     // Paced by the audio clock while sound plays, by the wall clock
-    // otherwise (no audio device, or sound off). Fast forward plays the
-    // sound sped up (higher pitched) instead of dropping it: the player
-    // consumes it `speed` times faster, so the game runs that much faster.
+    // otherwise (no audio device, or sound off). A higher FPS setting or fast
+    // forward plays the sound sped up (higher pitched) instead of dropping
+    // it: the player consumes it that many times faster, so the game runs
+    // that much faster. Unlimited runs frames for most of each screen refresh.
     tick(now) {
+        const since = this.lastTick ? now - this.lastTick : 1000 / 60;
+        this.lastTick = now;
+        if (this.fps === 0) return this.tickUnlimited(now, since);
+        const speed = this.speed * this.fps / NATIVE_FPS;
         const mod = this.mod;
         const rate = mod._mgbawasm_sample_rate();
-        const playRate = rate * this.speed;
+        const playRate = rate * speed;
         if (this.audio && rate > 0 && playRate !== this.playRate) {
             this.playRate = playRate;
             this.audio.node.port.postMessage({ rate: playRate });
@@ -363,20 +377,53 @@ export class Emulator {
             frames = deficit > 0 ? Math.ceil(deficit / (rate / this.framerate)) : 0;
             this.wallStart = 0;
         } else {
-            if (!this.wallStart) {
+            if (!this.wallStart || this.wallSpeed !== speed) {
                 this.wallStart = now;
                 this.wallFrames = 0;
+                this.wallSpeed = speed;
             }
-            const due = Math.floor((now - this.wallStart) / 1000 * this.framerate * this.speed);
+            const due = Math.floor((now - this.wallStart) / 1000 * this.framerate * speed);
             frames = due - this.wallFrames;
             this.wallFrames = due;
         }
-        frames = Math.max(0, Math.min(MAX_FRAMES_PER_TICK * this.speed, frames));
+        frames = Math.max(0, Math.min(MAX_FRAMES_PER_TICK * speed, frames));
         for (let i = 0; i < frames; i++) {
             this.runFrame();
             this.drainAudio(audioLive);
         }
         if (frames > 0) this.render();
+        this.countFrames(now, frames);
+    }
+
+    // No pacing: run frames until this refresh's share of time is used up,
+    // then draw the last one. The sound is dropped (it would only crackle).
+    tickUnlimited(now, since) {
+        const budget = Math.min(25, Math.max(4, Math.min(since, 50) * UNLIMITED_SHARE));
+        const clock = globalThis.performance ?? Date;
+        const start = clock.now();
+        let frames = 0;
+        do {
+            this.runFrame();
+            this.drainAudio(false);
+            frames++;
+        } while (clock.now() - start < budget);
+        this.wallStart = 0;
+        this.render();
+        this.countFrames(now, frames);
+    }
+
+    // Game frames run per second, measured over the last second or so.
+    countFrames(now, frames) {
+        if (!this.fpsSince) {
+            this.fpsSince = now;
+            this.fpsFrames = 0;
+        }
+        this.fpsFrames += frames;
+        if (now - this.fpsSince >= 1000) {
+            this.measuredFps = Math.round(this.fpsFrames * 1000 / (now - this.fpsSince));
+            this.fpsSince = now;
+            this.fpsFrames = 0;
+        }
     }
 }
 

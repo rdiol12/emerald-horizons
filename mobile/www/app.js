@@ -4,7 +4,7 @@
 import { applyBps, crc32, patchInfo, PatchError } from './bps.js';
 import { describeWrongRom, isZip, unzipRom } from './rom.js';
 import { storage, keepData } from './storage.js';
-import { Emulator, loadCore } from './emulator.js';
+import { Emulator, FPS_CHOICES, loadCore } from './emulator.js';
 import { attachControls } from './controls.js';
 import { startBridge } from './bridge.js';
 import { net } from './net.js';
@@ -226,6 +226,7 @@ const dropResumePoint = () => storage.remove('resume').catch(() => {});
 // Settings live with the save in the app's storage; read once at start.
 const prefs = {
     widescreen: true,
+    fps: 60, // 60, 120 or 0 (unlimited): how many game frames a second
     // Phone notifications for online play (docs/notifications.md)
     notify: { on: true, trade: true, friend: true, tour: true, fishing: false },
 };
@@ -277,6 +278,13 @@ function widescreenOn() {
     return prefs.widescreen !== false;
 }
 
+// FPS: 60 is the game's normal speed, 120 twice as fast, 0 unlimited.
+function fpsSetting() {
+    return FPS_CHOICES.includes(prefs.fps) ? prefs.fps : 60;
+}
+
+const fpsLabel = (fps) => fps === 0 ? 'Unlimited' : String(fps);
+
 // ---------------------------------------------------------------- game
 
 async function startGame(game) {
@@ -288,6 +296,7 @@ async function startGame(game) {
     await loadPrefs();
     const wide = widescreenOn();
     emu.boot(game, { wide });
+    emu.fps = fpsSetting();
     $('#screen').classList.toggle('wide', wide);
     const sram = await storage.get('sram');
     if (sram) {
@@ -373,15 +382,29 @@ async function startGame(game) {
     });
     const menu = $('#menu');
     $('#widescreen-state').textContent = widescreenOn() ? 'on' : 'off';
+    const showFps = () => {
+        const now = emu.measuredFps;
+        $('#fps-state').textContent = fpsLabel(emu.fps) + (emu.fps === 0 && now ? ` (${now} now)` : '');
+    };
+    showFps();
     pushNotifySettings();
     const openNotify = setupNotifyDialog();
     $('#about').textContent = `Version ${build.version}. mGBA (MPL-2.0) and Lua (wasmoon, MIT) inside.`;
-    $('#menu-open').addEventListener('click', () => { release(); persistSave(true); menu.showModal(); });
+    $('#menu-open').addEventListener('click', () => { release(); persistSave(true); showFps(); menu.showModal(); });
     menu.addEventListener('click', async (e) => {
         const action = e.target.closest('[data-action]')?.dataset.action;
         if (action === 'close') menu.close();
         if (action === 'export') exportSave();
         if (action === 'notify') { menu.close(); openNotify(); }
+        if (action === 'fps') {
+            // 60 -> 120 -> Unlimited -> 60; takes effect at once.
+            const next = FPS_CHOICES[(FPS_CHOICES.indexOf(emu.fps) + 1) % FPS_CHOICES.length];
+            emu.fps = next;
+            await setPref('fps', next);
+            showFps();
+            if (next === 0) toast('Unlimited: as fast as this phone can go, without sound');
+            else if (next === 120) toast('120 FPS: the game runs twice as fast');
+        }
         if (action === 'widescreen') {
             const on = !widescreenOn();
             if (await ask(`Turn widescreen ${on ? 'on' : 'off'}? The game restarts, so save in the game first.`)) {
