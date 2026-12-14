@@ -2,66 +2,115 @@
 
 **Pokémon Emerald, but you're not alone anymore.** Explore Hoenn with
 other players, fight in real time right on the map, and keep going long
-after the credits: new areas, a second region, new Pokémon forms, and
-weather that changes as you play.
+after the credits: new maps, a second region, new Pokémon and weather
+that changes the world as you play.
 
 ![A real-time battle in Amberwood Hollow and on Starfall Isle](docs/images/field-combat-regional.gif)
 
-## What's new
+**In this README:** [Battles](#battles-happen-right-on-the-map) ·
+[Play together](#play-together) · [New maps](#new-maps) ·
+[New Pokémon](#new-pokémon) · [Weather](#weather-that-changes-the-world) ·
+[More to do](#lots-more-to-do) · [How to play](#how-to-play)
 
-### Battles happen right on the map
+## Battles happen right on the map
+
 No more cutting to a battle screen. When a fight starts, your Pokémon jumps
-out and **you steer it** while your trainer follows a few steps behind. Dodge
-attacks, get in close, and knock the other Pokémon back. Shove it into a tree
-and it bumps off. Shove it near a ledge and it falls right off.
+out and **you steer it** while your trainer runs along a few steps behind.
+Dodge attacks, get in close and knock the other Pokémon back. The usual
+rules still apply: six Pokémon in your party, one out at a time, and you can
+switch whenever you want. Pokémon still level up, learn moves and evolve
+right after the fight.
+
+**Knockback follows the map.** A Pokémon knocked into a tree bumps off it.
+Knock one next to a ledge and it falls off.
 
 ![Tackling a Geodude off a ledge](docs/images/field-combat-ledge.gif)
 
-The usual rules still apply: six Pokémon in your party, one out at a time,
-and you can switch whenever you want. Statuses show on the Pokémon itself:
-poison turns it purple, a burn turns it red, paralysis makes it twitch,
-sleep and ice freeze it in place, and confusion sends it stumbling around
+**Statuses show on the Pokémon itself.** Poison turns it purple, a burn
+turns it red and smoky, paralysis makes it flash and twitch, and sleep or
+ice freezes it in place. A confused Pokémon stumbles in random directions
 with a big **?** over its head.
 
-![Statuses on the map](docs/images/field-combat-status.png)
+![Poison, burn, paralysis, sleep and freezing on the map](docs/images/field-combat-status.gif)
 
-### Play together
-Everyone you see walking around is a real player. Trade Pokémon, sell them
-on the market board in any Poké Mart, team up, join guilds, race, fish
-together and climb the ladders. Story events, gifts and legendaries are
-there for everyone, so nobody misses out.
+## Play together
 
-![Other players on the map](docs/images/netplay-overview.png)
+Everyone you see walking around is a real player, with their Pokémon
+following them. Trade Pokémon, sell them on the market board in any Poké
+Mart, team up, join guilds, race, fish together and climb the ladders.
+Story events, gifts and legendaries are there for everyone, so nobody misses
+out.
 
-### A bigger world
-Twenty-plus new places to explore, each with quests, trainers and secrets.
-Among them: Elderwood Forest, Ember Springs, Sunscar Desert, Hollowmere
-Manor, Coralline Reef, the Nimbus Isles, Mt. Frostcrown, Ironmoor Prison,
-Starfall Isle and Amberwood Hollow. After the Hoenn League, a ship takes you
-to **Solmara**, a whole second region.
+![Another player walking around Oldale Town](docs/images/online-together.gif)
 
-### New Pokémon forms
-Starfall Wingull, Pelipper and Luvdisc, and Amberwood Teddiursa and
-Ursaring, each with its own look and typing.
+## New maps
 
-![Regional forms](docs/images/adventure-regional-forms.png)
+More than twenty new places to explore, each with its own quests, trainers,
+secrets and wild Pokémon: Ember Springs, the Sunscar Desert, Coralline
+Reef, Gullwing Point and its pirate ship, Mirebough Marsh, the Sunfair
+Carnival, Mt. Frostcrown, the Nimbus Isles, Skyrope Canyon, the Prism
+Caverns, Ironmoor Prison, Starfall Isle, Amberwood Hollow, Elderwood
+Forest, Hollowmere Manor, Hoenn Metro and more. After the Hoenn League, a
+ship takes you to **Solmara**, a whole second region, starting at Port
+Solace.
 
-### Weather, seasons and day and night
-Storms drift across Hoenn hour by hour: a rainstorm, a sandstorm and a
-snow squall, each moving from route to route. Some Pokémon only show up in
-the right weather. The seasons change
-the whole map, and day turns into night.
+![A tour of the new maps](docs/images/areas-tour.gif)
+
+## New Pokémon
+
+**Regional forms** live in the new areas: Starfall Wingull, Pelipper and
+Luvdisc on Starfall Isle, and Amberwood Teddiursa and Ursaring in Amberwood
+Hollow, each with its own look and typing.
+
+![The regional forms following their trainer](docs/images/regional-forms.gif)
+
+**Every Pokémon family can be caught in the wild** (except legendaries,
+mythicals, Ultra Beasts and Paradox Pokémon), each in places that suit
+it: Fire types near volcanoes, Ghost and Dark types at night, and so on.
+The season brings its own Pokémon too. Wild Pokémon wander the map, where you can see them
+before you meet them, and some only come out in the rain, the snow or a
+sandstorm.
+
+## Weather that changes the world
+
+Storms drift across Hoenn hour by hour: a rainstorm, a sandstorm and a snow
+squall, each moving from route to route.
 
 ![Rain, sandstorm and snow roaming the routes](docs/images/weather.gif)
 
-### Lots to do
+The world follows the weather. Snow slowly whitens the trees and grass and
+melts off again when it stops, leaving puddles that dry up. Rain soaks
+everything darker, and a sandstorm dusts it tan.
+
+![The snow settling and melting](docs/images/life-weather-thaw.gif)
+
+Stand still in the snow and it piles up on your head, then shake it off by
+walking.
+
+![Snow piling up on the player and shaken off](docs/images/alive-snow-caps.gif)
+
+Rain makes people drip and splash, sand piles on them, and the wind blows
+everything sideways. Water Pokémon come out to play in the puddles, and
+small ponds freeze over until you can walk on them.
+
+![Rain, sandstorm, wind and a frozen pond](docs/images/alive-weather-more.gif)
+
+The seasons change the whole map too, from cherry blossom in spring to
+snow in winter, and day turns into night.
+
+## Lots more to do
+
 Dungeons that go deeper every floor, crafting, a Pokémon ranch, treasure
 maps, daily quests, mining, a photo safari, cooking and bug-catching
-contests, a carnival, a museum, festivals, New Game+... and **the
-Stormwild**, an online run into the storm where you grab what you can and
-try to get out alive.
+contests, a carnival, a museum, festivals and New Game+. Online there's
+**the Stormwild**, a run into the storm where you grab what you can and try
+to get out alive.
 
-![The Stormwild](docs/images/stormwild.png)
+Every feature has its own page, with pictures, in the [docs](docs/) folder.
+Good places to start: [real-time battles](docs/field_combat.md),
+[the new maps](docs/areas.md), [online play](docs/online.md),
+[the living world and weather](docs/alive.md), [seasons](docs/life.md)
+and [Solmara](docs/solmara.md).
 
 ## How to play
 
@@ -71,24 +120,15 @@ never shared here, only the changes.
 Grab the newest version from the
 [Releases page](https://github.com/rdiol12/emerald-horizons/releases/latest):
 
-- **Android:** install the `.apk`, open it, and pick your Emerald ROM.
+- **Android:** install the `.apk`, open it and pick your Emerald ROM.
 - **iPhone / iPad:** install the `.ipa` with AltStore or Sideloadly, then
-  pick your Emerald ROM. ([More help](mobile/README.md))
+  pick your Emerald ROM ([more help](mobile/README.md)).
 - **Windows, Mac or Linux:** download the emulator package for your
   computer.
 - **Your own emulator:** apply the `.bps` patch to your Emerald ROM with any
   patcher, for example [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/).
 
 To play online, pick **JOIN ONLINE** on the title screen.
-
-![Playing on a phone](docs/images/mobile-overview.png)
-
-## Want to see more?
-
-Every feature has its own page with pictures in the [docs](docs/) folder.
-A good place to start is [real-time battles](docs/field_combat.md),
-[the new areas](docs/areas.md), [online play](docs/online.md) and
-[Solmara](docs/solmara.md).
 
 ## For developers
 
@@ -100,3 +140,7 @@ for everyone behind the engine.
 
 The engine was brought in from the `expansion/1.17.1` tag as a single
 commit. To update it, diff the two tags upstream and apply the patch here.
+
+The GIFs are recorded headlessly by the scenarios in `tools/*_shots/`. For
+example, `tools/world_shots/areas_tour.lua` makes the map tour and
+`tools/online_shots/together.lua` makes the online clip.
