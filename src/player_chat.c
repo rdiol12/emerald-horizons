@@ -4,21 +4,20 @@
 // writes them into gPlayerChatMailbox's ring; the player's own lines go out
 // through outText and come back from the server like everyone else's.
 //
-// Typing: SELECT on the emote wheel opens the game's keyboard (15
-// characters, ":)" and friends become emoji). The phone app and the talk
-// page (tools/netplay_bridge/talk.html) type longer lines with a real
-// keyboard and an emoji bar, straight to the server.
+// Typing: SELECT on the emote wheel opens a typing strip at the bottom of
+// the screen, over the map (32 characters, emoji included). The phone app
+// types with the phone's own keyboard, straight to the server.
 #include "global.h"
 #include "player_chat.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "field_player_avatar.h"
+#include "task.h"
 #include "main.h"
 #include "malloc.h"
 #include "palette.h"
 #include "menu.h"
 #include "constants/rgb.h"
-#include "naming_screen.h"
 #include "netplay.h"
 #include "overworld.h"
 #include "script.h"
@@ -32,8 +31,6 @@
 #include "constants/songs.h"
 
 EWRAM_DATA struct PlayerChatMailbox gPlayerChatMailbox = {0};
-
-extern const u8 PlayerChat_EventScript_Type[];
 
 #define MAX_BALLOONS   4
 #define BALLOON_W      128 // two 64x32 sprites side by side
@@ -54,10 +51,13 @@ extern const u8 PlayerChat_EventScript_Type[];
 #define C_TEXT    2
 #define C_SHADOW  3
 #define C_OUTLINE 4
+#define C_RED     5
+#define C_GREEN   6
 
 static const u16 sBalloonPal[16] =
 {
     RGB(31, 0, 31), RGB(31, 31, 31), RGB(5, 5, 6), RGB(20, 20, 21), RGB(6, 7, 10),
+    RGB(28, 6, 5), RGB(6, 24, 10),
 };
 static const struct SpritePalette sBalloonSpritePalette = {sBalloonPal, TAG_CHAT_PAL};
 
@@ -100,8 +100,6 @@ static const struct WindowTemplate sScratchWindow =
     .paletteNum = 15,
     .baseBlock = 1,
 };
-
-static EWRAM_DATA u8 sTyped[PLAYER_CHAT_TYPED_LENGTH + 1] = {0};
 
 // Mailbox ----------------------------------------------------------------------
 
@@ -496,6 +494,263 @@ void PlayerChat_ShowBalloon(u8 localId, const u8 *text)
 #undef sYOffset
 #undef sSlot
 
+// Mic and talking icons -------------------------------------------------------
+//
+// With the mic on, a mic shows in the top right corner: plain while
+// listening for your voice, with green waves while you talk, crossed out in
+// red when there's no microphone. A speaker with waves shows by the head of
+// everyone the voice code says is talking (the player too).
+
+#define TAG_MIC_SHEET  0x5E99
+#define TAG_TALK_SHEET 0x5E9A
+#define MAX_TALK_ICONS 4
+
+// '.' clear, '#' outline, 'w' white, 'r' red, 'g' green.
+static const char sMicArt[3][16][17] =
+{
+    {
+        "................", "......####......", ".....#wwww#.....", ".....#w##w#.....",
+        ".....#wwww#.....", ".....#w##w#.....", ".....#wwww#.....", "...#.#wwww#.#...",
+        "...#..#ww#..#...", "....#..##..#....", ".....######.....", ".......##.......",
+        ".......##.......", ".....######.....", "................", "................",
+    },
+    {
+        "................", "......####......", ".....#wwww#.....", ".g...#w##w#...g.",
+        "g..g.#wwww#.g..g", "g.g..#w##w#..g.g", "g.g..#wwww#..g.g", "g.g#.#wwww#.#g.g",
+        "g..g..#ww#..g..g", ".g..#..##..#..g.", ".....######.....", ".......##.......",
+        ".......##.......", ".....######.....", "................", "................",
+    },
+    {
+        "rr............rr", "rrr...####...rrr", ".rrr.#wwww#.rrr.", "..rrr#w##wrrrr..",
+        "...rrrwwwrrr....", "....rrr##rr#....", ".....#rrrr#.....", "...#.#rrrr#.#...",
+        "...#.rrwwrr.#...", "....rrr##rrr....", "...rrr####rrr...", "..rrr..##..rrr..",
+        ".rrr...##...rrr.", "rrr..######..rrr", "rr............rr", "................",
+    },
+};
+
+static const char sTalkArt[16][17] =
+{
+    "................", "................", "...........#....", "....##......#...",
+    "...#w#...#...#..", "..#ww#....#..#..", "##www#.#...#..#.", "#wwww#..#..#..#.",
+    "#wwww#..#..#..#.", "##www#.#...#..#.", "..#ww#....#..#..", "...#w#...#...#..",
+    "....##......#...", "...........#....", "................", "................",
+};
+
+static void ArtToTiles(const char art[16][17], u8 *tiles)
+{
+    u32 x, y;
+
+    memset(tiles, 0, 4 * TILE_SIZE_4BPP);
+    for (y = 0; y < 16; y++)
+    {
+        for (x = 0; x < 16; x++)
+        {
+            u32 color, tile = (y / 8) * 2 + x / 8;
+            u8 *p = tiles + tile * TILE_SIZE_4BPP + (y % 8) * 4 + (x % 8) / 2;
+
+            switch (art[y][x])
+            {
+            case '#': color = C_OUTLINE; break;
+            case 'w': color = C_FILL; break;
+            case 'r': color = C_RED; break;
+            case 'g': color = C_GREEN; break;
+            default:  color = C_CLEAR; break;
+            }
+            *p |= (x & 1) ? color << 4 : color;
+        }
+    }
+}
+
+static const struct OamData sOam16x16 =
+{
+    .shape = SPRITE_SHAPE(16x16),
+    .size = SPRITE_SIZE(16x16),
+    .priority = 0,
+};
+
+static const union AnimCmd sAnimMicIdle[] = {ANIMCMD_FRAME(0, 1), ANIMCMD_END};
+static const union AnimCmd sAnimMicTalking[] = {ANIMCMD_FRAME(4, 1), ANIMCMD_END};
+static const union AnimCmd sAnimMicNone[] = {ANIMCMD_FRAME(8, 1), ANIMCMD_END};
+static const union AnimCmd *const sMicAnims[] = {sAnimMicIdle, sAnimMicTalking, sAnimMicNone};
+
+static void SpriteCB_TalkIcon(struct Sprite *sprite);
+
+static const struct SpriteTemplate sMicTemplate =
+{
+    .tileTag = TAG_MIC_SHEET, .paletteTag = TAG_CHAT_PAL, .oam = &sOam16x16, .anims = sMicAnims,
+    .images = NULL, .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCallbackDummy,
+};
+
+static const struct SpriteTemplate sTalkTemplate =
+{
+    .tileTag = TAG_TALK_SHEET, .paletteTag = TAG_CHAT_PAL, .oam = &sOam16x16, .anims = sAnimsLeft,
+    .images = NULL, .affineAnims = gDummySpriteAffineAnimTable, .callback = SpriteCB_TalkIcon,
+};
+
+static s32 FindSprite(const struct SpriteTemplate *template, s32 localId)
+{
+    u32 i;
+
+    for (i = 0; i < MAX_SPRITES; i++)
+    {
+        if (gSprites[i].inUse && gSprites[i].template == template && (localId < 0 || gSprites[i].data[0] == localId))
+            return i;
+    }
+    return -1;
+}
+
+static bool32 LoadIconSheets(void)
+{
+    u8 tiles[3 * 4 * TILE_SIZE_4BPP];
+    struct SpriteSheet sheet;
+    u32 i;
+
+    if (GetSpriteTileStartByTag(TAG_MIC_SHEET) == TAG_NONE)
+    {
+        for (i = 0; i < 3; i++)
+            ArtToTiles(sMicArt[i], tiles + i * 4 * TILE_SIZE_4BPP);
+        sheet = (struct SpriteSheet){tiles, sizeof(tiles), TAG_MIC_SHEET};
+        LoadSpriteSheet(&sheet);
+    }
+    if (GetSpriteTileStartByTag(TAG_TALK_SHEET) == TAG_NONE)
+    {
+        ArtToTiles(sTalkArt, tiles);
+        sheet = (struct SpriteSheet){tiles, 4 * TILE_SIZE_4BPP, TAG_TALK_SHEET};
+        LoadSpriteSheet(&sheet);
+    }
+    LoadSpritePalette(&sBalloonSpritePalette);
+    return GetSpriteTileStartByTag(TAG_MIC_SHEET) != TAG_NONE && GetSpriteTileStartByTag(TAG_TALK_SHEET) != TAG_NONE;
+}
+
+static bool32 IsTalking(u16 playerId)
+{
+    u32 i;
+
+    if (playerId == 0)
+        return FALSE;
+    for (i = 0; i < PLAYER_CHAT_TALKERS; i++)
+    {
+        if (gPlayerChatMailbox.talking[i] == playerId)
+            return TRUE;
+    }
+    return FALSE;
+}
+
+static u16 PlayerIdOfLocalId(u8 localId)
+{
+    u32 i;
+
+    if (localId == LOCALID_PLAYER)
+        return gNetplayMailbox.localId;
+    for (i = 0; i < PLAYER_CHAT_TALKERS; i++)
+    {
+        u8 found;
+
+        if (gPlayerChatMailbox.talking[i] != 0 && Netplay_GetAvatarLocalId(gPlayerChatMailbox.talking[i], &found)
+         && found == localId)
+            return gPlayerChatMailbox.talking[i];
+    }
+    return 0;
+}
+
+#define sLocalId  data[0]
+#define sMapNum   data[1]
+#define sMapGroup data[2]
+#define sTimer    data[3]
+
+static void SpriteCB_TalkIcon(struct Sprite *sprite)
+{
+    u8 objEventId;
+    struct Sprite *obj;
+
+    if (TryGetObjectEventIdByLocalIdAndMap(sprite->sLocalId, sprite->sMapNum, sprite->sMapGroup, &objEventId)
+     || !IsTalking(PlayerIdOfLocalId(sprite->sLocalId)) || !Netplay_IsOnline())
+    {
+        DestroySprite(sprite);
+        return;
+    }
+    obj = &gSprites[gObjectEvents[objEventId].spriteId];
+    sprite->x = obj->x + 12;
+    sprite->y = obj->y - 18;
+    sprite->x2 = obj->x2;
+    sprite->y2 = obj->y2 + ((++sprite->sTimer & 16) ? -1 : 0);
+}
+
+static void UpdateVoiceIcons(void)
+{
+    bool32 online = Netplay_IsOnline();
+    bool32 wantMic = online && gPlayerChatMailbox.micOn;
+    s32 mic = FindSprite(&sMicTemplate, -1);
+    u32 i, anim;
+
+    if (!wantMic && mic >= 0)
+        DestroySprite(&gSprites[mic]);
+    if (!online)
+        return;
+    if (!wantMic && !gPlayerChatMailbox.talking[0] && FindSprite(&sTalkTemplate, -1) < 0)
+        return;
+    if (!LoadIconSheets())
+        return;
+    if (wantMic)
+    {
+        if (mic < 0)
+        {
+            mic = CreateSprite(&sMicTemplate, DISPLAY_WIDTH - 12, 12, 0);
+            if (mic == MAX_SPRITES)
+                mic = -1;
+            else
+                gSprites[mic].coordOffsetEnabled = FALSE;
+        }
+        if (mic >= 0)
+        {
+            if (gPlayerChatMailbox.micState == MIC_UNAVAILABLE)
+                anim = 2;
+            else if (IsTalking(gNetplayMailbox.localId))
+                anim = 1;
+            else
+                anim = 0;
+            if (gSprites[mic].animNum != anim)
+                StartSpriteAnim(&gSprites[mic], anim);
+        }
+    }
+    for (i = 0; i < PLAYER_CHAT_TALKERS; i++)
+    {
+        u16 id = gPlayerChatMailbox.talking[i];
+        u8 localId;
+        u8 spriteId;
+
+        if (id == 0)
+            continue;
+        if (id == gNetplayMailbox.localId)
+            localId = LOCALID_PLAYER;
+        else if (!Netplay_GetAvatarLocalId(id, &localId))
+            continue;
+        if (FindSprite(&sTalkTemplate, localId) >= 0)
+            continue;
+        spriteId = CreateSprite(&sTalkTemplate, 0, 0, 0);
+        if (spriteId == MAX_SPRITES)
+            break;
+        gSprites[spriteId].coordOffsetEnabled = TRUE;
+        gSprites[spriteId].oam.priority = 1;
+        gSprites[spriteId].sLocalId = localId;
+        gSprites[spriteId].sMapNum = gSaveBlock1Ptr->location.mapNum;
+        gSprites[spriteId].sMapGroup = gSaveBlock1Ptr->location.mapGroup;
+        SpriteCB_TalkIcon(&gSprites[spriteId]);
+    }
+}
+
+#undef sLocalId
+#undef sMapNum
+#undef sMapGroup
+#undef sTimer
+
+void PlayerChat_ToggleMic(void)
+{
+    InitMailbox();
+    gPlayerChatMailbox.micOn ^= 1;
+    PlaySE(gPlayerChatMailbox.micOn ? SE_PC_ON : SE_PC_OFF);
+}
+
 // Lines from the bridge --------------------------------------------------------
 
 void PlayerChat_Update(void)
@@ -518,25 +773,241 @@ void PlayerChat_Update(void)
         }
         gPlayerChatMailbox.inTail = (gPlayerChatMailbox.inTail + 1) % PLAYER_CHAT_RING_SIZE;
     }
+    UpdateVoiceIcons();
 }
 
 // Typing in game ---------------------------------------------------------------
+//
+// A strip in the message box spot at the bottom of the screen, so the map
+// stays in view: the line so far on top, and a row of keys under it. LEFT
+// and RIGHT pick a key, UP and DOWN (or SELECT) change the row (ABC, abc,
+// 123, emoji), A types, B deletes (or closes when empty), START sends.
 
+#define TYPED_MAX_CHARS 32
+#define KEY_ROWS        4
+#define KEY_CELL        7
+#define EMOJI_CELL      12
+#define KEYS_LEFT       20
+#define KEYS_WIDTH      (28 * 8 - KEYS_LEFT - 2)
+
+static const u8 sKeysUpper[] = _("ABCDEFGHIJKLMNOPQRSTUVWXYZ ");
+static const u8 sKeysLower[] = _("abcdefghijklmnopqrstuvwxyz ");
+static const u8 sKeysSymbols[] = _("0123456789.,!?'-/:()&+= ");
+// The emoji (second byte after CHAR_EXTRA_SYMBOL), as on the phone and the talk page.
+static const u8 sKeysEmoji[] = {0xF6, 0xF9, 0xF5, 0xFC, 0xF4, 0xFB, 0xF8, 0xFD, 0xF7, 0xFE, 0xFA,
+                                0xE7, 0x19, 0xE9, 0xED, 0xEE, 0xEB, 0xEC, 0xE8, 0xEA, 0xEF};
+static const u8 *const sKeyRows[KEY_ROWS] = {sKeysUpper, sKeysLower, sKeysSymbols, sKeysEmoji};
+static const u8 sKeyRowLengths[KEY_ROWS] = {
+    sizeof(sKeysUpper) - 1, sizeof(sKeysLower) - 1, sizeof(sKeysSymbols) - 1, sizeof(sKeysEmoji),
+};
+static const u8 *const sKeyRowNames[KEY_ROWS] = {
+    COMPOUND_STRING("ABC"), COMPOUND_STRING("abc"), COMPOUND_STRING("123"), COMPOUND_STRING("{EMOJI_HAPPY}"),
+};
+
+static const struct WindowTemplate sTypingWindow =
+{
+    .bg = 0,
+    .tilemapLeft = 1,
+    .tilemapTop = 15,
+    .width = 28,
+    .height = 4,
+    .paletteNum = 15,
+    .baseBlock = 0x139,
+};
+
+struct Typing
+{
+    u8 text[PLAYER_CHAT_TEXT_SIZE];
+    u8 len;   // bytes
+    u8 chars; // characters (an emoji is one)
+    u8 row;
+    u8 col;
+    u8 windowId;
+};
+
+static EWRAM_DATA struct Typing sTyping = {0};
+
+static u32 KeyCell(u32 row)
+{
+    return row == KEY_ROWS - 1 ? EMOJI_CELL : KEY_CELL;
+}
+
+static void DrawTyping(void)
+{
+    static const u8 textColors[3] = {TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY, TEXT_COLOR_LIGHT_GRAY};
+    static const u8 hintColors[3] = {TEXT_COLOR_WHITE, TEXT_COLOR_LIGHT_GRAY, TEXT_COLOR_WHITE};
+    static const u8 hint[] = _("{A_BUTTON}Type {B_BUTTON}Del {START_BUTTON}Send");
+    u8 shown[PLAYER_CHAT_TEXT_SIZE + 2];
+    u8 key[3];
+    u32 i, start = 0, row = sTyping.row, cell = KeyCell(row);
+    u32 visible = KEYS_WIDTH / cell, first = 0;
+    u32 hintX = 28 * 8 - 2 - GetStringWidth(FONT_SMALL, hint, 0);
+    u8 win = sTyping.windowId;
+
+    FillWindowPixelBuffer(win, PIXEL_FILL(1));
+
+    // The line so far, its end if it's too long to show, and a cursor.
+    while (TRUE)
+    {
+        StringCopy(shown, sTyping.text + start);
+        StringAppend(shown, COMPOUND_STRING("_"));
+        if (GetStringWidth(FONT_NORMAL, shown, 0) <= hintX - 8 || sTyping.text[start] == EOS)
+            break;
+        start += (sTyping.text[start] == CHAR_EXTRA_SYMBOL) ? 2 : 1;
+    }
+    AddTextPrinterParameterized3(win, FONT_NORMAL, 2, 1, textColors, TEXT_SKIP_DRAW, shown);
+    AddTextPrinterParameterized3(win, FONT_SMALL, hintX, 2, hintColors, TEXT_SKIP_DRAW, hint);
+
+    // The keys: the row's name, then each key, the one picked on a box. A
+    // row too long for the strip scrolls with the cursor.
+    AddTextPrinterParameterized3(win, FONT_SMALL, 2, 17, hintColors, TEXT_SKIP_DRAW, sKeyRowNames[row]);
+    if (sTyping.col >= visible)
+        first = sTyping.col - visible + 1;
+    for (i = first; i < sKeyRowLengths[row] && i < first + visible; i++)
+    {
+        u32 x = KEYS_LEFT + (i - first) * cell;
+
+        if (row == KEY_ROWS - 1)
+        {
+            key[0] = CHAR_EXTRA_SYMBOL;
+            key[1] = sKeyRows[row][i];
+            key[2] = EOS;
+        }
+        else
+        {
+            key[0] = sKeyRows[row][i];
+            key[1] = EOS;
+        }
+        if (i == sTyping.col)
+            FillWindowPixelRect(win, PIXEL_FILL(TEXT_COLOR_LIGHT_GRAY), x - 1, 16, cell, 15);
+        if (key[0] == CHAR_SPACE)
+            AddTextPrinterParameterized3(win, FONT_SMALL, x, 17, textColors, TEXT_SKIP_DRAW, COMPOUND_STRING("_"));
+        else
+            AddTextPrinterParameterized3(win, FONT_SMALL, x + (row == KEY_ROWS - 1 ? 0 : 1), 17,
+                                         i == sTyping.col ? hintColors : textColors, TEXT_SKIP_DRAW, key);
+    }
+    CopyWindowToVram(win, COPYWIN_GFX);
+}
+
+static void TypeKey(void)
+{
+    u32 row = sTyping.row;
+
+    if (sTyping.chars >= TYPED_MAX_CHARS)
+    {
+        PlaySE(SE_FAILURE);
+        return;
+    }
+    if (row == KEY_ROWS - 1)
+    {
+        if (sTyping.len + 2 >= PLAYER_CHAT_TEXT_SIZE)
+            return;
+        sTyping.text[sTyping.len++] = CHAR_EXTRA_SYMBOL;
+        sTyping.text[sTyping.len++] = sKeyRows[row][sTyping.col];
+    }
+    else
+    {
+        if (sTyping.len + 1 >= PLAYER_CHAT_TEXT_SIZE)
+            return;
+        sTyping.text[sTyping.len++] = sKeyRows[row][sTyping.col];
+    }
+    sTyping.text[sTyping.len] = EOS;
+    sTyping.chars++;
+    PlaySE(SE_SELECT);
+}
+
+static void DeleteKey(void)
+{
+    if (sTyping.len == 0)
+        return;
+    sTyping.len--;
+    if (sTyping.len > 0 && sTyping.text[sTyping.len - 1] == CHAR_EXTRA_SYMBOL)
+        sTyping.len--;
+    sTyping.text[sTyping.len] = EOS;
+    sTyping.chars--;
+}
+
+static void CloseTyping(u8 taskId, bool32 send)
+{
+    ClearStdWindowAndFrameToTransparent(sTyping.windowId, FALSE);
+    ClearWindowTilemap(sTyping.windowId);
+    RemoveWindow(sTyping.windowId);
+    ScheduleBgCopyTilemapToVram(0);
+    DestroyTask(taskId);
+    UnlockPlayerFieldControls();
+    if (send && sTyping.len > 0 && Netplay_IsOnline())
+        PlayerChat_Say(sTyping.text);
+}
+
+static void Task_Typing(u8 taskId)
+{
+    bool32 redraw = TRUE;
+
+    if (JOY_NEW(START_BUTTON))
+    {
+        PlaySE(SE_SELECT);
+        CloseTyping(taskId, TRUE);
+        return;
+    }
+    if (JOY_NEW(B_BUTTON))
+    {
+        if (sTyping.len == 0)
+        {
+            PlaySE(SE_SELECT);
+            CloseTyping(taskId, FALSE);
+            return;
+        }
+        DeleteKey();
+    }
+    else if (JOY_NEW(A_BUTTON))
+    {
+        TypeKey();
+    }
+    else if (JOY_REPEAT(DPAD_LEFT) || JOY_REPEAT(DPAD_RIGHT))
+    {
+        u32 n = sKeyRowLengths[sTyping.row];
+
+        sTyping.col = (sTyping.col + (JOY_REPEAT(DPAD_RIGHT) ? 1 : n - 1)) % n;
+    }
+    else if (JOY_NEW(DPAD_UP | DPAD_DOWN | SELECT_BUTTON))
+    {
+        sTyping.row = (sTyping.row + (JOY_NEW(DPAD_UP) ? KEY_ROWS - 1 : 1)) % KEY_ROWS;
+        if (sTyping.col >= sKeyRowLengths[sTyping.row])
+            sTyping.col = sKeyRowLengths[sTyping.row] - 1;
+        PlaySE(SE_SELECT);
+    }
+    else
+    {
+        redraw = FALSE;
+    }
+    if (redraw)
+        DrawTyping();
+}
+
+// From the emote wheel (SELECT): the player stands still, everything else
+// on the map goes on.
 void PlayerChat_StartTyping(void)
 {
-    ScriptContext_SetupScript(PlayerChat_EventScript_Type);
-}
-
-// Script, waitstate: the keyboard. Fade out first.
-void PlayerChat_OpenKeyboard(void)
-{
-    sTyped[0] = EOS;
-    DoNamingScreen(NAMING_SCREEN_CHAT, sTyped, gSaveBlock2Ptr->playerGender, 0, 0, CB2_ReturnToFieldContinueScript);
-}
-
-// Script: sends what was typed, if anything.
-void PlayerChat_SendTyped(void)
-{
-    if (Netplay_IsOnline())
-        PlayerChat_Say(sTyped);
+    sTyping.text[0] = EOS;
+    sTyping.len = sTyping.chars = 0;
+    sTyping.col = 0;
+    if (sTyping.row >= KEY_ROWS)
+        sTyping.row = 0;
+    if (sTyping.col >= sKeyRowLengths[sTyping.row])
+        sTyping.col = 0;
+    LockPlayerFieldControls();
+    PlayerFreeze();
+    StopPlayerAvatar();
+    sTyping.windowId = AddWindow(&sTypingWindow);
+    if (sTyping.windowId == WINDOW_NONE)
+    {
+        UnlockPlayerFieldControls();
+        return;
+    }
+    DrawStdWindowFrame(sTyping.windowId, FALSE);
+    PutWindowTilemap(sTyping.windowId);
+    DrawTyping();
+    CopyWindowToVram(sTyping.windowId, COPYWIN_FULL);
+    PlaySE(SE_WIN_OPEN);
+    CreateTask(Task_Typing, 80);
 }

@@ -98,8 +98,9 @@ down without asking.
 that pop up above your head and eight quick phrases (HI!, GG!, BATTLE?, TRADE?,
 THANKS!, BYE!, FOLLOW ME!, NICE!) that also show in a box with your name.
 Everyone on the same map sees them. **SELECT** on the wheel types a line
-instead, which shows in a balloon above your head; the phone app and the
-talk page also have proximity voice chat ([talk.md](talk.md)).
+on a strip at the bottom of the map, which shows in a balloon above your
+head; **START** switches your mic on for proximity voice chat
+([talk.md](talk.md)).
 
 The **market board** is on the back wall of every Hoenn Poké Mart (right of
 the counter; face the wall and press A). It lists Pokémon other trainers put

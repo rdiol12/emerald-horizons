@@ -6,9 +6,15 @@
 -- with emoji as :name: codes. Coming in, SAY <player id> <text> goes the
 -- other way into the mailbox's ring, and the game draws the balloon.
 --
--- On desktop mGBA it also asks the server for this player's talk key and
--- prints the link to the talk page (talk.html next to this script), which
--- adds typed chat from the keyboard, emoji and proximity voice.
+-- Voice: the player switches the mic on in game (emote wheel, START), which
+-- sets micOn in the mailbox. With our mGBA build (the _voice API) this file
+-- then records 20 ms frames and sends them as VOICE lines, plays the VOICE
+-- lines the server relays (already mixed for distance), and tells the game
+-- who is talking (talking[]) and whether the mic works (micState), so the
+-- game draws the icons. The phone app does the same in chat.js.
+--
+-- It also asks the server for this player's talk key and prints the link to
+-- the talk page (talk.html), a fallback for other emulators.
 --
 -- netplay_bridge.lua loads this file from its own folder; the server's
 -- bridge download has it appended; the phone app runs it from host.lua.
@@ -26,6 +32,13 @@ local TEXT_SIZE = 64
 local OFF_RING = 0x04C
 local RING_SIZE = 8
 local ENTRY_SIZE = 4 + TEXT_SIZE
+local OFF_MIC_ON = 0x26C
+local OFF_MIC_STATE = 0x26D
+local OFF_TALK_SEQ = 0x26E
+local OFF_TALKING = 0x270
+local TALKERS = 8
+local MIC_NONE, MIC_LIVE, MIC_UNAVAILABLE = 0, 1, 2
+local TALK_HOLD = 15 -- frames a talker stays "talking" after their last voice frame
 local SCAN_INTERVAL = 60
 local MAX_CHARS = 40
 local EOS = 0xFF
@@ -123,8 +136,58 @@ function Chat.toGame(text)
     return out
 end
 
-function Chat.new(send)
-    return setmetatable({ send = send, base = nil, frame = 0, asked = false }, Chat)
+-- voice: the _voice API of our mGBA build, or nil.
+function Chat.new(send, voice)
+    if voice and voice.available() == 0 then voice = nil end
+    return setmetatable({
+        send = send, base = nil, frame = 0, asked = false, voice = voice,
+        micOn = false, heard = {}, selfUntil = 0, talkKey = "", hearSent = false,
+    }, Chat)
+end
+
+-- Mic on or off as the game asks; frames out; who is talking back in.
+function Chat:updateVoice(mem, base)
+    local voice = self.voice
+    local want = mem.read8(base + OFF_MIC_ON) ~= 0
+    if want ~= self.micOn then
+        self.micOn = want
+        if want then voice.start() else voice.stop() end
+    end
+    local state = voice.state()
+    local micState = MIC_NONE
+    if want and state == 2 then micState = MIC_LIVE
+    elseif want and state < 0 then micState = MIC_UNAVAILABLE end
+    if mem.read8(base + OFF_MIC_STATE) ~= micState then mem.write8(base + OFF_MIC_STATE, micState) end
+    if want and state == 2 then
+        for _ = 1, 6 do
+            local frame = voice.read()
+            if frame == "" then break end
+            if frame ~= "-" then
+                self.send("VOICE " .. frame)
+                self.selfUntil = self.frame + TALK_HOLD
+            end
+        end
+    end
+    self:writeTalking(mem, base)
+end
+
+function Chat:writeTalking(mem, base)
+    local ids = {}
+    if self.localId and self.selfUntil > self.frame then ids[1] = self.localId end
+    local others = {}
+    for id, untilFrame in pairs(self.heard) do
+        if untilFrame > self.frame then others[#others + 1] = id else self.heard[id] = nil end
+    end
+    table.sort(others)
+    for _, id in ipairs(others) do
+        if #ids >= TALKERS then break end
+        if id ~= self.localId then ids[#ids + 1] = id end
+    end
+    local key = table.concat(ids, ",")
+    if key == self.talkKey then return end
+    self.talkKey = key
+    for i = 1, TALKERS do mem.write16(base + OFF_TALKING + (i - 1) * 2, ids[i] or 0) end
+    mem.write16(base + OFF_TALK_SEQ, (mem.read16(base + OFF_TALK_SEQ) + 1) % 0x10000)
 end
 
 function Chat:find(mem)
@@ -151,6 +214,18 @@ function Chat:onFrame(mem)
         self.base = self:find(mem)
         if not self.base then return end
         self.lastSeq = mem.read8(self.base + OFF_OUT_SEQ)
+        self.talkKey = nil
+    end
+    if self.voice then
+        if not self.hearSent then
+            self.hearSent = true
+            self.send("HEAR 1")
+        end
+        self:updateVoice(mem, self.base)
+    elseif not self.externalVoice then
+        -- No microphone here (another emulator): show the mic crossed out.
+        local micState = mem.read8(self.base + OFF_MIC_ON) ~= 0 and MIC_UNAVAILABLE or MIC_NONE
+        if mem.read8(self.base + OFF_MIC_STATE) ~= micState then mem.write8(self.base + OFF_MIC_STATE, micState) end
     end
     local seq = mem.read8(self.base + OFF_OUT_SEQ)
     if seq ~= self.lastSeq then
@@ -179,7 +254,16 @@ end
 function Chat:onLine(args, line)
     if args[1] == "WELCOME" then
         self.asked = false -- a new connection: ask for a new talk key
+        self.hearSent = false
+        self.localId = tonumber(args[2])
         return false
+    elseif args[1] == "VOICE" and args[5] then
+        local id = tonumber(args[2]) or 0
+        if self.voice then
+            self.voice.play(id, (tonumber(args[3]) or 0) / 100, (tonumber(args[4]) or 0) / 100, args[5])
+        end
+        self.heard[id] = self.frame + TALK_HOLD
+        return true
     elseif args[1] == "SAY" and args[2] then
         self:deliver(tonumber(args[2]) or 0, line:match("^SAY%s+%S+%s+(.*)$") or "")
         return true
@@ -195,12 +279,13 @@ end
 -- bridge loads it from its folder too.
 if NetplayBridge ~= nil and not NetplayChatLoaded then
     NetplayChatLoaded = true
-    local chat = Chat.new(NetplayBridge.send)
+    local chat = Chat.new(NetplayBridge.send, _voice)
+    chat.externalVoice = NetplayVoiceExternal -- the phone app records in chat.js
     NetplayChat = chat
     if console ~= nil and NetplayBridge.host then
         local dir = (script and script.dir) or "."
         chat.onKey = function(key, httpPort)
-            if httpPort == 0 then return end
+            if httpPort == 0 or chat.voice then return end
             local host = NetplayBridge.host()
             local path = dir:gsub("\\", "/")
             if path:sub(1, 1) ~= "/" then path = "/" .. path end

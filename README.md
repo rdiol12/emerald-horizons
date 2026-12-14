@@ -46,12 +46,14 @@ out.
 ## Talk to each other
 
 Say something and it pops up in a speech balloon over your head, emoji
-included. On a phone tap 💬, on a computer use the chat page the game
-links to, or press **L** then **SELECT** in the game. Turn on your mic and
-players standing near you can hear you, louder the closer they are.
-([How it works](docs/talk.md))
+included. Press **L** then **SELECT** and type on a slim strip at the bottom
+of the screen while the map stays in view (on a phone you can also tap 💬).
+Press **L** then **START** to switch your mic on, and players standing near
+you hear you, louder the closer they are. ([How it works](docs/talk.md))
 
-![Typing a line and seeing it above your head](docs/images/talk-balloons.gif)
+![Typing a line and seeing it above your head](docs/images/talk-typing.gif)
+
+![Talking: the mic in the corner and a speaker over whoever talks](docs/images/talk-voice.gif)
 
 ## New maps
 

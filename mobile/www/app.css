@@ -237,24 +237,62 @@ dialog button.primary { background: var(--emerald); }
 
 /* ------------------------------------------------------------ chat (www/chat.js) */
 
-#chat-text {
+/* A slim bar right under the game screen: the map stays in view. */
+.chat-bar {
+    margin: 6px auto 0;
+    padding: 0 6px;
     width: 100%;
+    max-width: 640px;
+    position: relative;
+    z-index: 5;
+}
+.chat-bar[hidden] { display: none; }
+.chat-line { display: flex; gap: 6px; align-items: center; }
+.chat-line button {
+    flex: none;
+    font: inherit;
+    font-size: 15px;
+    color: var(--text);
+    background: var(--btn);
+    border: 0;
+    border-radius: 10px;
+    padding: 8px 10px;
+}
+.chat-line button.send { background: var(--emerald); font-weight: 600; }
+#chat-text {
+    flex: 1;
+    min-width: 0;
     font: inherit;
     font-size: 16px; /* no zoom on iOS */
     color: var(--text);
     background: var(--bg);
     border: 1px solid var(--btn);
     border-radius: 10px;
-    padding: 10px 12px;
+    padding: 8px 10px;
 }
-.emoji { display: flex; flex-wrap: wrap; gap: 2px; margin: 10px 0 4px; }
+.emoji { display: flex; gap: 2px; margin: 0 0 4px; overflow-x: auto; scrollbar-width: none; } /* one row, swipe for more */
+.emoji::-webkit-scrollbar { display: none; }
+.emoji[hidden] { display: none; }
 .emoji button {
-    background: transparent !important;
+    background: transparent;
     border: 0;
     font-size: 22px;
     line-height: 1;
     padding: 4px;
-    width: auto;
-    margin: 0;
+    flex: none;
 }
-.chip.talking { box-shadow: 0 0 0 2px var(--emerald); }
+/* Landscape: the screen sits between the pad's halves; the bar goes over
+   its top edge (the map's sky), above the keyboard. */
+@media (orientation: landscape) and (max-height: 600px) {
+    .chat-bar {
+        position: absolute;
+        top: calc(var(--safe-top) + 4px);
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(560px, 100vw - 2 * 196px);
+        margin: 0;
+        padding: 6px;
+        background: rgba(27, 31, 36, 0.9);
+        border-radius: 12px;
+    }
+}

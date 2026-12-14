@@ -2004,10 +2004,17 @@ static void ShowRemoteEmote(u16 peerId, u8 emote)
 
 static void OnEmoteChosen(u8 emote)
 {
+    if (emote == EMOTE_MIC)
+    {
+        ScriptUnfreezeObjectEvents();
+        UnlockPlayerFieldControls();
+        PlayerChat_ToggleMic(); // voice chat (docs/talk.md)
+        return;
+    }
     if (emote == EMOTE_TYPE)
     {
         // SELECT: type a line instead (src/player_chat.c). Controls stay
-        // locked; the keyboard's script releases them.
+        // locked until the typing strip closes.
         ScriptUnfreezeObjectEvents();
         PlayerChat_StartTyping();
         return;

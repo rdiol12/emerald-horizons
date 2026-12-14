@@ -372,7 +372,7 @@ static void DrawLabel(void)
     ConvertIntToDecimalStringN(str, PAGE_COUNT, STR_CONV_MODE_LEFT_ALIGN, 1);
     AddTextPrinterParameterized(sWheel.windowId, FONT_SMALL, gStringVar4, 128, 1, TEXT_SKIP_DRAW, NULL);
     AddTextPrinterParameterized(sWheel.windowId, FONT_SMALL,
-                                COMPOUND_STRING("{DPAD_NONE} Point  {A_BUTTON} Send  {SELECT_BUTTON} Type  {B_BUTTON} Close"), 4, 17, TEXT_SKIP_DRAW, NULL);
+                                COMPOUND_STRING("{A_BUTTON} Send {SELECT_BUTTON} Type {START_BUTTON} Mic {B_BUTTON} Close"), 4, 17, TEXT_SKIP_DRAW, NULL);
     CopyWindowToVram(sWheel.windowId, COPYWIN_GFX);
 }
 
@@ -512,7 +512,11 @@ static void Task_EmoteWheel(u8 taskId)
         PlaySE(SE_SELECT);
         CloseWheel(taskId, EMOTE_TYPE);
     }
-    else if (JOY_NEW(B_BUTTON | START_BUTTON))
+    else if (JOY_NEW(START_BUTTON))
+    {
+        CloseWheel(taskId, EMOTE_MIC);
+    }
+    else if (JOY_NEW(B_BUTTON))
     {
         PlaySE(SE_SELECT);
         CloseWheel(taskId, EMOTE_NONE);

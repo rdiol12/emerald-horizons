@@ -14,7 +14,6 @@ enum {
     NAMING_SCREEN_RIVAL,
     NAMING_SCREEN_GUILD_TAG,  // online guilds (src/netplay_ext_social.c)
     NAMING_SCREEN_GUILD_NAME,
-    NAMING_SCREEN_CHAT,       // a chat line (src/player_chat.c)
 };
 
 extern void BattleMainCB2(void);

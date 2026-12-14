@@ -4,7 +4,7 @@
 
 import { net as defaultNet } from './net.js';
 
-export async function startBridge(emu, { base = './', log = console.log } = {}) {
+export async function startBridge(emu, { base = './', log = console.log, voice } = {}) {
     if (!globalThis.wasmoon) {
         await new Promise((resolve, reject) => {
             const s = document.createElement('script');
@@ -23,11 +23,11 @@ export async function startBridge(emu, { base = './', log = console.log } = {}) 
         text('lua/netplay_world.lua'), text('lua/netplay_bridge.lua'),
         text('lua/netplay_ext.lua'), text('lua/netplay_chat.lua'), text('host.lua'),
     ]);
-    return runBridge(emu, { world, bridge, ext, chat, host, log, wasmUrl: base + 'vendor/glue.wasm' });
+    return runBridge(emu, { world, bridge, ext, chat, host, log, voice, wasmUrl: base + 'vendor/glue.wasm' });
 }
 
 // Split out so the tests can run it under Node with the same sources.
-export async function runBridge(emu, { world, bridge, ext, chat = '', host, log, wasmUrl, wasmoon = globalThis.wasmoon, net = defaultNet }) {
+export async function runBridge(emu, { world, bridge, ext, chat = '', host, log, voice, wasmUrl, wasmoon = globalThis.wasmoon, net = defaultNet }) {
     const factory = new wasmoon.LuaFactory(wasmUrl);
     const lua = await factory.createEngine();
     const fs = (await factory.getLuaModule()).module.FS;
@@ -49,6 +49,8 @@ export async function runBridge(emu, { world, bridge, ext, chat = '', host, log,
     g.set('js_log', (msg) => log(String(msg)));
     // Photos: the world features save a PNG and read it back to upload it.
     g.set('js_screenshot', (path) => fs.writeFile(path, emu.screenshotPng()));
+    // Proximity voice (www/chat.js): the same _voice API our desktop mGBA has.
+    if (voice) g.set('_voice', voice);
     await lua.doString(host);
 
     const frame = g.get('PokimonFrame');

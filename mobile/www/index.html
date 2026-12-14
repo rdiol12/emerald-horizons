@@ -28,13 +28,21 @@
 <section id="game" class="screen" hidden>
   <header class="bar">
     <span id="status" class="status offline" title="Online status"><i></i><span>Offline</span></span>
-    <button id="chat-open" class="chip" aria-label="Chat" hidden>💬</button>
-    <button id="mic" class="chip" aria-label="Voice chat" aria-pressed="false" hidden>🎤</button>
+    <button id="chat-open" class="chip" aria-label="Chat" aria-pressed="false" hidden>💬</button>
     <button id="sound" class="chip" aria-label="Sound">🔇</button>
     <button id="ff" class="chip" aria-pressed="false">▶▶</button>
     <button id="menu-open" class="chip" aria-label="Menu">☰</button>
   </header>
   <div class="screen-wrap"><canvas id="screen" width="240" height="160"></canvas></div>
+  <form id="chat" class="chat-bar" hidden>
+    <div id="chat-emoji" class="emoji" aria-label="Emoji" hidden></div>
+    <div class="chat-line">
+      <button type="button" id="chat-emoji-toggle" aria-label="Emoji">😊</button>
+      <input type="text" id="chat-text" maxlength="80" autocomplete="off" enterkeyhint="send"
+             placeholder="Say something" aria-label="Message">
+      <button type="submit" class="send">Send</button>
+    </div>
+  </form>
   <div id="pad" class="pad">
     <div class="shoulders">
       <button class="btn shoulder" data-key="l">L</button>
@@ -77,17 +85,6 @@
   <label class="check sub"><input type="checkbox" data-kind="tour"> Tournaments starting</label>
   <label class="check sub"><input type="checkbox" data-kind="fishing"> Fishing tournaments (every 2 hours)</label>
   <button data-action="close" class="primary">Done</button>
-</dialog>
-
-<dialog id="chat">
-  <form method="dialog" id="chat-form">
-    <input type="text" id="chat-text" maxlength="80" autocomplete="off" enterkeyhint="send"
-           placeholder="Say something" aria-label="Message">
-    <div id="chat-emoji" class="emoji" aria-label="Emoji"></div>
-    <p class="small">It shows in a balloon above you for everyone on your map.</p>
-    <button type="submit" class="primary" value="send">Send</button>
-    <button type="button" data-action="close">Cancel</button>
-  </form>
 </dialog>
 
 <dialog id="ask">

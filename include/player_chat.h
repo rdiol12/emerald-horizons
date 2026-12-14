@@ -6,10 +6,16 @@
 // (tools/netplay_bridge/netplay_chat.lua) finds this mailbox by its magic and
 // carries lines to and from the server (server/talk.py).
 
-#define PLAYER_CHAT_VERSION   1
+#define PLAYER_CHAT_VERSION   2
 #define PLAYER_CHAT_TEXT_SIZE 64 // game charset with EOS; emoji take 2 bytes
 #define PLAYER_CHAT_RING_SIZE 8
-#define PLAYER_CHAT_TYPED_LENGTH 15 // the in-game keyboard's longest line
+#define PLAYER_CHAT_TALKERS   8
+
+// micState, set by whatever records the mic (the phone app, the desktop
+// emulator's bridge).
+#define MIC_NONE        0 // nothing has answered yet
+#define MIC_LIVE        1 // recording while micOn
+#define MIC_UNAVAILABLE 2 // no microphone, or permission refused
 
 struct PlayerChatLine
 {
@@ -27,13 +33,19 @@ struct PlayerChatMailbox
     /*0x00B*/ u8 inTail;    // ROM: next ring entry it reads
     /*0x00C*/ u8 outText[PLAYER_CHAT_TEXT_SIZE];
     /*0x04C*/ struct PlayerChatLine ring[PLAYER_CHAT_RING_SIZE];
+    /*0x26C*/ u8 micOn;     // ROM: the player turned the mic on (emote wheel, START)
+    /*0x26D*/ u8 micState;  // voice: MIC_*
+    /*0x26E*/ u16 talkSeq;  // voice: bumped whenever talking[] changes
+    /*0x270*/ u16 talking[PLAYER_CHAT_TALKERS]; // voice: ids of players heard talking right now (the player too)
 };
 
 extern struct PlayerChatMailbox gPlayerChatMailbox;
 
 // Every overworld frame (src/netplay.c): shows lines that came in.
 void PlayerChat_Update(void);
-// Opens the keyboard from the overworld (the emote wheel's SELECT).
+// Turns the mic on or off (the emote wheel's START).
+void PlayerChat_ToggleMic(void);
+// Opens the typing strip over the map (the emote wheel's SELECT).
 void PlayerChat_StartTyping(void);
 // Sends a line (game charset) as the player's own. The balloon comes back
 // from the server like everyone else's.

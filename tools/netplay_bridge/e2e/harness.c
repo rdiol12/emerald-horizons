@@ -29,6 +29,11 @@
 #ifdef HARNESS_MGBA_011
 #include <mgba/script/base.h>
 #include <mgba/script/console.h>
+#if __has_include(<mgba/internal/script/voice.h>)
+// Our fork's proximity voice (_voice): a test tone stands in for the mic.
+#include <mgba/internal/script/voice.h>
+#define HARNESS_VOICE
+#endif
 #endif
 #include <mgba/script/context.h>
 #include <mgba/internal/script/lua.h>
@@ -138,6 +143,10 @@ int main(int argc, char** argv) {
 		mScriptContextInit(&inst->context);
 		mScriptContextAttachStdlib(&inst->context);
 		mScriptContextAttachSocket(&inst->context);
+#ifdef HARNESS_VOICE
+		mScriptContextAttachVoice(&inst->context);
+		mScriptVoiceUseTestBackend();
+#endif
 		inst->lua = mScriptContextRegisterEngine(&inst->context, mSCRIPT_ENGINE_LUA);
 		mScriptContextAttachCore(&inst->context, inst->core);
 		mScriptContextAttachLogger(&inst->context, &sLogger);

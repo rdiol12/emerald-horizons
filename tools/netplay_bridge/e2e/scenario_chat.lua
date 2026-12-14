@@ -1,10 +1,11 @@
--- Chat balloons and proximity voice (docs/talk.md). Two players meet in
--- Oldale Town. Player 1 opens the emote wheel, presses SELECT and types
--- "Hi :)" on the keyboard: both games show it in a balloon above player 1,
--- the smile as the game's emoji. Then player 2's talk page (talk_page.mjs)
--- sends a long line with emoji: it wraps over two lines above player 2.
--- Last, player 2 talks on the page's microphone while walking away from
--- player 1, and player 1's page hears it get quieter.
+-- Chat balloons and proximity voice (docs/talk.md), all inside the game. Two
+-- players meet in Oldale Town. Player 1 opens the emote wheel, presses
+-- SELECT and types "Hi" and a smile on the typing strip at the bottom of the
+-- map (the map stays in view): both games show it in a balloon above player
+-- 1. Then player 2 switches the mic on from the wheel (START) and talks (the
+-- harness's test tone stands in for the microphone): player 2 sees the mic
+-- in the corner, player 1 sees a speaker over player 2's head and hears it,
+-- loud next to each other and fading as player 2 walks away.
 -- Run with run_chat_e2e.py.
 
 dofile(INSTANCE_DIR .. "/../driver_lib.lua")
@@ -12,8 +13,9 @@ local D = Driver
 local K = D.KEY
 local CHAT = D.SYM.gPlayerChatMailbox
 
-local function inHead() return emu:read8(CHAT + 0x0A) end
 local function inTail() return emu:read8(CHAT + 0x0B) end
+local function micState() return emu:read8(CHAT + 0x26D) end
+local function talking(i) return emu:read16(CHAT + 0x270 + 2 * (i or 0)) end
 
 -- Waits until the game has shown `n` lines in all.
 local function waitForLines(desc, n, timeout)
@@ -28,10 +30,11 @@ local function burst(name, count, every)
     end
 end
 
-local function walk(desc, key, pred)
-    D.waitFor(desc, 900, pred, function() D.setKeys(key) end)
-    D.setKeys(0)
-    D.wait(10)
+local function times(n, key, name)
+    for _ = 1, n do
+        D.press(key, 4)
+        if name then D.shot(name) end
+    end
 end
 
 D.run(function()
@@ -43,37 +46,25 @@ D.run(function()
     if INSTANCE == 1 then
         D.press(K.L, 30)
         D.shot("wheel")
-        D.wait(30)
-        D.shot("wheel")
-        D.press(K.SELECT, 10)
-        D.waitFor("the keyboard", 600, function() return not D.inOverworld() end)
-        D.wait(120)
-        D.shot("keyboard")
-        -- Upper case page, cursor on A. H is on the second row; after the
-        -- first capital the keyboard turns to lower case by itself.
-        D.press(K.DOWN, 8)
-        D.press(K.RIGHT, 8)
-        D.press(K.A, 50) -- H, then the page turns
+        D.press(K.SELECT, 20)
+        D.shot("strip")
+        -- ABC row, cursor on A: H is 7 to the right.
+        times(7, K.RIGHT, "type-move")
+        D.press(K.A, 8)
         D.shot("type-H")
-        D.press(K.RIGHT, 8)
-        D.press(K.A, 8) -- i
+        D.press(K.DOWN, 8) -- abc row, same column (h)
+        D.press(K.RIGHT, 8) -- i
+        D.press(K.A, 8)
         D.shot("type-i")
-        for _ = 1, 4 do D.press(K.RIGHT, 8) end
-        D.press(K.A, 8) -- space
-        D.shot("type-space")
-        D.press(K.SELECT, 50) -- symbols; the cursor is now on their last column
-        D.shot("type-symbols")
-        D.press(K.UP, 8)
-        D.press(K.A, 8) -- :
-        D.shot("type-colon")
         D.press(K.DOWN, 8)
-        D.press(K.A, 8) -- )
-        D.shot("type-paren")
+        D.press(K.DOWN, 8) -- emoji row
+        D.shot("type-emoji-row")
+        times(8, K.LEFT, "type-emoji-move") -- the smile, first on the row
+        D.press(K.A, 8)
+        D.shot("typed")
         D.wait(20)
         D.shot("typed")
-        D.press(K.START, 20) -- to OK
-        D.press(K.A, 20)
-        D.waitFor("the overworld", 900, D.inOverworld)
+        D.press(K.START, 10)
         waitForLines("my own line back", 1)
         burst("my-balloon", 10, 3)
     else
@@ -81,15 +72,15 @@ D.run(function()
         D.wait(14)
         D.shot("sees-hi")
     end
+    D.wait(120)
 
-    -- Player 2's talk page says a long line.
-    waitForLines("the talk page's line", 2, 3000)
-    burst("long-line", 10, 3)
-    D.wait(90)
-
-    -- Voice: player 2 talks on the page while walking east, away from
-    -- player 1, then comes back.
+    -- Voice.
     if INSTANCE == 2 then
+        D.press(K.L, 30)
+        D.press(K.START, 20)
+        D.waitFor("the mic", 300, function() return micState() == 1 end)
+        D.waitFor("my own talking icon", 300, function() return talking(0) ~= 0 end)
+        burst("talking", 8, 4)
         D.wait(240)
         -- Away from player 1, around whoever stands in the way: east, and
         -- south for a moment when blocked, as far as the town goes.
@@ -111,10 +102,48 @@ D.run(function()
             D.wait(1)
         end
         D.setKeys(0)
-        D.wait(300)
+        D.wait(120)
         D.shot("far")
+        io.open(INSTANCE_DIR .. "/../p2-far", "w"):close()
+        D.wait(600)
+        D.press(K.L, 30)
+        D.press(K.START, 20)
+        D.waitFor("the mic off", 120, function() return micState() == 0 end)
+        D.shot("mic-off")
+        D.log("VOICE-DONE")
+        D.wait(60)
     else
-        D.wait(240 + 600 + 300)
+        -- Hear player 2: every half second, how many frames came and the loudest.
+        D.waitFor("player 2 talking", 900, function() return talking(0) ~= 0 end)
+        D.wait(10)
+        burst("hears", 8, 4)
+        local samples = {}
+        local function farYet()
+            local f = io.open(INSTANCE_DIR .. "/../p2-far")
+            if f then f:close() end
+            return f ~= nil
+        end
+        _voice.stats()
+        local farAt
+        for i = 1, 200 do
+            D.wait(30)
+            local frames, peak = _voice.stats():match("(%d+) (%d+)")
+            samples[i] = { tonumber(frames), tonumber(peak) }
+            if not farAt and farYet() then farAt = i end
+            if farAt and i >= farAt + 8 then break end
+        end
+        if not farAt then D.fail("player 2 never got far away") end
+        local near, far = 0, 0
+        local line = {}
+        for i, s in ipairs(samples) do
+            line[#line + 1] = s[1] .. "/" .. s[2]
+            if i <= 6 then near = math.max(near, s[2]) end
+            if i > farAt + 1 then far = math.max(far, s[2]) end
+        end
+        D.log("heard (frames/peak every 0.5 s): " .. table.concat(line, " "))
+        if near < 80 then D.fail("too quiet next to each other: " .. near) end
+        if far > 30 then D.fail("still loud far away: " .. far) end
+        D.log(("voice near %d far %d"):format(near, far))
     end
     D.shot("end")
 end)

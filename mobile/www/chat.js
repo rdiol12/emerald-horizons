@@ -1,77 +1,113 @@
-// Chat and proximity voice in the app (docs/talk.md): 💬 types a line, with
-// an emoji bar, that shows in a balloon above the player for everyone on the
-// map; 🎤 turns the microphone on for players standing near. Both go
-// straight to the server over the game's own connection (SAY and VOICE
-// lines, server/talk.py); the text and voice code is shared with the desktop
-// talk page (tools/netplay_bridge/talk_voice.js, the global TalkVoice).
+// Chat and proximity voice in the app (docs/talk.md).
+//
+// Voice is part of the game: the player switches the mic on in game (emote
+// wheel, START), and the bridge (netplay_chat.lua) drives the _voice API
+// made here, as it drives our desktop mGBA's: start and stop the mic, read
+// 20 ms frames to send, play the frames the server relays (already mixed for
+// distance). The game draws the mic and who is talking.
+//
+// 💬 opens a slim typing bar under the game screen, with an emoji row, so
+// the map stays in view; the line goes to the server as SAY and shows in a
+// balloon above the player. The text and voice code is shared with the
+// desktop talk page (tools/netplay_bridge/talk_voice.js, the global TalkVoice).
 
-export function setupChat({ net, isOnline, onOpen = () => {}, toast = () => {} }) {
+// The _voice API for the bridge: available, start, stop, state, read, play.
+export function createPhoneVoice({ toast = () => {} } = {}) {
+    const T = globalThis.TalkVoice;
+    if (!T) return undefined;
+    const frames = [];
+    let state = 0; // -1 failed, 0 off, 1 starting, 2 live
+    const voice = T.createVoice({
+        send: (line) => {
+            frames.push(line.slice(6)); // "VOICE <base64>"
+            if (frames.length > 10) frames.shift();
+        },
+    });
+    // Sound may only start after a tap.
+    document.addEventListener('pointerdown', () => voice.context(), { capture: true, passive: true });
+    return {
+        voice,
+        available: () => 1,
+        start: () => {
+            state = 1;
+            voice.startMic().then(
+                () => { if (state === 1) state = 2; },
+                (e) => {
+                    state = -1;
+                    toast('No microphone: ' + (e.message || e), 4000);
+                });
+        },
+        stop: () => {
+            voice.stopMic();
+            frames.length = 0;
+            state = 0;
+        },
+        state: () => state,
+        read: () => frames.shift() ?? '',
+        play: (id, volume, pan, data) => {
+            voice.play(`VOICE ${id} ${Math.round(volume * 100)} ${Math.round(pan * 100)} ${data}`);
+        },
+        stats: () => '0 0',
+    };
+}
+
+export function setupChat({ net, isOnline, onOpen = () => {} }) {
     const T = globalThis.TalkVoice;
     if (!T) return;
     const $ = (s) => document.querySelector(s);
-    const dialog = $('#chat');
+    const bar = $('#chat');
     const input = $('#chat-text');
+    const emojiRow = $('#chat-emoji');
     const chatButton = $('#chat-open');
-    const micButton = $('#mic');
-    const voice = T.createVoice({
-        send: (line) => net.send(line),
-        onSpeaking: () => {},
-    });
-    net.onVoice = (line) => voice.play(line);
 
     for (const [code, emoji] of T.EMOJI) {
         const b = document.createElement('button');
         b.type = 'button';
         b.textContent = emoji;
         b.title = `:${code}:`;
+        // Keep the keyboard up: don't take the focus from the text box.
+        b.addEventListener('pointerdown', (e) => e.preventDefault());
         b.addEventListener('click', () => { input.value += emoji; input.focus(); });
-        $('#chat-emoji').appendChild(b);
+        emojiRow.appendChild(b);
     }
     // Keys typed here are for the message, not the game.
     for (const type of ['keydown', 'keyup']) {
-        dialog.addEventListener(type, (e) => e.stopPropagation());
+        bar.addEventListener(type, (e) => {
+            e.stopPropagation();
+            if (type === 'keydown' && e.key === 'Escape') close();
+        });
     }
 
-    chatButton.addEventListener('click', () => {
+    function open() {
         onOpen();
         input.value = '';
-        dialog.showModal();
+        bar.hidden = false;
+        chatButton.setAttribute('aria-pressed', 'true');
         input.focus();
-    });
-    dialog.addEventListener('click', (e) => {
-        if (e.target.dataset?.action === 'close') dialog.close();
-    });
-    $('#chat-form').addEventListener('submit', () => {
+    }
+    function close() {
+        bar.hidden = true;
+        emojiRow.hidden = true;
+        chatButton.setAttribute('aria-pressed', 'false');
+        input.blur();
+    }
+    chatButton.addEventListener('click', () => (bar.hidden ? open() : close()));
+    $('#chat-emoji-toggle').addEventListener('pointerdown', (e) => e.preventDefault());
+    $('#chat-emoji-toggle').addEventListener('click', () => { emojiRow.hidden = !emojiRow.hidden; input.focus(); });
+    bar.addEventListener('submit', (e) => {
+        e.preventDefault();
         const text = T.toWire(input.value);
         if (text && isOnline()) net.send('SAY ' + text);
+        close();
     });
 
-    micButton.addEventListener('click', async () => {
-        try {
-            if (voice.micOn) voice.stopMic();
-            else await voice.startMic();
-        } catch (e) {
-            toast('No microphone: ' + (e.message || e), 4000);
-        }
-        micButton.setAttribute('aria-pressed', String(voice.micOn));
-    });
-    // Sound needs a tap before it may start.
-    document.addEventListener('pointerdown', () => voice.context(), { capture: true, passive: true });
-
-    // Online: show the buttons, and ask the server for voice once per connection.
+    // Online: show the button.
     let online = false;
     setInterval(() => {
         const now = isOnline();
-        if (now === online) {
-            if (now) micButton.classList.toggle('talking', voice.speaking().length > 0);
-            return;
-        }
+        if (now === online) return;
         online = now;
-        chatButton.hidden = micButton.hidden = !now;
-        if (now) net.send('HEAR 1');
-        else if (voice.micOn) {
-            voice.stopMic();
-            micButton.setAttribute('aria-pressed', 'false');
-        }
+        chatButton.hidden = !now;
+        if (!now) close();
     }, 250);
 }

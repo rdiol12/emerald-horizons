@@ -69,6 +69,60 @@ eq(chat:onLine({ "WELCOME", "3" }, "WELCOME 3"), false, "WELCOME passes on")
 chat:onFrame(mem)
 eq(sent[#sent], "TALK", "asks again after reconnecting")
 
+-- No microphone in this emulator: a mic switched on shows crossed out.
+ram[base + 0x26C] = 1
+chat:onFrame(mem)
+eq(mem.read8(base + 0x26D), 2, "no voice API: mic unavailable")
+ram[base + 0x26C] = 0
+chat:onFrame(mem)
+eq(mem.read8(base + 0x26D), 0, "mic off again")
+
+-- Voice with a fake _voice API.
+local calls = {}
+local fake = {
+    st = 0, queue = {},
+    available = function() return 1 end,
+    start = function() calls[#calls + 1] = "start" end,
+    stop = function() calls[#calls + 1] = "stop" end,
+    read = nil, play = nil,
+}
+fake.state = function() return fake.st end
+fake.read = function() return table.remove(fake.queue, 1) or "" end
+fake.play = function(id, vol, pan, data) calls[#calls + 1] = ("play %d %.2f %.2f %s"):format(id, vol, pan, data) end
+sent = {}
+local v = Chat.new(function(line) sent[#sent + 1] = line end, fake)
+v:onLine({ "WELCOME", "4" }, "WELCOME 4")
+for _ = 1, 60 do v:onFrame(mem) end
+eq(v.base, base, "voice chat finds the mailbox")
+local hear = 0
+for _, l in ipairs(sent) do if l == "HEAR 1" then hear = hear + 1 end end
+eq(hear, 1, "HEAR 1 sent once")
+ram[base + 0x26C] = 1
+v:onFrame(mem)
+eq(calls[1], "start", "mic switched on in game starts recording")
+eq(mem.read8(base + 0x26D), 0, "starting: no state yet")
+fake.st = 2
+fake.queue = { "-", "QUJD", "" }
+v:onFrame(mem)
+eq(mem.read8(base + 0x26D), 1, "live")
+eq(sent[#sent], "VOICE QUJD", "a spoken frame goes out, silence does not")
+eq(mem.read16(base + 0x270), 4, "the player shows as talking")
+v:onLine({ "VOICE", "9", "50", "-100", "QUJD" }, "VOICE 9 50 -100 QUJD")
+eq(calls[#calls], "play 9 0.50 -1.00 QUJD", "voice played with volume and pan")
+local seq = mem.read16(base + 0x26E)
+v:onFrame(mem)
+eq(mem.read16(base + 0x270) .. "," .. mem.read16(base + 0x272), "4,9", "both talking")
+eq(mem.read16(base + 0x26E), (seq + 1) % 0x10000, "talkSeq bumped")
+for _ = 1, 20 do v:onFrame(mem) end
+eq(mem.read16(base + 0x270), 0, "quiet again")
+fake.st = -1
+v:onFrame(mem)
+eq(mem.read8(base + 0x26D), 2, "no microphone: unavailable")
+ram[base + 0x26C] = 0
+v:onFrame(mem)
+eq(calls[#calls], "stop", "mic switched off stops recording")
+eq(mem.read8(base + 0x26D), 0, "mic off")
+
 if failures > 0 then
     print(failures .. " failed")
     os.exit(1)
