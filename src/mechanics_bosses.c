@@ -103,27 +103,6 @@ static const struct CaveBoss *GetBattleBoss(u32 battler)
     return &sBosses[sBoss - 1];
 }
 
-// Before the turn order is set, when the boss uses a move: its gimmick,
-// from its first turn on.
-void Mechanics_OnBossMoveChosen(u32 battler)
-{
-    const struct CaveBoss *boss = GetBattleBoss(battler);
-
-    if (boss == NULL)
-        return;
-    if (GetActiveGimmick(battler) == GIMMICK_DYNAMAX)
-    {
-        gBattleStruct->dynamax.dynamaxTurns[battler] = DYNAMAX_TURNS_COUNT; // it never shrinks back
-    }
-    else if (GetActiveGimmick(battler) == GIMMICK_NONE && !HasTrainerUsedGimmick(battler, boss->gimmick))
-    {
-        gBattleStruct->gimmick.usableGimmick[battler] = boss->gimmick;
-        gBattleStruct->gimmick.toActivate |= 1u << battler;
-        if (boss->gimmick == GIMMICK_DYNAMAX)
-            gBattleStruct->dynamax.baseMoves[battler] = gChosenMoveByBattler[battler];
-    }
-}
-
 // Script: after the battle. VAR_RESULT = 0 if it's still there, 1 if it
 // was beaten (VAR_0x8005 = its treasure), 2 if it was caught.
 void Mechanics_EndBoss(void)

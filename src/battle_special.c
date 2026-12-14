@@ -31,7 +31,6 @@ void CB2_EndSpecialTrainerBattle(void)
 {
     s32 i;
 
-    RecordedBattle_SaveBattleOutcome();
     switch (gBattleScripting.specialTrainerBattleType)
     {
     case SPECIAL_BATTLE_SECRET_BASE:

@@ -97,21 +97,6 @@ void Mechanics_SetBattlerStyle(u32 battler, u8 returnValue)
     sStyle[battler] = style;
 }
 
-// Before the turn order is set: the opponents' choices (their moves don't
-// all come through Mechanics_SetBattlerStyle).
-void Mechanics_BeforeTurnOrder(void)
-{
-    u32 battler;
-
-    for (battler = 0; battler < gBattlersCount; battler++)
-    {
-        if (GetBattlerSide(battler) != B_SIDE_OPPONENT || gChosenActionByBattler[battler] != B_ACTION_USE_MOVE)
-            continue;
-        sStyle[battler] = ChooseOpponentStyle(battler);
-        Mechanics_OnBossMoveChosen(battler);
-    }
-}
-
 void Mechanics_ClearBattlerStyle(u32 battler)
 {
     sStyle[battler] = STYLE_NONE;
@@ -144,17 +129,6 @@ s32 Mechanics_GetStyleOrder(u32 battler)
 u32 Mechanics_GetStyleExtraPP(u32 battler)
 {
     return sStyle[battler] != STYLE_NONE;
-}
-
-// At the start of the turn (like Quick Claw): "X readies an AGILE move!"
-bool32 Mechanics_TryAnnounceBattleStyle(u32 battler)
-{
-    if (sStyle[battler] == STYLE_NONE)
-        return FALSE;
-    gBattleTextBuff3[0] = sStyle[battler] == STYLE_AGILE ? MECH_MSG_STYLE_AGILE : MECH_MSG_STYLE_STRONG;
-    gBattleTextBuff3[1] = EOS;
-    BattleScriptExecute(BattleScript_MechanicsMessage);
-    return TRUE;
 }
 
 static const u8 *const sBattleMessages[] =
