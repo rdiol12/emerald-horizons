@@ -7,6 +7,7 @@
 #include "field_ability.h"
 #include "event_object_movement.h"
 #include "field_camera.h"
+#include "field_combat.h"
 #include "field_control_avatar.h"
 #include "field_effect.h"
 #include "field_effect_helpers.h"
@@ -961,8 +962,11 @@ static void PlayerNotOnBikeMoving(enum Direction direction, u16 heldKeys)
     }
 
     if (!(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_UNDERWATER)
-     && QoL_WantsToRun(heldKeys) // B, or no B with OPTION > AUTO-RUN
-     && FlagGet(FLAG_SYS_B_DASH)
+     // In a real-time fight the trainer runs whenever it has to catch up with
+     // its Pokémon (B from FieldCombat_GetTrainerStep), shoes or not.
+     && (FieldCombat_ControlsPokemon() ? (heldKeys & B_BUTTON) != 0
+                                       : (QoL_WantsToRun(heldKeys) // B, or no B with OPTION > AUTO-RUN
+                                          && FlagGet(FLAG_SYS_B_DASH)))
      && IsRunningDisallowed(gObjectEvents[gPlayerAvatar.objectEventId].currentMetatileBehavior) == 0
      && !FollowerNPCComingThroughDoor()
      && (I_ORAS_DOWSING_FLAG == 0 || (I_ORAS_DOWSING_FLAG != 0 && !FlagGet(I_ORAS_DOWSING_FLAG))))

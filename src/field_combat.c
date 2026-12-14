@@ -16,9 +16,11 @@
 #include "field_message_box.h"
 #include "field_player_avatar.h"
 #include "follower_helper.h"
+#include "field_weather.h"
 #include "fieldmap.h"
 #include "item.h"
 #include "main.h"
+#include "map_name_popup.h"
 #include "menu.h"
 #include "money.h"
 #include "move.h"
@@ -45,6 +47,7 @@
 #include "constants/field_effects.h"
 #include "constants/items.h"
 #include "constants/moves.h"
+#include "constants/rgb.h"
 #include "constants/songs.h"
 #include "constants/sound.h"
 #include "constants/trainer_types.h"
@@ -146,6 +149,10 @@ struct FieldCombatPrivate
     struct Fighter fighter[SIDE_COUNT];
     u16 turnTimer;
     u8 leveledMask;     // party slots that leveled up: they may evolve after
+    u8 tintedPal[SIDE_COUNT]; // 1 + the sprite palette tinted for a status, 0 if none
+    u8 pausedSprite[SIDE_COUNT]; // 1 + the sprite whose animation sleep or freezing stopped
+    u16 looksTimer;
+    u8 stumbleEmote[SIDE_COUNT]; // frames before a stumble shows "?" again
     u8 nextMessage[48]; // shown when the current one is done
     u8 message[48];
 };
@@ -169,6 +176,7 @@ static void CloseHud(void);
 static void GiveScriptBack(void);
 static bool32 StartEvolutions(void);
 static void PickEnemyMove(void);
+static bool32 IsLedgeTile(s16 x, s16 y);
 
 // --- Pokémon -------------------------------------------------------------
 
@@ -563,6 +571,36 @@ static void UpdateHpBars(void)
         sCombat.hudTimer = HUD_REDRAW - 1; // redraw next frame
 }
 
+#define HUD_TEXT_WIDTH (16 * 8 - 4) // the window, less the margins
+
+// Prints a line of the box, never past its edge: in the small font if it
+// fits, else a narrower one, else cut short with "…".
+static void PrintHudLine(u8 windowId, const u8 *str, u8 y)
+{
+    static const u8 sFonts[] = {FONT_SMALL, FONT_SMALL_NARROW, FONT_SMALL_NARROWER};
+    u8 cut[48];
+    u32 i, len;
+
+    for (i = 0; i < ARRAY_COUNT(sFonts); i++)
+    {
+        if (GetStringWidth(sFonts[i], str, 0) <= HUD_TEXT_WIDTH)
+        {
+            AddTextPrinterParameterized(windowId, sFonts[i], str, 2, y, TEXT_SKIP_DRAW, NULL);
+            return;
+        }
+    }
+    StringCopyN(cut, str, sizeof(cut) - 2);
+    cut[sizeof(cut) - 2] = EOS;
+    for (len = StringLength(cut); len > 1; len--)
+    {
+        cut[len - 1] = CHAR_ELLIPSIS;
+        cut[len] = EOS;
+        if (GetStringWidth(FONT_SMALL_NARROWER, cut, 0) <= HUD_TEXT_WIDTH)
+            break;
+    }
+    AddTextPrinterParameterized(windowId, FONT_SMALL_NARROWER, cut, 2, y, TEXT_SKIP_DRAW, NULL);
+}
+
 static void DrawHud(void)
 {
     u8 windowId = sCombat.hudWindowId;
@@ -597,11 +635,11 @@ static void DrawHud(void)
         BufferMonName(text + StringLength(text), pick, FALSE);
         AppendLevel(text, pick);
         StringAppend(text, COMPOUND_STRING("{RIGHT_ARROW} A:Go"));
-        AddTextPrinterParameterized(windowId, FONT_SMALL, text, 2, 25, TEXT_SKIP_DRAW, NULL);
+        PrintHudLine(windowId, text, 25);
     }
     else if (sCombat.messageTimer != 0)
     {
-        AddTextPrinterParameterized(windowId, FONT_SMALL, sCombat.message, 2, 25, TEXT_SKIP_DRAW, NULL);
+        PrintHudLine(windowId, sCombat.message, 25);
     }
     else if (PlayerMon() != NULL && gFieldCombat.state == FIELD_COMBAT_STATE_ACTIVE)
     {
@@ -616,8 +654,10 @@ static void DrawHud(void)
             end = StringAppend(end, COMPOUND_STRING("/"));
             ConvertIntToDecimalStringN(end, CalculatePPWithBonus(move, GetMonData(mon, MON_DATA_PP_BONUSES), slot), STR_CONV_MODE_LEFT_ALIGN, 2);
         }
-        StringAppend(text, COMPOUND_STRING(" R:Swap"));
-        AddTextPrinterParameterized(windowId, FONT_SMALL, text, 2, 25, TEXT_SKIP_DRAW, NULL);
+        // The swap hint only when there is room for it next to a long move name.
+        if (GetStringWidth(FONT_SMALL, text, 0) + GetStringWidth(FONT_SMALL, COMPOUND_STRING(" R:Swap"), 0) <= HUD_TEXT_WIDTH)
+            StringAppend(text, COMPOUND_STRING(" R:Swap"));
+        PrintHudLine(windowId, text, 25);
     }
     PutWindowTilemap(windowId);
     CopyWindowToVram(windowId, COPYWIN_FULL);
@@ -627,6 +667,9 @@ static void OpenHud(void)
 {
     if (sCombat.hudWindowId != WINDOW_NONE)
         return;
+    // The map name sign slides by scrolling the whole text layer, which
+    // would drag the box (and any banner) up and off the screen with it.
+    HideMapNamePopUpWindow();
     sCombat.hudWindowId = AddWindow(&sHudWindowTemplate);
     if (sCombat.hudWindowId == WINDOW_NONE)
         return;
@@ -677,7 +720,7 @@ static s32 Distance(struct ObjectEvent *a, struct ObjectEvent *b)
 static bool32 IsFreeTile(s16 x, s16 y, u8 elevation)
 {
     struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
-    if (MapGridGetCollisionAt(x, y) != 0)
+    if (MapGridGetCollisionAt(x, y) != 0 || IsLedgeTile(x, y))
         return FALSE;
     if (x == player->currentCoords.x && y == player->currentCoords.y)
         return FALSE;
@@ -841,12 +884,30 @@ static bool32 IsHiddenFollowerAt(s16 x, s16 y)
         || (follower->previousCoords.x == x && follower->previousCoords.y == y);
 }
 
+// A ledge isn't a tile to stand on: it is jumped down (CanHopLedge), never
+// walked onto or up.
+static bool32 IsLedgeTile(s16 x, s16 y)
+{
+    enum Direction dir;
+    for (dir = DIR_SOUTH; dir <= DIR_EAST; dir++)
+    {
+        if (GetLedgeJumpDirection(x, y, dir) != DIR_NONE)
+            return TRUE;
+    }
+    return FALSE;
+}
+
 static bool32 CanWalk(struct ObjectEvent *obj, enum Direction dir)
 {
     u32 collision = GetCollisionInDirection(obj, dir);
     s16 x = obj->currentCoords.x, y = obj->currentCoords.y;
     u32 i;
 
+    MoveCoords(dir, &x, &y);
+    if (IsLedgeTile(x, y))
+        return FALSE;
+    x = obj->currentCoords.x;
+    y = obj->currentCoords.y;
     if (collision == COLLISION_NONE)
         return TRUE;
     if (collision != COLLISION_OBJECT_EVENT)
@@ -912,7 +973,7 @@ static EWRAM_DATA u16 sPathQueue[PATH_W * PATH_H] = {0};
 static bool32 IsWalkable(s16 x, s16 y, u8 elevation)
 {
     struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
-    if (MapGridGetCollisionAt(x, y) != 0)
+    if (MapGridGetCollisionAt(x, y) != 0 || IsLedgeTile(x, y))
         return FALSE;
     if (x == player->currentCoords.x && y == player->currentCoords.y)
         return FALSE;
@@ -1047,8 +1108,13 @@ static void StepToward(struct ObjectEvent *obj, struct ObjectEvent *target, bool
     FaceToward(obj, target);
 }
 
+static void StartEffectOn(struct ObjectEvent *target, u32 effect);
+
 // A hit pushes the target one tile back, facing the attacker; it can't act
-// until it lands. Done once the target is between steps.
+// until it lands. Done once the target is between steps. The map decides
+// where it goes: trees, rocks, water, people and the edge of the trainer's
+// reach stop it (it bumps into them with a puff of dust), and pushed off a
+// ledge it falls down it, the way the player jumps one.
 static bool32 TryKnockback(struct ObjectEvent *obj, u8 *knock, bool32 leashed)
 {
     enum Direction dir = *knock;
@@ -1060,17 +1126,54 @@ static bool32 TryKnockback(struct ObjectEvent *obj, u8 *knock, bool32 leashed)
     x = obj->currentCoords.x;
     y = obj->currentCoords.y;
     MoveCoords(dir, &x, &y);
-    if (!CanWalk(obj, dir) || (leashed && !WithinLeash(x, y)))
-        return FALSE; // against a wall: it just takes the hit
     obj->facingDirectionLocked = TRUE;
-    ObjectEventSetHeldMovement(obj, GetWalkFasterMovementAction(dir));
-    return TRUE;
+    if (CanHopLedge(obj, dir, &x, &y))
+    {
+        if (!leashed || WithinLeash(x, y))
+        {
+            ObjectEventSetHeldMovement(obj, GetJump2MovementAction(dir));
+            PlaySE(SE_LEDGE);
+            return TRUE;
+        }
+    }
+    else if (CanWalk(obj, dir) && (!leashed || WithinLeash(x, y)))
+    {
+        // A short hop back, not a slide: it reads as being knocked off its feet.
+        ObjectEventSetHeldMovement(obj, GetJumpMovementAction(dir));
+        return TRUE;
+    }
+    // Against something solid: it stays put and bumps into it.
+    obj->facingDirectionLocked = FALSE;
+    StartEffectOn(obj, FLDEFF_DUST);
+    PlaySE(SE_WALL_HIT);
+    return FALSE;
 }
 
 static void UnlockFacingWhenLanded(struct ObjectEvent *obj)
 {
     if (obj != NULL && obj->facingDirectionLocked && IsObjectFree(obj))
         obj->facingDirectionLocked = FALSE;
+}
+
+// One of the map's field effects (splash, dust, smoke...) on a Pokémon.
+static void StartEffectOn(struct ObjectEvent *target, u32 effect)
+{
+    u8 priority = gSprites[target->spriteId].oam.priority;
+    s16 x = target->currentCoords.x, y = target->currentCoords.y;
+
+    gFieldEffectArguments[0] = x;
+    gFieldEffectArguments[1] = y;
+    gFieldEffectArguments[2] = target->currentElevation;
+    gFieldEffectArguments[3] = priority;
+    if (effect == FLDEFF_ASH_PUFF)
+        gFieldEffectArguments[2] = 0x52; // subpriority: over the Pokémon
+    if (effect == FLDEFF_SPARKLE)
+    {
+        gFieldEffectArguments[0] = x - MAP_OFFSET;
+        gFieldEffectArguments[1] = y - MAP_OFFSET;
+        gFieldEffectArguments[2] = priority;
+    }
+    FieldEffectStart(effect);
 }
 
 // What a hit looks like on the map: a splash for Water moves, a puff of
@@ -1115,19 +1218,7 @@ static void ShowHitEffect(struct ObjectEvent *target, enum Move move, uq4_12_t e
         effect = FLDEFF_DUST;
         break;
     }
-    gFieldEffectArguments[0] = x;
-    gFieldEffectArguments[1] = y;
-    gFieldEffectArguments[2] = target->currentElevation;
-    gFieldEffectArguments[3] = priority;
-    if (effect == FLDEFF_ASH_PUFF)
-        gFieldEffectArguments[2] = 0x52; // subpriority: over the Pokémon
-    if (effect == FLDEFF_SPARKLE)
-    {
-        gFieldEffectArguments[0] = x - MAP_OFFSET;
-        gFieldEffectArguments[1] = y - MAP_OFFSET;
-        gFieldEffectArguments[2] = priority;
-    }
-    FieldEffectStart(effect);
+    StartEffectOn(target, effect);
     if (effectiveness > UQ_4_12(1.0) && effect != FLDEFF_SPARKLE)
     {
         gFieldEffectArguments[0] = x - MAP_OFFSET;
@@ -1138,6 +1229,7 @@ static void ShowHitEffect(struct ObjectEvent *target, enum Move move, uq4_12_t e
 }
 
 static void Emote(u32 side, u8 emotion);
+static enum Direction ConfusedStep(u32 side, enum Direction dir);
 
 // The "!" a trainer shows on spotting you: here, the opponent is about to hit.
 static void ShowWindupIcon(struct ObjectEvent *obj)
@@ -1406,6 +1498,161 @@ static void Flicker(u32 side)
         sCombat.playerFlicker = FLICKER_FRAMES;
     else
         sCombat.enemyFlicker = FLICKER_FRAMES;
+}
+
+// --- How a status looks on the map ----------------------------------------
+//
+// A Pokémon with a status keeps showing it while the fight is on: its
+// colors are tinted (purple poison, red burn, yellow sparks of paralysis,
+// icy blue, a dark sleepy shade), a matching effect pops up on it every
+// second or so, a sleeping or frozen one stops moving, and a confused one
+// sways with a "?" now and then.
+
+#define LOOKS_EVERY 64
+
+static u32 StatusTint(u32 status, u32 timer, u8 *coeff)
+{
+    u32 wave = (timer / 2) % 16;
+    wave = wave < 8 ? wave : 15 - wave; // 0..7..0, about once a second
+
+    if (status & STATUS1_PSN_ANY)
+    {
+        *coeff = 3 + wave / 2 + ((status & STATUS1_TOXIC_POISON) ? 2 : 0);
+        return RGB(20, 4, 26);
+    }
+    if (status & STATUS1_BURN)
+    {
+        *coeff = 3 + wave / 2;
+        return RGB(31, 6, 2);
+    }
+    if (status & STATUS1_PARALYSIS)
+    {
+        *coeff = (timer % 40) < 4 ? 12 : 3; // a flash of sparks
+        return RGB(31, 28, 0);
+    }
+    if (status & STATUS1_FREEZE)
+    {
+        *coeff = 9;
+        return RGB(18, 27, 31);
+    }
+    if (status & STATUS1_FROSTBITE)
+    {
+        *coeff = 3 + wave / 2;
+        return RGB(18, 27, 31);
+    }
+    if (status & STATUS1_SLEEP)
+    {
+        *coeff = 6;
+        return RGB(4, 4, 12);
+    }
+    *coeff = 0;
+    return 0;
+}
+
+// The palette back the way the map shows it (time of day, weather).
+static void UntintPalette(u32 paletteNum)
+{
+    CpuFastCopy(&gPlttBufferUnfaded[OBJ_PLTT_ID(paletteNum)], &gPlttBufferFaded[OBJ_PLTT_ID(paletteNum)], PLTT_SIZE_4BPP);
+    UpdateSpritePaletteWithWeather(paletteNum, FALSE);
+}
+
+static void ClearLooks(u32 side)
+{
+    if (sCombat.tintedPal[side] != 0)
+    {
+        if (!gPaletteFade.active)
+            UntintPalette(sCombat.tintedPal[side] - 1);
+        sCombat.tintedPal[side] = 0;
+    }
+    if (sCombat.pausedSprite[side] != 0)
+    {
+        struct Sprite *sprite = &gSprites[sCombat.pausedSprite[side] - 1];
+        sprite->animPaused = FALSE;
+        sprite->x2 = 0;
+        sCombat.pausedSprite[side] = 0;
+    }
+}
+
+static void ClearStatusLooks(void)
+{
+    ClearLooks(SIDE_ALLY);
+    ClearLooks(SIDE_FOE);
+}
+
+static void UpdateLooks(u32 side)
+{
+    struct ObjectEvent *obj = SideObject(side);
+    struct Sprite *sprite;
+    u32 status, color, timer = sCombat.looksTimer + side * (LOOKS_EVERY / 2);
+    u8 coeff, paletteNum;
+    bool32 confused;
+
+    if (obj == NULL || GetMonData(SideMon(side), MON_DATA_HP) == 0)
+    {
+        ClearLooks(side);
+        return;
+    }
+    sprite = &gSprites[obj->spriteId];
+    status = SideStatus(side);
+    confused = sCombat.fighter[side].confusion != 0;
+    paletteNum = sprite->oam.paletteNum;
+
+    // The tint, put on again each frame over the map's own colors.
+    if (sCombat.tintedPal[side] != 0 && sCombat.tintedPal[side] - 1 != paletteNum)
+        ClearLooks(side);
+    color = StatusTint(status, timer, &coeff);
+    if (coeff == 0)
+    {
+        if (sCombat.tintedPal[side] != 0)
+            ClearLooks(side);
+    }
+    else if (!gPaletteFade.active)
+    {
+        UntintPalette(paletteNum);
+        BlendPalettesFine(1, &gPlttBufferFaded[OBJ_PLTT_ID(paletteNum)], &gPlttBufferFaded[OBJ_PLTT_ID(paletteNum)], coeff, color);
+        sCombat.tintedPal[side] = paletteNum + 1;
+    }
+
+    // Asleep or frozen: it stands still. Paralyzed: it twitches. Confused: it sways.
+    if (status & (STATUS1_SLEEP | STATUS1_FREEZE))
+        sprite->animPaused = TRUE;
+    else if (sCombat.pausedSprite[side] != 0 && !obj->frozen)
+        sprite->animPaused = FALSE;
+    if (confused)
+        sprite->x2 = ((timer / 8) % 4 == 1) ? 1 : ((timer / 8) % 4 == 3) ? -1 : 0;
+    else if (status & STATUS1_PARALYSIS)
+        sprite->x2 = ((timer % 40) < 4) ? ((timer & 1) ? 1 : -1) : 0;
+    else if (sCombat.pausedSprite[side] != 0)
+        sprite->x2 = 0;
+    if (status != 0 || confused)
+        sCombat.pausedSprite[side] = obj->spriteId + 1;
+    else if (sCombat.pausedSprite[side] != 0)
+        sCombat.pausedSprite[side] = 0;
+
+    // Now and then, an effect on it.
+    if (timer % LOOKS_EVERY != 0 || !IsObjectFree(obj))
+        return;
+    if (status & STATUS1_PSN_ANY)
+        StartEffectOn(obj, FLDEFF_BUBBLES);
+    else if (status & STATUS1_BURN)
+        StartEffectOn(obj, FLDEFF_ASH_PUFF);
+    else if (status & (STATUS1_PARALYSIS | STATUS1_FREEZE | STATUS1_FROSTBITE))
+        StartEffectOn(obj, FLDEFF_SPARKLE);
+    else if ((status & STATUS1_SLEEP) && timer % (LOOKS_EVERY * 2) == 0)
+        Emote(side, FOLLOWER_EMOTION_PENSIVE);
+    if (confused && timer % (LOOKS_EVERY * 2) == LOOKS_EVERY)
+        Emote(side, FOLLOWER_EMOTION_CURIOUS);
+}
+
+static void UpdateStatusLooks(void)
+{
+    sCombat.looksTimer++;
+    if (sCombat.stumbleEmote[SIDE_ALLY] != 0)
+        sCombat.stumbleEmote[SIDE_ALLY]--;
+    if (sCombat.stumbleEmote[SIDE_FOE] != 0)
+        sCombat.stumbleEmote[SIDE_FOE]--;
+    UpdateLooks(SIDE_ALLY);
+    UpdateLooks(SIDE_FOE);
 }
 
 static void LoseHp(u32 side, u32 damage)
@@ -1911,7 +2158,12 @@ static void UpdateEnemy(void)
     dist = Distance(obj, ally);
     if (dist > (s32)MoveRange(sCombat.enemyMove))
     {
-        // Faster Pokémon close in at a run.
+        // Faster Pokémon close in at a run; a confused one stumbles about.
+        if (sCombat.fighter[SIDE_FOE].confusion != 0 && Random() % 3 == 0)
+        {
+            TryStep(obj, ConfusedStep(SIDE_FOE, DIR_SOUTH + Random() % 4), FALSE);
+            return;
+        }
         StepToward(obj, ally, EffectiveSpeed(SIDE_FOE) > EffectiveSpeed(SIDE_ALLY));
         return;
     }
@@ -1996,6 +2248,20 @@ static bool32 CanLandAfter(struct ObjectEvent *obj, enum Direction dir, s16 *x, 
 }
 
 // The D-pad moves the player's Pokémon, never past the leash.
+// Confused, it stumbles: now and then it lurches a step in a random
+// direction instead of where it meant to go, with a "?" over its head.
+static enum Direction ConfusedStep(u32 side, enum Direction dir)
+{
+    if (sCombat.fighter[side].confusion == 0 || dir == DIR_NONE || Random() % 3 != 0)
+        return dir;
+    if (sCombat.stumbleEmote[side] == 0)
+    {
+        Emote(side, FOLLOWER_EMOTION_CURIOUS);
+        sCombat.stumbleEmote[side] = 50;
+    }
+    return DIR_SOUTH + Random() % 4;
+}
+
 static void UpdateAlly(void)
 {
     struct ObjectEvent *ally = AllyObject();
@@ -2025,6 +2291,7 @@ static void UpdateAlly(void)
         dir = DIR_EAST;
     if (dir == DIR_NONE)
         return;
+    dir = ConfusedStep(SIDE_ALLY, dir);
 
     x = ally->currentCoords.x;
     y = ally->currentCoords.y;
@@ -2452,6 +2719,7 @@ static void FinishCombat(void)
     bool32 lost = outcome == B_OUTCOME_LOST;
     u8 kind = gFieldCombat.kind;
 
+    ClearStatusLooks();
     CloseHud();
     UnfreezeObjectEvents();
     RestoreFollower();
@@ -2555,6 +2823,7 @@ void FieldCombat_Update(void)
         GiveScriptBack();
         return;
     case FIELD_COMBAT_STATE_ENDING:
+        ClearStatusLooks();
         UpdateFlicker();
         UpdateHpBars();
         UpdateMessages();
@@ -2593,6 +2862,7 @@ void FieldCombat_Update(void)
         return;
     UpdateFlicker();
     UpdateShake();
+    UpdateStatusLooks();
     UpdateHpBars();
 
     mon = PlayerMon();

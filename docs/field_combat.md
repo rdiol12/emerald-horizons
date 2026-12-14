@@ -38,6 +38,24 @@ up), and the camera goes with them. The code is `src/field_combat.c`.
   Ghost, Psychic and Dark, sparkles for Electric, Ice, Fairy and Dragon,
   and a puff of dust for the rest. Super effective hits sparkle too, and the
   screen shakes on a big hit.
+- **Hits knock the target off its feet:** a short hop back rather than a
+  slide. The trainer runs to keep up with their Pokémon whenever it gets
+  more than a tile behind its spot (running shoes or not), so the camera
+  keeps moving with the fight instead of stopping and starting.
+- **The box never runs off its edge:** long lines switch to a narrower font
+  or are cut short with "…", and the "R:Swap" hint is left out next to a
+  long move name. The map name sign is put away when a fight starts (it
+  slides by scrolling the whole text layer, which dragged the box and the
+  season banners up with it).
+- **Knockback follows the map.** Trees, rocks, fences, water, people and
+  the edge of the trainer's reach stop it: the Pokémon bumps into them with
+  a thud and a puff of dust and stays put. Pushed toward a ledge it can jump
+  down, it falls down the ledge, the way the player jumps one. Pokémon never
+  stand on a ledge or climb one, whether walking, chasing or being pushed.
+
+![Mudkip tackles a Geodude off the ledge on Route 102](images/field-combat-ledge.gif)
+
+![Mudkip tackles a Geodude off the ledge: before, the hit, the fall, below](images/field-combat-ledge.png)
 - **The box** at the bottom left shows the opponent and your Pokémon, their
   HP bars (which drain smoothly), and one dot per party Pokémon (green: can
   fight, red: fainted). The last line shows what just happened, your
@@ -81,6 +99,29 @@ opponent picks a status move at most twice per Pokémon, and not one that
 can't work (Thunder Wave on a Pokémon that is already paralyzed). The box
 shows SLP, PSN, BRN, PAR or FRZ in place of the level, and an emote above
 the Pokémon shows what happened.
+
+### How a status looks on the map
+
+While the fight is on, a Pokémon with a status keeps showing it on the map:
+
+| Status | On the map |
+| --- | --- |
+| Poison | Tinted purple, pulsing (darker when badly poisoned); bubbles rise from it |
+| Burn | Tinted red, pulsing; puffs of smoke |
+| Paralysis | Flashes yellow and twitches about every 2/3 s; sparks |
+| Freeze | Icy blue and stands still, no walking animation; ice sparkles |
+| Frostbite | Pulsing icy blue; sparkles |
+| Sleep | A dark, sleepy shade, stands still, and a "..." now and then |
+| Confusion | Sways from side to side and stumbles: about 1 step in 3 goes in a random direction, whatever you press, with a "?" over its head. A confused opponent staggers about too |
+
+The tint is put over the map's own colors (time of day, weather) and taken
+off as soon as the status ends, the Pokémon switches out or faints, or the
+fight ends. Two Pokémon of the same species share colors on the map, so if
+both are out, a tint shows on both.
+
+![Status looks: a burned Mudkip (red), an asleep Oddish (dark) and a frozen Mudkip (icy blue)](images/field-combat-status.png)
+
+![Every status in turn: poison and burn, paralysis and bad poison, sleep and freezing, then cleared](images/field-combat-status-all.png)
 
 ## The rules
 
@@ -168,3 +209,10 @@ python3 tools/field_combat_shots/run.py tools/field_combat_shots/trainer.lua out
 of his Pokémon. `status.lua` has a wild Oddish put Mudkip to sleep and paralyze
 it while Mudkip uses Swords Dance; `evolve.lua` has a Lv15 Torchic beat a
 Chansey and evolve into Combusken before it is back on the map.
+`status_looks.lua` gives both Pokémon poison, burn, paralysis, bad poison,
+sleep and freezing in turn and shoots how each looks; `ledge.lua` has
+Mudkip tackle a wild Geodude off the Route 102 ledge; `regional.lua` fights
+in Amberwood Hollow and on Starfall Isle with the regional forms (the GIF
+below).
+
+![Real-time fights in Amberwood Hollow and on Starfall Isle](images/field-combat-regional.gif)
