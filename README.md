@@ -47,8 +47,9 @@ Ursaring, each with its own look and typing.
 ![Regional forms](docs/images/adventure-regional-forms.png)
 
 ### Weather, seasons and day and night
-Storms roam across the routes: rain over Route 118, sandstorms on 117, snow
-on 116. Some Pokémon only show up in the right weather. The seasons change
+Storms drift across Hoenn hour by hour: a rainstorm, a sandstorm and a
+snow squall, each moving from route to route. Some Pokémon only show up in
+the right weather. The seasons change
 the whole map, and day turns into night.
 
 ![Rain, sandstorm and snow roaming the routes](docs/images/weather.gif)
