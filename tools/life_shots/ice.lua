@@ -26,8 +26,12 @@ D.run(function()
     D.write8(D.SYM.gAliveShowcase + 2, 1) -- the living world (it freezes ponds)
     season(2)
     forceOnNextMap(SNOW)
+    -- Ponds only freeze once the player can Surf (the Balance Badge).
+    local sb = D.read32(D.SYM.gSaveBlock1Ptr)
+    D.write8(sb + 4989, D.read8(sb + 4989) | 8) -- FLAG_BADGE05_GET
     D.scene(13, MAPS.MAP_ROUTE102, 39, 5)
     D.wait(120)
+    for _ = 1, 3 do D.press(K.B, 30) end -- the badge's guide notice
     tap(K.RIGHT); film(4, 6)
     tap(K.RIGHT); film(40, 3)
     tap(K.UP);    film(30, 3)
