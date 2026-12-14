@@ -43,8 +43,8 @@
 #define MELT_PUDDLES 6
 // Weather that starts or stops while the player is on the map builds up
 // over time instead of all at once.
-#define SETTLE_FRAMES 720 // snow covers the ground in ~12 seconds
-#define MELT_FRAMES   540 // and melts in ~9
+#define SETTLE_FRAMES 700 // snow whitens the ground for ~12 seconds, then lies
+#define MELT_FRAMES   540 // and melts off in ~9
 #define PUDDLE_STEP   40  // frames between one puddle forming or drying up
 #define MELT_LINGER   600 // meltwater stays ~10 seconds after the snow is gone
 
@@ -68,7 +68,7 @@ static EWRAM_DATA struct
     u8 puddleTimer;
     u16 meltLinger;   // frames until the meltwater starts drying up
     u8 snowPhase;     // SNOW_*
-    u16 snowCursor;   // tiles visited so far
+    u16 snowTimer;    // frames since the snow started settling or melting
     s16 puddleX[MAX_PUDDLES], puddleY[MAX_PUDDLES]; // top-left tiles
 } sWeather = {0};
 
@@ -282,51 +282,30 @@ static void RemoveDrifts(void)
     sWeather.driftsSpawned = FALSE;
 }
 
-// Shuffles 0..2^bits-1 (every step can be undone, so each number comes out
-// once): the order the tiles are visited in.
-static u32 Scatter(u32 i, u32 bits, u32 seed)
+// The snow tile is different art from the grass, so the ground changes in
+// one go while the palette hides it: settling snow first whitens all the
+// grass a little at a time (life_seasons.c blends its colours), and once it
+// is white the snow tiles go down; melting snow turns back into grass at
+// once, still white, and then all of it greens up together.
+static void ThawAll(void)
 {
-    u32 mask = (1u << bits) - 1;
-    i = (i ^ seed) & mask;
-    i = (i * 0x2C1B3C6Du) & mask;
-    i ^= i >> (bits / 2 + 1);
-    i = (i * 0x297A2D39u) & mask;
-    i ^= i >> (bits / 3 + 1);
-    i = (i * 0x9E3779B1u) & mask;
-    i ^= i >> (bits / 2);
-    return i;
-}
+    s32 w = gMapHeader.mapLayout->width, h = gMapHeader.mapLayout->height, x, y;
 
-static void SnowTile(u32 t, s32 w)
-{
-    s32 x = t % w + MAP_OFFSET, y = t / w + MAP_OFFSET;
-    u32 id = MapGridGetMetatileIdAt(x, y);
-
-    if (sWeather.snowPhase == SNOW_SETTLING && id == GRASS)
+    for (y = 0; y < h; y++)
     {
-        MapGridSetMetatileIdAt(x, y, SNOWY_GRASS);
-        SET_SNOWED(t);
-        CurrentMapDrawMetatileAt(x, y);
-    }
-    else if (sWeather.snowPhase == SNOW_MELTING && SNOWED(t))
-    {
-        CLEAR_SNOWED(t);
-        if (id == SNOWY_GRASS)
+        for (x = 0; x < w; x++)
         {
-            MapGridSetMetatileIdAt(x, y, GRASS);
-            CurrentMapDrawMetatileAt(x, y);
+            if (!SNOWED(y * w + x))
+                continue;
+            CLEAR_SNOWED(y * w + x);
+            if (MapGridGetMetatileIdAt(x + MAP_OFFSET, y + MAP_OFFSET) == SNOWY_GRASS)
+                MapGridSetMetatileIdAt(x + MAP_OFFSET, y + MAP_OFFSET, GRASS);
         }
     }
 }
 
-// Snow settling or melting while the player watches: a few tiles a frame,
-// scattered over the map, so the white comes and goes in patches.
 static void UpdateSnowCover(void)
 {
-    s32 w = gMapHeader.mapLayout->width, total = w * gMapHeader.mapLayout->height;
-    u32 frames = (sWeather.snowPhase == SNOW_SETTLING) ? SETTLE_FRAMES : MELT_FRAMES;
-    u32 perFrame = total / frames + 1, n = 0, seed, bits = 1;
-
     if (sWeather.snowPhase == SNOW_IDLE)
         return;
     if (!TracksSnow())
@@ -334,33 +313,33 @@ static void UpdateSnowCover(void)
         sWeather.snowPhase = SNOW_IDLE;
         return;
     }
-    while ((1 << bits) < total)
-        bits++;
-    seed = Alive_MapSeed();
-    while (n < perFrame && sWeather.snowCursor < (1u << bits))
+    sWeather.snowTimer++;
+    if (sWeather.snowPhase == SNOW_SETTLING && sWeather.snowTimer >= SETTLE_FRAMES)
     {
-        u32 t = Scatter(sWeather.snowCursor++, bits, seed);
-        if (t < (u32)total)
-        {
-            SnowTile(t, w);
-            n++;
-        }
-    }
-    if (sWeather.snowCursor >= (1u << bits))
-    {
-        if (sWeather.snowPhase == SNOW_MELTING)
-        {
-            RemoveDrifts();
-            sWeather.meltLinger = MELT_LINGER;
-        }
+        SnowOver();
+        DrawWholeMapView();
         sWeather.snowPhase = SNOW_IDLE;
+    }
+    else if (sWeather.snowPhase == SNOW_MELTING && sWeather.snowTimer >= MELT_FRAMES)
+    {
+        sWeather.meltLinger = MELT_LINGER;
+        sWeather.snowPhase = SNOW_IDLE;
+    }
+    else if (sWeather.snowPhase == SNOW_MELTING && sWeather.snowTimer == MELT_FRAMES / 2)
+    {
+        RemoveDrifts();
     }
 }
 
 static void StartSnow(u32 phase)
 {
     sWeather.snowPhase = phase;
-    sWeather.snowCursor = 0;
+    sWeather.snowTimer = 0;
+    if (phase == SNOW_MELTING)
+    {
+        ThawAll();
+        DrawWholeMapView();
+    }
 }
 
 static void UpdateFootprints(void)

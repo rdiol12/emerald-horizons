@@ -57,9 +57,9 @@ autumn September to November, winter December to February.
   119 cycle turns), the colours blend to the new look gradually: snow
   whitens the leaves over about 11 seconds and melts off over about 9,
   rain and sand take about 3. The ground follows too (`alive_weather.c`):
-  falling snow settles on the grass in scattered patches until it is
-  covered (then drifts pile up), and when it stops it melts in patches,
-  leaving pools of meltwater that dry up one by one about 10 seconds after
+  falling snow whitens all the grass together, a little more each moment,
+  until it lies on the ground (then drifts pile up); when it stops, all of
+  it greens up together, leaving pools of meltwater that dry up one by one about 10 seconds after
   the last snow is gone. Rain puddles form one at a time and dry up the
   same way when the rain stops. Arriving on a map where it is already
   snowing or raining shows it settled at once.
