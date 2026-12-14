@@ -31,10 +31,10 @@ index 9ef080f..f7dacdc 100644
  
  void GBAVideoSoftwareRendererCreate(struct GBAVideoSoftwareRenderer* renderer);
 diff --git a/include/mgba/internal/gba/video.h b/include/mgba/internal/gba/video.h
-index bc9ca16..3b744fa 100644
+index bc9ca16..4fa44ea 100644
 --- a/include/mgba/internal/gba/video.h
 +++ b/include/mgba/internal/gba/video.h
-@@ -202,6 +202,13 @@ struct GBAVideoRenderer {
+@@ -202,6 +202,16 @@ struct GBAVideoRenderer {
  	uint16_t* vram;
  	union GBAOAM* oam;
  	struct GBAPKXVideo* pkx; // only the software renderer draws it
@@ -44,11 +44,14 @@ index bc9ca16..3b744fa 100644
 +	// last one, at `scale` times the size, into `out` (32-bit colors).
 +	void (*pkxSetInBetween)(struct GBAVideoRenderer* renderer, bool on);
 +	bool (*pkxInBetween)(struct GBAVideoRenderer* renderer, int behind, int scale, uint32_t* out, size_t stride);
++	// The same frame as up to scale*scale separate passes at the normal size, for a
++	// player that scales them itself (a smoothing shader); see video-software.c.
++	int (*pkxInBetweenPasses)(struct GBAVideoRenderer* renderer, int behind, int scale, uint32_t* out, size_t stride, int8_t* classes, int* nX);
 +	bool pkxInBetweenOn; // the game reads it in the control register, to skip the motion table while off
  	unsigned pkxWidth; // v6: frame width, GBA_VIDEO_HORIZONTAL_PIXELS or GBA_PKX_WIDE_PIXELS (0 means normal)
  	struct mCacheSet* cache;
  
-@@ -238,6 +245,9 @@ struct GBAVideoRenderer {
+@@ -238,6 +248,9 @@ struct GBAVideoRenderer {
  #define GBA_PKX_WIDE_PIXELS 320
  #define GBA_PKX_WIDE_MARGIN ((GBA_PKX_WIDE_PIXELS - GBA_VIDEO_HORIZONTAL_PIXELS) / 2)
  #define GBA_PKX_WIDE_MAP_OFFSET 0x4000
@@ -58,7 +61,7 @@ index bc9ca16..3b744fa 100644
  #define GBA_PKX_WIDE_MAP_SIZE 0x800
  #define GBA_PKX_WIDE_OBJ 0x10
  DECL_BITFIELD(GBAPKXObjAttr, uint8_t);
-@@ -261,6 +271,8 @@ struct GBAPKXVideo {
+@@ -261,6 +274,8 @@ struct GBAPKXVideo {
  	uint8_t wideLayers; // drawn in the side areas: bits 0-3 BG0-BG3, bit 4 sprites
  	uint8_t wideMapLayers; // bits 0-3: that 32x32 background is 64x32, right half from wideMaps
  	bool wideMapDirty;
@@ -117,29 +120,31 @@ index 56cbb70..20b5c71 100644
  		gba->video.pkx.oamDirty = true;
  	}
 diff --git a/src/gba/renderers/video-software.c b/src/gba/renderers/video-software.c
-index 1c779aa..53846f4 100644
+index 1c779aa..6076860 100644
 --- a/src/gba/renderers/video-software.c
 +++ b/src/gba/renderers/video-software.c
-@@ -48,6 +48,9 @@ static void _updatePalettes(struct GBAVideoSoftwareRenderer* renderer);
+@@ -48,6 +48,10 @@ static void _updatePalettes(struct GBAVideoSoftwareRenderer* renderer);
  static void _updateFlags(struct GBAVideoSoftwareRenderer* renderer, struct GBAVideoSoftwareBackground* bg);
  
  static void _breakWindow(struct GBAVideoSoftwareRenderer* softwareRenderer, struct WindowN* win);
 +static void GBAVideoSoftwareRendererPKXSetInBetween(struct GBAVideoRenderer* renderer, bool on);
 +static bool GBAVideoSoftwareRendererPKXInBetween(struct GBAVideoRenderer* renderer, int behind, int scale, uint32_t* out, size_t stride);
++static int GBAVideoSoftwareRendererPKXInBetweenPasses(struct GBAVideoRenderer* renderer, int behind, int scale, uint32_t* out, size_t stride, int8_t* classes, int* nX);
 +static void _pkxInBetweenSnapshot(struct GBAVideoSoftwareRenderer* renderer);
  static void _breakWindowInner(struct GBAVideoSoftwareRenderer* softwareRenderer, int start, int end, struct WindowControl control);
  
  // Pokimon v6: columns drawn per line, 320 on a wide frame
-@@ -68,6 +71,8 @@ void GBAVideoSoftwareRendererCreate(struct GBAVideoSoftwareRenderer* renderer) {
+@@ -68,6 +72,9 @@ void GBAVideoSoftwareRendererCreate(struct GBAVideoSoftwareRenderer* renderer) {
  	renderer->d.writeOAM = GBAVideoSoftwareRendererWriteOAM;
  	renderer->d.writePalette = GBAVideoSoftwareRendererWritePalette;
  	renderer->d.drawScanline = GBAVideoSoftwareRendererDrawScanline;
 +	renderer->d.pkxSetInBetween = GBAVideoSoftwareRendererPKXSetInBetween;
 +	renderer->d.pkxInBetween = GBAVideoSoftwareRendererPKXInBetween;
++	renderer->d.pkxInBetweenPasses = GBAVideoSoftwareRendererPKXInBetweenPasses;
  	renderer->d.finishFrame = GBAVideoSoftwareRendererFinishFrame;
  	renderer->d.getPixels = GBAVideoSoftwareRendererGetPixels;
  	renderer->d.putPixels = GBAVideoSoftwareRendererPutPixels;
-@@ -156,6 +161,10 @@ static void GBAVideoSoftwareRendererReset(struct GBAVideoRenderer* renderer) {
+@@ -156,6 +163,10 @@ static void GBAVideoSoftwareRendererReset(struct GBAVideoRenderer* renderer) {
  	memset(softwareRenderer->nextIo, 0, sizeof(softwareRenderer->nextIo));
  
  	softwareRenderer->lastHighlightAmount = 0;
@@ -150,7 +155,7 @@ index 1c779aa..53846f4 100644
  
  	for (i = 0; i < 4; ++i) {
  		struct GBAVideoSoftwareBackground* bg = &softwareRenderer->bg[i];
-@@ -168,8 +177,7 @@ static void GBAVideoSoftwareRendererReset(struct GBAVideoRenderer* renderer) {
+@@ -168,8 +179,7 @@ static void GBAVideoSoftwareRendererReset(struct GBAVideoRenderer* renderer) {
  }
  
  static void GBAVideoSoftwareRendererDeinit(struct GBAVideoRenderer* renderer) {
@@ -160,7 +165,7 @@ index 1c779aa..53846f4 100644
  }
  
  static uint32_t GBAVideoSoftwareRendererId(const struct GBAVideoRenderer* renderer) {
-@@ -607,6 +615,10 @@ static void GBAVideoSoftwareRendererDrawScanline(struct GBAVideoRenderer* render
+@@ -607,6 +617,10 @@ static void GBAVideoSoftwareRendererDrawScanline(struct GBAVideoRenderer* render
  		memset(softwareRenderer->scanlineDirty, 0xFFFFFFFF, sizeof(softwareRenderer->scanlineDirty));
  	}
  
@@ -171,7 +176,7 @@ index 1c779aa..53846f4 100644
  	bool dirty = softwareRenderer->scanlineDirty[y >> 5] & (1U << (y & 0x1F));
  	if (memcmp(softwareRenderer->nextIo, softwareRenderer->cache[y].io, sizeof(softwareRenderer->nextIo))) {
  		memcpy(softwareRenderer->cache[y].io, softwareRenderer->nextIo, sizeof(softwareRenderer->nextIo));
-@@ -1248,3 +1260,338 @@ void _updateFlags(struct GBAVideoSoftwareRenderer* renderer, struct GBAVideoSoft
+@@ -1248,3 +1262,395 @@ void _updateFlags(struct GBAVideoSoftwareRenderer* renderer, struct GBAVideoSoft
  	background->objwinFlags = objwinFlags;
  	background->variant = background->target1 && GBAWindowControlIsBlendEnable(renderer->currentWindow.packed) && (renderer->blendEffect == BLEND_BRIGHTEN || renderer->blendEffect == BLEND_DARKEN);
  }
@@ -386,18 +391,11 @@ index 1c779aa..53846f4 100644
 +	return _floorDiv(p + behind * d, scale);
 +}
 +
-+static bool GBAVideoSoftwareRendererPKXInBetween(struct GBAVideoRenderer* renderer, int behind, int scale, uint32_t* out, size_t stride) {
-+	struct GBAVideoSoftwareRenderer* live = (struct GBAVideoSoftwareRenderer*) renderer;
++// Draws the passes an in-between frame needs into ib->pass[classY * MAX + classX]
++// and says which pass each sub-pixel column (classX) and row (classY) shows.
++// Returns false when nothing moved (the newest frame is all there is to show).
++static bool _pkxInBetweenPasses(struct GBAVideoSoftwareRenderer* live, int behind, int scale, int classX[], int classY[], int* nXOut, int* nYOut) {
 +	struct GBAVideoSoftwarePKXInBetween* ib = live->pkxInBetween;
-+	int width = live->pkxFrameWidth;
-+	if (sizeof(mColor) != sizeof(uint32_t) || scale < 1 || scale > PKX_INBETWEEN_MAX_SCALE) {
-+		return false;
-+	}
-+	if (!ib || !ib->valid || behind <= 0 || behind >= scale) {
-+		_pkxUpscale(live->outputBuffer, live->outputBufferStride, width, scale, out, stride);
-+		return false;
-+	}
-+
 +	int bgX[4], bgY[4];
 +	_pkxBackgroundMotion(ib, bgX, bgY);
 +	static int8_t motionX[GBA_PKX_OAM_ENTRIES], motionY[GBA_PKX_OAM_ENTRIES];
@@ -419,12 +417,10 @@ index 1c779aa..53846f4 100644
 +		moving = moving || x || y;
 +	}
 +	if (!moving) {
-+		_pkxUpscale(live->outputBuffer, live->outputBufferStride, width, scale, out, stride);
-+		return true;
++		return false;
 +	}
 +
 +	// Sub-pixel columns (rows) that move every layer the same way share a pass
-+	int classX[PKX_INBETWEEN_MAX_SCALE], classY[PKX_INBETWEEN_MAX_SCALE];
 +	int nX = 0, nY = 0;
 +	int p, q;
 +	for (p = 0; p < scale; ++p) {
@@ -492,8 +488,31 @@ index 1c779aa..53846f4 100644
 +			_pkxDrawPass(live, ib, kx, ky, objX, objY, *pass, GBA_PKX_WIDE_PIXELS);
 +		}
 +	}
++	*nXOut = nX;
++	*nYOut = nY;
++	return true;
++}
 +
-+	int y, x;
++static bool _pkxInBetweenUsable(struct GBAVideoSoftwareRenderer* live, int behind, int scale) {
++	struct GBAVideoSoftwarePKXInBetween* ib = live->pkxInBetween;
++	return ib && ib->valid && behind > 0 && behind < scale;
++}
++
++static bool GBAVideoSoftwareRendererPKXInBetween(struct GBAVideoRenderer* renderer, int behind, int scale, uint32_t* out, size_t stride) {
++	struct GBAVideoSoftwareRenderer* live = (struct GBAVideoSoftwareRenderer*) renderer;
++	struct GBAVideoSoftwarePKXInBetween* ib = live->pkxInBetween;
++	int width = live->pkxFrameWidth;
++	if (sizeof(mColor) != sizeof(uint32_t) || scale < 1 || scale > PKX_INBETWEEN_MAX_SCALE) {
++		return false;
++	}
++	int classX[PKX_INBETWEEN_MAX_SCALE], classY[PKX_INBETWEEN_MAX_SCALE];
++	int nX, nY;
++	if (!_pkxInBetweenUsable(live, behind, scale) || !_pkxInBetweenPasses(live, behind, scale, classX, classY, &nX, &nY)) {
++		_pkxUpscale(live->outputBuffer, live->outputBufferStride, width, scale, out, stride);
++		return false;
++	}
++
++	int y, x, p, q;
 +	for (y = 0; y < GBA_VIDEO_VERTICAL_PIXELS; ++y) {
 +		for (p = 0; p < scale; ++p) {
 +			uint32_t* dst = &out[(y * scale + p) * stride];
@@ -509,4 +528,47 @@ index 1c779aa..53846f4 100644
 +		}
 +	}
 +	return true;
++}
++
++// The same frame as separate passes, for a player that scales them itself
++// (a smoothing shader must see whole game pixels): pass k at rows k * height,
++// each `width` wide. classes gets the pass column of each sub-pixel column,
++// then the pass row of each sub-pixel row (scale entries each); the pass for
++// sub-pixel (px, py) is classes[scale + py] * nX + classes[px]. Returns the
++// pass count, nX in *nXOut; one pass (the newest frame) when nothing moved.
++static int GBAVideoSoftwareRendererPKXInBetweenPasses(struct GBAVideoRenderer* renderer, int behind, int scale, uint32_t* out, size_t stride, int8_t* classes, int* nXOut) {
++	struct GBAVideoSoftwareRenderer* live = (struct GBAVideoSoftwareRenderer*) renderer;
++	struct GBAVideoSoftwarePKXInBetween* ib = live->pkxInBetween;
++	int width = live->pkxFrameWidth;
++	if (sizeof(mColor) != sizeof(uint32_t) || scale < 1 || scale > PKX_INBETWEEN_MAX_SCALE) {
++		return 0;
++	}
++	int classX[PKX_INBETWEEN_MAX_SCALE], classY[PKX_INBETWEEN_MAX_SCALE];
++	int nX, nY, i, y;
++	if (!_pkxInBetweenUsable(live, behind, scale) || !_pkxInBetweenPasses(live, behind, scale, classX, classY, &nX, &nY)) {
++		for (y = 0; y < GBA_VIDEO_VERTICAL_PIXELS; ++y) {
++			memcpy(&out[y * stride], &live->outputBuffer[y * live->outputBufferStride], width * sizeof(mColor));
++		}
++		for (i = 0; i < 2 * scale; ++i) {
++			classes[i] = 0;
++		}
++		*nXOut = 1;
++		return 1;
++	}
++	for (i = 0; i < scale; ++i) {
++		classes[i] = classX[i];
++		classes[scale + i] = classY[i];
++	}
++	int cx, cy;
++	for (cy = 0; cy < nY; ++cy) {
++		for (cx = 0; cx < nX; ++cx) {
++			const mColor* pass = ib->pass[cy * PKX_INBETWEEN_MAX_SCALE + cx];
++			int k = cy * nX + cx;
++			for (y = 0; y < GBA_VIDEO_VERTICAL_PIXELS; ++y) {
++				memcpy(&out[(k * GBA_VIDEO_VERTICAL_PIXELS + y) * stride], &pass[y * GBA_PKX_WIDE_PIXELS], width * sizeof(mColor));
++			}
++		}
++	}
++	*nXOut = nX;
++	return nX * nY;
 +}

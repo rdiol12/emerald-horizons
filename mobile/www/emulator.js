@@ -242,9 +242,12 @@ export class Emulator {
 
     // ------------------------------------------------------------- video
 
-    attachCanvas(canvas) {
+    // smooth: a SmoothScreen (smooth.js) that draws into this canvas, or
+    // null for plain pixels.
+    attachCanvas(canvas, smooth = null) {
         this.canvas = canvas;
-        this.ctx = canvas.getContext('2d');
+        this.smooth = smooth;
+        this.ctx = smooth ? null : canvas.getContext('2d');
         this.image = null;
     }
 
@@ -252,14 +255,19 @@ export class Emulator {
         const mod = this.mod;
         const w = mod._mgbawasm_video_width();
         const h = mod._mgbawasm_video_height();
-        if (w <= 0 || h <= 0 || !this.ctx) return;
+        if (w <= 0 || h <= 0 || !this.canvas) return;
+        const ptr = mod._mgbawasm_video_ptr();
+        const pixels = mod.HEAPU8.subarray(ptr, ptr + w * h * 4);
+        if (this.smooth) {
+            this.smooth.draw(pixels, w, h);
+            return;
+        }
         if (!this.image || this.image.width !== w || this.image.height !== h) {
             this.canvas.width = w;
             this.canvas.height = h;
             this.image = this.ctx.createImageData(w, h);
         }
-        const ptr = mod._mgbawasm_video_ptr();
-        this.image.data.set(mod.HEAPU8.subarray(ptr, ptr + w * h * 4));
+        this.image.data.set(pixels);
         this.ctx.putImageData(this.image, 0, 0);
     }
 
@@ -267,22 +275,51 @@ export class Emulator {
     // `scale` times the size (0 behind: the newest frame, enlarged).
     renderScaled(behind, scale) {
         const mod = this.mod;
+        // The smooth filter scales whole game pixels itself: hand it the passes
+        if (this.smooth?.passes && mod._mgbawasm_render_inbetween_passes) {
+            const ptr = mod._mgbawasm_render_inbetween_passes(behind, scale);
+            const w = mod._mgbawasm_video_width();
+            const h = mod._mgbawasm_video_height();
+            if (ptr && w > 0 && h > 0) {
+                const info = new Int8Array(mod.HEAPU8.buffer, mod._mgbawasm_inbetween_info(), 2 + 2 * scale);
+                const count = info[0];
+                const pixels = mod.HEAPU8.subarray(ptr, ptr + w * h * count * 4);
+                if (this.smooth.drawPasses(pixels, w, h, count, info[1], scale, info.subarray(2))) return;
+            }
+        }
         const ptr = mod._mgbawasm_render_inbetween(behind, scale);
         const w = mod._mgbawasm_video_width() * scale;
         const h = mod._mgbawasm_video_height() * scale;
-        if (!ptr || w <= 0 || h <= 0 || !this.ctx) return this.render();
+        if (!ptr || w <= 0 || h <= 0 || !this.canvas) return this.render();
+        const pixels = mod.HEAPU8.subarray(ptr, ptr + w * h * 4);
+        if (this.smooth) {
+            this.smooth.draw(pixels, w, h);
+            return;
+        }
         if (!this.image || this.image.width !== w || this.image.height !== h) {
             this.canvas.width = w;
             this.canvas.height = h;
             this.image = this.ctx.createImageData(w, h);
         }
-        this.image.data.set(mod.HEAPU8.subarray(ptr, ptr + w * h * 4));
+        this.image.data.set(pixels);
         this.ctx.putImageData(this.image, 0, 0);
     }
 
-    // The current picture as PNG bytes (photos from the world features).
+    // The current picture as PNG bytes (photos from the world features):
+    // the game's own pixels, never the smoothed screen.
     screenshotPng() {
-        const url = this.canvas.toDataURL('image/png');
+        const mod = this.mod;
+        const w = mod._mgbawasm_video_width();
+        const h = mod._mgbawasm_video_height();
+        const ptr = mod._mgbawasm_video_ptr();
+        const shot = document.createElement('canvas');
+        shot.width = w;
+        shot.height = h;
+        const ctx = shot.getContext('2d');
+        const image = ctx.createImageData(w, h);
+        image.data.set(mod.HEAPU8.subarray(ptr, ptr + w * h * 4));
+        ctx.putImageData(image, 0, 0);
+        const url = shot.toDataURL('image/png');
         const bin = atob(url.slice(url.indexOf(',') + 1));
         const out = new Uint8Array(bin.length);
         for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);

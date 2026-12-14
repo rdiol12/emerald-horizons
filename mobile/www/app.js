@@ -8,6 +8,7 @@ import { Emulator, FPS_CHOICES, loadCore } from './emulator.js';
 import { attachControls } from './controls.js';
 import { startBridge } from './bridge.js';
 import { net } from './net.js';
+import { SmoothScreen } from './smooth.js';
 import { setupChat, createPhoneVoice } from './chat.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -227,6 +228,7 @@ const dropResumePoint = () => storage.remove('resume').catch(() => {});
 const prefs = {
     widescreen: true,
     fps: 60, // 60, 120 or 0 (unlimited): how many game frames a second
+    smooth: true, // the smooth filter (smooth.js); off draws plain pixels
     // Phone notifications for online play (docs/notifications.md)
     notify: { on: true, trade: true, friend: true, tour: true, fishing: false },
 };
@@ -285,6 +287,23 @@ function fpsSetting() {
 }
 
 const fpsLabel = (fps) => fps === 0 ? 'Unlimited' : String(fps);
+// Smooth graphics: on unless turned off.
+function smoothOn() {
+    return prefs.smooth !== false;
+}
+
+// A canvas keeps the kind of drawing context it got first, so switching
+// between the smooth filter (WebGL) and plain pixels (2D) swaps in a fresh
+// canvas. Falls back to plain pixels where the filter can't run.
+async function attachScreen() {
+    const old = $('#screen');
+    const canvas = old.cloneNode(false);
+    old.replaceWith(canvas);
+    const smooth = smoothOn() ? await SmoothScreen.create(canvas) : null;
+    canvas.classList.toggle('smooth', !!smooth);
+    emu.attachCanvas(canvas, smooth);
+    emu.render();
+}
 
 // ---------------------------------------------------------------- game
 
@@ -306,7 +325,7 @@ async function startGame(game) {
     }
     gameCrc = await storage.get('gameCrc');
     if (await loadResumePoint(wide, sram)) toast('Back where you left off');
-    emu.attachCanvas($('#screen'));
+    await attachScreen();
     let muted = false; // the sound button's mute, set before any tap handler reads it
     await emu.startAudio('audio-worklet.js');
     // Browsers start sound only from a tap; iOS wants it from the end of
@@ -388,6 +407,7 @@ async function startGame(game) {
         $('#fps-state').textContent = fpsLabel(emu.fps) + (emu.fps !== 60 && now ? ` (${now} now)` : '');
     };
     showFps();
+    $('#smooth-state').textContent = smoothOn() ? 'on' : 'off';
     pushNotifySettings();
     const openNotify = setupNotifyDialog();
     $('#about').textContent = `Version ${build.version}. mGBA (MPL-2.0) and Lua (wasmoon, MIT) inside.`;
@@ -406,6 +426,11 @@ async function startGame(game) {
             if (next !== 60 && emu.refresh > 1000 / 100) {
                 toast(`${fpsLabel(next)} FPS needs a faster screen: this one shows ${Math.round(1000 / emu.refresh)} frames a second`, 5000);
             }
+        }
+        if (action === 'smooth') {
+            await setPref('smooth', !smoothOn());
+            $('#smooth-state').textContent = smoothOn() ? 'on' : 'off';
+            await attachScreen();
         }
         if (action === 'widescreen') {
             const on = !widescreenOn();

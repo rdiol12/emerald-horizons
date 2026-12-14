@@ -17,6 +17,8 @@ const modules = join(root, 'node_modules');
 
 rmSync(dist, { recursive: true, force: true });
 cpSync(join(root, 'www'), dist, { recursive: true });
+// The smooth filter's shader, shared with the desktop players
+cpSync(join(repo, 'emulator/smooth/smooth.fs'), join(dist, 'smooth.fs'));
 
 const vendor = join(dist, 'vendor');
 mkdirSync(vendor, { recursive: true });

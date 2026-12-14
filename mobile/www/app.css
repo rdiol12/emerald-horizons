@@ -103,6 +103,11 @@ html, body {
     background: #000;
     border-radius: 6px;
 }
+/* Smooth graphics: the filter already drew the picture near the screen's own
+   resolution; let the browser blend the last small step. */
+#screen.smooth {
+    image-rendering: auto;
+}
 /* Widescreen (menu > Widescreen): the core draws 320x160. The picture keeps
    the size it has in the normal mode (--nw is the normal width) and grows
    sideways only into spare room, up to 2:1; where there is none (a phone held

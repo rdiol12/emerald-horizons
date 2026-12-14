@@ -1,0 +1,249 @@
+diff --git a/src/platform/opengl/gles2.c b/src/platform/opengl/gles2.c
+index e37cdc3..3faf4fb 100644
+--- a/src/platform/opengl/gles2.c
++++ b/src/platform/opengl/gles2.c
+@@ -1216,6 +1216,37 @@ bool mGLES2ShaderLoad(struct VideoShader* shader, struct VDir* dir) {
+ }
+ #endif
+ 
++// Pokimon: the built-in smooth filter (OmniScale, emulator/smooth/smooth.fs in the
++// Pokimon repository; emulator/build.sh writes it here as pokimon-smooth.inc). It
++// needs GLSL 1.30 or newer (integer bit operations), so it fails on GL 2.1 and
++// GLES 2 contexts: then this returns false and the picture stays as it was.
++static const char* const _pokimonSmoothShader =
++#include "pokimon-smooth.inc"
++	;
++
++bool mGLES2ShaderLoadSmooth(struct VideoShader* shader) {
++	struct mGLES2Shader* pass = calloc(1, sizeof(*pass));
++	if (!pass) {
++		return false;
++	}
++	// Width and height 0: drawn straight at the window's size, which OmniScale handles.
++	mGLES2ShaderInit(pass, NULL, _pokimonSmoothShader, 0, 0, false, NULL, 0);
++	GLint linked = GL_FALSE;
++	glGetProgramiv(pass->program, GL_LINK_STATUS, &linked);
++	if (!linked) {
++		mLOG(OPENGL, WARN, "The smooth filter needs OpenGL 3.2 or newer; drawing plain pixels");
++		mGLES2ShaderDeinit(pass);
++		free(pass);
++		return false;
++	}
++	shader->nPasses = 1;
++	shader->passes = pass;
++	shader->name = strdup("Smooth graphics (OmniScale)");
++	shader->author = strdup("Lior Halphon");
++	shader->description = strdup("Pokimon's built-in smooth filter, an hqx-style pixel art scaler");
++	return true;
++}
++
+ void mGLES2ShaderFree(struct VideoShader* shader) {
+ 	free((void*) shader->name);
+ 	free((void*) shader->author);
+diff --git a/src/platform/opengl/gles2.h b/src/platform/opengl/gles2.h
+index e3f46a9..e194bd9 100644
+--- a/src/platform/opengl/gles2.h
++++ b/src/platform/opengl/gles2.h
+@@ -111,6 +111,8 @@ struct VDir;
+ bool mGLES2ShaderLoad(struct VideoShader*, struct VDir*);
+ #endif
+ void mGLES2ShaderFree(struct VideoShader*);
++// Pokimon: loads the built-in smooth filter; false where the GL context cannot run it
++bool mGLES2ShaderLoadSmooth(struct VideoShader*);
+ 
+ CXX_GUARD_END
+ 
+diff --git a/src/platform/qt/ConfigController.cpp b/src/platform/qt/ConfigController.cpp
+index cd59766..7a5392e 100644
+--- a/src/platform/qt/ConfigController.cpp
++++ b/src/platform/qt/ConfigController.cpp
+@@ -160,6 +160,8 @@ ConfigController::ConfigController(QObject* parent)
+ 	mCoreConfigSetDefaultValue(&m_config, "fastForwardRatio", "3");
+ 	// Pokimon: widescreen on by default (Audio/Video > Widescreen)
+ 	mCoreConfigSetDefaultIntValue(&m_config, "pkxWidescreen", 1);
++	// Pokimon: smooth graphics on by default (Audio/Video > Smooth graphics)
++	mCoreConfigSetDefaultIntValue(&m_config, "pkxSmooth", 1);
+ 	mCoreConfigMap(&m_config, &m_opts);
+ 
+ 	mSubParserGraphicsInit(&m_subparsers[0], &m_graphicsOpts);
+diff --git a/src/platform/qt/Display.cpp b/src/platform/qt/Display.cpp
+index 0966546..69ccc44 100644
+--- a/src/platform/qt/Display.cpp
++++ b/src/platform/qt/Display.cpp
+@@ -100,7 +100,7 @@ void QGBA::Display::configure(ConfigController* config) {
+ 	config->updateOption("showFrameCounter");
+ 	config->updateOption("videoSync");
+ #if defined(BUILD_GL) || defined(BUILD_GLES2) || defined(BUILD_GLES3)
+-	if (opts->shader && supportsShaders()) {
++	if (opts->shader && opts->shader[0] && supportsShaders()) {
+ 		struct VDir* shader = VDirOpenArchive(opts->shader);
+ 		if (!shader) {
+ 			shader = VDirOpen(opts->shader);
+@@ -109,6 +109,14 @@ void QGBA::Display::configure(ConfigController* config) {
+ 			setShaders(shader);
+ 			shader->close(shader);
+ 		}
++	} else if (supportsShaders()) {
++		// Pokimon: smooth graphics unless turned off (Audio/Video > Smooth graphics)
++		// or a shader of the player's own is picked
++		int smooth = 1;
++		mCoreConfigGetIntValue(config->config(), "pkxSmooth", &smooth);
++		if (smooth) {
++			setShaders(nullptr);
++		}
+ 	}
+ #endif
+ }
+diff --git a/src/platform/qt/Display.h b/src/platform/qt/Display.h
+index c63a520..c5eeff0 100644
+--- a/src/platform/qt/Display.h
++++ b/src/platform/qt/Display.h
+@@ -81,7 +81,7 @@ public slots:
+ 	virtual void filter(bool filter);
+ 	virtual void swapInterval(int interval) = 0;
+ 	virtual void framePosted() = 0;
+-	virtual bool setShaders(struct VDir*) = 0;
++	virtual bool setShaders(struct VDir*) = 0; // Pokimon: nullptr loads the built-in smooth filter
+ 	virtual void clearShaders() = 0;
+ 	virtual void resizeContext() = 0;
+ 
+diff --git a/src/platform/qt/DisplayGL.cpp b/src/platform/qt/DisplayGL.cpp
+index 4048018..3561b31 100644
+--- a/src/platform/qt/DisplayGL.cpp
++++ b/src/platform/qt/DisplayGL.cpp
+@@ -1066,7 +1066,8 @@ bool PainterGL::setShaders(struct VDir* dir) {
+ 		mGLES2ShaderFree(&m_shader);
+ 	}
+ 
+-	success = mGLES2ShaderLoad(&m_shader, dir);
++	// Pokimon: no directory means the built-in smooth filter
++	success = dir ? mGLES2ShaderLoad(&m_shader, dir) : mGLES2ShaderLoadSmooth(&m_shader);
+ 	if (success) {
+ 		mGLES2ShaderAttach(reinterpret_cast<mGLES2Context*>(m_backend), static_cast<mGLES2Shader*>(m_shader.passes), m_shader.nPasses);
+ 	}
+diff --git a/src/platform/qt/ShaderSelector.cpp b/src/platform/qt/ShaderSelector.cpp
+index 85261d5..c55bee4 100644
+--- a/src/platform/qt/ShaderSelector.cpp
++++ b/src/platform/qt/ShaderSelector.cpp
+@@ -68,6 +68,11 @@ void ShaderSelector::revert() {
+ 	QString shaderPath = m_config->getOption("shader");
+ 	if (shaderPath.isEmpty()) {
+ 		clearShader();
++		// Pokimon: back to the built-in smooth filter when it is on
++		if (m_config->getOption("pkxSmooth", 1).toInt()) {
++			m_display->setShaders(nullptr);
++			refreshShaders();
++		}
+ 	} else {
+ 		loadShader(shaderPath);
+ 		emit reset();
+diff --git a/src/platform/qt/Window.cpp b/src/platform/qt/Window.cpp
+index 0f90891..d14ca17 100644
+--- a/src/platform/qt/Window.cpp
++++ b/src/platform/qt/Window.cpp
+@@ -1658,6 +1658,24 @@ void Window::setupMenu(QMenuBar* menubar) {
+ 	widescreen->addBoolean(tr("Widescreen (from the next game start)"), &m_actions, "av");
+ 	m_config->updateOption("pkxWidescreen");
+ 
++	// Pokimon: the built-in smooth filter. A shader picked in Settings > Shaders wins over it.
++	ConfigOption* smooth = m_config->addOption("pkxSmooth");
++	smooth->addBoolean(tr("Smooth graphics"), &m_actions, "av");
++	smooth->connect([this](const QVariant& value) {
++		if (!m_display || !m_display->supportsShaders() || !m_config->getOption("shader").isEmpty()) {
++			return;
++		}
++		if (value.toBool()) {
++			m_display->setShaders(nullptr);
++		} else {
++			m_display->clearShaders();
++		}
++		if (m_shaderView) {
++			m_shaderView->refreshShaders();
++		}
++	}, this);
++	m_config->updateOption("pkxSmooth");
++
+ 	ConfigOption* lockIntegerScaling = m_config->addOption("lockIntegerScaling");
+ 	lockIntegerScaling->addBoolean(tr("Force integer scaling"), &m_actions, "av");
+ 	lockIntegerScaling->connect([this](const QVariant& value) {
+diff --git a/src/platform/sdl/main.c b/src/platform/sdl/main.c
+index e04ad5e..0db5852 100644
+--- a/src/platform/sdl/main.c
++++ b/src/platform/sdl/main.c
+@@ -142,6 +142,28 @@ int main(int argc, char** argv) {
+ 	renderer.interframeBlending = renderer.core->opts.interframeBlending;
+ 	renderer.filter = renderer.core->opts.resampleVideo;
+ 
++#ifdef PKX_SDL_SMOOTH
++	// Pokimon: smooth graphics (the built-in OmniScale filter) unless turned off
++	// with -C pkxSmooth=0. It runs on the GLES2 renderer in an OpenGL 3.2 core
++	// context; without one the player draws plain pixels as before.
++	int smooth = 1;
++	mCoreConfigGetIntValue(&renderer.core->config, "pkxSmooth", &smooth);
++	bool smoothContext = false;
++	if (smooth) {
++		SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
++		SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 2);
++		SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
++		if (mSDLGLCommonInit(&renderer)) {
++			mSDLGLES2Create(&renderer);
++			smoothContext = true;
++		} else {
++			SDL_GL_ResetAttributes();
++		}
++	}
++	if (smoothContext) {
++		// renderer.init is set
++	} else
++#endif
+ #ifdef BUILD_GL
+ 	if (mSDLGLCommonInit(&renderer)) {
+ 		mSDLGLCreate(&renderer);
+@@ -162,6 +184,12 @@ int main(int argc, char** argv) {
+ 		renderer.core->deinit(renderer.core);
+ 		return 1;
+ 	}
++#ifdef PKX_SDL_SMOOTH
++	struct VideoShader smoothShader = {0};
++	if (smoothContext && mGLES2ShaderLoadSmooth(&smoothShader)) {
++		mGLES2ShaderAttach(&renderer.gl2, smoothShader.passes, smoothShader.nPasses);
++	}
++#endif
+ 
+ 	renderer.player.bindings = &renderer.core->inputMap;
+ 	mSDLInitBindingsGBA(&renderer.core->inputMap);
+@@ -181,6 +209,18 @@ int main(int argc, char** argv) {
+ 	mSDLDetachPlayer(&renderer.events, &renderer.player);
+ 	mInputMapDeinit(&renderer.core->inputMap);
+ 
++#ifdef PKX_SDL_SMOOTH
++	if (smoothShader.passes) {
++		mGLES2ShaderDetach(&renderer.gl2);
++		mGLES2ShaderFree(&smoothShader);
++	}
++	if (smoothContext && renderer.gl2.d.deinit) {
++		// mSDLDeinit destroys the window before the GLES2 renderer lets go of its
++		// GL objects, which aborts without a current context: let go of them first.
++		renderer.gl2.d.deinit(&renderer.gl2.d);
++		renderer.gl2.d.deinit = NULL;
++	}
++#endif
+ 	mSDLDeinit(&renderer);
+ 	mStandardLoggerDeinit(&_logger);
+ 
+diff --git a/src/platform/sdl/main.h b/src/platform/sdl/main.h
+index b47dbbf..e61576f 100644
+--- a/src/platform/sdl/main.h
++++ b/src/platform/sdl/main.h
+@@ -23,6 +23,11 @@ CXX_GUARD_START
+ #include "platform/opengl/gles2.h"
+ #endif
+ 
++// Pokimon: the SDL player's smooth filter needs the GLES2 renderer next to the GL one
++#if defined(BUILD_GL) && defined(BUILD_GLES2) && SDL_VERSION_ATLEAST(2, 0, 0) && (!defined(_WIN32) || defined(USE_EPOXY))
++#define PKX_SDL_SMOOTH
++#endif
++
+ #ifdef USE_PIXMAN
+ #include <pixman.h>
+ #endif

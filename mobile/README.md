@@ -45,10 +45,11 @@ menu: **Export save** (a `.sav` file, to keep or move), **Import save** (a
 **Change ROM**, **FPS** (60, 120 or Unlimited frames a second at the game's
 normal speed: the extra frames are in-between steps of everything moving, so it
 looks smoother on a 120 Hz or faster screen; tap to switch, it is remembered;
-emulator/README.md "In-between frames"), **Widescreen** (on by default, see emulator/README.md) and
-**Notifications** (see below). While you're online, **💬** opens a slim
-typing bar under the game for a chat line that shows above your head; the
-mic for proximity voice is switched in the game (**L**, then **START**)
+emulator/README.md "In-between frames"), **Smooth graphics** and **Widescreen**
+(both on by default, see emulator/README.md) and **Notifications** (see below).
+While you're online, **💬** opens a slim typing bar under the game for a chat
+line that shows above your head; the mic for proximity voice is switched in the
+game (**L**, then **START**)
 (docs/talk.md).
 
 ### Notifications
