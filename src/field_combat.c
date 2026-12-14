@@ -1902,6 +1902,42 @@ static void UseStatusMove(u32 atkSide, enum Move move)
 }
 
 // Damage, knockback, effects, sounds.
+// Absorb, Mega Drain, Giga Drain, Drain Punch, Dream Eater...: the share of
+// the damage dealt that goes back to the user, in percent (0: none).
+static u32 DrainPercent(enum Move move)
+{
+    u32 i, count;
+
+    if (move == MOVE_NONE)
+        return 0;
+    count = GetMoveAdditionalEffectCount(move);
+    for (i = 0; i < count; i++)
+    {
+        const struct AdditionalEffect *effect = GetMoveAdditionalEffectById(move, i);
+        if (effect->moveEffect == MOVE_EFFECT_ABSORB)
+            return effect->argument.absorbPercentage != 0 ? effect->argument.absorbPercentage : 50;
+    }
+    return 0;
+}
+
+// The user drinks in part of the damage, with a sparkle on it.
+static void Drain(u32 atkSide, enum Move move, u32 damage)
+{
+    struct Pokemon *mon = SideMon(atkSide);
+    struct ObjectEvent *obj = SideObject(atkSide);
+    u32 hp = GetMonData(mon, MON_DATA_HP), maxHp = GetMonData(mon, MON_DATA_MAX_HP);
+    u32 percent = DrainPercent(move);
+
+    if (percent == 0 || damage == 0 || hp == 0 || hp >= maxHp)
+        return;
+    hp = min(hp + max(damage * percent / 100, 1), maxHp);
+    SetMonData(mon, MON_DATA_HP, &hp);
+    SideMessage(atkSide, COMPOUND_STRING(" drained the foe's energy!"), TRUE);
+    if (obj != NULL)
+        StartEffectOn(obj, FLDEFF_SPARKLE);
+    PlaySE(SE_M_GIGA_DRAIN);
+}
+
 static void UseDamagingMove(u32 atkSide, enum Move move)
 {
     u32 defSide = atkSide == SIDE_ALLY ? SIDE_FOE : SIDE_ALLY;
@@ -1911,9 +1947,13 @@ static void UseDamagingMove(u32 atkSide, enum Move move)
     bool32 hit = RollAccuracy(move, atkSide, defSide);
     u32 damage = 0;
 
+    // Dream Eater only works on a sleeping target.
+    if (move != MOVE_NONE && GetMoveEffect(move) == EFFECT_DREAM_EATER && !(SideStatus(defSide) & STATUS1_SLEEP))
+        hit = FALSE;
     if (hit)
     {
         damage = CalcDamage(atkSide, defSide, move, &effectiveness);
+        damage = min(damage, GetMonData(defender, MON_DATA_HP)); // what it really took, for draining
         LoseHp(defSide, damage);
         if (damage != 0)
         {
@@ -1947,6 +1987,8 @@ static void UseDamagingMove(u32 atkSide, enum Move move)
         PlayHitSound(effectiveness);
     }
     SetAttackMessage(attacker, atkSide == SIDE_FOE, move, hit, effectiveness);
+    if (hit)
+        Drain(atkSide, move, damage);
     if (hit && damage != 0 && move != MOVE_NONE && GetMonData(defender, MON_DATA_HP) != 0)
         ApplySecondaryEffects(atkSide, defSide, move);
     if (move == MOVE_NONE && hit)

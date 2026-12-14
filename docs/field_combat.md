@@ -88,6 +88,7 @@ A "turn" in a real-time fight is 2 seconds.
 | Confusion (Confuse Ray, Supersonic) | 2–5 turns; 1 in 3 attacks hit itself instead |
 | Stat changes (Growl, Swords Dance, Crunch's 20%) | Stages from −6 to +6, as in the games, until it switches out |
 | Recovery (Recover, Softboiled) | Half its HP back |
+| Drain (Absorb, Mega Drain, Giga Drain, Drain Punch, Leech Life...) | The user gets back part of the damage it dealt (half for most), with a sparkle. Dream Eater works only on a sleeping target |
 
 Fire, Poison/Steel, Electric and Ice types can't be burned, poisoned,
 paralyzed or frozen; a Pokémon with a status can't get another. Sleep,
@@ -211,7 +212,8 @@ it while Mudkip uses Swords Dance; `evolve.lua` has a Lv15 Torchic beat a
 Chansey and evolve into Combusken before it is back on the map.
 `status_looks.lua` gives both Pokémon poison, burn, paralysis, bad poison,
 sleep and freezing in turn and shoots how each looks; `ledge.lua` has
-Mudkip tackle a wild Geodude off the Route 102 ledge; `regional.lua` fights
+Mudkip tackle a wild Geodude off the Route 102 ledge; `drain.lua` has a
+hurt Mudkip win back HP with Giga Drain; `regional.lua` fights
 in Amberwood Hollow and on Starfall Isle with the regional forms (the GIF
 below).
 
