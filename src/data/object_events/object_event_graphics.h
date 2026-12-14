@@ -408,7 +408,6 @@ const u32 gObjectEventPic_MemorialStone[] = INCGFX_U32("graphics/menorah/memoria
 const u32 gObjectEventPic_RibbonPost[] = INCGFX_U32("graphics/menorah/ribbon_post.png", ".4bpp", "-mwidth 2 -mheight 4");
 const u32 gObjectEventPic_NovaPole[] = INCGFX_U32("graphics/menorah/nova_pole.png", ".4bpp", "-mwidth 4 -mheight 4");
 const u32 gObjectEventPic_NovaShelter[] = INCGFX_U32("graphics/menorah/nova_shelter.png", ".4bpp", "-mwidth 4 -mheight 4");
-#include "nova_poles_gfx.h"
 const u32 gObjectEventPic_NovaButterflies[] = INCGFX_U32("graphics/menorah/nova_butterflies.png", ".4bpp", "-mwidth 8 -mheight 4");
 
 #if OW_FOLLOWERS_POKEBALLS

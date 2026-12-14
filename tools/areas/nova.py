@@ -16,7 +16,7 @@ Sprites are drawn by tools/menorah/draw_menorah.py.
 It shows no map name and shares Oldale's map section: the map section
 table is full (its ids are u8).
 """
-import json, sys, os
+import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
 from build import *
 from styles import town, SAND
@@ -50,32 +50,11 @@ for x in (3, 4, 27, 28):
         a.tile(x, y, 0x004)
 
 # --- events -------------------------------------------------------------
-# Each pole holds one person's portrait (tools/menorah/nova_portraits.py
-# writes nova_people.json); any poles left over show a soft figure.
-PEOPLE_JSON = os.path.join(os.path.dirname(__file__), '..', 'menorah', 'nova_people.json')
-PEOPLE = json.load(open(PEOPLE_JSON)) if os.path.exists(PEOPLE_JSON) else []
 POLE_COLS = (7, 10, 13, 19, 22, 25)
 POLE_ROWS = (10, 13, 16, 19)
-slots = [(x, y) for y in POLE_ROWS for x in POLE_COLS]
-for i, (x, y) in enumerate(slots):
-    if i < len(PEOPLE):
-        pid = PEOPLE[i]['id']
-        a.obj(f'OBJ_EVENT_GFX_NOVA_POLE_{pid}', x, y, f'{NAME}_EventScript_Pole{pid}', 'MOVEMENT_TYPE_NONE')
-    else:
+for y in POLE_ROWS:
+    for x in POLE_COLS:
         a.obj('OBJ_EVENT_GFX_NOVA_POLE', x, y, f'{NAME}_EventScript_Pole', 'MOVEMENT_TYPE_NONE')
-
-
-def person_script(p):
-    who = p['name'].upper() + (f", {p['age']}" if p.get('age') else '')
-    label = f"{NAME}_EventScript_Pole{p['id']}"
-    return (f"{label}::\n\tmsgbox {NAME}_Text_Pole{p['id']}, MSGBOX_SIGN\n\tend\n\n"
-            f"{NAME}_Text_Pole{p['id']}:\n"
-            f"\t.string \"{who}\\p\"\n"
-            f"\t.string \"Murdered at the Nova music festival\\n\"\n"
-            f"\t.string \"on October 7, 2023.\\p\"\n"
-            f"\t.string \"Red anemones rest at the foot of\\n\"\n"
-            f"\t.string \"the pole.\\p\"\n"
-            f"\t.string \"May their memory be a blessing.$\"\n\n")
 a.obj('OBJ_EVENT_GFX_NOVA_SHELTER', 7, 5, f'{NAME}_EventScript_Shelter', 'MOVEMENT_TYPE_NONE')
 a.obj('OBJ_EVENT_GFX_NOVA_BUTTERFLIES', 24, 5, f'{NAME}_EventScript_Butterflies', 'MOVEMENT_TYPE_NONE')
 a.obj('OBJ_EVENT_GFX_MEMORIAL_STONE', 19, 22, f'{NAME}_EventScript_Stone', 'MOVEMENT_TYPE_NONE')
@@ -159,8 +138,7 @@ SCRIPTS = rf'''
 
 {NAME}_Text_Leave:
 	.string "Go back to OLDALE TOWN?$"
-
-''' + ''.join(person_script(p) for p in PEOPLE)
+'''
 
 a.write(map_id='MAP_NOVA_MEMORIAL', layout_id='LAYOUT_NOVA_MEMORIAL', music='MUS_LILYCOVE_MUSEUM',
         mapsec='MAPSEC_OLDALE_TOWN', mapsec_name='OLDALE TOWN', weather='WEATHER_NONE', show_name=False,

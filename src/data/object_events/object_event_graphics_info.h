@@ -7563,7 +7563,6 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NovaButterflies = 
     .anims = sAnimTable_Inanimate,
     .images = sPicTable_NovaButterflies,
 };
-#include "nova_poles_info.h"
 
 // The Market Hall and Auction House keepers (tools/markets/): the fat man's
 // and the gentleman's frames in their own colours (graphics/markets/).

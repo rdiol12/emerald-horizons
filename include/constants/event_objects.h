@@ -444,10 +444,6 @@ enum
     OBJ_EVENT_GFX_NOVA_POLE,
     OBJ_EVENT_GFX_NOVA_SHELTER,
     OBJ_EVENT_GFX_NOVA_BUTTERFLIES,
-    // ...and one portrait pole per person (tools/menorah/nova_portraits.py)
-    // NOVA_POLES_BEGIN
-    OBJ_EVENT_GFX_NOVA_POLE_01,
-    // NOVA_POLES_END
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -660,7 +656,6 @@ enum
 #define OBJ_EVENT_PAL_TAG_FIELD_ABILITY           0x8010 // ice blocks, generators, dig spots (src/field_ability.c)
 #define OBJ_EVENT_PAL_TAG_MARKET_MASTER           0x8020 // Slateport's Market Hall (tools/markets/)
 #define OBJ_EVENT_PAL_TAG_AUCTIONEER              0x8021 // Lilycove's Auction House (tools/markets/)
-#define OBJ_EVENT_PAL_TAG_NOVA_POLE               0x8022 // the Nova memorial grove's portraits (tools/menorah/nova_portraits.py)
 // Not a real OW palette tag; used for the white flash applied to followers
 #define OBJ_EVENT_PAL_TAG_WHITE                   (OBJ_EVENT_PAL_TAG_NONE - 1)
 #define OBJ_EVENT_PAL_TAG_NONE                    0x11FF

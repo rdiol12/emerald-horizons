@@ -608,7 +608,6 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_FieldAbility,          OBJ_EVENT_PAL_TAG_FIELD_ABILITY},
     {gObjectEventPal_MarketMaster,          OBJ_EVENT_PAL_TAG_MARKET_MASTER},
     {gObjectEventPal_Auctioneer,            OBJ_EVENT_PAL_TAG_AUCTIONEER},
-    {gObjectEventPal_NovaPole,              OBJ_EVENT_PAL_TAG_NOVA_POLE},
 #ifdef BUGFIX
     {NULL,                                  OBJ_EVENT_PAL_TAG_NONE},
 #else
