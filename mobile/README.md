@@ -42,10 +42,15 @@ the phone for the landscape layout. ▶▶ is fast forward (offline is best for
 it). The game saves to the phone whenever it saves in game. ☰ opens the
 menu: **Export save** (a `.sav` file, to keep or move), **Import save** (a
 `.sav` from mGBA, Delta, Pizza Boy and others), **Restart game** and
-**Change ROM**, **Smooth graphics** and **Widescreen** (both on by default, see
-emulator/README.md) and **Notifications** (see below). While you're online, **💬**
-opens a slim typing bar under the game for a chat line that shows above your head;
-the mic for proximity voice is switched in the game (**L**, then **START**)
+**Change ROM**, **FPS** (60, 120 or Unlimited frames a second at the game's
+normal speed: at 120 and Unlimited the game itself shows 120 frames a second
+and answers buttons within 1/120 s, the rest are in-between steps of everything moving, so it looks smoother on a 120 Hz or
+faster screen; tap to switch, it is remembered; emulator/README.md "In-between
+frames" and "120 Hz screens"), **Smooth graphics** and **Widescreen**
+(both on by default, see emulator/README.md) and **Notifications** (see below).
+While you're online, **💬** opens a slim typing bar under the game for a chat
+line that shows above your head; the mic for proximity voice is switched in the
+game (**L**, then **START**)
 (docs/talk.md).
 
 ### Notifications

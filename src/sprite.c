@@ -283,6 +283,31 @@ static EWRAM_EXT_DATA u8 ALIGNED(4) sOamAttr[PKX_OAM_ENTRIES];
 static EWRAM_EXT_DATA u16 sOamExtDummyIndex;
 static EWRAM_EXT_DATA u16 sOamExtLoadCount;
 
+// Extended GBA v7: how far each OAM entry moved since the last frame, for the
+// player's in-between frames (smooth 120 FPS and more at normal game speed).
+static bool8 sPkxMotion;
+static EWRAM_EXT_DATA u16 ALIGNED(4) sOamMotion[PKX_OAM_ENTRIES]; // x in the low byte, y in the high one
+static EWRAM_EXT_DATA u16 sOamMotionUsed; // virtual OAM entries the last build wrote
+static EWRAM_EXT_DATA s16 sSpriteLastX[MAX_SPRITES];
+static EWRAM_EXT_DATA s16 sSpriteLastY[MAX_SPRITES];
+static EWRAM_EXT_DATA u8 ALIGNED(4) sSpriteLastBuild[MAX_SPRITES]; // build number it was last drawn in; 0 = never
+static EWRAM_EXT_DATA u8 sOamBuild; // BuildOamBuffer calls, never 0
+static EWRAM_EXT_DATA bool8 sOamMotionFresh; // built since the motion was last loaded
+static EWRAM_EXT_DATA bool8 sOamMotionCleared;
+static EWRAM_EXT_DATA u16 sCurMotion; // of the sprite being added
+static bool8 sOamMotionBuilding; // BuildOamBuffer is filling sOamMotion
+#define MOTION_NONE ((u16)((u8)PKX_MOTION_NONE * 0x101))
+
+// Extended GBA v8: 120 Hz. A frame the game has built shows on screen after
+// the next VBlank; the VBlank half way there (a half tick) shows every sprite
+// half way from where it is on screen to where the new frame has it
+// (LoadOamHalfStep), in half pixels. The motion table is then in quarter pixels.
+static bool8 sOamFast; // the last build was for a 120 Hz screen
+static EWRAM_EXT_DATA u16 ALIGNED(4) sOamFraction[PKX_OAM_ENTRIES];
+static EWRAM_EXT_DATA bool8 sOamFractionSet; // PKX_FRACTION isn't all 0
+static bool8 sOamMotionHalved; // sOamMotion holds half moves in quarter pixels
+static void OamMotionToHalfSteps(void);
+
 static inline u32 SpritePaletteSlotCount(void)
 {
     return gPkxObjExtended ? PKX_OBJ_PALETTES : 16;
@@ -321,6 +346,37 @@ void InitPkxObj(void)
     *(vu16 *)REG_ADDR_PKX_CONTROL = PKX_ENABLE_OBJ;
     gPkxObjExtended = (*(vu16 *)REG_ADDR_PKX_CONTROL & PKX_CONTROL_OBJ) != 0;
     gPkxObjTileBanks = gPkxObjExtended && *(vu16 *)REG_ADDR_PKX_VERSION >= 5;
+    sPkxMotion = *(vu16 *)REG_ADDR_PKX_VERSION >= 7;
+    if (sPkxMotion)
+    {
+        CpuFill32(0x80808080, sOamMotion, sizeof(sOamMotion));
+        CpuFill32(0, sSpriteLastBuild, sizeof(sSpriteLastBuild));
+        sOamMotionUsed = 0;
+        sOamBuild = 1;
+        sOamMotionFresh = FALSE;
+        sOamMotionCleared = FALSE;
+        sOamFast = FALSE;
+        sOamFractionSet = FALSE;
+        CpuFill32(0, sOamFraction, sizeof(sOamFraction));
+    }
+}
+
+// The sprite's on-screen movement since the build before (or PKX_MOTION_NONE),
+// remembered for AddToOamBuffer.
+static inline void SetSpriteMotion(u32 index, const struct Sprite *sprite, u32 lastBuild)
+{
+    s32 x = sprite->oam.x, y = sprite->oam.y;
+    sCurMotion = MOTION_NONE;
+    if (sSpriteLastBuild[index] == lastBuild)
+    {
+        s32 dx = ((x - sSpriteLastX[index] + 256) & 0x1FF) - 256;
+        s32 dy = ((y - sSpriteLastY[index] + 128) & 0xFF) - 128;
+        if (dx > -32 && dx < 32 && dy > -32 && dy < 32)
+            sCurMotion = (u8)dx | ((u8)dy << 8);
+    }
+    sSpriteLastX[index] = x;
+    sSpriteLastY[index] = y;
+    sSpriteLastBuild[index] = sOamBuild;
 }
 
 void SetSpritePaletteSlot(struct Sprite *sprite, u32 slot)
@@ -498,10 +554,35 @@ void BuildOamBuffer(void)
     oamLoadDisabled = gMain.oamLoadDisabled;
     gMain.oamLoadDisabled = TRUE;
 
-    for (i = 0, oamIndex = 0; i < toSort; i++)
+    if (sPkxMotion && (*(vu16 *)REG_ADDR_PKX_CONTROL & (PKX_CONTROL_INBETWEEN | PKX_CONTROL_FAST_REFRESH)))
     {
-        if (AddSpriteToOamBuffer(&gSprites[spritePriorities[i] & 0xFF], &oamIndex))
-            break;
+        u32 lastBuild = sOamBuild;
+        sOamFast = (*(vu16 *)REG_ADDR_PKX_CONTROL & PKX_CONTROL_FAST_REFRESH) != 0;
+        sOamMotionHalved = FALSE;
+        sOamBuild = sOamBuild == 255 ? 1 : sOamBuild + 1;
+        sOamMotionFresh = TRUE;
+        sOamMotionBuilding = TRUE;
+        for (i = 0, oamIndex = 0; i < toSort; i++)
+        {
+            u32 index = spritePriorities[i] & 0xFF;
+            SetSpriteMotion(index, &gSprites[index], lastBuild);
+            if (AddSpriteToOamBuffer(&gSprites[index], &oamIndex))
+                break;
+        }
+        // Entries used last time and not now hold nothing
+        for (i = oamIndex; i < sOamMotionUsed; i++)
+            sOamMotion[OamHardwareIndex(i)] = MOTION_NONE;
+        sOamMotionUsed = oamIndex;
+        sOamMotionBuilding = FALSE;
+    }
+    else
+    {
+        sOamFast = FALSE;
+        for (i = 0, oamIndex = 0; i < toSort; i++)
+        {
+            if (AddSpriteToOamBuffer(&gSprites[spritePriorities[i] & 0xFF], &oamIndex))
+                break;
+        }
     }
 
     {
@@ -624,6 +705,7 @@ u32 CreateSpriteAt(u32 index, const struct SpriteTemplate *template, s16 x, s16 
         assertf(FALSE, "createsprite with unloaded pal: %u", template->paletteTag);
     }
     struct Sprite *sprite = &gSprites[index];
+    sSpriteLastBuild[index] = 0; // a new sprite: no previous position
 
     ResetSprite(sprite);
 
@@ -723,6 +805,21 @@ void ResetOamRange(u32 start, u32 end)
         gMain.oamBuffer[i] = gDummyOamData;
 }
 
+// Whole-pixel moves to the quarter pixels of half of them, once per build
+static void OamMotionToHalfSteps(void)
+{
+    u32 i;
+    if (sOamMotionHalved)
+        return;
+    for (i = 0; i < PKX_OAM_ENTRIES; i++)
+    {
+        u16 m = sOamMotion[i];
+        if (m != MOTION_NONE)
+            sOamMotion[i] = (u8)(2 * (s8)(m & 0xFF)) | ((u8)(2 * (s8)(m >> 8)) << 8);
+    }
+    sOamMotionHalved = TRUE;
+}
+
 void LoadOam(void)
 {
     if (!gMain.oamLoadDisabled)
@@ -738,6 +835,78 @@ void LoadOam(void)
             }
         }
     }
+    if (sPkxMotion)
+    {
+        // Sprites that weren't rebuilt since the last load stood still
+        if (sOamMotionFresh && !gMain.oamLoadDisabled)
+        {
+            if (sOamFast)
+                OamMotionToHalfSteps();
+            CpuCopy32(sOamMotion, (void *)PKX_MOTION, sizeof(sOamMotion));
+            sOamMotionFresh = FALSE;
+            sOamMotionCleared = FALSE;
+        }
+        else if (!sOamMotionCleared)
+        {
+            CpuFill32(0x80808080, (void *)PKX_MOTION, sizeof(sOamMotion));
+            sOamMotionCleared = TRUE;
+        }
+        if (sOamFractionSet)
+        {
+            CpuFill32(0, (void *)PKX_FRACTION, sizeof(sOamFraction));
+            sOamFractionSet = FALSE;
+        }
+    }
+}
+
+// v8, at 120 Hz: the half tick. The frame on screen is the build before the
+// last; this shows each sprite of the last build half of its move (sOamMotion)
+// back, whole pixels straight in OAM and the half pixel as its fraction. The
+// next LoadOam puts the last build's own OAM on screen.
+void LoadOamHalfStep(void)
+{
+    u32 i, used;
+    if (!sPkxMotion || !sOamFast || !sOamMotionFresh || gMain.oamLoadDisabled)
+        return;
+    // The last build as it is, then each moving entry moved back
+    CpuCopy32(gMain.oamBuffer, (void *)OAM, sizeof(gMain.oamBuffer));
+    if (gPkxObjExtended)
+    {
+        CpuCopy32(sOamAttr, (void *)PKX_OAM_ATTR, sizeof(sOamAttr));
+        if (sOamExtLoadCount)
+            CpuCopy32(sOamBufferExt, (void *)(PKX_OAM + 128 * sizeof(struct OamData)), sOamExtLoadCount * sizeof(struct OamData));
+    }
+    used = sOamMotionUsed;
+    for (i = 0; i < used; i++)
+    {
+        u32 hw = OamHardwareIndex(i);
+        u16 motion = sOamMotion[hw];
+        s32 qx, qy;
+        const struct OamData *oam;
+        vu16 *dst;
+        if (motion == MOTION_NONE || motion == 0)
+            continue;
+        qx = -2 * (s8)(motion & 0xFF); // quarter pixels from the new place
+        qy = -2 * (s8)(motion >> 8);
+        sOamFraction[hw] = (qx & 3) | ((qy & 3) << 8);
+        if (qx >> 2 || qy >> 2)
+        {
+            oam = OamSlot(i);
+            dst = hw < 128 ? (vu16 *)(OAM + hw * sizeof(struct OamData)) : (vu16 *)(PKX_OAM + hw * sizeof(struct OamData));
+            dst[0] = (((const u16 *)oam)[0] & ~0xFF) | ((oam->y + (qy >> 2)) & 0xFF);
+            dst[1] = (((const u16 *)oam)[1] & ~0x1FF) | ((oam->x + (qx >> 2)) & 0x1FF);
+        }
+    }
+    // LoadOam loads them again with the last build's own places
+    if (used > gOamLimit)
+        sOamExtLoadCount = max(sOamExtLoadCount, used - gOamLimit);
+    // For the player's in-between frames: from the frame on screen to here
+    OamMotionToHalfSteps();
+    CpuCopy32(sOamMotion, (void *)PKX_MOTION, sizeof(sOamMotion));
+    sOamMotionCleared = FALSE;
+    CpuCopy32(sOamFraction, (void *)PKX_FRACTION, sizeof(sOamFraction));
+    CpuFill32(0, sOamFraction, sizeof(sOamFraction));
+    sOamFractionSet = TRUE;
 }
 
 void ClearSpriteCopyRequests(void)
@@ -1974,6 +2143,8 @@ static bool32 AddToOamBuffer(u16 *oamIndex, const struct OamData *oam, bool32 co
     *OamSlot(*oamIndex) = *oam;
     if (gPkxObjExtended)
         sOamAttr[OamHardwareIndex(*oamIndex)] = attr;
+    if (sOamMotionBuilding)
+        sOamMotion[OamHardwareIndex(*oamIndex)] = sCurMotion;
     (*oamIndex)++;
 
     if (copyToObjWin)
@@ -1984,6 +2155,8 @@ static bool32 AddToOamBuffer(u16 *oamIndex, const struct OamData *oam, bool32 co
         OamSlot(*oamIndex)->objMode = ST_OAM_OBJ_WINDOW;
         if (gPkxObjExtended)
             sOamAttr[OamHardwareIndex(*oamIndex)] = attr;
+        if (sOamMotionBuilding)
+            sOamMotion[OamHardwareIndex(*oamIndex)] = sCurMotion;
         (*oamIndex)++;
     }
 

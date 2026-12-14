@@ -2282,6 +2282,49 @@ static void VBlankCB_Field(void)
     TransferTilesetAnimsBuffer();
 }
 
+// Extended GBA v8, the map's half tick (see VBlankIntr in src/main.c): its
+// backgrounds scroll in the VBlank callback, so their new place comes from the camera.
+bool32 Overworld_IsFieldScreen(void)
+{
+    return gMain.callback2 == CB2_Overworld && gMain.vblankCallback == VBlankCB_Field;
+}
+
+
+// The frame on screen is the one before the last the game built (it shows at
+// the next VBlank); this shows everything half way from one to the other.
+void Overworld_HalfTick(void)
+{
+    s16 viewX, viewY;
+    s32 dx, dy, qx, qy, x, y;
+
+    LoadOamHalfStep();
+
+    // The map's backgrounds: half way from the scroll on screen to the new one
+    GetCameraOffsetWithPan(&viewX, &viewY);
+    x = GetGpuReg(REG_OFFSET_BG1HOFS);
+    y = GetGpuReg(REG_OFFSET_BG1VOFS);
+    dx = (((viewX - x) & 0x1FF) ^ 0x100) - 0x100;
+    dy = (((viewY - y) & 0x1FF) ^ 0x100) - 0x100;
+    if (dx < -16 || dx > 16 || dy < -16 || dy > 16)
+        return; // a jump, not a move
+    qx = -2 * dx; // quarter pixels the picture moves
+    qy = -2 * dy;
+    x -= qx >> 2;
+    y -= qy >> 2;
+    REG_BG1HOFS = x;
+    REG_BG1VOFS = y;
+    REG_BG2HOFS = x;
+    REG_BG2VOFS = y;
+    REG_BG3HOFS = x;
+    REG_BG3VOFS = y;
+    {
+        u16 value = (qx & 3) | ((qy & 3) << 8);
+        u16 values[4] = {0, value, value, value};
+        SetBgFractions(values);
+    }
+}
+
+
 static void InitCurrentFlashLevelScanlineEffect(void)
 {
     u8 flashLevel;

@@ -30,11 +30,12 @@ tests link the harness against `build/emulator/headless/libmgba.so`.
 | Address      | Access | Value                                                        |
 | ------------ | ------ | ------------------------------------------------------------ |
 | `0x04FFF7F0` | read   | `0x504B` ("PK") on our hardware                              |
-| `0x04FFF7F2` | read   | hardware version, currently `6`                              |
+| `0x04FFF7F2` | read   | hardware version, currently `8`                              |
 | `0x04FFF7F4` | write  | `0x4558` ("EX") unlocks extended EWRAM until the next reset  |
 | `0x04FFF7F4` | write  | `0x4F41` turns extended sprites on, `0x4F40` turns them off  |
 | `0x04FFF7F4` | write  | `0x4300` + n (n = 1 to 8) runs the CPU n times faster        |
-| `0x04FFF7F4` | read   | bit 0: extended EWRAM unlocked; bit 1: extended sprites on; bits 8–11: CPU multiplier |
+| `0x04FFF7F4` | write  | `0x4600` + n (n = 1 or 2): the current screen runs at 60 or 120 Hz (version 8) |
+| `0x04FFF7F4` | read   | bit 0: extended EWRAM unlocked; bit 1: extended sprites on; bit 2: in-between frames shown; bit 3: 120 Hz screen; bits 8–11: CPU multiplier |
 | `0x04FFF7F6` | both   | background palette banks: 2 bits per background (BG0 in bits 0–1), 0 = normal |
 | `0x04FFF7F8` | read   | frame width: `320` when the player runs widescreen, else `240` |
 | `0x04FFF7F8` | write  | layers drawn in the widescreen side areas: bits 0–3 BG0–BG3, bit 4 sprites |
@@ -186,6 +187,65 @@ The GBA's 240 columns sit in the middle, with a 40 pixel side area left and righ
 - Savestates keep the wide maps; older states still load.
 - Known gaps: weather sprites and battle transitions only cover the GBA area.
 
+### In-between frames (version 7)
+
+The game runs at its normal 60 frames a second, and a player on a faster screen can show
+frames between two game frames: every background and sprite drawn part of the way back to
+where it was a frame earlier. This is what the phone app's ☰ > FPS 120 and Unlimited show.
+
+- Sprites: the game writes, with the OAM in VBlank, two signed bytes per hardware OAM entry at
+  `0x01006000 + entry * 2`: how far (x, y) that entry moved on screen since the last frame,
+  or −128 when it has no previous position (a new sprite). Moves over 16 pixels count as
+  jumps and are not smoothed.
+- Backgrounds: the player works their movement out from the scroll registers at the top of
+  two frames in a row (text backgrounds only, and only while that layer stays the same).
+- Steps smaller than a pixel need more pixels: an in-between frame is drawn 2× (half-pixel
+  steps) or 4× (quarter-pixel steps) the size. Each of its sub-pixel columns and rows is an
+  ordinary frame drawn with the layers moved by whole pixels, line by line with that frame's
+  own registers, so raster effects stay. Usually 1–4 such frames per in-between frame.
+- Ahead or behind: `behind` > 0 draws a step back toward the frame before (exact); < 0 a
+  step ahead of the newest frame, its movement carried on (a guess, off by at most a step
+  for one refresh when something stops or turns). The phone app shows each new frame at
+  once and then steps ahead, so 120 and Unlimited react as fast as 60.
+- Players: `GBAVideoRenderer.pkxSetInBetween` / `pkxInBetween` (software renderer only;
+  `patches/0004-pokimon-inbetween-frames.patch`), and in the phone app's core
+  `mgbawasm_set_inbetween(on)` and `mgbawasm_render_inbetween(behind, scale)`
+  (`patches/wasm/0003-pokimon-inbetween-frames.patch`). The desktop players don't use it yet.
+- With the smooth filter on, the phone app asks for the passes separately instead
+  (`pkxInBetweenPasses`, `mgbawasm_render_inbetween_passes`), so OmniScale still sees whole
+  game pixels; each output pixel reads the pass for where it lies inside its game pixel
+  (`mobile/www/smooth.js`).
+- In the game: `SetSpriteMotion` and `LoadOam` (src/sprite.c). A frame where the sprites
+  weren't rebuilt (the game lagging) loads "no movement".
+- Savestates from before version 7 still load.
+
+### 120 Hz screens (version 8)
+
+A screen of the game can run at 120 frames a second, all of them real game frames.
+
+- The game writes `0x4600 | 2` to the control register while the current screen supports
+  120 Hz (`0x4600 | 1` otherwise); the player asks for it (`GBAPKXRequestRefresh`, in the
+  phone app's core `mgbawasm_set_refresh(n)`). When both want it, every line takes half as
+  long (504 + 112 cycles), so a frame is half as long and `frameCycles` halves; the CPU runs
+  twice its multiplier, so the game has as much time per 1/60 s as before, and timers and
+  sound, which count cycles, are unchanged. Control bit 3 reads set.
+- Half pixels: at `0x01006400 + entry * 2` (per hardware OAM entry) and `0x01006800 + bg * 2`
+  the game writes x, y: how many quarter pixels (0–3) further right and down that layer is
+  drawn. The player draws them like in-between frames (version 7), with `behind` 0. At
+  120 Hz the motion table is in quarter pixels.
+- In the game (`VBlankIntr` in src/main.c): every screen supports 120 Hz except while linked
+  or while it runs an HBlank DMA raster effect of its own (the scanline effect code's can repeat
+  a frame: `ScanlineEffect_RepeatHBlankDmaTransfer`). The game still builds 60 frames a second;
+  every other VBlank is a half tick that doesn't wake the main loop and shows the frame the game
+  has just built (it goes on screen at the next VBlank) half way there: every sprite
+  (`LoadOamHalfStep` in src/sprite.c), the map's backgrounds (`Overworld_HalfTick`) and, on
+  other screens, any background whose new scroll waits in the GPU register buffer
+  (`HalfStepBgScroll` in src/gpu_regs.c). This adds no delay. A button pressed before a half
+  tick starts the next game frame there instead, so the game answers within 1/120 s. The sound
+  driver keeps its own steady 60 Hz beat, so music doesn't change.
+- `patches/0005-pokimon-120hz-refresh.patch`, `patches/wasm/0004-pokimon-120hz-refresh.patch`.
+  The desktop players stay at 60 Hz. Savestates from before version 8 still load.
+
 ## Player defaults
 
 Widescreen is on unless the player turns it off:
@@ -211,6 +271,10 @@ Fast forward plays the sound sped up instead of dropping it, on every player:
   A speed picked in Emulation > Fast forward speed still wins.
 - SDL: holding Tab runs at 3x with sped-up sound (stock: unbounded, no sound sync).
 - Phone apps: the ▶▶ button, 3x, see `mobile/www/emulator.js`.
+
+Phone apps: ☰ > FPS picks 60 (the game's own frames), 120 (one in-between frame after each)
+or Unlimited (one for every screen refresh, in quarter-pixel steps on screens over 130 Hz).
+The game speed stays normal; more than 60 needs a screen that refreshes faster than 60 Hz.
 
 ## Planned (later versions)
 

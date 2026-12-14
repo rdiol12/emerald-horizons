@@ -290,6 +290,7 @@ u32 CreateSpriteAndAnimate(const struct SpriteTemplate *template, s16 x, s16 y, 
 void DestroySprite(struct Sprite *sprite);
 void ResetOamRange(u32 start, u32 end);
 void LoadOam(void);
+void LoadOamHalfStep(void);
 void SetOamMatrix(u8 matrixNum, u16 a, u16 b, u16 c, u16 d);
 void CalcCenterToCornerVec(struct Sprite *sprite, u8 shape, u8 size, u8 affineMode);
 void SpriteCallbackDummy(struct Sprite *sprite);

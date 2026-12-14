@@ -164,6 +164,8 @@ bool32 CurrentMapHasShadows(void);
 void UpdateAltBgPalettes(u16 palettes);
 void UpdatePalettesWithTime(u32);
 void CB2_Overworld(void);
+bool32 Overworld_IsFieldScreen(void);
+void Overworld_HalfTick(void);
 void SetMainCallback1(void (*cb)(void));
 void CB2_NewGame(void);
 void CB2_WhiteOut(void);

@@ -8,6 +8,13 @@ const EWRAM_SIZE = 0x40000;
 const STATE_EWRAM = 0x21000; // where a GBA savestate keeps EWRAM
 const AUDIO_TARGET = 0.09; // seconds of audio kept queued
 const MAX_FRAMES_PER_TICK = 4;
+// Frame rate choices (the menu's FPS setting). The game always runs at its
+// normal speed, about 60 frames a second. Above that the player shows
+// in-between frames (extended hardware v7, emulator/README.md): 120 adds one
+// between every two game frames, 0 (unlimited) one for every screen refresh.
+// Steps smaller than a pixel need more pixels, so those frames are drawn 2 or
+// 4 times the size: half-pixel steps for 120, quarter-pixel ones above that.
+export const FPS_CHOICES = [60, 120, 0];
 
 export async function loadCore(vendorUrl) {
     if (typeof globalThis.createMgbaModule !== 'function') {
@@ -35,7 +42,14 @@ export class Emulator {
         this.keys = 0;
         this.tapped = 0; // pressed since the last frame, even if let go already
         this.sentKeys = -1;
-        this.speed = 1;
+        this.speed = 1; // fast forward (▶▶) multiplier
+        this.fps = 60; // the FPS setting, 0 = unlimited
+        this.inBetween = false; // the core keeps what in-between frames need
+        this.lastTick = 0;
+        this.refresh = 1000 / 60; // time between screen refreshes, measured
+        this.lastRun = 0; // when the newest game frame was run
+        this.shownAhead = 0; // what is on screen: steps ahead of the newest frame
+        this.shownFrame = -1;
         this.running = false;
         this.frame = 0;
         this.audio = null;
@@ -57,6 +71,7 @@ export class Emulator {
         mod._mgbawasm_set_idle_optimization?.(1);
         this.ewram = -1;
         this.frame = 0;
+        this.refreshWanted = 0; // a new core: ask for the refresh again
         this.framerate = mod._mgbawasm_framerate_micro() / 1e6 || 59.7275;
         this.audioPtr ||= mod._malloc(4096 * 4);
     }
@@ -257,6 +272,40 @@ export class Emulator {
         this.ctx.putImageData(this.image, 0, 0);
     }
 
+    // A frame `behind`/`scale` of the way back toward the last one (negative:
+    // that far ahead), drawn `scale` times the size (0: the newest frame, enlarged).
+    renderScaled(behind, scale) {
+        const mod = this.mod;
+        // The smooth filter scales whole game pixels itself: hand it the passes
+        if (this.smooth?.passes && mod._mgbawasm_render_inbetween_passes) {
+            const ptr = mod._mgbawasm_render_inbetween_passes(behind, scale);
+            const w = mod._mgbawasm_video_width();
+            const h = mod._mgbawasm_video_height();
+            if (ptr && w > 0 && h > 0) {
+                const info = new Int8Array(mod.HEAPU8.buffer, mod._mgbawasm_inbetween_info(), 2 + 2 * scale);
+                const count = info[0];
+                const pixels = mod.HEAPU8.subarray(ptr, ptr + w * h * count * 4);
+                if (this.smooth.drawPasses(pixels, w, h, count, info[1], scale, info.subarray(2))) return;
+            }
+        }
+        const ptr = mod._mgbawasm_render_inbetween(behind, scale);
+        const w = mod._mgbawasm_video_width() * scale;
+        const h = mod._mgbawasm_video_height() * scale;
+        if (!ptr || w <= 0 || h <= 0 || !this.canvas) return this.render();
+        const pixels = mod.HEAPU8.subarray(ptr, ptr + w * h * 4);
+        if (this.smooth) {
+            this.smooth.draw(pixels, w, h);
+            return;
+        }
+        if (!this.image || this.image.width !== w || this.image.height !== h) {
+            this.canvas.width = w;
+            this.canvas.height = h;
+            this.image = this.ctx.createImageData(w, h);
+        }
+        this.image.data.set(pixels);
+        this.ctx.putImageData(this.image, 0, 0);
+    }
+
     // The current picture as PNG bytes (photos from the world features):
     // the game's own pixels, never the smoothed screen.
     screenshotPng() {
@@ -351,6 +400,8 @@ export class Emulator {
         if (this.running) return;
         this.running = true;
         this.wallStart = 0;
+        this.lastTick = 0;
+        this.shownFrame = -1;
         const tick = (now) => {
             if (!this.running) return;
             requestAnimationFrame(tick);
@@ -368,7 +419,23 @@ export class Emulator {
     // sound sped up (higher pitched) instead of dropping it: the player
     // consumes it `speed` times faster, so the game runs that much faster.
     tick(now) {
+        const since = this.lastTick ? now - this.lastTick : 1000 / 60;
+        this.lastTick = now;
+        if (since > 2 && since < 50) this.refresh += (since - this.refresh) * 0.1;
         const mod = this.mod;
+        // 120 and unlimited: the game's map runs at 120 Hz (extended hardware
+        // v8; the game switches to it only where it can), so frames come twice
+        // as often while the game itself keeps its speed and its sound.
+        const refresh = this.fps === 60 ? 1 : 2;
+        if (refresh !== this.refreshWanted && mod._mgbawasm_set_refresh) {
+            this.refreshWanted = refresh;
+            mod._mgbawasm_set_refresh(refresh);
+        }
+        const framerate = mod._mgbawasm_framerate_micro() / 1e6 || 59.7275;
+        if (framerate !== this.framerate) {
+            this.framerate = framerate;
+            this.wallStart = 0;
+        }
         const rate = mod._mgbawasm_sample_rate();
         const playRate = rate * this.speed;
         if (this.audio && rate > 0 && playRate !== this.playRate) {
@@ -383,9 +450,10 @@ export class Emulator {
             frames = deficit > 0 ? Math.ceil(deficit / (rate / this.framerate)) : 0;
             this.wallStart = 0;
         } else {
-            if (!this.wallStart) {
+            if (!this.wallStart || this.wallSpeed !== this.speed) {
                 this.wallStart = now;
                 this.wallFrames = 0;
+                this.wallSpeed = this.speed;
             }
             const due = Math.floor((now - this.wallStart) / 1000 * this.framerate * this.speed);
             frames = due - this.wallFrames;
@@ -396,7 +464,70 @@ export class Emulator {
             this.runFrame();
             this.drainAudio(audioLive);
         }
-        if (frames > 0) this.render();
+        if (frames > 0) this.lastRun = now;
+        this.present(now);
+    }
+
+    // In-between frames on (120 or unlimited, not while fast forwarding)?
+    inBetweenScale() {
+        if (this.fps === 60 || this.speed !== 1 || !this.mod._mgbawasm_render_inbetween) return 1;
+        // Quarter-pixel steps only help a screen faster than 120 Hz
+        return this.fps === 0 && this.refresh < 1000 / 130 ? 4 : 2;
+    }
+
+    // Puts on screen the newest game frame as soon as it has run, then, on
+    // the screen refreshes before the next one, steps ahead of it: everything
+    // carried on the way it was moving. Showing steps behind it instead would
+    // be exact but would show every new frame half a frame late; this way 120
+    // reacts as fast as 60. The guess is off by at most a step when something
+    // stops or turns, for one refresh.
+    present(now) {
+        const scale = this.inBetweenScale();
+        const on = scale > 1;
+        if (on !== this.inBetween) {
+            this.inBetween = on;
+            this.mod._mgbawasm_set_inbetween?.(on ? 1 : 0);
+            this.shownFrame = -1;
+        }
+        if (!on) {
+            if (this.frame !== this.shownFrame) {
+                this.shownFrame = this.frame;
+                this.render();
+                this.countShown(now);
+            }
+            return;
+        }
+        const period = 1000 / this.framerate;
+        // How far past the newest frame this refresh is
+        let ahead = this.frame === this.shownFrame
+            ? Math.min(scale - 1, Math.round((now - this.lastRun) / period * scale))
+            : 0;
+        // 120: just the middle step, and none when the game itself runs at 120 Hz
+        if (this.fps === 120 && ahead) ahead = this.framerate > 100 ? 0 : scale / 2;
+        if (this.frame === this.shownFrame && ahead <= this.shownAhead) return; // nothing new
+        this.shownFrame = this.frame;
+        this.shownAhead = ahead;
+        this.renderScaled(-ahead, scale);
+        this.countShown(now);
+    }
+
+    // Frames put on screen per second, measured over the last second or so.
+    countShown(now) {
+        this.countFrames(now, 1);
+    }
+
+    // Game frames run per second, measured over the last second or so.
+    countFrames(now, frames) {
+        if (!this.fpsSince) {
+            this.fpsSince = now;
+            this.fpsFrames = 0;
+        }
+        this.fpsFrames += frames;
+        if (now - this.fpsSince >= 1000) {
+            this.measuredFps = Math.round(this.fpsFrames * 1000 / (now - this.fpsSince));
+            this.fpsSince = now;
+            this.fpsFrames = 0;
+        }
     }
 }
 

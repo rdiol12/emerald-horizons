@@ -4,7 +4,7 @@
 import { applyBps, crc32, patchInfo, PatchError } from './bps.js';
 import { describeWrongRom, isZip, unzipRom } from './rom.js';
 import { storage, keepData } from './storage.js';
-import { Emulator, loadCore } from './emulator.js';
+import { Emulator, FPS_CHOICES, loadCore } from './emulator.js';
 import { attachControls } from './controls.js';
 import { startBridge } from './bridge.js';
 import { net } from './net.js';
@@ -227,6 +227,7 @@ const dropResumePoint = () => storage.remove('resume').catch(() => {});
 // Settings live with the save in the app's storage; read once at start.
 const prefs = {
     widescreen: true,
+    fps: 60, // 60, 120 or 0 (unlimited): how many game frames a second
     smooth: true, // the smooth filter (smooth.js); off draws plain pixels
     // Phone notifications for online play (docs/notifications.md)
     notify: { on: true, trade: true, friend: true, tour: true, fishing: false },
@@ -279,6 +280,13 @@ function widescreenOn() {
     return prefs.widescreen !== false;
 }
 
+// FPS: frames shown a second at the game's normal speed: 60, 120 (in-between
+// frames), or 0 for unlimited (one for every screen refresh).
+function fpsSetting() {
+    return FPS_CHOICES.includes(prefs.fps) ? prefs.fps : 60;
+}
+
+const fpsLabel = (fps) => fps === 0 ? 'Unlimited' : String(fps);
 // Smooth graphics: on unless turned off.
 function smoothOn() {
     return prefs.smooth !== false;
@@ -308,6 +316,7 @@ async function startGame(game) {
     await loadPrefs();
     const wide = widescreenOn();
     emu.boot(game, { wide });
+    emu.fps = fpsSetting();
     $('#screen').classList.toggle('wide', wide);
     const sram = await storage.get('sram');
     if (sram) {
@@ -393,16 +402,31 @@ async function startGame(game) {
     });
     const menu = $('#menu');
     $('#widescreen-state').textContent = widescreenOn() ? 'on' : 'off';
+    const showFps = () => {
+        const now = emu.measuredFps;
+        $('#fps-state').textContent = fpsLabel(emu.fps) + (emu.fps !== 60 && now ? ` (${now} now)` : '');
+    };
+    showFps();
     $('#smooth-state').textContent = smoothOn() ? 'on' : 'off';
     pushNotifySettings();
     const openNotify = setupNotifyDialog();
     $('#about').textContent = `Version ${build.version}. mGBA (MPL-2.0) and Lua (wasmoon, MIT) inside.`;
-    $('#menu-open').addEventListener('click', () => { release(); persistSave(true); menu.showModal(); });
+    $('#menu-open').addEventListener('click', () => { release(); persistSave(true); showFps(); menu.showModal(); });
     menu.addEventListener('click', async (e) => {
         const action = e.target.closest('[data-action]')?.dataset.action;
         if (action === 'close') menu.close();
         if (action === 'export') exportSave();
         if (action === 'notify') { menu.close(); openNotify(); }
+        if (action === 'fps') {
+            // 60 -> 120 -> Unlimited -> 60; takes effect at once.
+            const next = FPS_CHOICES[(FPS_CHOICES.indexOf(emu.fps) + 1) % FPS_CHOICES.length];
+            emu.fps = next;
+            await setPref('fps', next);
+            showFps();
+            if (next !== 60 && emu.refresh > 1000 / 100) {
+                toast(`${fpsLabel(next)} FPS needs a faster screen: this one shows ${Math.round(1000 / emu.refresh)} frames a second`, 5000);
+            }
+        }
         if (action === 'smooth') {
             await setPref('smooth', !smoothOn());
             $('#smooth-state').textContent = smoothOn() ? 'on' : 'off';

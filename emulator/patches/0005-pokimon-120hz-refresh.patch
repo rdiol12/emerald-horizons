@@ -1,0 +1,375 @@
+diff --git a/include/mgba/internal/gba/memory.h b/include/mgba/internal/gba/memory.h
+index 9e3510e..dba7f76 100644
+--- a/include/mgba/internal/gba/memory.h
++++ b/include/mgba/internal/gba/memory.h
+@@ -152,7 +152,7 @@ void GBAMemoryReset(struct GBA* gba);
+ 
+ // Pokimon extended hardware
+ #define GBA_PKX_ID 0x504B /* "PK" */
+-#define GBA_PKX_VERSION 7
++#define GBA_PKX_VERSION 8
+ #define GBA_PKX_UNLOCK_EWRAM 0x4558 /* "EX": write to GBA_REG_PKX_CONTROL */
+ #define GBA_PKX_CONTROL_EWRAM 0x0001 /* read from GBA_REG_PKX_CONTROL */
+ #define GBA_PKX_ENABLE_OBJ 0x4F41 /* "OA": draw sprites from the extended OAM */
+@@ -161,6 +161,8 @@ void GBAMemoryReset(struct GBA* gba);
+ #define GBA_PKX_CONTROL_INBETWEEN 0x0004 /* v7, read: the player shows in-between frames */
+ #define GBA_PKX_SET_OVERCLOCK 0x4300 /* "C" + multiplier 1..8 in the low bits */
+ #define GBA_PKX_MAX_OVERCLOCK 8
++#define GBA_PKX_SET_REFRESH 0x4600 /* v8, "F" + the fastest refresh the game can run at: 1 (60 Hz) or 2 (120 Hz) */
++#define GBA_PKX_CONTROL_FAST_REFRESH 0x0008 /* v8, read: the screen refreshes at 120 Hz (lines take half as long) */
+ 
+ // A ROM larger than 32 MiB keeps its first 32 MiB at 0x08000000 (mirrored at 0x0A000000, which
+ // the game uses to tag script functions) and shows the rest at 0x0C000000-0x0DFFFFFF.
+@@ -183,6 +185,8 @@ uint32_t GBAPKXLoad(struct GBA* gba, uint32_t address, int width);
+ void GBAPKXStore(struct GBA* gba, uint32_t address, uint32_t value, int width);
+ void GBAPKXWriteControl(struct GBA* gba, uint16_t value);
+ uint16_t GBAPKXReadControl(struct GBA* gba);
++void GBAPKXRequestRefresh(struct GBA* gba, int refresh);
++void GBAPKXUpdateRefresh(struct GBA* gba);
+ void GBAPKXSetExtendedEWRAM(struct GBA* gba, bool enabled);
+ void GBAMemoryClearAGBPrint(struct GBA* gba);
+ 
+diff --git a/include/mgba/internal/gba/video.h b/include/mgba/internal/gba/video.h
+index 1fb9efe..ed8a558 100644
+--- a/include/mgba/internal/gba/video.h
++++ b/include/mgba/internal/gba/video.h
+@@ -252,6 +252,9 @@ struct GBAVideoRenderer {
+ // v7: how far each OAM entry moved since the last frame (in-between frames)
+ #define GBA_PKX_MOTION_OFFSET 0x6000
+ #define GBA_PKX_MOTION_NONE -128 // this entry has no previous position
++// v8: where each OAM entry and background sits between whole pixels, in quarter pixels
++#define GBA_PKX_FRACTION_OFFSET 0x6400
++#define GBA_PKX_BG_FRACTION_OFFSET 0x6800
+ #define GBA_PKX_WIDE_MAP_SIZE 0x800
+ #define GBA_PKX_WIDE_OBJ 0x10
+ DECL_BITFIELD(GBAPKXObjAttr, uint8_t);
+@@ -277,6 +280,11 @@ struct GBAPKXVideo {
+ 	bool wideMapDirty;
+ 	// v7, kept last: savestates from before v7 end here
+ 	int8_t motion[GBA_PKX_OAM_ENTRIES][2]; // per hardware OAM entry: x, y moved since the last frame
++	// v8, kept last: savestates from before v8 end here
++	int8_t fraction[GBA_PKX_OAM_ENTRIES][2]; // per OAM entry: x, y drawn this many quarter pixels further on (0..3)
++	int8_t bgFraction[4][2]; // the same for each background
++	uint8_t refreshSupport; // fastest refresh the game said it runs at (1 or 2)
++	uint8_t refresh; // 1: 60 Hz, 2: 120 Hz (lines half as long); motion is then in quarter pixels
+ };
+ 
+ struct GBAVideo {
+@@ -293,6 +301,7 @@ struct GBAVideo {
+ 	struct GBAPKXVideo pkx;
+ 
+ 	uint32_t frameCounter;
++	uint8_t pkxRefreshRequest; // v8: refresh the player wants (1 or 2), not saved
+ 	int frameskip;
+ 	int frameskipCounter;
+ };
+diff --git a/src/gba/core.c b/src/gba/core.c
+index ee4221c..9715726 100644
+--- a/src/gba/core.c
++++ b/src/gba/core.c
+@@ -932,12 +932,12 @@ static bool _GBACoreLoadExtraState(struct mCore* core, const struct mStateExtdat
+ 		size_t oldSize = offsetof(struct GBAPKXVideo, objTiles);
+ 		size_t v5Size = offsetof(struct GBAPKXVideo, wideMaps); // and from before v6 before the wide maps
+ 		size_t v6Size = offsetof(struct GBAPKXVideo, motion); // and from before v7 before the sprite motion
+-		if ((size_t) item.size == sizeof(gba->video.pkx) || (size_t) item.size == oldSize || (size_t) item.size == v5Size || (size_t) item.size == v6Size) {
++		size_t v7Size = offsetof(struct GBAPKXVideo, fraction); // and from before v8 before the fractions and refresh
++		if ((size_t) item.size == sizeof(gba->video.pkx) || (size_t) item.size == oldSize || (size_t) item.size == v5Size || (size_t) item.size == v6Size || (size_t) item.size == v7Size) {
+ 			memset((uint8_t*) &gba->video.pkx + oldSize, 0, sizeof(gba->video.pkx) - oldSize);
+ 			memcpy(&gba->video.pkx, item.data, item.size);
+ 			gba->video.pkx.paletteDirty = true;
+-			gba->cpu->overclock = gba->video.pkx.overclock ? gba->video.pkx.overclock : 1;
+-			gba->cpu->overclockRemainder = 0;
++			GBAPKXUpdateRefresh(gba); // also sets the CPU multiplier
+ 			gba->video.pkx.oamDirty = true;
+ 			gba->video.pkx.wideMapDirty = true;
+ 			gba->video.renderer->writeOAM(gba->video.renderer, 0);
+@@ -1071,8 +1071,9 @@ static uint32_t _GBACoreFrameCounter(const struct mCore* core) {
+ }
+ 
+ static int32_t _GBACoreFrameCycles(const struct mCore* core) {
+-	UNUSED(core);
+-	return VIDEO_TOTAL_LENGTH;
++	const struct GBA* gba = core->board;
++	// v8: a 120 Hz screen
++	return gba && gba->video.pkx.refresh == 2 ? VIDEO_TOTAL_LENGTH / 2 : VIDEO_TOTAL_LENGTH;
+ }
+ 
+ static int32_t _GBACoreFrequency(const struct mCore* core) {
+diff --git a/src/gba/memory.c b/src/gba/memory.c
+index 20b5c71..9b2de08 100644
+--- a/src/gba/memory.c
++++ b/src/gba/memory.c
+@@ -136,8 +136,15 @@ void GBAPKXWriteControl(struct GBA* gba, uint16_t value) {
+ 			multiplier = GBA_PKX_MAX_OVERCLOCK;
+ 		}
+ 		pkx->overclock = multiplier;
+-		gba->cpu->overclock = multiplier;
+-		gba->cpu->overclockRemainder = 0;
++		GBAPKXUpdateRefresh(gba);
++		return;
++	}
++	if ((value & 0xFFF0) == GBA_PKX_SET_REFRESH) {
++		int support = (value & 0xF) >= 2 ? 2 : 1;
++		if (support != pkx->refreshSupport) {
++			pkx->refreshSupport = support;
++			GBAPKXUpdateRefresh(gba);
++		}
+ 		return;
+ 	}
+ 	switch (value) {
+@@ -167,10 +174,32 @@ uint16_t GBAPKXReadControl(struct GBA* gba) {
+ 	if (gba->video.renderer && gba->video.renderer->pkxInBetweenOn) {
+ 		value |= GBA_PKX_CONTROL_INBETWEEN;
+ 	}
+-	value |= (gba->cpu->overclock > 1 ? gba->cpu->overclock : 1) << 8;
++	if (gba->video.pkx.refresh == 2) {
++		value |= GBA_PKX_CONTROL_FAST_REFRESH;
++	}
++	value |= (gba->video.pkx.overclock > 1 ? gba->video.pkx.overclock : 1) << 8;
+ 	return value;
+ }
+ 
++// v8: the player asks for a 120 Hz screen; the game gets one only if it said it
++// runs at 120 Hz. Lines then take half as long and the CPU runs twice as fast,
++// so the game has as much time and sound plays the same as at 60 Hz.
++void GBAPKXRequestRefresh(struct GBA* gba, int refresh) {
++	gba->video.pkxRefreshRequest = refresh >= 2 ? 2 : 1;
++	GBAPKXUpdateRefresh(gba);
++}
++
++void GBAPKXUpdateRefresh(struct GBA* gba) {
++	struct GBAPKXVideo* pkx = &gba->video.pkx;
++	int refresh = gba->video.pkxRefreshRequest >= 2 && pkx->refreshSupport >= 2 ? 2 : 1;
++	pkx->refresh = refresh;
++	int overclock = (pkx->overclock ? pkx->overclock : 1) * refresh;
++	if (gba->cpu->overclock != overclock) {
++		gba->cpu->overclock = overclock;
++		gba->cpu->overclockRemainder = 0;
++	}
++}
++
+ // Extended video memory at 0x01000000 (region 1, unused on a real GBA):
+ // sprite palettes 16..63, a 512-entry OAM and one attribute byte per entry.
+ static uint8_t* _pkxPointer(struct GBA* gba, uint32_t offset, uint32_t width, int* part) {
+@@ -202,6 +231,15 @@ static uint8_t* _pkxPointer(struct GBA* gba, uint32_t offset, uint32_t width, in
+ 		*part = 6;
+ 		return (uint8_t*) pkx->motion + offset - GBA_PKX_MOTION_OFFSET;
+ 	}
++	// v8: sprite and background fractions
++	if (offset >= GBA_PKX_FRACTION_OFFSET && offset + width <= GBA_PKX_FRACTION_OFFSET + sizeof(pkx->fraction)) {
++		*part = 6;
++		return (uint8_t*) pkx->fraction + offset - GBA_PKX_FRACTION_OFFSET;
++	}
++	if (offset >= GBA_PKX_BG_FRACTION_OFFSET && offset + width <= GBA_PKX_BG_FRACTION_OFFSET + sizeof(pkx->bgFraction)) {
++		*part = 6;
++		return (uint8_t*) pkx->bgFraction + offset - GBA_PKX_BG_FRACTION_OFFSET;
++	}
+ 	// v5: extra sprite tile banks
+ 	if (offset >= GBA_PKX_OBJ_TILE_OFFSET && offset + width <= GBA_PKX_OBJ_TILE_OFFSET + sizeof(pkx->objTiles)) {
+ 		*part = 4;
+@@ -270,7 +308,7 @@ void GBAPKXStore(struct GBA* gba, uint32_t address, uint32_t value, int width) {
+ 	} else if (part == 5) {
+ 		gba->video.pkx.wideMapDirty = true;
+ 	} else if (part == 6) {
+-		// Read only when an in-between frame is drawn
++		// Read only when an in-between frame is drawn (motion and fractions)
+ 	} else {
+ 		gba->video.pkx.oamDirty = true;
+ 	}
+diff --git a/src/gba/renderers/video-software.c b/src/gba/renderers/video-software.c
+index 75054d5..87ad311 100644
+--- a/src/gba/renderers/video-software.c
++++ b/src/gba/renderers/video-software.c
+@@ -1285,6 +1285,8 @@ struct GBAVideoSoftwarePKXInBetween {
+ 	bool prevValid;
+ 	uint16_t prevIo[GBA_REG(BG3VOFS) + 1]; // line 0 registers of the frame before
+ 	uint16_t curIo[GBA_REG(BG3VOFS) + 1];
++	int8_t prevBgFraction[4][2]; // v8: line 0 background fractions of the frame before
++	int8_t curBgFraction[4][2];
+ 	struct GBAObj obj[128];
+ 	struct GBAObj extObj[GBA_PKX_OAM_ENTRIES];
+ 	mColor* pass[PKX_INBETWEEN_MAX_SCALE * PKX_INBETWEEN_MAX_SCALE];
+@@ -1315,6 +1317,12 @@ static void _pkxInBetweenSnapshot(struct GBAVideoSoftwareRenderer* renderer) {
+ 	memcpy(ib->prevIo, ib->curIo, sizeof(ib->curIo));
+ 	ib->prevValid = ib->valid;
+ 	memcpy(ib->curIo, renderer->nextIo, sizeof(ib->curIo));
++	memcpy(ib->prevBgFraction, ib->curBgFraction, sizeof(ib->curBgFraction));
++	if (renderer->d.pkx && renderer->d.pkx->refresh == 2) {
++		memcpy(ib->curBgFraction, renderer->d.pkx->bgFraction, sizeof(ib->curBgFraction));
++	} else {
++		memset(ib->curBgFraction, 0, sizeof(ib->curBgFraction));
++	}
+ 	memcpy(&ib->start, renderer, sizeof(*renderer));
+ 	ib->start.pkxInBetween = NULL;
+ 	ib->valid = true;
+@@ -1330,9 +1338,13 @@ static int _wrapDelta(int value, int bits) {
+ 	return ((value & mask) + half) % (1 << bits) - half;
+ }
+ 
+-// Movement of each background since the last frame, as its picture moved on
+-// screen (the opposite of its scroll registers). Only text backgrounds that
+-// stayed the same layer move.
++static int _pkxFraction(int f) {
++	return f >= 0 && f < 4 ? f : 0;
++}
++
++// Movement of each background since the last frame, in quarter pixels, as its
++// picture moved on screen (the opposite of its scroll registers, plus the
++// change of its fraction). Only text backgrounds that stayed the same layer move.
+ static void _pkxBackgroundMotion(const struct GBAVideoSoftwarePKXInBetween* ib, int dx[4], int dy[4]) {
+ 	int i;
+ 	for (i = 0; i < 4; ++i) {
+@@ -1356,8 +1368,8 @@ static void _pkxBackgroundMotion(const struct GBAVideoSoftwarePKXInBetween* ib,
+ 		if (abs(x) > PKX_INBETWEEN_MAX_STEP || abs(y) > PKX_INBETWEEN_MAX_STEP) {
+ 			continue;
+ 		}
+-		dx[i] = x;
+-		dy[i] = y;
++		dx[i] = 4 * x + _pkxFraction(ib->curBgFraction[i][0]) - _pkxFraction(ib->prevBgFraction[i][0]);
++		dy[i] = 4 * y + _pkxFraction(ib->curBgFraction[i][1]) - _pkxFraction(ib->prevBgFraction[i][1]);
+ 	}
+ }
+ 
+@@ -1468,10 +1480,11 @@ static void _pkxUpscale(const mColor* src, int srcStride, int width, int scale,
+ 
+ // Which whole-pixel moves (k) the layers get in sub-pixel column (or row) p
+ // (a negative behind is ahead: k comes out negative, the layer moves on):
+-// a layer that moved d pixels, drawn `behind`/`scale` of the way back, covers
+-// sub-pixel p of a pixel with what is k = floor((p + behind * d) / scale) pixels back.
+-static int _pkxK(int p, int behind, int d, int scale) {
+-	return _floorDiv(p + behind * d, scale);
++// a layer that moved m quarter pixels and sits f quarter pixels further on
++// (v8), drawn `behind`/`scale` of the way back, covers sub-pixel p of a pixel
++// with what is k = floor((4p + behind * m - f * scale) / (4 * scale)) pixels back.
++static int _pkxK(int p, int behind, int m, int f, int scale) {
++	return _floorDiv(4 * p + behind * m - f * scale, 4 * scale);
+ }
+ 
+ // Draws the passes an in-between frame needs into ib->pass[classY * MAX + classX]
+@@ -1479,25 +1492,33 @@ static int _pkxK(int p, int behind, int d, int scale) {
+ // Returns false when nothing moved (the newest frame is all there is to show).
+ static bool _pkxInBetweenPasses(struct GBAVideoSoftwareRenderer* live, int behind, int scale, int classX[], int classY[], int* nXOut, int* nYOut) {
+ 	struct GBAVideoSoftwarePKXInBetween* ib = live->pkxInBetween;
+-	int bgX[4], bgY[4];
++	// Motion (m) and fractions (f) in quarter pixels
++	int bgX[4], bgY[4], bgFX[4], bgFY[4];
+ 	_pkxBackgroundMotion(ib, bgX, bgY);
+-	static int8_t motionX[GBA_PKX_OAM_ENTRIES], motionY[GBA_PKX_OAM_ENTRIES];
++	static int16_t motionX[GBA_PKX_OAM_ENTRIES], motionY[GBA_PKX_OAM_ENTRIES];
++	static int8_t fracX[GBA_PKX_OAM_ENTRIES], fracY[GBA_PKX_OAM_ENTRIES];
+ 	struct GBAPKXVideo* pkx = live->d.pkx;
++	bool quarter = pkx && pkx->refresh == 2; // v8: motion is in quarter pixels at 120 Hz
+ 	bool moving = false;
+ 	int i;
+ 	for (i = 0; i < 4; ++i) {
+-		moving = moving || bgX[i] || bgY[i];
++		bgFX[i] = _pkxFraction(ib->curBgFraction[i][0]);
++		bgFY[i] = _pkxFraction(ib->curBgFraction[i][1]);
++		moving = moving || (behind && (bgX[i] || bgY[i])) || bgFX[i] || bgFY[i];
+ 	}
+ 	for (i = 0; i < GBA_PKX_OAM_ENTRIES; ++i) {
+ 		int x = pkx ? pkx->motion[i][0] : 0;
+ 		int y = pkx ? pkx->motion[i][1] : 0;
+-		if (x == GBA_PKX_MOTION_NONE || y == GBA_PKX_MOTION_NONE || abs(x) > PKX_INBETWEEN_MAX_STEP || abs(y) > PKX_INBETWEEN_MAX_STEP) {
++		int limit = quarter ? 4 * PKX_INBETWEEN_MAX_STEP : PKX_INBETWEEN_MAX_STEP;
++		if (x == GBA_PKX_MOTION_NONE || y == GBA_PKX_MOTION_NONE || abs(x) > limit || abs(y) > limit) {
+ 			x = 0;
+ 			y = 0;
+ 		}
+-		motionX[i] = x;
+-		motionY[i] = y;
+-		moving = moving || x || y;
++		motionX[i] = quarter ? x : 4 * x;
++		motionY[i] = quarter ? y : 4 * y;
++		fracX[i] = quarter && pkx ? _pkxFraction(pkx->fraction[i][0]) : 0;
++		fracY[i] = quarter && pkx ? _pkxFraction(pkx->fraction[i][1]) : 0;
++		moving = moving || (behind && (motionX[i] || motionY[i])) || fracX[i] || fracY[i];
+ 	}
+ 	if (!moving) {
+ 		return false;
+@@ -1511,10 +1532,10 @@ static bool _pkxInBetweenPasses(struct GBAVideoSoftwareRenderer* live, int behin
+ 		for (q = 0; q < p; ++q) {
+ 			bool same = true;
+ 			for (i = 0; i < 4 && same; ++i) {
+-				same = _pkxK(p, behind, bgX[i], scale) == _pkxK(q, behind, bgX[i], scale);
++				same = _pkxK(p, behind, bgX[i], bgFX[i], scale) == _pkxK(q, behind, bgX[i], bgFX[i], scale);
+ 			}
+ 			for (i = 0; i < GBA_PKX_OAM_ENTRIES && same; ++i) {
+-				same = !motionX[i] || _pkxK(p, behind, motionX[i], scale) == _pkxK(q, behind, motionX[i], scale);
++				same = (!motionX[i] && !fracX[i]) || _pkxK(p, behind, motionX[i], fracX[i], scale) == _pkxK(q, behind, motionX[i], fracX[i], scale);
+ 			}
+ 			if (same) {
+ 				classX[p] = classX[q];
+@@ -1528,10 +1549,10 @@ static bool _pkxInBetweenPasses(struct GBAVideoSoftwareRenderer* live, int behin
+ 		for (q = 0; q < p; ++q) {
+ 			bool same = true;
+ 			for (i = 0; i < 4 && same; ++i) {
+-				same = _pkxK(p, behind, bgY[i], scale) == _pkxK(q, behind, bgY[i], scale);
++				same = _pkxK(p, behind, bgY[i], bgFY[i], scale) == _pkxK(q, behind, bgY[i], bgFY[i], scale);
+ 			}
+ 			for (i = 0; i < GBA_PKX_OAM_ENTRIES && same; ++i) {
+-				same = !motionY[i] || _pkxK(p, behind, motionY[i], scale) == _pkxK(q, behind, motionY[i], scale);
++				same = (!motionY[i] && !fracY[i]) || _pkxK(p, behind, motionY[i], fracY[i], scale) == _pkxK(q, behind, motionY[i], fracY[i], scale);
+ 			}
+ 			if (same) {
+ 				classY[p] = classY[q];
+@@ -1557,12 +1578,12 @@ static bool _pkxInBetweenPasses(struct GBAVideoSoftwareRenderer* live, int behin
+ 			}
+ 			int kx[4], ky[4];
+ 			for (i = 0; i < 4; ++i) {
+-				kx[i] = _pkxK(px, behind, bgX[i], scale);
+-				ky[i] = _pkxK(py, behind, bgY[i], scale);
++				kx[i] = _pkxK(px, behind, bgX[i], bgFX[i], scale);
++				ky[i] = _pkxK(py, behind, bgY[i], bgFY[i], scale);
+ 			}
+ 			for (i = 0; i < GBA_PKX_OAM_ENTRIES; ++i) {
+-				objX[i] = _pkxK(px, behind, motionX[i], scale);
+-				objY[i] = _pkxK(py, behind, motionY[i], scale);
++				objX[i] = _pkxK(px, behind, motionX[i], fracX[i], scale);
++				objY[i] = _pkxK(py, behind, motionY[i], fracY[i], scale);
+ 			}
+ 			mColor** pass = &ib->pass[cy * PKX_INBETWEEN_MAX_SCALE + cx];
+ 			if (!*pass) {
+@@ -1578,8 +1599,9 @@ static bool _pkxInBetweenPasses(struct GBAVideoSoftwareRenderer* live, int behin
+ 
+ static bool _pkxInBetweenUsable(struct GBAVideoSoftwareRenderer* live, int behind, int scale) {
+ 	struct GBAVideoSoftwarePKXInBetween* ib = live->pkxInBetween;
+-	// behind < 0: ahead, the newest frame's movement carried on (a guess)
+-	return ib && ib->valid && behind != 0 && behind > -scale && behind < scale;
++	// behind < 0: ahead, the newest frame's movement carried on (a guess);
++	// behind 0: the newest frame itself, with its fractions (v8)
++	return ib && ib->valid && scale > 1 && behind > -scale && behind < scale;
+ }
+ 
+ static bool GBAVideoSoftwareRendererPKXInBetween(struct GBAVideoRenderer* renderer, int behind, int scale, uint32_t* out, size_t stride) {
+diff --git a/src/gba/video.c b/src/gba/video.c
+index 61a5e18..8a3c639 100644
+--- a/src/gba/video.c
++++ b/src/gba/video.c
+@@ -60,6 +60,7 @@ void GBAVideoInit(struct GBAVideo* video) {
+ 	video->renderer = NULL;
+ 	video->vram = anonymousMemoryMap(GBA_SIZE_VRAM);
+ 	video->frameskip = 0;
++	video->pkxRefreshRequest = 1;
+ 	video->event.name = "GBA Video";
+ 	video->event.callback = NULL;
+ 	video->event.context = video;
+@@ -152,7 +153,8 @@ void GBAVideoAssociateRenderer(struct GBAVideo* video, struct GBAVideoRenderer*
+ void _startHdraw(struct mTiming* timing, void* context, uint32_t cyclesLate) {
+ 	struct GBAVideo* video = context;
+ 	video->event.callback = _startHblank;
+-	mTimingSchedule(timing, &video->event, VIDEO_HDRAW_LENGTH - cyclesLate);
++	// v8: at 120 Hz every line, and so the whole frame, takes half as long
++	mTimingSchedule(timing, &video->event, (video->pkx.refresh == 2 ? VIDEO_HDRAW_LENGTH / 2 : VIDEO_HDRAW_LENGTH) - cyclesLate);
+ 
+ 	++video->vcount;
+ 	if (video->vcount == VIDEO_VERTICAL_TOTAL_PIXELS) {
+@@ -209,7 +211,7 @@ void _startHdraw(struct mTiming* timing, void* context, uint32_t cyclesLate) {
+ void _startHblank(struct mTiming* timing, void* context, uint32_t cyclesLate) {
+ 	struct GBAVideo* video = context;
+ 	video->event.callback = _startHdraw;
+-	mTimingSchedule(timing, &video->event, VIDEO_HBLANK_LENGTH - cyclesLate);
++	mTimingSchedule(timing, &video->event, (video->pkx.refresh == 2 ? VIDEO_HBLANK_LENGTH / 2 : VIDEO_HBLANK_LENGTH) - cyclesLate);
+ 
+ 	// Begin Hblank
+ 	GBARegisterDISPSTAT dispstat = video->p->memory.io[GBA_REG(DISPSTAT)];

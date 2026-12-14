@@ -85,6 +85,24 @@
 #define PKX_WIDE_MARGIN        40
 #define PKX_WIDE_OBJ           0x10
 #define PKX_WIDE_MAP(bg)       (PKX_VIDEO + 0x4000 + (bg) * 0x800)
+// Version 7: in-between frames. Per hardware OAM entry 0..511, two signed bytes: how far
+// (x, y) the entry moved on screen since the last frame, or PKX_MOTION_NONE when it is new.
+// The player draws frames between the last two from it (background movement it works out
+// from the scroll registers). Written with the OAM in VBlank, and only while the player
+// shows in-between frames (PKX_CONTROL_INBETWEEN), so it costs nothing otherwise.
+#define PKX_MOTION           (PKX_VIDEO + 0x6000)
+#define PKX_MOTION_NONE      (-128)
+#define PKX_CONTROL_INBETWEEN 0x0004 // control register, read: the player shows in-between frames
+// Version 8: 120 Hz. Write PKX_SET_REFRESH | 2 to the control register while the current
+// screen runs at 120 ticks a second (PKX_SET_REFRESH | 1 otherwise). If the player wants
+// 120 Hz too, every line then takes half as long (PKX_CONTROL_FAST_REFRESH reads set), the
+// CPU runs twice as fast and sound is unchanged. At 120 Hz, PKX_MOTION is in quarter pixels
+// and PKX_FRACTION (per hardware OAM entry) and PKX_BG_FRACTION (per background) hold
+// x, y: how many quarter pixels (0..3) further right and down the player draws that layer.
+#define PKX_SET_REFRESH      0x4600
+#define PKX_CONTROL_FAST_REFRESH 0x0008
+#define PKX_FRACTION         (PKX_VIDEO + 0x6400)
+#define PKX_BG_FRACTION      (PKX_VIDEO + 0x6800)
 // Version 3: 1 MiB of battery-backed RAM saved with the flash save. CPU access only (no DMA).
 #define PKX_SAVE             (PKX_VIDEO + 0x100000)
 #define PKX_SAVE_SIZE        0x100000

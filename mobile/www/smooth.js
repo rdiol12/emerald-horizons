@@ -26,6 +26,30 @@ out vec4 fragColor;
 
 const MAX_SCALE = 6;
 
+// In-between frames (FPS 120 / Unlimited, emulator/README.md): the core hands
+// over the frame as up to 16 passes at the normal size, stacked in one
+// texture, and which pass each sub-pixel column and row of a game pixel
+// shows. The scaler then works on whole game pixels as always, each output
+// pixel reading the pass for where in its game pixel it lies.
+const PASSES_HEADER = `
+uniform vec2 pkxOutput;   // canvas size
+uniform vec2 pkxNative;   // one pass's size (= texSize)
+uniform float pkxPasses;  // passes stacked in the texture
+uniform float pkxScale;   // sub-pixel steps per game pixel
+uniform float pkxNX;      // passes per pass row
+uniform float pkxColClass[4];
+uniform float pkxRowClass[4];
+vec4 pkxTexture(sampler2D t, vec2 c) {
+    vec2 at = vec2(gl_FragCoord.x, pkxOutput.y - gl_FragCoord.y) / pkxOutput * pkxNative;
+    vec2 sub = min(floor(fract(at) * pkxScale), pkxScale - 1.0);
+    float pass = pkxRowClass[int(sub.y)] * pkxNX + pkxColClass[int(sub.x)];
+    float y = clamp(c.y, 0.5 / pkxNative.y, 1.0 - 0.5 / pkxNative.y);
+    return texture(t, vec2(c.x, (y + pass) / pkxPasses));
+}
+#undef texture2D
+#define texture2D pkxTexture
+`;
+
 export class SmoothScreen {
     static async create(canvas, shaderUrl = 'smooth.fs') {
         let source;
@@ -44,13 +68,15 @@ export class SmoothScreen {
         if (!gl) return null;
         const program = link(gl, VERTEX, FRAGMENT_HEADER + source);
         if (!program) return null;
-        return new SmoothScreen(canvas, gl, program);
+        const passes = link(gl, VERTEX, FRAGMENT_HEADER + PASSES_HEADER + source);
+        return new SmoothScreen(canvas, gl, program, passes);
     }
 
-    constructor(canvas, gl, program) {
+    constructor(canvas, gl, program, passes) {
         this.canvas = canvas;
         this.gl = gl;
         this.program = program;
+        this.passes = passes; // null if it didn't compile: in-between frames then aren't smoothed
         this.texW = 0;
         this.texH = 0;
 
@@ -60,9 +86,8 @@ export class SmoothScreen {
         const buf = gl.createBuffer();
         gl.bindBuffer(gl.ARRAY_BUFFER, buf);
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-        const pos = gl.getAttribLocation(program, 'position');
-        gl.enableVertexAttribArray(pos);
-        gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+        gl.enableVertexAttribArray(0); // 'position', bound to 0 in link()
+        gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 
         this.tex = gl.createTexture();
         gl.activeTexture(gl.TEXTURE0);
@@ -75,7 +100,60 @@ export class SmoothScreen {
         gl.uniform1i(gl.getUniformLocation(program, 'tex'), 0);
         this.texSize = gl.getUniformLocation(program, 'texSize');
         this.outputSize = gl.getUniformLocation(program, 'outputSize');
+        if (passes) {
+            gl.useProgram(passes);
+            gl.uniform1i(gl.getUniformLocation(passes, 'tex'), 0);
+            this.p = {};
+            for (const name of ['texSize', 'outputSize', 'pkxOutput', 'pkxNative', 'pkxPasses', 'pkxScale', 'pkxNX', 'pkxColClass', 'pkxRowClass']) {
+                this.p[name] = gl.getUniformLocation(passes, name);
+            }
+            gl.useProgram(program);
+        }
         gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    }
+
+    // An in-between frame as passes (see PASSES_HEADER): pixels holds `count`
+    // w*h passes one under the other; classes the column then row classes.
+    drawPasses(pixels, w, h, count, nX, scale, classes) {
+        if (!this.passes) return false;
+        const gl = this.gl;
+        const s = this.scaleFor(w, h);
+        if (this.canvas.width !== w * s || this.canvas.height !== h * s) {
+            this.canvas.width = w * s;
+            this.canvas.height = h * s;
+        }
+        this.upload(pixels, w, h * count);
+        gl.useProgram(this.passes);
+        const u = this.p;
+        gl.viewport(0, 0, this.canvas.width, this.canvas.height);
+        gl.uniform2f(u.texSize, w, h);
+        gl.uniform2f(u.outputSize, this.canvas.width, this.canvas.height);
+        gl.uniform2f(u.pkxOutput, this.canvas.width, this.canvas.height);
+        gl.uniform2f(u.pkxNative, w, h);
+        gl.uniform1f(u.pkxPasses, count);
+        gl.uniform1f(u.pkxScale, scale);
+        gl.uniform1f(u.pkxNX, nX);
+        const col = new Float32Array(4), row = new Float32Array(4);
+        for (let i = 0; i < scale; i++) {
+            col[i] = classes[i];
+            row[i] = classes[scale + i];
+        }
+        gl.uniform1fv(u.pkxColClass, col);
+        gl.uniform1fv(u.pkxRowClass, row);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        gl.useProgram(this.program);
+        return true;
+    }
+
+    upload(pixels, w, h) {
+        const gl = this.gl;
+        if (w !== this.texW || h !== this.texH) {
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+            this.texW = w;
+            this.texH = h;
+        } else {
+            gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+        }
     }
 
     // How many screen pixels each game pixel gets: enough to fill the
@@ -96,13 +174,7 @@ export class SmoothScreen {
             this.canvas.width = w * s;
             this.canvas.height = h * s;
         }
-        if (w !== this.texW || h !== this.texH) {
-            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
-            this.texW = w;
-            this.texH = h;
-        } else {
-            gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
-        }
+        this.upload(pixels, w, h);
         gl.viewport(0, 0, this.canvas.width, this.canvas.height);
         gl.uniform2f(this.texSize, w, h);
         gl.uniform2f(this.outputSize, this.canvas.width, this.canvas.height);
@@ -127,6 +199,7 @@ function link(gl, vs, fs) {
     const p = gl.createProgram();
     gl.attachShader(p, v);
     gl.attachShader(p, f);
+    gl.bindAttribLocation(p, 0, 'position');
     gl.linkProgram(p);
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
         console.warn('smooth filter:', gl.getProgramInfoLog(p));
