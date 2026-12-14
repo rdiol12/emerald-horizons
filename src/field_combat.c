@@ -23,6 +23,7 @@
 #include "map_name_popup.h"
 #include "menu.h"
 #include "money.h"
+#include "netplay.h"
 #include "move.h"
 #include "overworld.h"
 #include "palette.h"
@@ -47,6 +48,7 @@
 #include "constants/field_effects.h"
 #include "constants/items.h"
 #include "constants/moves.h"
+#include "constants/netplay.h"
 #include "constants/rgb.h"
 #include "constants/songs.h"
 #include "constants/sound.h"
@@ -153,6 +155,8 @@ struct FieldCombatPrivate
     u8 pausedSprite[SIDE_COUNT]; // 1 + the sprite whose animation sleep or freezing stopped
     u16 looksTimer;
     u8 stumbleEmote[SIDE_COUNT]; // frames before a stumble shows "?" again
+    u8 lastHit;         // the last move used: it landed (or a status move went off)
+    u16 lastEffectiveness; // and its type effectiveness (UQ_4_12)
     u8 nextMessage[48]; // shown when the current one is done
     u8 message[48];
 };
@@ -177,6 +181,10 @@ static void GiveScriptBack(void);
 static bool32 StartEvolutions(void);
 static void PickEnemyMove(void);
 static bool32 IsLedgeTile(s16 x, s16 y);
+static bool32 IsPvp(void);
+static void PvpAttack(enum Move move);
+static void UpdatePvpFoe(void);
+static void TryForfeit(void);
 
 // --- Pokémon -------------------------------------------------------------
 
@@ -1672,7 +1680,8 @@ static void CheckFaints(void)
         return;
     if (AllyObject() != NULL && GetMonData(CurMon(), MON_DATA_HP) == 0)
         OnPlayerMonFainted(CurMon());
-    if (gFieldCombat.state == FIELD_COMBAT_STATE_ACTIVE && EnemyObject() != NULL && GetMonData(EnemyMon(), MON_DATA_HP) == 0)
+    // Against another player, their game says when its Pokémon faints (UpdatePvpFoe).
+    if (gFieldCombat.state == FIELD_COMBAT_STATE_ACTIVE && !IsPvp() && EnemyObject() != NULL && GetMonData(EnemyMon(), MON_DATA_HP) == 0)
         OnEnemyFainted();
 }
 
@@ -1846,8 +1855,11 @@ static void UseStatusMove(u32 atkSide, enum Move move)
     bool32 worked = FALSE;
 
     SetAttackMessage(mon, atkSide == SIDE_FOE, move, TRUE, UQ_4_12(1.0));
+    sCombat.lastHit = TRUE;
+    sCombat.lastEffectiveness = UQ_4_12(1.0);
     if (!TargetsUser(move) && !RollAccuracy(move, atkSide, defSide))
     {
+        sCombat.lastHit = FALSE;
         SideMessage(defSide, COMPOUND_STRING(" avoided it!"), TRUE);
         return;
     }
@@ -1987,6 +1999,8 @@ static void UseDamagingMove(u32 atkSide, enum Move move)
         PlayHitSound(effectiveness);
     }
     SetAttackMessage(attacker, atkSide == SIDE_FOE, move, hit, effectiveness);
+    sCombat.lastHit = hit;
+    sCombat.lastEffectiveness = effectiveness;
     if (hit)
         Drain(atkSide, move, damage);
     if (hit && damage != 0 && move != MOVE_NONE && GetMonData(defender, MON_DATA_HP) != 0)
@@ -2133,7 +2147,10 @@ static void PlayerAttack(void)
             dir = ally->facingDirection;
         ObjectEventSetHeldMovement(ally, GetFaceDirectionMovementAction(dir));
     }
-    UseMove(SIDE_ALLY, move);
+    if (IsPvp())
+        PvpAttack(move);
+    else
+        UseMove(SIDE_ALLY, move);
 }
 
 // The opponent's wind-up is over: it lands if the player's Pokémon is still
@@ -2165,6 +2182,12 @@ static void UpdateEnemy(void)
     struct ObjectEvent *obj = EnemyObject();
     struct ObjectEvent *ally = AllyObject();
     s32 dist;
+
+    if (IsPvp())
+    {
+        UpdatePvpFoe(); // the other player moves it
+        return;
+    }
 
     if (obj == NULL)
     {
@@ -2442,6 +2465,11 @@ static void TryRun(void)
     struct Pokemon *mon = PlayerMon();
     u32 speed, enemySpeed;
 
+    if (IsPvp())
+    {
+        TryForfeit();
+        return;
+    }
     if (sCombat.playerCooldown != 0)
         return;
     if (gFieldCombat.kind == FIELD_COMBAT_TRAINER || sCombat.firstBattle)
@@ -2466,6 +2494,669 @@ static void TryRun(void)
     PlaySE(SE_FLEE);
     SetMessage(COMPOUND_STRING("Got away safely!"));
     EndCombat(B_OUTCOME_RAN);
+}
+
+// --- Fights between players --------------------------------------------------
+
+static bool32 SendOutLead(void);
+static void BeginCommon(enum FieldCombatKind kind);
+static void DetachScript(void);
+//
+// Two players online fight on the map where they stand (the talk menu's
+// Battle, data/scripts/netplay.inc). Each game moves its own Pokémon and
+// owns its HP and status; the other one shows it where that game says it is
+// (PVP_STATE, a few times a second and on every change). The attacker rolls
+// its own attacks, as against the computer, and tells the target's game what
+// happened (PVP_HIT): the damage, a status, confusion, stat changes, which
+// way it is knocked back. Both parties are sent at the start; the players'
+// own parties are as they were afterwards, as after a link battle.
+
+#define PVP_SYNC_FRAMES     20       // a state packet at least this often
+#define PVP_START_TIMEOUT   (20 * 60)
+#define PVP_SILENCE_TIMEOUT (10 * 60) // nothing from the other game for this long: it left
+#define PVP_FORFEIT_FRAMES  120      // press B again within this to give up
+#define PVP_OUTBOX_SIZE     8
+#define PVP_PARTY_PACKETS   (PARTY_SIZE * 2)
+
+// PVP_HIT cmd[3]
+#define PVP_HIT_LANDED      (1 << 0)
+#define PVP_HIT_STATUS      (1 << 1) // cmd[2] is the target's status now
+#define PVP_HIT_CONFUSION   (1 << 2) // cmd[6] is its confusion now
+#define PVP_HIT_FLINCH      (1 << 3)
+#define PVP_HIT_KNOCK_SHIFT 4        // 3 bits: DIR_*
+#define PVP_HIT_EFF_SHIFT   8        // 5 bits: effectiveness >> 10
+#define PVP_HIT_SLOT_SHIFT  13       // 3 bits: the party slot it was aimed at
+
+// PVP_STATE cmd[2]
+#define PVP_STATE_OUT       (1 << 8) // its Pokémon is out on the map
+
+// PVP_END cmd[0]
+#define PVP_END_FAINTED     1
+#define PVP_END_GAVE_UP     2
+
+struct PvpPacket
+{
+    u8 kind;
+    u16 cmd[CMD_LENGTH];
+};
+
+struct PvpPeer
+{
+    s16 x, y;
+    u8 facing;
+    u8 elevation;
+    u8 slot;
+    bool8 out;
+};
+
+struct PvpState
+{
+    u8 sent;            // party packets sent, then READY
+    bool8 peerReady;
+    bool8 gotState;
+    bool8 started;      // both Pokémon went out: the result counts
+    u8 hitsSent;
+    u8 hitsTaken;
+    u8 peerEnd;         // PVP_END_* from the other game
+    u8 forfeitTimer;
+    bool8 gaveUp;
+    u16 timer;
+    u16 silence;
+    u16 syncTimer;
+    u16 lastState[CMD_LENGTH];
+    struct PvpPeer peer;
+    u8 outHead;
+    u8 outCount;
+    struct PvpPacket outbox[PVP_OUTBOX_SIZE];
+};
+
+static EWRAM_DATA struct PvpState sPvp = {0};
+static EWRAM_DATA struct Pokemon sPvpSavedParty[PARTY_SIZE] = {0};
+
+static bool32 IsPvp(void)
+{
+    return gFieldCombat.kind == FIELD_COMBAT_PVP;
+}
+
+static void BufferPvpMessage(u8 *text, const u8 *what)
+{
+    Netplay_BufferSessionPeerName(text);
+    StringAppend(text, what);
+}
+
+// Hits and the end must arrive: they wait here while the ring is full.
+static void PvpQueue(u8 kind, const u16 *cmd)
+{
+    struct PvpPacket *packet;
+
+    if (sPvp.outCount >= PVP_OUTBOX_SIZE)
+        return;
+    packet = &sPvp.outbox[(sPvp.outHead + sPvp.outCount) % PVP_OUTBOX_SIZE];
+    packet->kind = kind;
+    memcpy(packet->cmd, cmd, sizeof(packet->cmd));
+    sPvp.outCount++;
+}
+
+static void PvpFlush(void)
+{
+    while (sPvp.outCount != 0)
+    {
+        struct PvpPacket *packet = &sPvp.outbox[sPvp.outHead];
+        if (!Netplay_SendSessionPacket(packet->kind, 0, packet->cmd))
+            return;
+        sPvp.outHead = (sPvp.outHead + 1) % PVP_OUTBOX_SIZE;
+        sPvp.outCount--;
+    }
+}
+
+static u16 PackNibbles(const s8 *values, u32 count)
+{
+    u32 i;
+    u16 packed = 0;
+    for (i = 0; i < count; i++)
+        packed |= (values[i] & 0xF) << (4 * i);
+    return packed;
+}
+
+static s8 Nibble(u16 packed, u32 i)
+{
+    s32 value = (packed >> (4 * i)) & 0xF;
+    return value >= 8 ? value - 16 : value;
+}
+
+// Half of the Pokémon in our party slot `slot`, for the other game.
+static void PackPartyMon(u32 slot, u32 part, u16 *cmd)
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][slot];
+    u32 i;
+
+    memset(cmd, 0, CMD_LENGTH * sizeof(u16));
+    if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE || GetMonData(mon, MON_DATA_IS_EGG))
+        return;
+    if (part == 0)
+    {
+        cmd[0] = GetMonData(mon, MON_DATA_SPECIES);
+        cmd[1] = GetMonData(mon, MON_DATA_LEVEL) | (IsMonShiny(mon) << 7) | ((GetMonData(mon, MON_DATA_PERSONALITY) & 0xFF) << 8);
+        cmd[2] = GetMonData(mon, MON_DATA_HP);
+        cmd[3] = GetMonData(mon, MON_DATA_MAX_HP);
+        cmd[4] = GetMonData(mon, MON_DATA_STATUS);
+        cmd[5] = GetMonData(mon, MON_DATA_ATK);
+        cmd[6] = GetMonData(mon, MON_DATA_DEF);
+        cmd[7] = GetMonData(mon, MON_DATA_SPATK);
+        return;
+    }
+    cmd[0] = GetMonData(mon, MON_DATA_SPDEF);
+    cmd[1] = GetMonData(mon, MON_DATA_SPEED);
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        cmd[2 + i] = GetMonData(mon, MON_DATA_MOVE1 + i);
+        cmd[6 + i / 2] |= GetMonData(mon, MON_DATA_PP1 + i) << (8 * (i % 2));
+    }
+}
+
+// The other player's Pokémon, as their game sent it.
+static void ReadPartyMon(u32 slot, u32 part, const u16 *cmd)
+{
+    struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][slot];
+    u32 i;
+
+    if (part == 0)
+    {
+        u8 shiny = (cmd[1] >> 7) & 1;
+        u32 status = cmd[4];
+        ZeroMonData(mon);
+        if (cmd[0] == SPECIES_NONE || cmd[0] >= NUM_SPECIES)
+            return;
+        CreateMon(mon, cmd[0], cmd[1] & 0x7F, cmd[1] >> 8, OTID_STRUCT_PRESET(0));
+        SetMonData(mon, MON_DATA_IS_SHINY, &shiny);
+        SetMonData(mon, MON_DATA_MAX_HP, &cmd[3]);
+        SetMonData(mon, MON_DATA_HP, &cmd[2]);
+        SetMonData(mon, MON_DATA_STATUS, &status);
+        SetMonData(mon, MON_DATA_ATK, &cmd[5]);
+        SetMonData(mon, MON_DATA_DEF, &cmd[6]);
+        SetMonData(mon, MON_DATA_SPATK, &cmd[7]);
+        return;
+    }
+    if (GetMonData(mon, MON_DATA_SPECIES) == SPECIES_NONE)
+        return;
+    SetMonData(mon, MON_DATA_SPDEF, &cmd[0]);
+    SetMonData(mon, MON_DATA_SPEED, &cmd[1]);
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        u8 pp = cmd[6 + i / 2] >> (8 * (i % 2));
+        SetMonData(mon, MON_DATA_MOVE1 + i, &cmd[2 + i]);
+        SetMonData(mon, MON_DATA_PP1 + i, &pp);
+    }
+}
+
+// Where our Pokémon is and how it is doing.
+static void PvpSendState(void)
+{
+    struct ObjectEvent *ally = AllyObject();
+    struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
+    struct ObjectEvent *at = ally != NULL ? ally : player;
+    struct Pokemon *mon = CurMon();
+    const struct Fighter *fighter = &sCombat.fighter[SIDE_ALLY];
+    u16 cmd[CMD_LENGTH];
+
+    cmd[0] = at->currentCoords.x;
+    cmd[1] = at->currentCoords.y;
+    cmd[2] = at->facingDirection | (at->currentElevation << 4) | (ally != NULL ? PVP_STATE_OUT : 0);
+    cmd[3] = gFieldCombat.playerSlot | (sPvp.hitsTaken << 8);
+    cmd[4] = GetMonData(mon, MON_DATA_HP);
+    cmd[5] = GetMonData(mon, MON_DATA_STATUS);
+    cmd[6] = PackNibbles(&fighter->stages[0], 4);
+    cmd[7] = PackNibbles(&fighter->stages[4], 3) | (min(fighter->confusion, 15) << 12);
+    if (sPvp.syncTimer < PVP_SYNC_FRAMES && memcmp(cmd, sPvp.lastState, sizeof(cmd)) == 0)
+        return;
+    if (sPvp.outCount != 0 || !Netplay_SendSessionPacket(NETPLAY_PACKET_PVP_STATE, 0, cmd))
+        return;
+    memcpy(sPvp.lastState, cmd, sizeof(cmd));
+    sPvp.syncTimer = 0;
+}
+
+static void PvpReadState(const u16 *cmd)
+{
+    struct Pokemon *mon;
+    u32 slot = cmd[3] & 0xFF;
+    u32 i;
+
+    if (slot >= PARTY_SIZE)
+        return;
+    sPvp.peer.x = cmd[0];
+    sPvp.peer.y = cmd[1];
+    sPvp.peer.facing = cmd[2] & 0xF;
+    sPvp.peer.elevation = (cmd[2] >> 4) & 0xF;
+    sPvp.peer.out = (cmd[2] & PVP_STATE_OUT) != 0;
+    sPvp.peer.slot = slot;
+    sPvp.gotState = TRUE;
+    // Until it has seen all our hits, its HP is from before one of them.
+    if ((cmd[3] >> 8) != sPvp.hitsSent)
+        return;
+    mon = &gParties[B_TRAINER_OPPONENT_A][slot];
+    if (GetMonData(mon, MON_DATA_SPECIES) != SPECIES_NONE)
+    {
+        u32 hp = min(cmd[4], GetMonData(mon, MON_DATA_MAX_HP)), status = cmd[5];
+        SetMonData(mon, MON_DATA_HP, &hp);
+        SetMonData(mon, MON_DATA_STATUS, &status);
+    }
+    if (slot == gFieldCombat.enemyPartyIndex)
+    {
+        for (i = 0; i < STAGE_COUNT; i++)
+            sCombat.fighter[SIDE_FOE].stages[i] = Nibble(i < 4 ? cmd[6] : cmd[7], i % 4);
+        sCombat.fighter[SIDE_FOE].confusion = cmd[7] >> 12;
+    }
+}
+
+// What a status the other player's attack gave ours is called.
+static const u8 *StatusText(u32 status, u8 *emotion)
+{
+    *emotion = FOLLOWER_EMOTION_SAD;
+    if (status & STATUS1_SLEEP)
+    {
+        *emotion = FOLLOWER_EMOTION_PENSIVE;
+        return COMPOUND_STRING(" fell asleep!");
+    }
+    if (status & STATUS1_TOXIC_POISON)
+    {
+        *emotion = FOLLOWER_EMOTION_POISONED;
+        return COMPOUND_STRING(" was badly poisoned!");
+    }
+    if (status & STATUS1_POISON)
+    {
+        *emotion = FOLLOWER_EMOTION_POISONED;
+        return COMPOUND_STRING(" was poisoned!");
+    }
+    if (status & STATUS1_BURN)
+    {
+        *emotion = FOLLOWER_EMOTION_ANGRY;
+        return COMPOUND_STRING(" was burned!");
+    }
+    if (status & STATUS1_FREEZE)
+        return COMPOUND_STRING(" was frozen solid!");
+    if (status & STATUS1_FROSTBITE)
+        return COMPOUND_STRING(" got frostbite!");
+    *emotion = FOLLOWER_EMOTION_SURPRISE;
+    return COMPOUND_STRING(" is paralyzed!");
+}
+
+// Our attack went off on our copy of their Pokémon: their game hears what
+// it did. Their Pokémon is theirs to move, so no knockback here.
+static void PvpAttack(enum Move move)
+{
+    struct Pokemon *foe = EnemyMon();
+    struct Fighter before = sCombat.fighter[SIDE_FOE];
+    u32 hp = GetMonData(foe, MON_DATA_HP), status = GetMonData(foe, MON_DATA_STATUS);
+    u32 i, newHp, newStatus, flags = 0;
+    s8 deltas[STAGE_COUNT + 1] = {0};
+    u16 cmd[CMD_LENGTH];
+
+    sCombat.enemyStun = 0;
+    sCombat.enemyKnock = DIR_NONE;
+    sCombat.lastHit = FALSE;
+    sCombat.lastEffectiveness = UQ_4_12(1.0);
+    UseMove(SIDE_ALLY, move);
+
+    newHp = GetMonData(foe, MON_DATA_HP);
+    newStatus = GetMonData(foe, MON_DATA_STATUS);
+    if (sCombat.lastHit)
+        flags |= PVP_HIT_LANDED;
+    if (newStatus != status)
+        flags |= PVP_HIT_STATUS;
+    if (sCombat.fighter[SIDE_FOE].confusion != before.confusion)
+        flags |= PVP_HIT_CONFUSION;
+    if (sCombat.enemyStun >= STUN_FRAMES * 3)
+        flags |= PVP_HIT_FLINCH;
+    flags |= (sCombat.enemyKnock & 7) << PVP_HIT_KNOCK_SHIFT;
+    flags |= min(sCombat.lastEffectiveness >> 10, 31) << PVP_HIT_EFF_SHIFT;
+    flags |= gFieldCombat.enemyPartyIndex << PVP_HIT_SLOT_SHIFT;
+    for (i = 0; i < STAGE_COUNT; i++)
+        deltas[i] = sCombat.fighter[SIDE_FOE].stages[i] - before.stages[i];
+
+    cmd[0] = move;
+    cmd[1] = newHp < hp ? hp - newHp : 0;
+    cmd[2] = newStatus;
+    cmd[3] = flags;
+    cmd[4] = PackNibbles(&deltas[0], 4);
+    cmd[5] = PackNibbles(&deltas[4], 4);
+    cmd[6] = sCombat.fighter[SIDE_FOE].confusion;
+    cmd[7] = ++sPvp.hitsSent;
+    PvpQueue(NETPLAY_PACKET_PVP_HIT, cmd);
+    sCombat.enemyStun = 0;
+    sCombat.enemyKnock = DIR_NONE;
+}
+
+// The other player's attack, as their game rolled it.
+static void PvpTakeHit(const u16 *cmd)
+{
+    struct Pokemon *mon = CurMon();
+    struct ObjectEvent *ally = AllyObject(), *foe = EnemyObject();
+    enum Move move = cmd[0];
+    u32 damage = cmd[1], flags = cmd[3], i;
+    uq4_12_t effectiveness = ((flags >> PVP_HIT_EFF_SHIFT) & 31) << 10;
+    bool32 landed = (flags & PVP_HIT_LANDED) != 0;
+    s32 raised = 0;
+
+    sPvp.hitsTaken = cmd[7];
+    if (gFieldCombat.state != FIELD_COMBAT_STATE_ACTIVE)
+        return;
+    if (move >= MOVES_COUNT)
+        move = MOVE_NONE;
+    if (foe != NULL && ally != NULL && IsObjectFree(foe) && !TargetsUser(move))
+        FaceToward(foe, ally);
+    SetAttackMessage(EnemyMon(), TRUE, move, landed, effectiveness);
+    // It was aimed at a Pokémon that has gone back in since.
+    if (ally == NULL || ((flags >> PVP_HIT_SLOT_SHIFT) & 7) != gFieldCombat.playerSlot || GetMonData(mon, MON_DATA_HP) == 0)
+        return;
+
+    if (landed && damage != 0)
+    {
+        LoseHp(SIDE_ALLY, damage);
+        sCombat.allyStun = STUN_FRAMES;
+        sCombat.allyKnock = (flags >> PVP_HIT_KNOCK_SHIFT) & 7;
+        if (sCombat.allyKnock == DIR_NONE && foe != NULL)
+            sCombat.allyKnock = DirectionToward(foe->currentCoords.x, foe->currentCoords.y,
+                                                ally->currentCoords.x, ally->currentCoords.y, FALSE);
+        gFieldCombat.hitsTaken++;
+        if (effectiveness > UQ_4_12(1.0) || damage * 4 >= GetMonData(mon, MON_DATA_MAX_HP))
+            StartShake();
+        ShowHitEffect(ally, move, effectiveness);
+    }
+    if (landed && (move == MOVE_NONE || GetMoveCategory(move) != DAMAGE_CATEGORY_STATUS))
+        PlayHitSound(effectiveness);
+    if (flags & PVP_HIT_STATUS)
+    {
+        u32 old = GetMonData(mon, MON_DATA_STATUS), status = cmd[2];
+        SetMonData(mon, MON_DATA_STATUS, &status);
+        if ((status & STATUS1_ANY) && !(old & STATUS1_ANY))
+        {
+            u8 emotion;
+            SideMessage(SIDE_ALLY, StatusText(status, &emotion), TRUE);
+            Emote(SIDE_ALLY, emotion);
+            sCombat.fighter[SIDE_ALLY].toxic = 0;
+        }
+    }
+    if (flags & PVP_HIT_CONFUSION)
+    {
+        if (cmd[6] != 0 && sCombat.fighter[SIDE_ALLY].confusion == 0)
+        {
+            SideMessage(SIDE_ALLY, COMPOUND_STRING(" is confused!"), TRUE);
+            Emote(SIDE_ALLY, FOLLOWER_EMOTION_CURIOUS);
+        }
+        sCombat.fighter[SIDE_ALLY].confusion = cmd[6];
+    }
+    if (flags & PVP_HIT_FLINCH)
+        sCombat.allyStun = STUN_FRAMES * 3;
+    for (i = 0; i < STAGE_COUNT; i++)
+    {
+        s32 delta = Nibble(cmd[4 + i / 4], i % 4);
+        s32 stage = sCombat.fighter[SIDE_ALLY].stages[i] + delta;
+        sCombat.fighter[SIDE_ALLY].stages[i] = max(-6, min(6, stage));
+        raised += delta;
+    }
+    if (raised > 0)
+        SideMessage(SIDE_ALLY, COMPOUND_STRING("'s stats rose!"), TRUE);
+    else if (raised < 0)
+        SideMessage(SIDE_ALLY, COMPOUND_STRING("'s stats fell!"), TRUE);
+    CheckFaints();
+}
+
+static void PvpReceive(void)
+{
+    const struct NetplayPacket *packet;
+
+    while ((packet = Netplay_PeekSessionPacket()) != NULL)
+    {
+        u32 slot = packet->filler2 & 0xFF, part = packet->filler2 >> 8;
+        switch (packet->kind)
+        {
+        case NETPLAY_PACKET_PVP_MON:
+            if (slot < PARTY_SIZE && part < 2 && !sPvp.peerReady)
+                ReadPartyMon(slot, part, packet->cmd);
+            break;
+        case NETPLAY_PACKET_PVP_READY:
+            sPvp.peerReady = TRUE;
+            break;
+        case NETPLAY_PACKET_PVP_STATE:
+            if (sPvp.peerReady)
+                PvpReadState(packet->cmd);
+            break;
+        case NETPLAY_PACKET_PVP_HIT:
+            PvpTakeHit(packet->cmd);
+            break;
+        case NETPLAY_PACKET_PVP_END:
+            sPvp.peerEnd = packet->cmd[0] != 0 ? packet->cmd[0] : PVP_END_FAINTED;
+            break;
+        }
+        sPvp.silence = 0;
+        Netplay_PopSessionPacket();
+    }
+}
+
+// Their Pokémon follows what their game says: a step at a time when it is
+// one away, a hop down a ledge, otherwise straight there. A different
+// Pokémon (a switch, or after a faint) takes its place.
+static void UpdatePvpFoe(void)
+{
+    struct ObjectEvent *obj = EnemyObject();
+    struct Pokemon *mon = &gParties[B_TRAINER_OPPONENT_A][sPvp.peer.slot];
+    u8 text[48];
+    s16 dx, dy;
+
+    if (!sPvp.gotState)
+        return;
+    if (obj != NULL && (!sPvp.peer.out || sPvp.peer.slot != gFieldCombat.enemyPartyIndex || GetMonData(EnemyMon(), MON_DATA_HP) == 0))
+    {
+        if (GetMonData(EnemyMon(), MON_DATA_HP) == 0)
+        {
+            PlayCry_ByMode(GetMonData(EnemyMon(), MON_DATA_SPECIES), 0, CRY_MODE_FAINT);
+            StringCopy(text, COMPOUND_STRING("Foe "));
+            StringAppend(text, GetSpeciesName(GetMonData(EnemyMon(), MON_DATA_SPECIES)));
+            StringAppend(text, COMPOUND_STRING(" fainted!"));
+            SetMessage(text);
+        }
+        ClearLooks(SIDE_FOE);
+        RemoveObjectEvent(obj);
+        gFieldCombat.enemyObjectEventId = OBJECT_EVENTS_COUNT;
+        return;
+    }
+    if (obj == NULL)
+    {
+        u8 objId;
+        if (!sPvp.peer.out || !IsLiveMon(mon))
+            return;
+        gFieldCombat.enemyPartyIndex = sPvp.peer.slot;
+        objId = SpawnMonObject(mon, LOCALID_FIELD_COMBAT_MON, sPvp.peer.x, sPvp.peer.y, sPvp.peer.elevation);
+        if (objId >= OBJECT_EVENTS_COUNT)
+            return;
+        gFieldCombat.enemyObjectEventId = objId;
+        gFieldCombat.enemyMaxHp = GetMonData(mon, MON_DATA_MAX_HP);
+        sCombat.enemyLocalId = LOCALID_FIELD_COMBAT_MON;
+        sCombat.spawnedEnemy = TRUE;
+        sCombat.shownEnemyHp = GetMonData(mon, MON_DATA_HP);
+        ObjectEventTurn(&gObjectEvents[objId], sPvp.peer.facing);
+        PlaySE(SE_BALL_OPEN);
+        PlayCry_Normal(GetMonData(mon, MON_DATA_SPECIES), 0);
+        HandleSetPokedexFlagFromMon(mon, FLAG_SET_SEEN);
+        BufferPvpMessage(text, COMPOUND_STRING(" sent out "));
+        StringAppend(text, GetSpeciesName(GetMonData(mon, MON_DATA_SPECIES)));
+        StringAppend(text, COMPOUND_STRING("!"));
+        SetMessage(text);
+        return;
+    }
+    if (!IsObjectFree(obj))
+        return;
+    UnlockFacingWhenLanded(obj);
+    dx = sPvp.peer.x - obj->currentCoords.x;
+    dy = sPvp.peer.y - obj->currentCoords.y;
+    if (dx == 0 && dy == 0)
+    {
+        if (obj->facingDirection != sPvp.peer.facing && sPvp.peer.facing >= DIR_SOUTH && sPvp.peer.facing <= DIR_EAST)
+            ObjectEventSetHeldMovement(obj, GetFaceDirectionMovementAction(sPvp.peer.facing));
+        return;
+    }
+    obj->currentElevation = sPvp.peer.elevation;
+    if (abs(dx) + abs(dy) == 1)
+    {
+        ObjectEventSetHeldMovement(obj, GetWalkFastMovementAction(DirectionToward(0, 0, dx, dy, FALSE)));
+        return;
+    }
+    if ((abs(dx) == 2 && dy == 0) || (dx == 0 && abs(dy) == 2))
+    {
+        enum Direction dir = DirectionToward(0, 0, dx, dy, FALSE);
+        s16 x = obj->currentCoords.x, y = obj->currentCoords.y;
+        MoveCoords(dir, &x, &y);
+        if (IsLedgeTile(x, y))
+        {
+            ObjectEventSetHeldMovement(obj, GetJump2MovementAction(dir));
+            return;
+        }
+    }
+    MoveObjectEventToMapCoords(obj, sPvp.peer.x, sPvp.peer.y);
+    ObjectEventTurn(obj, sPvp.peer.facing);
+}
+
+// Every frame of a fight with another player, whatever else is going on:
+// packets in and out, and whether they are still there.
+static void UpdatePvpLink(void)
+{
+    u8 text[48];
+
+    PvpReceive();
+    PvpFlush();
+    if (sPvp.forfeitTimer != 0)
+        sPvp.forfeitTimer--;
+    sPvp.syncTimer++;
+    if (gFieldCombat.state != FIELD_COMBAT_STATE_ACTIVE)
+        return;
+    PvpSendState();
+    if (sPvp.peerEnd != 0)
+    {
+        BufferPvpMessage(text, sPvp.peerEnd == PVP_END_GAVE_UP ? COMPOUND_STRING(" gave up!")
+                                                                : COMPOUND_STRING(" is out of POKéMON!"));
+        SetMessage(text);
+        EndCombat(B_OUTCOME_WON);
+    }
+    else if (!Netplay_InFieldBattle() || ++sPvp.silence > PVP_SILENCE_TIMEOUT)
+    {
+        BufferPvpMessage(text, COMPOUND_STRING(" left the battle."));
+        SetMessage(text);
+        EndCombat(B_OUTCOME_WON);
+    }
+}
+
+// Both games send their party, then send their first Pokémon out.
+static void TryActivatePvp(void)
+{
+    u16 cmd[CMD_LENGTH];
+
+    if (ScriptContext_IsEnabled() || gPaletteFade.active)
+        return;
+    PvpReceive();
+    if (!Netplay_InFieldBattle() || ++sPvp.timer > PVP_START_TIMEOUT)
+    {
+        SetMessage(COMPOUND_STRING("The other player didn't answer."));
+        EndCombat(B_OUTCOME_DREW);
+        return;
+    }
+    while (sPvp.sent <= PVP_PARTY_PACKETS)
+    {
+        bool32 sent;
+        if (sPvp.sent < PVP_PARTY_PACKETS)
+        {
+            u32 slot = sPvp.sent / 2, part = sPvp.sent % 2;
+            PackPartyMon(slot, part, cmd);
+            sent = Netplay_SendSessionPacket(NETPLAY_PACKET_PVP_MON, slot | (part << 8), cmd);
+        }
+        else
+        {
+            memset(cmd, 0, sizeof(cmd));
+            cmd[0] = PARTY_SIZE;
+            sent = Netplay_SendSessionPacket(NETPLAY_PACKET_PVP_READY, 0, cmd);
+        }
+        if (!sent)
+            return; // the ring is full: the rest next frame
+        sPvp.sent++;
+    }
+    if (!sPvp.peerReady)
+        return;
+
+    if (!SendOutLead())
+    {
+        SetMessage(COMPOUND_STRING("No POKéMON can fight!"));
+        EndCombat(B_OUTCOME_DREW);
+        return;
+    }
+    sPvp.started = TRUE;
+    sPvp.syncTimer = PVP_SYNC_FRAMES; // where it is, right away
+    gFieldCombat.enemyPartyIndex = 0;
+    gFieldCombat.enemyMaxHp = GetMonData(EnemyMon(), MON_DATA_MAX_HP);
+    sCombat.participants = 1 << gFieldCombat.playerSlot;
+    UnfreezeObjectEvents();
+    UnlockPlayerFieldControls();
+    gFieldCombat.state = FIELD_COMBAT_STATE_ACTIVE;
+    sCombat.playerCooldown = ENEMY_FIRST_ATTACK;
+    PlayNewMapMusic(MUS_VS_TRAINER);
+    OpenHud();
+    PvpSendState();
+}
+
+// B against another player: press it twice to give up.
+static void TryForfeit(void)
+{
+    if (sPvp.forfeitTimer == 0)
+    {
+        sPvp.forfeitTimer = PVP_FORFEIT_FRAMES;
+        SetMessage(COMPOUND_STRING("Press B again to give up."));
+        return;
+    }
+    sPvp.gaveUp = TRUE;
+    SetMessage(COMPOUND_STRING("You gave up..."));
+    EndCombat(B_OUTCOME_LOST);
+}
+
+// The fight is over: tell the other game if we lost, and the ladder.
+static void PvpOnEnd(u8 outcome)
+{
+    u16 cmd[CMD_LENGTH] = {0};
+
+    if (!sPvp.started)
+        return;
+    if (outcome == B_OUTCOME_LOST)
+    {
+        cmd[0] = sPvp.gaveUp ? PVP_END_GAVE_UP : PVP_END_FAINTED;
+        PvpQueue(NETPLAY_PACKET_PVP_END, cmd);
+        PvpFlush();
+    }
+    Netplay_ReportResult(outcome == B_OUTCOME_WON ? NETPLAY_RESULT_WON
+                       : outcome == B_OUTCOME_LOST ? NETPLAY_RESULT_LOST : NETPLAY_RESULT_DRAW);
+    if (outcome == B_OUTCOME_WON)
+        PlayNewMapMusic(MUS_VICTORY_TRAINER);
+}
+
+// Back to the party the player had, and the session is over.
+static void PvpFinish(void)
+{
+    PvpFlush();
+    while (Netplay_PeekSessionPacket() != NULL)
+        Netplay_PopSessionPacket();
+    memcpy(gParties[B_TRAINER_PLAYER], sPvpSavedParty, sizeof(sPvpSavedParty));
+    Netplay_EndSession();
+}
+
+void FieldCombat_StartPvp(void)
+{
+    u32 i;
+
+    BeginCommon(FIELD_COMBAT_PVP);
+    memset(&sPvp, 0, sizeof(sPvp));
+    // A friendly match, as at the cable club: everyone at full health, and
+    // the party as it was afterwards.
+    memcpy(sPvpSavedParty, gParties[B_TRAINER_PLAYER], sizeof(sPvpSavedParty));
+    HealPlayerParty();
+    for (i = 0; i < PARTY_SIZE; i++)
+        ZeroMonData(&gParties[B_TRAINER_OPPONENT_A][i]);
+    DetachScript();
 }
 
 // --- Starting and ending ---------------------------------------------------
@@ -2676,6 +3367,8 @@ static void EndCombat(u8 outcome)
         UpdateShake();
     }
 
+    if (IsPvp())
+        PvpOnEnd(outcome);
     if (sCombat.roamer)
     {
         UpdateRoamerHPStatus(&gParties[B_TRAINER_OPPONENT_A][0]);
@@ -2694,7 +3387,7 @@ static void EndCombat(u8 outcome)
     }
     else if (outcome == B_OUTCOME_WON || outcome == B_OUTCOME_CAUGHT)
     {
-        if (gFieldCombat.kind != FIELD_COMBAT_TRAINER)
+        if (gFieldCombat.kind != FIELD_COMBAT_TRAINER && !IsPvp())
             PlayNewMapMusic(MUS_VICTORY_WILD);
     }
     LockPlayerFieldControls();
@@ -2761,6 +3454,10 @@ static void FinishCombat(void)
     bool32 lost = outcome == B_OUTCOME_LOST;
     u8 kind = gFieldCombat.kind;
 
+    // The party as it was before a fight with another player, before the
+    // following Pokémon comes back: it stays the one it was.
+    if (kind == FIELD_COMBAT_PVP)
+        PvpFinish();
     ClearStatusLooks();
     CloseHud();
     UnfreezeObjectEvents();
@@ -2771,6 +3468,8 @@ static void FinishCombat(void)
 
     if (kind == FIELD_COMBAT_TRAINER)
         lost = BattleSetup_OnFieldTrainerCombatEnd(outcome);
+    if (kind == FIELD_COMBAT_PVP)
+        lost = FALSE; // a friendly match: nobody blacks out
     if (sCombat.firstBattle && lost)
     {
         lost = FALSE; // Birch's battle can't be lost: the starter is healed.
@@ -2854,7 +3553,10 @@ void FieldCombat_Update(void)
     case FIELD_COMBAT_STATE_OFF:
         return;
     case FIELD_COMBAT_STATE_PENDING:
-        TryActivate();
+        if (IsPvp())
+            TryActivatePvp();
+        else
+            TryActivate();
         return;
     case FIELD_COMBAT_STATE_EVOLVING:
         // Back on the map from the evolution scenes.
@@ -2865,6 +3567,8 @@ void FieldCombat_Update(void)
         GiveScriptBack();
         return;
     case FIELD_COMBAT_STATE_ENDING:
+        if (IsPvp())
+            PvpFlush(); // the last word gets out
         ClearStatusLooks();
         UpdateFlicker();
         UpdateHpBars();
@@ -2877,6 +3581,13 @@ void FieldCombat_Update(void)
         return;
     }
 
+    // The other player's game doesn't wait for anything.
+    if (IsPvp())
+    {
+        UpdatePvpLink();
+        if (gFieldCombat.state != FIELD_COMBAT_STATE_ACTIVE)
+            return;
+    }
     // A menu, a message or another script took over: the fight waits.
     if (gMain.callback2 != CB2_Overworld || ArePlayerFieldControlsLocked())
         return;
@@ -2890,7 +3601,8 @@ void FieldCombat_Update(void)
     {
         sCombat.turnTimer = 0;
         TickStatus(SIDE_ALLY);
-        TickStatus(SIDE_FOE);
+        if (!IsPvp()) // their game ticks theirs
+            TickStatus(SIDE_FOE);
         CheckFaints();
         if (gFieldCombat.state != FIELD_COMBAT_STATE_ACTIVE)
             return;

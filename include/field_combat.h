@@ -14,6 +14,7 @@ enum FieldCombatKind
     FIELD_COMBAT_WILD,       // a wild Pokémon; can be caught, no script
     FIELD_COMBAT_WILD_SCRIPTED, // setwildbattle/dowildbattle, legendaries, the starter: a script waits
     FIELD_COMBAT_TRAINER,    // a trainer's party, one Pokémon at a time; a script waits
+    FIELD_COMBAT_PVP,        // another player online: each game moves its own Pokémon; a script waits
 };
 
 enum FieldCombatState
@@ -62,6 +63,10 @@ void FieldCombat_StartScriptedWild(void);
 void FieldCombat_StartFirstBattle(void);
 // The parties are gParties[B_TRAINER_OPPONENT_A] (and _B for two trainers).
 void FieldCombat_StartTrainer(void);
+// A fight with the player we're in a netplay battle session with
+// (special, data/scripts/netplay.inc). The parties are exchanged first;
+// the players' own parties are as before afterwards, as in a link battle.
+void FieldCombat_StartPvp(void);
 
 extern const u8 FieldCombat_EventScript_TrainerDefeated[];
 

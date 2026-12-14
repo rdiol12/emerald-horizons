@@ -43,6 +43,13 @@ out.
 
 ![Another player walking around Oldale Town](docs/images/online-together.gif)
 
+**Battle other players right where you meet them.** Talk to someone and
+pick Battle: you each send a Pokémon out and fight it out on the map, both
+steering your own. It's a friendly match, so your party is back to how it
+was afterwards, and the result goes on the ladder.
+
+![Two players battling in Oldale Town](docs/images/field-combat-pvp.gif)
+
 ## New maps
 
 More than twenty new places to explore, each with its own quests, trainers,

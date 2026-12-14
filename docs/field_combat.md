@@ -164,7 +164,39 @@ They follow the single battles of the games:
 | Scripted wild battles: legendaries, Regis, Latis, `setwildbattle`/`dowildbattle` | Appear next to you; the script continues with the result in `VAR_RESULT` (`B_OUTCOME_*`) |
 | Birch's battle with your new starter | On Route 101; you can't lose it |
 | Trainers, gym leaders, the Elite Four, rivals, two trainers at once | Each trainer sends out their Pokémon one at a time next to them. Beating them gives the prize money and their defeated line, then their script goes on as after a battle |
-| Battles between players (talking to a player, the quick-match desk) | Removed |
+| Battles between players: talk to another player and pick **Battle** | Both of you send your Pokémon out where you stand and fight on the map; see below. The quick-match desk is gone |
+
+## Fighting another player
+
+Talk to another player online and pick **Battle**; once they say yes, both
+of you send your first Pokémon out where you stand, and each of you steers
+your own. It plays like any fight (same controls, cooldowns, statuses,
+knockback, switching with R), with a few differences:
+
+- It is a friendly match, as at the cable club: both parties start at full
+  health, and afterwards your party is exactly as it was before (HP, PP,
+  statuses). Nobody blacks out, nothing is caught, and no experience is
+  given.
+- You win when the other player has no Pokémon left, gives up, or leaves.
+  B twice (within two seconds) gives up.
+- The result goes on the PvP ladder (START > ONLINE > LADDER).
+
+![Two players fighting in Oldale Town](images/field-combat-pvp.gif)
+
+Each game owns its own Pokémon: it moves it, ticks its statuses and keeps
+its HP. The other game shows it where it is told (`PVP_STATE`, on every
+change and three times a second), with its HP, status, stat stages and
+confusion. An attack is rolled by the attacker's game, on its copy of the
+target, exactly as against the computer; what it did (damage, a new status,
+confusion, stat changes, flinching, which way to knock it back, and which
+Pokémon it was aimed at) goes to the target's game in a `PVP_HIT` packet,
+which applies it to the real one. A state that the sender sent before
+seeing all our hits doesn't overwrite our copy's HP. At the start each game
+sends its party (two packets a Pokémon: species, level, stats, moves, PP)
+and then `PVP_READY`; `PVP_END` says the sender lost. The packets ride the
+netplay session's link packets (`Netplay_SendSessionPacket`), so the
+bridge and server need nothing new. `tools/online_shots/pvp.lua` plays a
+whole fight between two games.
 
 Still on the old battle screen for now: the Battle Frontier and its
 facilities (Tower, Pyramid, Pike, Trainer Hill...), the Safari Zone, the
