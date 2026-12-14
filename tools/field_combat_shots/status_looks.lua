@@ -22,10 +22,11 @@ D.run(function()
     for _, l in ipairs(looks) do
         D.write8(FOE, l[2])
         D.write8(ALLY, l[3])
-        D.wait(40)
-        D.shot(l[1] .. "-a")
-        D.wait(37)
-        D.shot(l[1] .. "-b")
+        -- A shot every 3 frames for the GIF; -a and -b are the stills.
+        for n = 1, 30 do
+            D.wait(3)
+            D.shot(string.format("%s-%02d", l[1], n))
+        end
         D.log(l[1] .. ": foe status " .. D.read32(FOE) .. " ally status " .. D.read32(ALLY))
     end
     D.write8(FOE, 0)
