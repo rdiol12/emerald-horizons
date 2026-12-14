@@ -2,6 +2,8 @@
 #include "battle.h"
 #include "battle_setup.h"
 #include "battle_util.h"
+#include "battle_pike.h"
+#include "battle_pyramid.h"
 #include "caps.h"
 #include "data.h"
 #include "event_data.h"
@@ -33,6 +35,7 @@
 #include "pokemon.h"
 #include "random.h"
 #include "roamer.h"
+#include "safari_zone.h"
 #include "script.h"
 #include "script_pokemon_util.h"
 #include "sound.h"
@@ -119,6 +122,10 @@ struct FieldCombatPrivate
     u8 firstBattle:1;
     u8 trainerHasB:1;   // two trainers: B's party after A's
     u8 hidFollower:1;   // the following Pokémon is hidden while the fight is on
+    u8 facility:1;      // Battle Frontier, Pyramid, Trainer Hill...: no experience, money or whiting out
+    u8 safari:1;        // SAFARI BALLS instead of the bag's
+    u8 legacy:1;        // started the battle screen's way: legacyEnd says what happens after
+    u8 legacyContinue:1; // ... and it asked for the script to go on (maybe one it set up)
     u8 picking:1;       // the switch menu is open
     u8 mustPick:1;      // ... because the Pokémon out fainted
     u8 enemySide;       // B_TRAINER_OPPONENT_A or _B
@@ -155,6 +162,8 @@ struct FieldCombatPrivate
     u8 pausedSprite[SIDE_COUNT]; // 1 + the sprite whose animation sleep or freezing stopped
     u16 looksTimer;
     u8 stumbleEmote[SIDE_COUNT]; // frames before a stumble shows "?" again
+    void (*onEnd)(void); // a mode's own bookkeeping when it is over (FieldCombat_SetFacility)
+    MainCallback legacyEnd; // the battle screen's end callback (FieldCombat_StartLegacy)
     u8 lastHit;         // the last move used: it landed (or a status move went off)
     u16 lastEffectiveness; // and its type effectiveness (UQ_4_12)
     u8 nextMessage[48]; // shown when the current one is done
@@ -1297,6 +1306,8 @@ static bool32 GiveExperience(struct Pokemon *enemy, bool32 trainer)
     u32 i, count = 0;
     bool32 leveled = FALSE;
 
+    if (sCombat.facility)
+        return FALSE; // as on the battle screen: no experience in the Frontier
     if (trainer)
         exp = exp * 3 / 2;
     for (i = 0; i < PARTY_SIZE; i++)
@@ -2382,6 +2393,8 @@ static const u16 sBallsByPreference[] = {ITEM_POKE_BALL, ITEM_GREAT_BALL, ITEM_U
 static enum Item FindBall(void)
 {
     u32 i;
+    if (sCombat.safari)
+        return gNumSafariBalls != 0 ? ITEM_SAFARI_BALL : ITEM_NONE;
     for (i = 0; i < ARRAY_COUNT(sBallsByPreference); i++)
     {
         if (CheckBagHasItem(sBallsByPreference[i], 1))
@@ -2406,7 +2419,7 @@ static void TryCatch(void)
         SetMessage(COMPOUND_STRING("Don't be a thief!"));
         return;
     }
-    if (sCombat.firstBattle || (WE_FLAG_NO_CATCHING != 0 && FlagGet(WE_FLAG_NO_CATCHING)))
+    if (sCombat.firstBattle || sCombat.facility || (WE_FLAG_NO_CATCHING != 0 && FlagGet(WE_FLAG_NO_CATCHING)))
     {
         SetMessage(COMPOUND_STRING("It can't be caught!"));
         return;
@@ -2422,10 +2435,13 @@ static void TryCatch(void)
         return;
     }
 
-    RemoveBagItem(ball, 1);
+    if (ball == ITEM_SAFARI_BALL)
+        gNumSafariBalls--;
+    else
+        RemoveBagItem(ball, 1);
     PlaySE(SE_BALL_THROW);
     sCombat.playerCooldown = PLAYER_COOLDOWN_BASE * 2;
-    multiplier = ball == ITEM_ULTRA_BALL ? 20 : (ball == ITEM_GREAT_BALL ? 15 : 10);
+    multiplier = ball == ITEM_ULTRA_BALL ? 20 : ((ball == ITEM_GREAT_BALL || ball == ITEM_SAFARI_BALL) ? 15 : 10);
     maxHp = GetMonData(enemy, MON_DATA_MAX_HP);
     hp = GetMonData(enemy, MON_DATA_HP);
     // Gen 3's catch rate, without status: 0-255 out of 255.
@@ -2433,6 +2449,11 @@ static void TryCatch(void)
     if (Random() % 255 >= odds)
     {
         SetMessage(COMPOUND_STRING("It broke free!"));
+        if (sCombat.safari && gNumSafariBalls == 0)
+        {
+            QueueMessage(COMPOUND_STRING("Out of SAFARI BALLS!"));
+            EndCombat(B_OUTCOME_NO_SAFARI_BALLS);
+        }
         return;
     }
 
@@ -3192,6 +3213,13 @@ void FieldCombat_StartWild(struct ObjectEvent *wildObject, bool32 roamer)
 
     BeginCommon(FIELD_COMBAT_WILD);
     sCombat.roamer = roamer;
+    if (GetSafariZoneFlag())
+    {
+        sCombat.safari = TRUE;
+        sCombat.onEnd = SafariZone_OnFieldCombatEnd;
+    }
+    if (InBattlePike() || CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
+        sCombat.facility = TRUE;
     if (fromScript)
         DetachScript();
     if (wildObject != NULL)
@@ -3230,6 +3258,49 @@ void FieldCombat_StartTrainer(void)
     if (trainerId < OBJECT_EVENTS_COUNT && gObjectEvents[trainerId].active)
         sCombat.trainerObjectEventId = trainerId;
     DetachScript();
+}
+
+// Battle Frontier rules for the fight just set up: no experience, prize
+// money, catching or whiting out (the facility's script handles a loss).
+// onEnd, if any, runs when it is over, before the script goes on.
+void FieldCombat_SetFacility(void (*onEnd)(void))
+{
+    sCombat.facility = TRUE;
+    sCombat.onEnd = onEnd;
+}
+
+// A battle set up for the battle screen (gBattleTypeFlags, the parties in
+// gParties, gMain.savedCallback for afterwards) fought on the map instead:
+// a trainer if gBattleTypeFlags has BATTLE_TYPE_TRAINER, otherwise a wild
+// Pokémon. endCallback runs at the end as it did after the battle screen.
+void FieldCombat_StartLegacy(void (*endCallback)(void))
+{
+    bool32 trainer = (gBattleTypeFlags & BATTLE_TYPE_TRAINER) != 0;
+    bool32 fromScript = ScriptContext_IsEnabled();
+
+    BeginCommon(!trainer ? (fromScript ? FIELD_COMBAT_WILD_SCRIPTED : FIELD_COMBAT_WILD) : FIELD_COMBAT_TRAINER);
+    sCombat.legacy = TRUE;
+    sCombat.legacyEnd = endCallback;
+    // No experience where the battle screen gave none (BattleTypeAllowsExp).
+    sCombat.facility = (gBattleTypeFlags & (BATTLE_TYPE_TRAINER_HILL | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_EREADER_TRAINER)) != 0;
+    sCombat.safari = (gBattleTypeFlags & BATTLE_TYPE_SAFARI) != 0;
+    if (trainer)
+        sCombat.trainerHasB = (gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS)
+                           && GetMonData(&gParties[B_TRAINER_OPPONENT_B][0], MON_DATA_SPECIES) != SPECIES_NONE;
+    if (fromScript)
+        DetachScript();
+}
+
+// A trainer whose party (and a second one's, for two) is already in
+// gParties, from a script: the Battle Frontier facilities, secret bases and
+// the like. The Pokémon come out next to the player.
+void FieldCombat_StartFacilityTrainer(void (*onEnd)(void))
+{
+    BeginCommon(FIELD_COMBAT_TRAINER);
+    sCombat.trainerHasB = (gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS)
+                       && GetMonData(&gParties[B_TRAINER_OPPONENT_B][0], MON_DATA_SPECIES) != SPECIES_NONE;
+    DetachScript();
+    FieldCombat_SetFacility(onEnd);
 }
 
 // The following Pokémon waits, hidden, behind the player while its
@@ -3276,6 +3347,49 @@ static void RestoreFollower(void)
     UpdateFollowingPokemon(); // the lead may have changed (a faint)
 }
 
+// Where the opponent's Pokémon appears when nobody on the map sends it out:
+// up to three steps from the player in a straight, open line (ahead if it
+// can), so the player's Pokémon can get to it; not behind a counter.
+static void FindOpenSpawn(struct ObjectEvent *player, s16 *outX, s16 *outY)
+{
+    struct ObjectEvent *ally = AllyObject();
+    enum Direction facing = player->facingDirection;
+    bool32 vertical = (facing == DIR_NORTH || facing == DIR_SOUTH);
+    enum Direction dirs[4]; // ahead, the sides, behind
+    u32 i, steps, best = 0;
+
+    dirs[0] = facing;
+    dirs[1] = vertical ? DIR_WEST : DIR_NORTH;
+    dirs[2] = vertical ? DIR_EAST : DIR_SOUTH;
+    dirs[3] = GetOppositeDirection(facing);
+
+    *outX = player->currentCoords.x;
+    *outY = player->currentCoords.y;
+    MoveCoords(player->facingDirection, outX, outY);
+    MoveCoords(player->facingDirection, outX, outY);
+    for (i = 0; i < ARRAY_COUNT(dirs); i++)
+    {
+        enum Direction dir = dirs[i];
+        s16 x = player->currentCoords.x, y = player->currentCoords.y;
+        for (steps = 0; steps < 3; steps++)
+        {
+            MoveCoords(dir, &x, &y);
+            if (ally != NULL && ally->currentCoords.x == x && ally->currentCoords.y == y)
+                continue; // its own Pokémon stands there
+            if (!IsFreeTile(x, y, player->currentElevation))
+                break;
+            if (steps + 1 > best)
+            {
+                best = steps + 1;
+                *outX = x;
+                *outY = y;
+            }
+        }
+        if (best >= 3)
+            return;
+    }
+}
+
 // The field is free once no script runs and no menu is open.
 static void TryActivate(void)
 {
@@ -3304,9 +3418,7 @@ static void TryActivate(void)
         }
         else
         {
-            MoveCoords(player->facingDirection, &x, &y);
-            MoveCoords(player->facingDirection, &x, &y);
-            MoveCoords(player->facingDirection, &x, &y);
+            FindOpenSpawn(player, &x, &y);
         }
         if (!SpawnEnemyNear(x, y, elevation))
         {
@@ -3375,7 +3487,11 @@ static void EndCombat(u8 outcome)
         if (outcome == B_OUTCOME_WON || outcome == B_OUTCOME_CAUGHT)
             SetRoamerInactive(gEncounteredRoamerIndex);
     }
-    if (gFieldCombat.kind == FIELD_COMBAT_TRAINER && outcome == B_OUTCOME_WON)
+    if (gFieldCombat.kind == FIELD_COMBAT_TRAINER && outcome == B_OUTCOME_WON && sCombat.facility)
+    {
+        PlayNewMapMusic(MUS_VICTORY_TRAINER);
+    }
+    else if (gFieldCombat.kind == FIELD_COMBAT_TRAINER && outcome == B_OUTCOME_WON)
     {
         u32 money = BattleSetup_GetFieldTrainerPrizeMoney();
         u8 text[48];
@@ -3448,16 +3564,47 @@ static bool32 StartEvolutions(void)
 }
 
 // Waits out the result, then gives the script back (or whites out).
+// The battle screen's end callback, run as if the battle screen had just
+// closed: it does its bookkeeping and picks where to go next. Going back to
+// the field (and the script) is what this file does anyway; anywhere else
+// (a warp) is left to it. TRUE if it went somewhere else.
+static bool32 RunLegacyEnd(u8 outcome, bool32 *lost)
+{
+    MainCallback callback = gMain.callback2;
+    u8 state = gMain.state;
+    MainCallback next;
+
+    gBattleOutcome = outcome;
+    gSpecialVar_Result = outcome;
+    sCombat.legacyEnd();
+    next = gMain.callback2;
+    *lost = (next == CB2_WhiteOut);
+    if (next == callback || next == CB2_WhiteOut || next == CB2_ReturnToField
+     || next == CB2_ReturnToFieldContinueScript || next == CB2_ReturnToFieldContinueScriptPlayMapMusic)
+    {
+        if (next == CB2_ReturnToField)
+            sCombat.hasScript = FALSE;
+        sCombat.legacyContinue = (next == CB2_ReturnToFieldContinueScript || next == CB2_ReturnToFieldContinueScriptPlayMapMusic);
+        gMain.callback2 = callback;
+        gMain.state = state;
+        return FALSE;
+    }
+    sCombat.hasScript = FALSE;
+    return TRUE;
+}
+
 static void FinishCombat(void)
 {
     u8 outcome = gFieldCombat.outcome;
     bool32 lost = outcome == B_OUTCOME_LOST;
     u8 kind = gFieldCombat.kind;
+    bool32 away;
 
     // The party as it was before a fight with another player, before the
     // following Pokémon comes back: it stays the one it was.
     if (kind == FIELD_COMBAT_PVP)
         PvpFinish();
+    away = sCombat.legacy && RunLegacyEnd(outcome, &lost);
     ClearStatusLooks();
     CloseHud();
     UnfreezeObjectEvents();
@@ -3465,11 +3612,19 @@ static void FinishCombat(void)
     UnlockPlayerFieldControls();
     Overworld_PlaySpecialMapMusic();
     gFieldCombat.state = FIELD_COMBAT_STATE_OFF;
+    if (away)
+        return; // the end callback went somewhere else (a warp)
 
-    if (kind == FIELD_COMBAT_TRAINER)
+    if (sCombat.legacy)
+        ; // RunLegacyEnd said
+    else if (sCombat.facility)
+        lost = FALSE; // the facility's own script says what a loss means
+    else if (kind == FIELD_COMBAT_TRAINER)
         lost = BattleSetup_OnFieldTrainerCombatEnd(outcome);
     if (kind == FIELD_COMBAT_PVP)
         lost = FALSE; // a friendly match: nobody blacks out
+    if (sCombat.onEnd != NULL)
+        sCombat.onEnd();
     if (sCombat.firstBattle && lost)
     {
         lost = FALSE; // Birch's battle can't be lost: the starter is healed.
@@ -3481,6 +3636,9 @@ static void FinishCombat(void)
         ScriptContext_SetupScript(EventScript_FieldWhiteOut);
         return;
     }
+    // What the map does on coming back from a battle (the Battle Pyramid and
+    // Trainer Hill check the outcome here, a legendary's map removes it...).
+    RunOnResumeMapScript();
     if (StartEvolutions())
     {
         // Back on the map afterwards, FieldCombat_Update goes on below.
@@ -3497,7 +3655,13 @@ static void GiveScriptBack(void)
     u8 kind = gFieldCombat.kind;
 
     if (!sCombat.hasScript)
+    {
+        // The end callback set up a script of its own to run now (the
+        // Safari Zone's "out of balls"...).
+        if (sCombat.legacyContinue && !ScriptContext_IsEnabled())
+            ScriptContext_Enable();
         return;
+    }
 
     if (outcome == B_OUTCOME_RAN && kind == FIELD_COMBAT_TRAINER)
     {
@@ -3505,8 +3669,9 @@ static void GiveScriptBack(void)
         UnfreezeObjectEvents();
         return;
     }
-    gSpecialVar_Result = outcome;
-    if (kind == FIELD_COMBAT_TRAINER && outcome == B_OUTCOME_WON && TRAINER_BATTLE_PARAM.defeatTextA != NULL)
+    if (!sCombat.legacy) // the end callback set it, if the script wants it
+        gSpecialVar_Result = outcome;
+    if (kind == FIELD_COMBAT_TRAINER && outcome == B_OUTCOME_WON && !sCombat.facility && TRAINER_BATTLE_PARAM.defeatTextA != NULL)
     {
         // The trainer's defeated line first, as the battle screen showed it.
         ScriptContext_SetupScript(FieldCombat_EventScript_TrainerDefeated);

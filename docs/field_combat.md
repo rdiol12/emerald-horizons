@@ -198,12 +198,35 @@ netplay session's link packets (`Netplay_SendSessionPacket`), so the
 bridge and server need nothing new. `tools/online_shots/pvp.lua` plays a
 whole fight between two games.
 
-Still on the old battle screen for now: the Battle Frontier and its
-facilities (Tower, Pyramid, Pike, Trainer Hill...), the Safari Zone, the
-Silph Scope ghost, the old man and Wally tutorials, secret base battles,
-battles with an NPC partner following you, and the online modes that are
-built on link battles (draft battles, tournaments, the Battle Tower online,
-and the like).
+## Battle Frontier and the other special modes
+
+Everything that used to set itself up for the battle screen is fought on
+the map now, as a plain real-time fight (ron's pick: no doubles, and the
+facilities' own rules are dropped):
+
+| Mode | On the map |
+| --- | --- |
+| Battle Tower, Dome, Palace, Arena, Factory, Pike, Pyramid, Trainer Hill, Battle Tents, the Slateport tent referee | The facility's trainer sends their Pokémon out next to you, one at a time (both trainers' in a row for two). No experience, prize money or catching, and losing doesn't black you out: the facility's script deals with it, as before |
+| Wild Pokémon in the Battle Pike and Pyramid | As above, no catching |
+| Safari Zone | A normal wild fight; SELECT throws a SAFARI BALL. Out of balls ends it, with the usual announcement |
+| Secret base owners, downloaded teams, e-Reader trainers | Their team, as a trainer fight |
+| Rematches, battles with a partner following you (the partner watches), Team Eclipse and ghost trainers, rover tag battles and watching rovers (you steer the rover's Pokémon) | Trainer fights; their end-of-battle bookkeeping runs as before |
+| The Wally and old man catching demonstrations | Skipped: there is no battle screen to show them on, so the Pokémon is just caught |
+
+These go through `FieldCombat_StartLegacy` (`CreateBattleStartTask` in
+`src/battle_setup.c` calls it): the battle is set up exactly as for the
+battle screen (`gBattleTypeFlags`, the parties in `gParties`,
+`gMain.savedCallback`), fought on the map, and then the saved end callback
+runs as if the battle screen had just closed. Where it would go back to
+the field (and the script), the fight simply ends there; a white-out runs
+the white-out script; anywhere else (a warp) is left to it. After every
+fight the map's `MAP_SCRIPT_ON_RESUME` script runs, as it did when the map
+came back after a battle: that is how the Battle Pyramid and the Trainer
+Hill see that you lost. `tools/field_combat_shots/legacy.lua` plays the
+Slateport tent referee's battle and a Safari Zone catch.
+
+Still on the old battle screen: link battles over a cable (the Cable Club
+colosseum, the Union Room) and the Frontier's recorded-battle playback.
 
 ## How it works
 
