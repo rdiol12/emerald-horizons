@@ -20,6 +20,7 @@
 #include "fieldmap.h"
 #include "item.h"
 #include "main.h"
+#include "map_name_popup.h"
 #include "menu.h"
 #include "money.h"
 #include "move.h"
@@ -570,6 +571,36 @@ static void UpdateHpBars(void)
         sCombat.hudTimer = HUD_REDRAW - 1; // redraw next frame
 }
 
+#define HUD_TEXT_WIDTH (16 * 8 - 4) // the window, less the margins
+
+// Prints a line of the box, never past its edge: in the small font if it
+// fits, else a narrower one, else cut short with "…".
+static void PrintHudLine(u8 windowId, const u8 *str, u8 y)
+{
+    static const u8 sFonts[] = {FONT_SMALL, FONT_SMALL_NARROW, FONT_SMALL_NARROWER};
+    u8 cut[48];
+    u32 i, len;
+
+    for (i = 0; i < ARRAY_COUNT(sFonts); i++)
+    {
+        if (GetStringWidth(sFonts[i], str, 0) <= HUD_TEXT_WIDTH)
+        {
+            AddTextPrinterParameterized(windowId, sFonts[i], str, 2, y, TEXT_SKIP_DRAW, NULL);
+            return;
+        }
+    }
+    StringCopyN(cut, str, sizeof(cut) - 2);
+    cut[sizeof(cut) - 2] = EOS;
+    for (len = StringLength(cut); len > 1; len--)
+    {
+        cut[len - 1] = CHAR_ELLIPSIS;
+        cut[len] = EOS;
+        if (GetStringWidth(FONT_SMALL_NARROWER, cut, 0) <= HUD_TEXT_WIDTH)
+            break;
+    }
+    AddTextPrinterParameterized(windowId, FONT_SMALL_NARROWER, cut, 2, y, TEXT_SKIP_DRAW, NULL);
+}
+
 static void DrawHud(void)
 {
     u8 windowId = sCombat.hudWindowId;
@@ -604,11 +635,11 @@ static void DrawHud(void)
         BufferMonName(text + StringLength(text), pick, FALSE);
         AppendLevel(text, pick);
         StringAppend(text, COMPOUND_STRING("{RIGHT_ARROW} A:Go"));
-        AddTextPrinterParameterized(windowId, FONT_SMALL, text, 2, 25, TEXT_SKIP_DRAW, NULL);
+        PrintHudLine(windowId, text, 25);
     }
     else if (sCombat.messageTimer != 0)
     {
-        AddTextPrinterParameterized(windowId, FONT_SMALL, sCombat.message, 2, 25, TEXT_SKIP_DRAW, NULL);
+        PrintHudLine(windowId, sCombat.message, 25);
     }
     else if (PlayerMon() != NULL && gFieldCombat.state == FIELD_COMBAT_STATE_ACTIVE)
     {
@@ -623,8 +654,10 @@ static void DrawHud(void)
             end = StringAppend(end, COMPOUND_STRING("/"));
             ConvertIntToDecimalStringN(end, CalculatePPWithBonus(move, GetMonData(mon, MON_DATA_PP_BONUSES), slot), STR_CONV_MODE_LEFT_ALIGN, 2);
         }
-        StringAppend(text, COMPOUND_STRING(" R:Swap"));
-        AddTextPrinterParameterized(windowId, FONT_SMALL, text, 2, 25, TEXT_SKIP_DRAW, NULL);
+        // The swap hint only when there is room for it next to a long move name.
+        if (GetStringWidth(FONT_SMALL, text, 0) + GetStringWidth(FONT_SMALL, COMPOUND_STRING(" R:Swap"), 0) <= HUD_TEXT_WIDTH)
+            StringAppend(text, COMPOUND_STRING(" R:Swap"));
+        PrintHudLine(windowId, text, 25);
     }
     PutWindowTilemap(windowId);
     CopyWindowToVram(windowId, COPYWIN_FULL);
@@ -634,6 +667,9 @@ static void OpenHud(void)
 {
     if (sCombat.hudWindowId != WINDOW_NONE)
         return;
+    // The map name sign slides by scrolling the whole text layer, which
+    // would drag the box (and any banner) up and off the screen with it.
+    HideMapNamePopUpWindow();
     sCombat.hudWindowId = AddWindow(&sHudWindowTemplate);
     if (sCombat.hudWindowId == WINDOW_NONE)
         return;
@@ -1102,7 +1138,8 @@ static bool32 TryKnockback(struct ObjectEvent *obj, u8 *knock, bool32 leashed)
     }
     else if (CanWalk(obj, dir) && (!leashed || WithinLeash(x, y)))
     {
-        ObjectEventSetHeldMovement(obj, GetWalkFasterMovementAction(dir));
+        // A short hop back, not a slide: it reads as being knocked off its feet.
+        ObjectEventSetHeldMovement(obj, GetJumpMovementAction(dir));
         return TRUE;
     }
     // Against something solid: it stays put and bumps into it.

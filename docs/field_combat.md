@@ -38,6 +38,15 @@ up), and the camera goes with them. The code is `src/field_combat.c`.
   Ghost, Psychic and Dark, sparkles for Electric, Ice, Fairy and Dragon,
   and a puff of dust for the rest. Super effective hits sparkle too, and the
   screen shakes on a big hit.
+- **Hits knock the target off its feet:** a short hop back rather than a
+  slide. The trainer runs to keep up with their Pokémon whenever it gets
+  more than a tile behind its spot (running shoes or not), so the camera
+  keeps moving with the fight instead of stopping and starting.
+- **The box never runs off its edge:** long lines switch to a narrower font
+  or are cut short with "…", and the "R:Swap" hint is left out next to a
+  long move name. The map name sign is put away when a fight starts (it
+  slides by scrolling the whole text layer, which dragged the box and the
+  season banners up with it).
 - **Knockback follows the map.** Trees, rocks, fences, water, people and
   the edge of the trainer's reach stop it: the Pokémon bumps into them with
   a thud and a puff of dust and stays put. Pushed toward a ledge it can jump

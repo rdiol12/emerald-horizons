@@ -2,6 +2,7 @@
 #include "battle_pyramid.h"
 #include "bg.h"
 #include "event_data.h"
+#include "field_combat.h"
 #include "field_weather.h"
 #include "gpu_regs.h"
 #include "graphics.h"
@@ -365,7 +366,9 @@ enum {
 
 void ShowMapNamePopup(void)
 {
-    if (FlagGet(FLAG_HIDE_MAP_NAME_POPUP) != TRUE)
+    // Not during a real-time fight: the sign slides by scrolling the text
+    // layer, and the fight's box is on it.
+    if (FlagGet(FLAG_HIDE_MAP_NAME_POPUP) != TRUE && !FieldCombat_IsActive())
     {
         if (!FuncIsActiveTask(Task_MapNamePopUpWindow))
         {

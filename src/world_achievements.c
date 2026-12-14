@@ -1,4 +1,5 @@
 #include "global.h"
+#include "map_name_popup.h"
 #include "achievements.h"
 #include "decompress.h"
 #include "event_data.h"
@@ -172,6 +173,9 @@ static void ShowBanner(const u8 *title, const u8 *subtitle, bool32 trophy)
     struct Task *task = &gTasks[taskId];
     u32 x = trophy ? 26 : 4;
 
+    // The map name sign slides by scrolling the whole text layer: with it
+    // still on screen the banner would be cut off at the top.
+    HideMapNamePopUpWindow();
     task->tWindowId = AddWindow(&sBannerWindowTemplate);
     DrawStdWindowFrame(task->tWindowId, FALSE);
     FillWindowPixelBuffer(task->tWindowId, PIXEL_FILL(1));
