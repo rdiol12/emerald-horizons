@@ -35,6 +35,8 @@
 
 #define GRASS        METATILE_General_Grass
 #define SNOWY_GRASS  0x1EA // General: grass under snow (MB_NORMAL)
+#define ICE          0x02A // General: frozen pond (MB_ICE, slippery), drawn by tools/alive_shots/draw_ice.py
+#define ICE_CRACKED  0x05C
 #define PUDDLE_FIRST 0x0C8 // General: a 3x3 puddle, rows 0x0C8, 0x0D0, 0x0D8 (MB_PUDDLE)
 #define DRY_SAND     0x1D9 // General: bare earth (the light path; MB_NORMAL)
 
@@ -491,13 +493,15 @@ static void FindPonds(u32 maxTiles, bool32 freeze)
                 continue;
             if (freeze)
             {
-                // Ice under a layer of snow, walkable.
+                // Real ice: walkable and slippery (MB_ICE), with a crack here
+                // and there.
                 for (i = 0; i < tail && sWeather.frozenCount < MAX_FROZEN; i++)
                 {
                     u32 at = sQueue[i] % w + MAP_OFFSET + (sQueue[i] / w + MAP_OFFSET) * gBackupMapLayout.width;
+                    u32 hash = sQueue[i] * 2654435761u;
                     sFrozenAt[sWeather.frozenCount] = sQueue[i];
                     sFrozenWas[sWeather.frozenCount++] = gBackupMapLayout.map[at];
-                    gBackupMapLayout.map[at] = land | SNOWY_GRASS;
+                    gBackupMapLayout.map[at] = land | ((hash >> 28) < 3 ? ICE_CRACKED : ICE);
                 }
                 continue;
             }

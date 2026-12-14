@@ -95,6 +95,10 @@ small ponds freeze over until you can walk on them.
 
 ![Rain, sandstorm, wind and a frozen pond](docs/images/alive-weather-more.gif)
 
+Frozen ponds are real ice: take one step and you slide all the way across.
+
+![Sliding across a frozen pond](docs/images/alive-ice-ponds.gif)
+
 The seasons change the whole map too, from cherry blossom in spring to
 snow in winter, and day turns into night.
 
