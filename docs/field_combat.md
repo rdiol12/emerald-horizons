@@ -225,8 +225,12 @@ came back after a battle: that is how the Battle Pyramid and the Trainer
 Hill see that you lost. `tools/field_combat_shots/legacy.lua` plays the
 Slateport tent referee's battle and a Safari Zone catch.
 
-Still on the old battle screen: link battles over a cable (the Cable Club
-colosseum, the Union Room) and the Frontier's recorded-battle playback.
+The old battle screen and its engine are deleted. The Cable Club
+colosseum and the Union Room no longer start link battles (they point you
+to online battles on the map), and the Frontier's recorded-battle playback
+and online replays are gone. What is left of the engine is the move and
+type data, the battle animations (contests use them) and a few helpers in
+`src/battle_util.c` that the map fight and the rest of the game call.
 
 ## How it works
 

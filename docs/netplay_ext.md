@@ -13,7 +13,7 @@ START → ONLINE → PLAZA once you've picked JOIN ONLINE on the title screen.
 | Battle Tower | Each floor is another player's stored team. Lose once and the climb ends; the best floors are on a records board. |
 | Bounties | Post a reward for a Pokémon you've seen but not caught. Anyone can hand one in for the money, and you collect the Pokémon later. |
 | Titles | Earned titles (ROOKIE, CHAMPION, FOUNDER, TYCOON…) show as a badge above your head, and other players see it. |
-| Replays | Your online battles upload in the background. Watch the last ten from the list. |
+| Replays | Gone: battles happen on the map now, so there is nothing to replay. The REPLAYS menu says so. |
 | Draft battles | Everyone drafts three Pokémon from the same six each day (level 50) and gets matched with another drafter. Your own party is kept safe and comes back after. |
 | Mail | Send a phrase to a player you know, with money or an item attached. New mail plays a chime. |
 | Pokédex race | A leaderboard of everyone's caught and seen counts. |
