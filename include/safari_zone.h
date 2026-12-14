@@ -15,6 +15,7 @@ bool8 SafariZoneTakeStep(void);
 void SafariZoneRetirePrompt(void);
 
 void CB2_EndSafariBattle(void);
+void SafariZone_OnFieldCombatEnd(void);
 
 struct Pokeblock *SafariZoneGetActivePokeblock(void);
 void SafariZoneActivatePokeblockFeeder(u8 pkblId);

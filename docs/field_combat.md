@@ -88,6 +88,7 @@ A "turn" in a real-time fight is 2 seconds.
 | Confusion (Confuse Ray, Supersonic) | 2–5 turns; 1 in 3 attacks hit itself instead |
 | Stat changes (Growl, Swords Dance, Crunch's 20%) | Stages from −6 to +6, as in the games, until it switches out |
 | Recovery (Recover, Softboiled) | Half its HP back |
+| Drain (Absorb, Mega Drain, Giga Drain, Drain Punch, Leech Life...) | The user gets back part of the damage it dealt (half for most), with a sparkle. Dream Eater works only on a sleeping target |
 
 Fire, Poison/Steel, Electric and Ice types can't be burned, poisoned,
 paralyzed or frozen; a Pokémon with a status can't get another. Sleep,
@@ -163,14 +164,69 @@ They follow the single battles of the games:
 | Scripted wild battles: legendaries, Regis, Latis, `setwildbattle`/`dowildbattle` | Appear next to you; the script continues with the result in `VAR_RESULT` (`B_OUTCOME_*`) |
 | Birch's battle with your new starter | On Route 101; you can't lose it |
 | Trainers, gym leaders, the Elite Four, rivals, two trainers at once | Each trainer sends out their Pokémon one at a time next to them. Beating them gives the prize money and their defeated line, then their script goes on as after a battle |
-| Battles between players (talking to a player, the quick-match desk) | Removed |
+| Battles between players: talk to another player and pick **Battle** | Both of you send your Pokémon out where you stand and fight on the map; see below. The quick-match desk is gone |
 
-Still on the old battle screen for now: the Battle Frontier and its
-facilities (Tower, Pyramid, Pike, Trainer Hill...), the Safari Zone, the
-Silph Scope ghost, the old man and Wally tutorials, secret base battles,
-battles with an NPC partner following you, and the online modes that are
-built on link battles (draft battles, tournaments, the Battle Tower online,
-and the like).
+## Fighting another player
+
+Talk to another player online and pick **Battle**; once they say yes, both
+of you send your first Pokémon out where you stand, and each of you steers
+your own. It plays like any fight (same controls, cooldowns, statuses,
+knockback, switching with R), with a few differences:
+
+- It is a friendly match, as at the cable club: both parties start at full
+  health, and afterwards your party is exactly as it was before (HP, PP,
+  statuses). Nobody blacks out, nothing is caught, and no experience is
+  given.
+- You win when the other player has no Pokémon left, gives up, or leaves.
+  B twice (within two seconds) gives up.
+- The result goes on the PvP ladder (START > ONLINE > LADDER).
+
+![Two players fighting in Oldale Town](images/field-combat-pvp.gif)
+
+Each game owns its own Pokémon: it moves it, ticks its statuses and keeps
+its HP. The other game shows it where it is told (`PVP_STATE`, on every
+change and three times a second), with its HP, status, stat stages and
+confusion. An attack is rolled by the attacker's game, on its copy of the
+target, exactly as against the computer; what it did (damage, a new status,
+confusion, stat changes, flinching, which way to knock it back, and which
+Pokémon it was aimed at) goes to the target's game in a `PVP_HIT` packet,
+which applies it to the real one. A state that the sender sent before
+seeing all our hits doesn't overwrite our copy's HP. At the start each game
+sends its party (two packets a Pokémon: species, level, stats, moves, PP)
+and then `PVP_READY`; `PVP_END` says the sender lost. The packets ride the
+netplay session's link packets (`Netplay_SendSessionPacket`), so the
+bridge and server need nothing new. `tools/online_shots/pvp.lua` plays a
+whole fight between two games.
+
+## Battle Frontier and the other special modes
+
+Everything that used to set itself up for the battle screen is fought on
+the map now, as a plain real-time fight (ron's pick: no doubles, and the
+facilities' own rules are dropped):
+
+| Mode | On the map |
+| --- | --- |
+| Battle Tower, Dome, Palace, Arena, Factory, Pike, Pyramid, Trainer Hill, Battle Tents, the Slateport tent referee | The facility's trainer sends their Pokémon out next to you, one at a time (both trainers' in a row for two). No experience, prize money or catching, and losing doesn't black you out: the facility's script deals with it, as before |
+| Wild Pokémon in the Battle Pike and Pyramid | As above, no catching |
+| Safari Zone | A normal wild fight; SELECT throws a SAFARI BALL. Out of balls ends it, with the usual announcement |
+| Secret base owners, downloaded teams, e-Reader trainers | Their team, as a trainer fight |
+| Rematches, battles with a partner following you (the partner watches), Team Eclipse and ghost trainers, rover tag battles and watching rovers (you steer the rover's Pokémon) | Trainer fights; their end-of-battle bookkeeping runs as before |
+| The Wally and old man catching demonstrations | Skipped: there is no battle screen to show them on, so the Pokémon is just caught |
+
+These go through `FieldCombat_StartLegacy` (`CreateBattleStartTask` in
+`src/battle_setup.c` calls it): the battle is set up exactly as for the
+battle screen (`gBattleTypeFlags`, the parties in `gParties`,
+`gMain.savedCallback`), fought on the map, and then the saved end callback
+runs as if the battle screen had just closed. Where it would go back to
+the field (and the script), the fight simply ends there; a white-out runs
+the white-out script; anywhere else (a warp) is left to it. After every
+fight the map's `MAP_SCRIPT_ON_RESUME` script runs, as it did when the map
+came back after a battle: that is how the Battle Pyramid and the Trainer
+Hill see that you lost. `tools/field_combat_shots/legacy.lua` plays the
+Slateport tent referee's battle and a Safari Zone catch.
+
+Still on the old battle screen: link battles over a cable (the Cable Club
+colosseum, the Union Room) and the Frontier's recorded-battle playback.
 
 ## How it works
 
@@ -211,7 +267,8 @@ it while Mudkip uses Swords Dance; `evolve.lua` has a Lv15 Torchic beat a
 Chansey and evolve into Combusken before it is back on the map.
 `status_looks.lua` gives both Pokémon poison, burn, paralysis, bad poison,
 sleep and freezing in turn and shoots how each looks; `ledge.lua` has
-Mudkip tackle a wild Geodude off the Route 102 ledge; `regional.lua` fights
+Mudkip tackle a wild Geodude off the Route 102 ledge; `drain.lua` has a
+hurt Mudkip win back HP with Giga Drain; `regional.lua` fights
 in Amberwood Hollow and on Starfall Isle with the regional forms (the GIF
 below).
 

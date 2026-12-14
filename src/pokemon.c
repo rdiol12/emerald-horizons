@@ -3145,29 +3145,33 @@ enum Ability GetMonAbility(struct Pokemon *mon)
 void CreateSecretBaseEnemyParty(struct SecretBase *secretBaseRecord)
 {
     s32 i, j;
+    const struct SecretBase *base = secretBaseRecord;
 
     ZeroEnemyPartyMons();
-    *gBattleResources->secretBase = *secretBaseRecord;
+    // The battle screen keeps a copy (for the owner's name and picture);
+    // real-time fights on the map (src/field_combat.c) have none.
+    if (gBattleResources != NULL && gBattleResources->secretBase != NULL)
+        *gBattleResources->secretBase = *secretBaseRecord;
 
     for (i = 0; i < PARTY_SIZE; i++)
     {
-        if (gBattleResources->secretBase->party.species[i])
+        if (base->party.species[i])
         {
             CreateMonWithIVs(&gParties[B_TRAINER_OPPONENT_A][i],
-                gBattleResources->secretBase->party.species[i],
-                gBattleResources->secretBase->party.levels[i],
-                gBattleResources->secretBase->party.personality[i],
+                base->party.species[i],
+                base->party.levels[i],
+                base->party.personality[i],
                 OTID_STRUCT_RANDOM_NO_SHINY,
                 15);
-            SetMonData(&gParties[B_TRAINER_OPPONENT_A][i], MON_DATA_HELD_ITEM, &gBattleResources->secretBase->party.heldItems[i]);
+            SetMonData(&gParties[B_TRAINER_OPPONENT_A][i], MON_DATA_HELD_ITEM, &base->party.heldItems[i]);
 
             for (j = 0; j < NUM_STATS; j++)
-                SetMonData(&gParties[B_TRAINER_OPPONENT_A][i], MON_DATA_HP_EV + j, &gBattleResources->secretBase->party.EVs[i]);
+                SetMonData(&gParties[B_TRAINER_OPPONENT_A][i], MON_DATA_HP_EV + j, &base->party.EVs[i]);
 
             for (j = 0; j < MAX_MON_MOVES; j++)
             {
-                SetMonData(&gParties[B_TRAINER_OPPONENT_A][i], MON_DATA_MOVE1 + j, &gBattleResources->secretBase->party.moves[i * MAX_MON_MOVES + j]);
-                u32 pp = GetMovePP(gBattleResources->secretBase->party.moves[i * MAX_MON_MOVES + j]);
+                SetMonData(&gParties[B_TRAINER_OPPONENT_A][i], MON_DATA_MOVE1 + j, &base->party.moves[i * MAX_MON_MOVES + j]);
+                u32 pp = GetMovePP(base->party.moves[i * MAX_MON_MOVES + j]);
                 SetMonData(&gParties[B_TRAINER_OPPONENT_A][i], MON_DATA_PP1 + j, &pp);
             }
         }

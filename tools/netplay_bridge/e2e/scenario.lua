@@ -6,8 +6,8 @@
 -- walks off to Route 101, travels to it from the friend list. Player 2 claims
 -- a ladder season reward. Last, both go to the Oldale Poké Mart: player 1
 -- puts a Pokémon on the market board, player 2 buys it, and player 1 collects
--- the money. (Turn-based battles between players are gone: fights are
--- real-time on the map, src/field_combat.c.)
+-- the money. (Battles between players are real-time fights on the map:
+-- tools/online_shots/pvp.lua plays one.)
 -- Run with run_e2e.py.
 
 dofile(INSTANCE_DIR .. "/../driver_lib.lua")
@@ -64,7 +64,7 @@ local function waitForMarketReload()
 end
 
 -- Rows of the menu when talking to another player (data/scripts/netplay.inc).
-local TALK = { TRADE = 1, DEAL = 2, FRIEND = 3 }
+local TALK = { BATTLE = 1, TRADE = 2, DEAL = 3, FRIEND = 4 }
 
 local function talkToOtherPlayer(choice)
     -- Player 2 stands at x=7 facing west, next to player 1 at x=6.

@@ -95,6 +95,12 @@ enum NetplayPacketKind
     NETPLAY_PACKET_DEAL_OFFER,  // filler1: chunk index, filler2: offer revision; cmd: 16 bytes of the offer
     NETPLAY_PACKET_DEAL_ANSWER, // cmd: accepted, our revision, their revision we accepted
     NETPLAY_PACKET_DEAL_COMMIT, // cmd: our revision, their revision
+    // Real-time fights between players on the map (src/field_combat.c).
+    NETPLAY_PACKET_PVP_MON,     // filler2: party slot | part << 8; cmd: half of one Pokémon
+    NETPLAY_PACKET_PVP_READY,   // cmd[0]: how many Pokémon were sent
+    NETPLAY_PACKET_PVP_STATE,   // where the sender's Pokémon is and how it is doing
+    NETPLAY_PACKET_PVP_HIT,     // the sender's attack on the receiver's Pokémon
+    NETPLAY_PACKET_PVP_END,     // cmd[0]: TRUE, the sender lost (out of Pokémon, or gave up)
 };
 
 struct NetplayRemotePlayer
@@ -347,6 +353,14 @@ u8 Netplay_GetLinkPlayerCount(void);
 void Netplay_LinkReset(void);
 bool32 Netplay_LinkHandshake(void);
 void Netplay_LinkTransfer(void);
+// Packets of a session that doesn't link (real-time fights, src/field_combat.c).
+bool32 Netplay_SendSessionPacket(u8 kind, u16 tag, const u16 *cmd);
+const struct NetplayPacket *Netplay_PeekSessionPacket(void);
+void Netplay_PopSessionPacket(void);
+bool32 Netplay_InFieldBattle(void); // a real-time fight with another player: the session is live
+u16 Netplay_GetSessionPeerId(void);
+void Netplay_BufferSessionPeerName(u8 *dest);
+void Netplay_ReportResult(u8 result); // NETPLAY_RESULT_*, for the ladder
 
 void Netplay_JoinOnline(void);
 bool32 Netplay_HasJoined(void);

@@ -542,7 +542,12 @@ void Netplay_SendInvite(void)
 {
     u8 type;
 
-    type = gSpecialVar_0x8004 == NETPLAY_KIND_DEAL ? NETPLAY_REQ_DEAL : NETPLAY_REQ_TRADE;
+    if (gSpecialVar_0x8004 == NETPLAY_KIND_DEAL)
+        type = NETPLAY_REQ_DEAL;
+    else if (gSpecialVar_0x8004 == NETPLAY_KIND_BATTLE)
+        type = NETPLAY_REQ_CHALLENGE; // a real-time fight on the map
+    else
+        type = NETPLAY_REQ_TRADE;
     sResponse = RESPONSE_NONE;
     sOutgoingSessionId = 0;
     QueueRequest(type, gSpecialVar_0x8007, 0, 0);
@@ -585,9 +590,11 @@ static void Task_WaitForResponse(u8 taskId)
 // VAR_0x8005: FALSE if they aren't here, so their name isn't known.
 void Netplay_BufferInvite(void)
 {
-    // Turn-based battles between players are gone (src/field_combat.c): an
-    // older game's battle invite is turned down without asking.
-    if (sInvite.pending && sInvite.kind != NETPLAY_KIND_TRADE && sInvite.kind != NETPLAY_KIND_DEAL)
+    // Battles between players are real-time on the map (src/field_combat.c);
+    // the turn-based kinds (co-op, double, team) are gone: those invites are
+    // turned down without asking.
+    if (sInvite.pending && sInvite.kind != NETPLAY_KIND_TRADE && sInvite.kind != NETPLAY_KIND_DEAL
+     && sInvite.kind != NETPLAY_KIND_BATTLE)
     {
         QueueRequest(NETPLAY_REQ_DECLINE, 0, sInvite.sessionId, 0);
         sInvite.pending = FALSE;
@@ -816,8 +823,9 @@ bool32 Netplay_TryTestBoot(u8 taskId)
 
 bool32 Netplay_IsLinkActive(void)
 {
-    // Deals talk over the rings directly; only battles and trades open a link.
-    return sSession.active && sSession.kind != NETPLAY_KIND_DEAL;
+    // Deals and real-time fights talk over the rings directly; only trades
+    // open a link.
+    return sSession.active && sSession.kind != NETPLAY_KIND_DEAL && sSession.kind != NETPLAY_KIND_BATTLE;
 }
 
 u8 Netplay_GetLinkRole(void)
@@ -868,6 +876,52 @@ static void PopPacket(void)
 {
     struct NetplayRing *ring = &gNetplayMailbox.rx;
     ring->tail = (ring->tail + 1) % NETPLAY_RING_SIZE;
+}
+
+// Sessions that don't link (real-time fights): src/field_combat.c sends and
+// reads its own packets. FALSE if the ring is full: try again next frame.
+bool32 Netplay_SendSessionPacket(u8 kind, u16 tag, const u16 *cmd)
+{
+    struct NetplayRing *ring = &gNetplayMailbox.tx;
+    u8 head = ring->head;
+
+    if (!SendPacket(kind, cmd))
+        return FALSE;
+    ring->packets[head].filler2 = tag;
+    return TRUE;
+}
+
+const struct NetplayPacket *Netplay_PeekSessionPacket(void)
+{
+    return PeekPacket();
+}
+
+void Netplay_PopSessionPacket(void)
+{
+    PopPacket();
+}
+
+bool32 Netplay_InFieldBattle(void)
+{
+    return sSession.active && sSession.kind == NETPLAY_KIND_BATTLE && IsOnline();
+}
+
+u16 Netplay_GetSessionPeerId(void)
+{
+    return sSession.peerId;
+}
+
+void Netplay_BufferSessionPeerName(u8 *dest)
+{
+    BufferRemoteName(dest, sSession.peerId);
+    if (dest[0] == EOS)
+        StringCopy(dest, COMPOUND_STRING("Your foe"));
+}
+
+void Netplay_ReportResult(u8 result)
+{
+    if (sSession.active && sSession.id != 0)
+        QueueRequest(NETPLAY_REQ_RESULT, 0, sSession.id, result);
 }
 
 static u32 FifoWindow(void)
