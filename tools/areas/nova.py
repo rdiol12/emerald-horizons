@@ -2,9 +2,9 @@
 the Nova music festival grounds near Re'im, where more than 370 people were
 murdered and 44 taken hostage on October 7, 2023.
 
-As the real site is today: a dusty field ringed by trees, rows of poles each
-holding the photo of one of the murdered with a small flag and red anemones
-at its foot, a circle of red flowers, the concrete roadside shelter covered
+As the real site is today: a dusty field ringed by trees, with a memorial
+for each person (a symbol of their faith, red anemones at its foot) that
+tells their story when read, a circle of red flowers, the concrete roadside shelter covered
 in posters, and a cloth of forty painted butterflies for those taken
 hostage. A guide by the October 7 stones in Oldale Square takes you there;
 walking back down the path takes you home.
@@ -16,9 +16,10 @@ Sprites are drawn by tools/menorah/draw_menorah.py.
 It shows no map name and shares Oldale's map section: the map section
 table is full (its ids are u8).
 """
-import sys, os
+import sys, os, textwrap
 sys.path.insert(0, os.path.dirname(__file__))
 from build import *
+from nova_people import PEOPLE
 from styles import town, SAND
 
 NAME = 'NovaMemorial'
@@ -50,11 +51,48 @@ for x in (3, 4, 27, 28):
         a.tile(x, y, 0x004)
 
 # --- events -------------------------------------------------------------
-POLE_COLS = (7, 10, 13, 19, 22, 25)
-POLE_ROWS = (10, 13, 16, 19)
-for y in POLE_ROWS:
-    for x in POLE_COLS:
-        a.obj('OBJ_EVENT_GFX_NOVA_POLE', x, y, f'{NAME}_EventScript_Pole', 'MOVEMENT_TYPE_NONE')
+# One memorial for each person (tools/areas/nova_people.py): a Star of David,
+# or a dove where no source gives their faith. Reading it tells their story.
+COLS = (7, 10, 13, 19, 22, 25)
+ROWS = (10, 13, 16, 19)
+SLOTS = [(x, y) for y in ROWS for x in COLS]
+assert len(PEOPLE) <= len(SLOTS)
+for i, ((who, faith, story), (x, y)) in enumerate(zip(PEOPLE, SLOTS)):
+    gfx = 'OBJ_EVENT_GFX_NOVA_STAR' if faith == 'jewish' else 'OBJ_EVENT_GFX_NOVA_DOVE'
+    a.obj(gfx, x, y, f'{NAME}_EventScript_Memorial{i + 1:02d}', 'MOVEMENT_TYPE_NONE')
+
+
+def message(paragraphs, width=34):
+    """Message box text: a page for each paragraph, two lines a page (longer
+    paragraphs scroll on)."""
+    out = []
+    for n, para in enumerate(paragraphs):
+        lines = textwrap.wrap(para, width)
+        for k, line in enumerate(lines):
+            end = '\\n' if k == 0 else '\\l'
+            if k == len(lines) - 1:
+                end = '$' if n == len(paragraphs) - 1 else '\\p'
+            out.append(f'\t.string "{line}{end}"')
+    return '\n'.join(out)
+
+
+WOMEN = {'SHANI LOUK', 'DANIELLE WALDMAN', 'INBAR HAIMAN', 'AYELET ARNIN', 'EDEN YERUSHALMI',
+         'GAYA HALIFA', 'EDEN ZECHARYA', 'SHAI REGEV'}
+
+
+def pronoun(who):
+    return 'her' if who.split(',')[0] in WOMEN else 'his'
+
+
+def memorial_scripts():
+    text = ''
+    for i, (who, faith, story) in enumerate(PEOPLE):
+        n = f'{i + 1:02d}'
+        text += (f'{NAME}_EventScript_Memorial{n}::\n\tmsgbox {NAME}_Text_Memorial{n}, MSGBOX_SIGN\n\tend\n\n'
+                 f'{NAME}_Text_Memorial{n}:\n' + message([who] + story + [f'May {pronoun(who)} memory be a blessing.']) + '\n\n')
+    return text
+
+
 a.obj('OBJ_EVENT_GFX_NOVA_SHELTER', 7, 5, f'{NAME}_EventScript_Shelter', 'MOVEMENT_TYPE_NONE')
 a.obj('OBJ_EVENT_GFX_NOVA_BUTTERFLIES', 24, 5, f'{NAME}_EventScript_Butterflies', 'MOVEMENT_TYPE_NONE')
 a.obj('OBJ_EVENT_GFX_MEMORIAL_STONE', 19, 22, f'{NAME}_EventScript_Stone', 'MOVEMENT_TYPE_NONE')
@@ -70,10 +108,6 @@ SCRIPTS = rf'''
 
 {NAME}_EventScript_Stone::
 	msgbox {NAME}_Text_Stone, MSGBOX_SIGN
-	end
-
-{NAME}_EventScript_Pole::
-	msgbox {NAME}_Text_Pole, MSGBOX_SIGN
 	end
 
 {NAME}_EventScript_Shelter::
@@ -112,18 +146,12 @@ SCRIPTS = rf'''
 	.string "at dawn.\p"
 	.string "More than 370 people were murdered\n"
 	.string "here, and 44 were taken hostage.\p"
-	.string "Each pole holds the photo of one of\n"
-	.string "them. Their families planted trees\l"
+	.string "Here, each of them is remembered by\n"
+	.string "name. Their families planted trees\l"
 	.string "around the field.\p"
 	.string "Every winter, red anemones bloom\n"
 	.string "here, for the young lives lost.\p"
 	.string "May their memory be a blessing.$"
-
-{NAME}_Text_Pole:
-	.string "A photo of someone who was murdered\n"
-	.string "here, smiling, with a small flag.\p"
-	.string "Red anemones rest at the foot of\n"
-	.string "the pole.$"
 
 {NAME}_Text_Shelter:
 	.string "A concrete roadside shelter. People\n"
@@ -138,7 +166,8 @@ SCRIPTS = rf'''
 
 {NAME}_Text_Leave:
 	.string "Go back to OLDALE TOWN?$"
-'''
+
+''' + memorial_scripts()
 
 a.write(map_id='MAP_NOVA_MEMORIAL', layout_id='LAYOUT_NOVA_MEMORIAL', music='MUS_LILYCOVE_MUSEUM',
         mapsec='MAPSEC_OLDALE_TOWN', mapsec_name='OLDALE TOWN', weather='WEATHER_NONE', show_name=False,

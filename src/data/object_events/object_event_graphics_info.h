@@ -7508,9 +7508,10 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RibbonPost = {
     .images = sPicTable_RibbonPost,
 };
 
-// The Nova festival memorial grove (tools/areas/nova.py): a memorial pole
-// with a framed photo, the roadside shelter and the butterfly cloth.
-const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NovaPole = {
+// The Nova festival memorial grove (tools/areas/nova.py): each person's
+// memorial (a Star of David, or a dove where no source gives their faith),
+// the roadside shelter and the butterfly cloth.
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NovaStar = {
     .tileTag = TAG_NONE,
     .paletteTag = OBJ_EVENT_PAL_TAG_FIELD_ABILITY,
     .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
@@ -7525,7 +7526,25 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NovaPole = {
     .oam = &gObjectEventBaseOam_32x32,
     .subspriteTables = sOamTables_32x32,
     .anims = sAnimTable_Inanimate,
-    .images = sPicTable_NovaPole,
+    .images = sPicTable_NovaStar,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NovaDove = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_FIELD_ABILITY,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_1,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = TRUE,
+    .compressed = FALSE,
+    .tracks = TRACKS_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Inanimate,
+    .images = sPicTable_NovaDove,
 };
 
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_NovaShelter = {

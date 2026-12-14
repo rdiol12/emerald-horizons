@@ -147,6 +147,7 @@ def main():
     sheet.save(OUT)
     main_memorial()
     main_nova()
+    main_markers()
 
 
 # ---------------------------------------------------------------------------
@@ -279,35 +280,15 @@ def main_memorial():
 
 
 # ---------------------------------------------------------------------------
-# The Nova festival memorial grove (tools/areas/nova.py): a memorial pole
-# with a framed photo, a small flag and red anemones; the concrete roadside
-# shelter covered in posters; and the banner of 40 butterflies, one for each
-# person taken hostage from the festival. The photos show no real faces.
+# The Nova festival memorial grove (tools/areas/nova.py): the concrete
+# roadside shelter covered in posters, and the cloth of 40 butterflies, one
+# for each person taken hostage from the festival.
 SKY, BLUE, NAVY, STEEL = 2, 3, 4, 12
 
 
 def grid_from(rows, cmap):
     w = max(len(r) for r in rows)
     return [[cmap.get(ch, CLEAR) for ch in row.ljust(w, ".")] for row in rows]
-
-
-def flag(img, x0, y0):
-    """A small Israeli flag, 13x9, top-left at x0, y0."""
-    rows = [
-        "ooooooooooooo",
-        "owwwwwwwwwwwo",
-        "oBBBBBBBBBBBo",
-        "owwwwwBwwwwwo",
-        "owwwBBwBBwwwo",
-        "owwwwwBwwwwwo",
-        "oBBBBBBBBBBBo",
-        "owwwwwwwwwwwo",
-        "ooooooooooooo",
-    ]
-    cmap = {"o": OUTLINE, "w": WHITE, "B": BLUE}
-    for dy, row in enumerate(rows):
-        for dx, ch in enumerate(row):
-            img[y0 + dy][x0 + dx] = cmap[ch]
 
 
 def anemone(img, x, y):
@@ -318,52 +299,6 @@ def anemone(img, x, y):
     img[y][x] = OUTLINE
     for yy in range(y + 2, min(y + 4, len(img))):
         img[yy][x] = OLIVE
-
-
-PORTRAIT = [
-    # 16x14: a soft figure (hair, face, shoulders), not anyone's real face
-    "ssssssssssssssss",
-    "sssssshhhhssssss",
-    "sssshhhhhhhhssss",
-    "ssshhhhhhhhhhsss",
-    "ssshhffffffhhsss",
-    "ssshffffffffhsss",
-    "ssshffffffffhsss",
-    "sssshffffffhssss",
-    "ssssssffffssssss",
-    "sssssccffccsssss",
-    "sssccccccccccsss",
-    "sscccccccccccccs",
-    "sccccccccccccccc",
-    "cccccccccccccccc",
-]
-
-
-def memorial_pole(portrait=None):
-    """A memorial pole (32x32): a framed photo on a post, a small flag on
-    top and red anemones at its foot. portrait: 16x14 rows of palette
-    indices for the photo; None draws a soft figure."""
-    w = h = 32
-    img = [[CLEAR] * w for _ in range(h)]
-    for y in range(1, 31):                      # the post
-        img[y][15] = GREY_L
-        img[y][16] = GREY_D
-    flag(img, 17, 1)
-    for y in range(9, 27):                      # the frame
-        for x in range(6, 26):
-            img[y][x] = OUTLINE if y in (9, 26) or x in (6, 25) else PALE
-    if portrait is None:
-        cmap = {"s": SKY, "h": DARK, "f": PALE, "c": STEEL}
-        portrait = [[cmap[ch] for ch in row] for row in PORTRAIT]
-    for dy, row in enumerate(portrait):
-        for dx, c in enumerate(row):
-            img[11 + dy][8 + dx] = c
-    for x in range(14, 18):                     # the foot
-        img[30][x] = OUTLINE
-        img[31][x] = OUTLINE
-    for x, y in ((10, 28), (13, 29), (19, 28), (22, 29), (8, 30)):
-        anemone(img, x, y)
-    return img
 
 
 def shelter():
@@ -420,8 +355,7 @@ def butterfly_banner():
 
 def main_nova():
     d = os.path.dirname(OUT)
-    parts = [save(memorial_pole(), os.path.join(d, "nova_pole.png")),
-             save(shelter(), os.path.join(d, "nova_shelter.png")),
+    parts = [save(shelter(), os.path.join(d, "nova_shelter.png")),
              save(butterfly_banner(), os.path.join(d, "nova_butterflies.png"))]
     prev = Image.new("RGB", (96, 32), (200, 170, 120))
     x = 0
@@ -431,6 +365,120 @@ def main_nova():
         prev.paste(rgba.convert("RGB"), (x, 0), mask)
         x += im.size[0] + 8
     prev.resize((96 * 8, 32 * 8), Image.NEAREST).save("/tmp/nova_big.png")
+
+
+# ---------------------------------------------------------------------------
+# The grove's memorials, one per person (tools/areas/nova.py): a symbol of
+# their faith on a small stone, with red anemones at its foot. A Star of
+# David where the sources say the person was Jewish; a dove where no source
+# says what their faith was.
+def plinth(img):
+    for y in range(24, 30):
+        for x in range(9, 23):
+            edge = y in (24, 29) or x in (9, 22)
+            img[y][x] = OUTLINE if edge else (GREY_L if y == 25 else GREY if x < 20 else GREY_D)
+    for x, y in ((6, 29), (10, 30), (21, 30), (25, 29)):
+        anemone(img, x, y)
+
+
+def star_marker():
+    w = h = 32
+    img = [[CLEAR] * w for _ in range(h)]
+    import math
+    cx, cy, r = 15.5, 12.5, 10.5
+    def tri(rot):
+        pts = [(cx + r * math.sin(rot + k * 2 * math.pi / 3), cy - r * math.cos(rot + k * 2 * math.pi / 3)) for k in range(3)]
+        return pts
+    def inside(px, py, pts):
+        s = []
+        for i in range(3):
+            (x1, y1), (x2, y2) = pts[i], pts[(i + 1) % 3]
+            s.append((x2 - x1) * (py - y1) - (y2 - y1) * (px - x1))
+        return all(v >= 0 for v in s) or all(v <= 0 for v in s)
+    up, down = tri(0), tri(math.pi)
+    outer = [[False] * w for _ in range(h)]
+    inner = [[False] * w for _ in range(h)]
+    for y in range(h):
+        for x in range(w):
+            px, py = x + .5, y + .5
+            if inside(px, py, up) or inside(px, py, down):
+                outer[y][x] = True
+    # Two interlaced triangles: the band between each triangle and a
+    # smaller one inside it.
+    r2 = r - 3.4
+    up2 = [(cx + r2 * math.sin(k * 2 * math.pi / 3), cy - r2 * math.cos(k * 2 * math.pi / 3)) for k in range(3)]
+    dn2 = [(cx + r2 * math.sin(math.pi + k * 2 * math.pi / 3), cy - r2 * math.cos(math.pi + k * 2 * math.pi / 3)) for k in range(3)]
+    for y in range(h):
+        for x in range(w):
+            px, py = x + .5, y + .5
+            band = (inside(px, py, up) and not inside(px, py, up2)) or (inside(px, py, down) and not inside(px, py, dn2))
+            outer[y][x] = band
+    for y in range(h):
+        for x in range(w):
+            px, py = x + .5, y + .5
+            hull = inside(px, py, up) or inside(px, py, down)
+            middle = inside(px, py, up2) and inside(px, py, dn2)
+            if outer[y][x]:
+                img[y][x] = BLUE
+            elif (not hull or middle) and any(0 <= x + dx < w and 0 <= y + dy < h and outer[y + dy][x + dx]
+                                             for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                img[y][x] = OUTLINE
+    # light on the upper left edges
+    for y in range(h):
+        for x in range(w):
+            if img[y][x] == BLUE and (img[y - 1][x] == OUTLINE or img[y][x - 1] == OUTLINE):
+                img[y][x] = SKY
+    for y in range(22, 24):
+        for x in (15, 16):
+            img[y][x] = GREY_D
+    plinth(img)
+    return img
+
+
+DOVE = [
+    "................................",
+    "................................",
+    "................................",
+    "...................ooo..........",
+    "..................owwwo.........",
+    ".................owwwkwoo.......",
+    ".................owwwwwwyol.l...",
+    "...........oo....owwwwwoooll....",
+    "..........owwo..owwwwwo.........",
+    ".........owwwwoowwwwwwo.........",
+    "........owwwwwwwwwwwwwo.........",
+    ".......owwwwwwwwwwwwwwo.........",
+    "......owwwwwwwwwwwwwwo..........",
+    ".....owwwwwwwwwwwwwwo...........",
+    "....owwwwwwwwwwwwwoo............",
+    "...owwwwooowwwwwoo..............",
+    "....ooo...owwwwo................",
+    "...........oooo.................",
+    "................................",
+    "................................",
+    "................................",
+    "................................",
+]
+
+
+def dove_marker():
+    img = grid_from(DOVE + ["." * 32] * 10, {"o": OUTLINE, "w": WHITE, "k": OUTLINE, "y": GOLD, "l": OLIVE})
+    for y in range(20, 24):
+        for x in (15, 16):
+            img[y][x] = GREY_D
+    plinth(img)
+    return img
+
+
+def main_markers():
+    d = os.path.dirname(OUT)
+    a = save(star_marker(), os.path.join(d, "nova_star.png"))
+    b = save(dove_marker(), os.path.join(d, "nova_dove.png"))
+    prev = Image.new("RGBA", (72, 32), (220, 200, 150, 255))
+    for i, im in enumerate((a, b)):
+        im.info["transparency"] = 0
+        prev.alpha_composite(im.convert("RGBA"), (i * 40, 0))
+    prev.resize((72 * 8, 32 * 8), Image.NEAREST).save("/tmp/markers.png")
 
 
 if __name__ == "__main__":

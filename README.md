@@ -64,10 +64,11 @@ with some of the names.
 ![The menorah and the October 7 memorial in Oldale Square](docs/images/oldale-menorah.gif)
 
 A guide by the stones takes you to the Nova festival memorial grove, made
-like the real memorial site near Re'im: rows of poles with a photo, a small
-flag and red anemones for each of the murdered, a circle of red flowers,
-the concrete shelter covered in posters, and a cloth of forty butterflies
-for those taken hostage.
+like the real memorial site near Re'im. In a dusty field ringed by trees,
+24 of the people murdered there each have their own memorial, a symbol of
+their faith with red anemones at its foot, and reading it tells their story.
+There's also a circle of red flowers, the concrete shelter covered in
+posters, and a cloth of forty butterflies for those taken hostage.
 
 ![The Nova festival memorial grove](docs/images/nova-memorial.gif)
 

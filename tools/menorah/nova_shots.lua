@@ -1,6 +1,6 @@
 -- The Nova festival memorial grove (tools/areas/nova.py), for the GIF in
 -- the PR: the guide in Oldale Square takes you there, then a walk up the
--- path, the memorial stone, a pole, the flower circle, the shelter and
+-- path, the memorial stone, one person's memorial, the flower circle, the shelter and
 -- the butterflies.
 -- Run: python3 tools/world_shots/run.py tools/menorah/nova_shots.lua OUT
 dofile(INSTANCE_DIR .. "/../driver_lib.lua")
@@ -65,7 +65,7 @@ D.run(function()
     walkTo(nil, 14)
     idle(8)
     walkTo(13, nil)
-    read(K.UP)                    -- a pole
+    read(K.UP)                    -- a memorial (Ori Danino, 13,13)
     walkTo(16, nil)
     walkTo(nil, 7)
     idle(10)

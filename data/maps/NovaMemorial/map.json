@@ -16,7 +16,7 @@
   "connections": null,
   "object_events": [
     {
-      "graphics_id": "OBJ_EVENT_GFX_NOVA_POLE",
+      "graphics_id": "OBJ_EVENT_GFX_NOVA_STAR",
       "x": 7,
       "y": 10,
       "elevation": 3,
@@ -25,11 +25,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NovaMemorial_EventScript_Pole",
+      "script": "NovaMemorial_EventScript_Memorial01",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_NOVA_POLE",
+      "graphics_id": "OBJ_EVENT_GFX_NOVA_DOVE",
       "x": 10,
       "y": 10,
       "elevation": 3,
@@ -38,11 +38,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NovaMemorial_EventScript_Pole",
+      "script": "NovaMemorial_EventScript_Memorial02",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_NOVA_POLE",
+      "graphics_id": "OBJ_EVENT_GFX_NOVA_STAR",
       "x": 13,
       "y": 10,
       "elevation": 3,
@@ -51,11 +51,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NovaMemorial_EventScript_Pole",
+      "script": "NovaMemorial_EventScript_Memorial03",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_NOVA_POLE",
+      "graphics_id": "OBJ_EVENT_GFX_NOVA_STAR",
       "x": 19,
       "y": 10,
       "elevation": 3,
@@ -64,11 +64,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NovaMemorial_EventScript_Pole",
+      "script": "NovaMemorial_EventScript_Memorial04",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_NOVA_POLE",
+      "graphics_id": "OBJ_EVENT_GFX_NOVA_STAR",
       "x": 22,
       "y": 10,
       "elevation": 3,
@@ -77,11 +77,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NovaMemorial_EventScript_Pole",
+      "script": "NovaMemorial_EventScript_Memorial05",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_NOVA_POLE",
+      "graphics_id": "OBJ_EVENT_GFX_NOVA_STAR",
       "x": 25,
       "y": 10,
       "elevation": 3,
@@ -90,11 +90,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NovaMemorial_EventScript_Pole",
+      "script": "NovaMemorial_EventScript_Memorial06",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_NOVA_POLE",
+      "graphics_id": "OBJ_EVENT_GFX_NOVA_STAR",
       "x": 7,
       "y": 13,
       "elevation": 3,
@@ -103,11 +103,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NovaMemorial_EventScript_Pole",
+      "script": "NovaMemorial_EventScript_Memorial07",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_NOVA_POLE",
+      "graphics_id": "OBJ_EVENT_GFX_NOVA_STAR",
       "x": 10,
       "y": 13,
       "elevation": 3,
@@ -116,11 +116,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NovaMemorial_EventScript_Pole",
+      "script": "NovaMemorial_EventScript_Memorial08",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_NOVA_POLE",
+      "graphics_id": "OBJ_EVENT_GFX_NOVA_STAR",
       "x": 13,
       "y": 13,
       "elevation": 3,
@@ -129,11 +129,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NovaMemorial_EventScript_Pole",
+      "script": "NovaMemorial_EventScript_Memorial09",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_NOVA_POLE",
+      "graphics_id": "OBJ_EVENT_GFX_NOVA_STAR",
       "x": 19,
       "y": 13,
       "elevation": 3,
@@ -142,11 +142,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NovaMemorial_EventScript_Pole",
+      "script": "NovaMemorial_EventScript_Memorial10",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_NOVA_POLE",
+      "graphics_id": "OBJ_EVENT_GFX_NOVA_STAR",
       "x": 22,
       "y": 13,
       "elevation": 3,
@@ -155,11 +155,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NovaMemorial_EventScript_Pole",
+      "script": "NovaMemorial_EventScript_Memorial11",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_NOVA_POLE",
+      "graphics_id": "OBJ_EVENT_GFX_NOVA_DOVE",
       "x": 25,
       "y": 13,
       "elevation": 3,
@@ -168,11 +168,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NovaMemorial_EventScript_Pole",
+      "script": "NovaMemorial_EventScript_Memorial12",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_NOVA_POLE",
+      "graphics_id": "OBJ_EVENT_GFX_NOVA_STAR",
       "x": 7,
       "y": 16,
       "elevation": 3,
@@ -181,11 +181,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NovaMemorial_EventScript_Pole",
+      "script": "NovaMemorial_EventScript_Memorial13",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_NOVA_POLE",
+      "graphics_id": "OBJ_EVENT_GFX_NOVA_STAR",
       "x": 10,
       "y": 16,
       "elevation": 3,
@@ -194,11 +194,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NovaMemorial_EventScript_Pole",
+      "script": "NovaMemorial_EventScript_Memorial14",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_NOVA_POLE",
+      "graphics_id": "OBJ_EVENT_GFX_NOVA_STAR",
       "x": 13,
       "y": 16,
       "elevation": 3,
@@ -207,11 +207,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NovaMemorial_EventScript_Pole",
+      "script": "NovaMemorial_EventScript_Memorial15",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_NOVA_POLE",
+      "graphics_id": "OBJ_EVENT_GFX_NOVA_STAR",
       "x": 19,
       "y": 16,
       "elevation": 3,
@@ -220,11 +220,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NovaMemorial_EventScript_Pole",
+      "script": "NovaMemorial_EventScript_Memorial16",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_NOVA_POLE",
+      "graphics_id": "OBJ_EVENT_GFX_NOVA_STAR",
       "x": 22,
       "y": 16,
       "elevation": 3,
@@ -233,11 +233,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NovaMemorial_EventScript_Pole",
+      "script": "NovaMemorial_EventScript_Memorial17",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_NOVA_POLE",
+      "graphics_id": "OBJ_EVENT_GFX_NOVA_STAR",
       "x": 25,
       "y": 16,
       "elevation": 3,
@@ -246,11 +246,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NovaMemorial_EventScript_Pole",
+      "script": "NovaMemorial_EventScript_Memorial18",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_NOVA_POLE",
+      "graphics_id": "OBJ_EVENT_GFX_NOVA_STAR",
       "x": 7,
       "y": 19,
       "elevation": 3,
@@ -259,11 +259,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NovaMemorial_EventScript_Pole",
+      "script": "NovaMemorial_EventScript_Memorial19",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_NOVA_POLE",
+      "graphics_id": "OBJ_EVENT_GFX_NOVA_STAR",
       "x": 10,
       "y": 19,
       "elevation": 3,
@@ -272,11 +272,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NovaMemorial_EventScript_Pole",
+      "script": "NovaMemorial_EventScript_Memorial20",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_NOVA_POLE",
+      "graphics_id": "OBJ_EVENT_GFX_NOVA_STAR",
       "x": 13,
       "y": 19,
       "elevation": 3,
@@ -285,11 +285,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NovaMemorial_EventScript_Pole",
+      "script": "NovaMemorial_EventScript_Memorial21",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_NOVA_POLE",
+      "graphics_id": "OBJ_EVENT_GFX_NOVA_STAR",
       "x": 19,
       "y": 19,
       "elevation": 3,
@@ -298,11 +298,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NovaMemorial_EventScript_Pole",
+      "script": "NovaMemorial_EventScript_Memorial22",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_NOVA_POLE",
+      "graphics_id": "OBJ_EVENT_GFX_NOVA_STAR",
       "x": 22,
       "y": 19,
       "elevation": 3,
@@ -311,11 +311,11 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NovaMemorial_EventScript_Pole",
+      "script": "NovaMemorial_EventScript_Memorial23",
       "flag": "0"
     },
     {
-      "graphics_id": "OBJ_EVENT_GFX_NOVA_POLE",
+      "graphics_id": "OBJ_EVENT_GFX_NOVA_STAR",
       "x": 25,
       "y": 19,
       "elevation": 3,
@@ -324,7 +324,7 @@
       "movement_range_y": 0,
       "trainer_type": "TRAINER_TYPE_NONE",
       "trainer_sight_or_berry_tree_id": "0",
-      "script": "NovaMemorial_EventScript_Pole",
+      "script": "NovaMemorial_EventScript_Memorial24",
       "flag": "0"
     },
     {
