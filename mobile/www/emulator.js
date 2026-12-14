@@ -8,12 +8,13 @@ const EWRAM_SIZE = 0x40000;
 const STATE_EWRAM = 0x21000; // where a GBA savestate keeps EWRAM
 const AUDIO_TARGET = 0.09; // seconds of audio kept queued
 const MAX_FRAMES_PER_TICK = 4;
-// Frame rate choices (the menu's FPS setting). The GBA draws about 60 frames
-// a second, so 120 runs the game twice as fast; 0 is unlimited: as many
-// frames as the device can run, without sound.
+// Frame rate choices (the menu's FPS setting). The game always runs at its
+// normal speed, about 60 frames a second. Above that the player shows
+// in-between frames (extended hardware v7, emulator/README.md): 120 adds one
+// between every two game frames, 0 (unlimited) one for every screen refresh.
+// Steps smaller than a pixel need more pixels, so those frames are drawn 2 or
+// 4 times the size: half-pixel steps for 120, quarter-pixel ones above that.
 export const FPS_CHOICES = [60, 120, 0];
-const NATIVE_FPS = 60;
-const UNLIMITED_SHARE = 0.75; // of the time between two screen refreshes
 
 export async function loadCore(vendorUrl) {
     if (typeof globalThis.createMgbaModule !== 'function') {
@@ -42,8 +43,13 @@ export class Emulator {
         this.tapped = 0; // pressed since the last frame, even if let go already
         this.sentKeys = -1;
         this.speed = 1; // fast forward (▶▶) multiplier
-        this.fps = NATIVE_FPS; // the FPS setting, 0 = unlimited
+        this.fps = 60; // the FPS setting, 0 = unlimited
+        this.inBetween = false; // the core keeps what in-between frames need
         this.lastTick = 0;
+        this.refresh = 1000 / 60; // time between screen refreshes, measured
+        this.lastRun = 0; // when the newest game frame was run
+        this.shownBehind = -1; // what is on screen: steps behind the newest frame, -1 nothing yet
+        this.shownFrame = -1;
         this.running = false;
         this.frame = 0;
         this.audio = null;
@@ -257,6 +263,23 @@ export class Emulator {
         this.ctx.putImageData(this.image, 0, 0);
     }
 
+    // A frame `behind`/`scale` of the way back toward the last one, drawn
+    // `scale` times the size (0 behind: the newest frame, enlarged).
+    renderScaled(behind, scale) {
+        const mod = this.mod;
+        const ptr = mod._mgbawasm_render_inbetween(behind, scale);
+        const w = mod._mgbawasm_video_width() * scale;
+        const h = mod._mgbawasm_video_height() * scale;
+        if (!ptr || w <= 0 || h <= 0 || !this.ctx) return this.render();
+        if (!this.image || this.image.width !== w || this.image.height !== h) {
+            this.canvas.width = w;
+            this.canvas.height = h;
+            this.image = this.ctx.createImageData(w, h);
+        }
+        this.image.data.set(mod.HEAPU8.subarray(ptr, ptr + w * h * 4));
+        this.ctx.putImageData(this.image, 0, 0);
+    }
+
     // The current picture as PNG bytes (photos from the world features).
     screenshotPng() {
         const url = this.canvas.toDataURL('image/png');
@@ -340,6 +363,7 @@ export class Emulator {
         this.running = true;
         this.wallStart = 0;
         this.lastTick = 0;
+        this.shownFrame = -1;
         const tick = (now) => {
             if (!this.running) return;
             requestAnimationFrame(tick);
@@ -353,18 +377,16 @@ export class Emulator {
     }
 
     // Paced by the audio clock while sound plays, by the wall clock
-    // otherwise (no audio device, or sound off). A higher FPS setting or fast
-    // forward plays the sound sped up (higher pitched) instead of dropping
-    // it: the player consumes it that many times faster, so the game runs
-    // that much faster. Unlimited runs frames for most of each screen refresh.
+    // otherwise (no audio device, or sound off). Fast forward plays the
+    // sound sped up (higher pitched) instead of dropping it: the player
+    // consumes it `speed` times faster, so the game runs that much faster.
     tick(now) {
         const since = this.lastTick ? now - this.lastTick : 1000 / 60;
         this.lastTick = now;
-        if (this.fps === 0) return this.tickUnlimited(now, since);
-        const speed = this.speed * this.fps / NATIVE_FPS;
+        if (since > 2 && since < 50) this.refresh += (since - this.refresh) * 0.1;
         const mod = this.mod;
         const rate = mod._mgbawasm_sample_rate();
-        const playRate = rate * speed;
+        const playRate = rate * this.speed;
         if (this.audio && rate > 0 && playRate !== this.playRate) {
             this.playRate = playRate;
             this.audio.node.port.postMessage({ rate: playRate });
@@ -377,39 +399,65 @@ export class Emulator {
             frames = deficit > 0 ? Math.ceil(deficit / (rate / this.framerate)) : 0;
             this.wallStart = 0;
         } else {
-            if (!this.wallStart || this.wallSpeed !== speed) {
+            if (!this.wallStart || this.wallSpeed !== this.speed) {
                 this.wallStart = now;
                 this.wallFrames = 0;
-                this.wallSpeed = speed;
+                this.wallSpeed = this.speed;
             }
-            const due = Math.floor((now - this.wallStart) / 1000 * this.framerate * speed);
+            const due = Math.floor((now - this.wallStart) / 1000 * this.framerate * this.speed);
             frames = due - this.wallFrames;
             this.wallFrames = due;
         }
-        frames = Math.max(0, Math.min(MAX_FRAMES_PER_TICK * speed, frames));
+        frames = Math.max(0, Math.min(MAX_FRAMES_PER_TICK * this.speed, frames));
         for (let i = 0; i < frames; i++) {
             this.runFrame();
             this.drainAudio(audioLive);
         }
-        if (frames > 0) this.render();
-        this.countFrames(now, frames);
+        if (frames > 0) this.lastRun = now;
+        this.present(now);
     }
 
-    // No pacing: run frames until this refresh's share of time is used up,
-    // then draw the last one. The sound is dropped (it would only crackle).
-    tickUnlimited(now, since) {
-        const budget = Math.min(25, Math.max(4, Math.min(since, 50) * UNLIMITED_SHARE));
-        const clock = globalThis.performance ?? Date;
-        const start = clock.now();
-        let frames = 0;
-        do {
-            this.runFrame();
-            this.drainAudio(false);
-            frames++;
-        } while (clock.now() - start < budget);
-        this.wallStart = 0;
-        this.render();
-        this.countFrames(now, frames);
+    // In-between frames on (120 or unlimited, not while fast forwarding)?
+    inBetweenScale() {
+        if (this.fps === 60 || this.speed !== 1 || !this.mod._mgbawasm_render_inbetween) return 1;
+        // Quarter-pixel steps only help a screen faster than 120 Hz
+        return this.fps === 0 && this.refresh < 1000 / 130 ? 4 : 2;
+    }
+
+    // Puts on screen the newest game frame, or one between it and the frame
+    // before: a game frame is shown in full one frame period after it ran,
+    // and the screen refreshes in between show the steps toward it.
+    present(now) {
+        const scale = this.inBetweenScale();
+        const on = scale > 1;
+        if (on !== this.inBetween) {
+            this.inBetween = on;
+            this.mod._mgbawasm_set_inbetween?.(on ? 1 : 0);
+            this.shownFrame = -1;
+        }
+        if (!on) {
+            if (this.frame !== this.shownFrame) {
+                this.shownFrame = this.frame;
+                this.render();
+                this.countShown(now);
+            }
+            return;
+        }
+        const period = 1000 / this.framerate;
+        // How far along toward the newest frame this refresh is
+        const along = Math.min(1, (now - this.lastRun + this.refresh) / period);
+        let behind = Math.round((1 - along) * scale);
+        if (this.fps === 120 && behind) behind = scale / 2; // 120: just the middle step
+        if (this.frame === this.shownFrame && behind >= this.shownBehind) return; // nothing new
+        this.shownFrame = this.frame;
+        this.shownBehind = behind;
+        this.renderScaled(behind, scale);
+        this.countShown(now);
+    }
+
+    // Frames put on screen per second, measured over the last second or so.
+    countShown(now) {
+        this.countFrames(now, 1);
     }
 
     // Game frames run per second, measured over the last second or so.

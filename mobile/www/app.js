@@ -278,7 +278,8 @@ function widescreenOn() {
     return prefs.widescreen !== false;
 }
 
-// FPS: 60 is the game's normal speed, 120 twice as fast, 0 unlimited.
+// FPS: frames shown a second at the game's normal speed: 60, 120 (in-between
+// frames), or 0 for unlimited (one for every screen refresh).
 function fpsSetting() {
     return FPS_CHOICES.includes(prefs.fps) ? prefs.fps : 60;
 }
@@ -384,7 +385,7 @@ async function startGame(game) {
     $('#widescreen-state').textContent = widescreenOn() ? 'on' : 'off';
     const showFps = () => {
         const now = emu.measuredFps;
-        $('#fps-state').textContent = fpsLabel(emu.fps) + (emu.fps === 0 && now ? ` (${now} now)` : '');
+        $('#fps-state').textContent = fpsLabel(emu.fps) + (emu.fps !== 60 && now ? ` (${now} now)` : '');
     };
     showFps();
     pushNotifySettings();
@@ -402,8 +403,9 @@ async function startGame(game) {
             emu.fps = next;
             await setPref('fps', next);
             showFps();
-            if (next === 0) toast('Unlimited: as fast as this phone can go, without sound');
-            else if (next === 120) toast('120 FPS: the game runs twice as fast');
+            if (next !== 60 && emu.refresh > 1000 / 100) {
+                toast(`${fpsLabel(next)} FPS needs a faster screen: this one shows ${Math.round(1000 / emu.refresh)} frames a second`, 5000);
+            }
         }
         if (action === 'widescreen') {
             const on = !widescreenOn();

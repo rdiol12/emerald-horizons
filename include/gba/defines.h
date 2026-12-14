@@ -85,6 +85,14 @@
 #define PKX_WIDE_MARGIN        40
 #define PKX_WIDE_OBJ           0x10
 #define PKX_WIDE_MAP(bg)       (PKX_VIDEO + 0x4000 + (bg) * 0x800)
+// Version 7: in-between frames. Per hardware OAM entry 0..511, two signed bytes: how far
+// (x, y) the entry moved on screen since the last frame, or PKX_MOTION_NONE when it is new.
+// The player draws frames between the last two from it (background movement it works out
+// from the scroll registers). Written with the OAM in VBlank, and only while the player
+// shows in-between frames (PKX_CONTROL_INBETWEEN), so it costs nothing otherwise.
+#define PKX_MOTION           (PKX_VIDEO + 0x6000)
+#define PKX_MOTION_NONE      (-128)
+#define PKX_CONTROL_INBETWEEN 0x0004 // control register, read: the player shows in-between frames
 // Version 3: 1 MiB of battery-backed RAM saved with the flash save. CPU access only (no DMA).
 #define PKX_SAVE             (PKX_VIDEO + 0x100000)
 #define PKX_SAVE_SIZE        0x100000

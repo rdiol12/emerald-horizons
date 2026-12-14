@@ -30,7 +30,7 @@ tests link the harness against `build/emulator/headless/libmgba.so`.
 | Address      | Access | Value                                                        |
 | ------------ | ------ | ------------------------------------------------------------ |
 | `0x04FFF7F0` | read   | `0x504B` ("PK") on our hardware                              |
-| `0x04FFF7F2` | read   | hardware version, currently `6`                              |
+| `0x04FFF7F2` | read   | hardware version, currently `7`                              |
 | `0x04FFF7F4` | write  | `0x4558` ("EX") unlocks extended EWRAM until the next reset  |
 | `0x04FFF7F4` | write  | `0x4F41` turns extended sprites on, `0x4F40` turns them off  |
 | `0x04FFF7F4` | write  | `0x4300` + n (n = 1 to 8) runs the CPU n times faster        |
@@ -186,6 +186,30 @@ The GBA's 240 columns sit in the middle, with a 40 pixel side area left and righ
 - Savestates keep the wide maps; older states still load.
 - Known gaps: weather sprites and battle transitions only cover the GBA area.
 
+### In-between frames (version 7)
+
+The game runs at its normal 60 frames a second, and a player on a faster screen can show
+frames between two game frames: every background and sprite drawn part of the way back to
+where it was a frame earlier. This is what the phone app's ☰ > FPS 120 and Unlimited show.
+
+- Sprites: the game writes, with the OAM in VBlank, two signed bytes per hardware OAM entry at
+  `0x01006000 + entry * 2`: how far (x, y) that entry moved on screen since the last frame,
+  or −128 when it has no previous position (a new sprite). Moves over 16 pixels count as
+  jumps and are not smoothed.
+- Backgrounds: the player works their movement out from the scroll registers at the top of
+  two frames in a row (text backgrounds only, and only while that layer stays the same).
+- Steps smaller than a pixel need more pixels: an in-between frame is drawn 2× (half-pixel
+  steps) or 4× (quarter-pixel steps) the size. Each of its sub-pixel columns and rows is an
+  ordinary frame drawn with the layers moved by whole pixels, line by line with that frame's
+  own registers, so raster effects stay. Usually 1–4 such frames per in-between frame.
+- Players: `GBAVideoRenderer.pkxSetInBetween` / `pkxInBetween` (software renderer only;
+  `patches/0004-pokimon-inbetween-frames.patch`), and in the phone app's core
+  `mgbawasm_set_inbetween(on)` and `mgbawasm_render_inbetween(behind, scale)`
+  (`patches/wasm/0003-pokimon-inbetween-frames.patch`). The desktop players don't use it yet.
+- In the game: `SetSpriteMotion` and `LoadOam` (src/sprite.c). A frame where the sprites
+  weren't rebuilt (the game lagging) loads "no movement".
+- Savestates from before version 7 still load.
+
 ## Player defaults
 
 Widescreen is on unless the player turns it off:
@@ -200,6 +224,10 @@ Fast forward plays the sound sped up instead of dropping it, on every player:
   A speed picked in Emulation > Fast forward speed still wins.
 - SDL: holding Tab runs at 3x with sped-up sound (stock: unbounded, no sound sync).
 - Phone apps: the ▶▶ button, 3x, see `mobile/www/emulator.js`.
+
+Phone apps: ☰ > FPS picks 60 (the game's own frames), 120 (one in-between frame after each)
+or Unlimited (one for every screen refresh, in quarter-pixel steps on screens over 130 Hz).
+The game speed stays normal; more than 60 needs a screen that refreshes faster than 60 Hz.
 
 ## Planned (later versions)
 

@@ -1,0 +1,65 @@
+--- a/scripts/shim/mgba_shim.c
++++ b/scripts/shim/mgba_shim.c
+@@ -15,6 +15,8 @@
+ #include <mgba/core/config.h>
+ #include <mgba/core/log.h>
+ #include <mgba/core/serialize.h>
++#include <mgba/internal/gba/gba.h>
++#include <mgba/internal/gba/video.h>
+ #include <mgba-util/audio-buffer.h>
+ #include <mgba-util/image.h>
+ #include <mgba-util/vfs.h>
+@@ -293,6 +295,53 @@
+ 	}
+ }
+ 
++/*
++ * Pokimon: in-between frames (extended hardware v7). With them on, the core
++ * keeps what it needs to draw frames between the last two: every layer part of
++ * the way back to where it was a frame earlier, at `scale` times the size.
++ * mgbawasm_render_inbetween(behind, scale) draws the one `behind`/`scale` of the
++ * way back (0 is the current frame, just enlarged) and returns its RGBA pixels,
++ * (width * scale) x (height * scale), valid until the next call.
++ */
++static uint32_t* inBetweenBuffer = NULL;
++
++static struct GBAVideoRenderer* pkxRenderer(void) {
++	if (!core || core->platform(core) != mPLATFORM_GBA) {
++		return NULL;
++	}
++	struct GBA* gba = core->board;
++	return gba->video.renderer;
++}
++
++EXPORT int mgbawasm_set_inbetween(int on) {
++	struct GBAVideoRenderer* renderer = pkxRenderer();
++	if (!renderer || !renderer->pkxSetInBetween) {
++		return 0;
++	}
++	renderer->pkxSetInBetween(renderer, on != 0);
++	return 1;
++}
++
++EXPORT void* mgbawasm_render_inbetween(int behind, int scale) {
++	struct GBAVideoRenderer* renderer = pkxRenderer();
++	if (!renderer || !renderer->pkxInBetween || scale < 1 || scale > 4) {
++		return NULL;
++	}
++	if (!inBetweenBuffer) {
++		inBetweenBuffer = malloc(VIDEO_WIDTH_MAX * 4 * VIDEO_HEIGHT_MAX * 4 * sizeof(uint32_t));
++		if (!inBetweenBuffer) {
++			return NULL;
++		}
++	}
++	size_t stride = videoWidth * scale;
++	renderer->pkxInBetween(renderer, behind, scale, inBetweenBuffer, stride);
++	size_t count = stride * videoHeight * scale;
++	for (size_t i = 0; i < count; ++i) {
++		inBetweenBuffer[i] |= 0xFF000000u;
++	}
++	return inBetweenBuffer;
++}
++
+ EXPORT void* mgbawasm_video_ptr(void) {
+ 	return rgbaBuffer;
+ }

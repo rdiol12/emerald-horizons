@@ -283,6 +283,21 @@ static EWRAM_EXT_DATA u8 ALIGNED(4) sOamAttr[PKX_OAM_ENTRIES];
 static EWRAM_EXT_DATA u16 sOamExtDummyIndex;
 static EWRAM_EXT_DATA u16 sOamExtLoadCount;
 
+// Extended GBA v7: how far each OAM entry moved since the last frame, for the
+// player's in-between frames (smooth 120 FPS and more at normal game speed).
+static bool8 sPkxMotion;
+static EWRAM_EXT_DATA u16 ALIGNED(4) sOamMotion[PKX_OAM_ENTRIES]; // x in the low byte, y in the high one
+static EWRAM_EXT_DATA u16 sOamMotionUsed; // virtual OAM entries the last build wrote
+static EWRAM_EXT_DATA s16 sSpriteLastX[MAX_SPRITES];
+static EWRAM_EXT_DATA s16 sSpriteLastY[MAX_SPRITES];
+static EWRAM_EXT_DATA u8 ALIGNED(4) sSpriteLastBuild[MAX_SPRITES]; // build number it was last drawn in; 0 = never
+static EWRAM_EXT_DATA u8 sOamBuild; // BuildOamBuffer calls, never 0
+static EWRAM_EXT_DATA bool8 sOamMotionFresh; // built since the motion was last loaded
+static EWRAM_EXT_DATA bool8 sOamMotionCleared;
+static EWRAM_EXT_DATA u16 sCurMotion; // of the sprite being added
+static bool8 sOamMotionBuilding; // BuildOamBuffer is filling sOamMotion
+#define MOTION_NONE ((u16)((u8)PKX_MOTION_NONE * 0x101))
+
 static inline u32 SpritePaletteSlotCount(void)
 {
     return gPkxObjExtended ? PKX_OBJ_PALETTES : 16;
@@ -321,6 +336,34 @@ void InitPkxObj(void)
     *(vu16 *)REG_ADDR_PKX_CONTROL = PKX_ENABLE_OBJ;
     gPkxObjExtended = (*(vu16 *)REG_ADDR_PKX_CONTROL & PKX_CONTROL_OBJ) != 0;
     gPkxObjTileBanks = gPkxObjExtended && *(vu16 *)REG_ADDR_PKX_VERSION >= 5;
+    sPkxMotion = *(vu16 *)REG_ADDR_PKX_VERSION >= 7;
+    if (sPkxMotion)
+    {
+        CpuFill32(0x80808080, sOamMotion, sizeof(sOamMotion));
+        CpuFill32(0, sSpriteLastBuild, sizeof(sSpriteLastBuild));
+        sOamMotionUsed = 0;
+        sOamBuild = 1;
+        sOamMotionFresh = FALSE;
+        sOamMotionCleared = FALSE;
+    }
+}
+
+// The sprite's on-screen movement since the build before (or PKX_MOTION_NONE),
+// remembered for AddToOamBuffer.
+static inline void SetSpriteMotion(u32 index, const struct Sprite *sprite, u32 lastBuild)
+{
+    s32 x = sprite->oam.x, y = sprite->oam.y;
+    sCurMotion = MOTION_NONE;
+    if (sSpriteLastBuild[index] == lastBuild)
+    {
+        s32 dx = ((x - sSpriteLastX[index] + 256) & 0x1FF) - 256;
+        s32 dy = ((y - sSpriteLastY[index] + 128) & 0xFF) - 128;
+        if (dx > -32 && dx < 32 && dy > -32 && dy < 32)
+            sCurMotion = (u8)dx | ((u8)dy << 8);
+    }
+    sSpriteLastX[index] = x;
+    sSpriteLastY[index] = y;
+    sSpriteLastBuild[index] = sOamBuild;
 }
 
 void SetSpritePaletteSlot(struct Sprite *sprite, u32 slot)
@@ -498,10 +541,32 @@ void BuildOamBuffer(void)
     oamLoadDisabled = gMain.oamLoadDisabled;
     gMain.oamLoadDisabled = TRUE;
 
-    for (i = 0, oamIndex = 0; i < toSort; i++)
+    if (sPkxMotion && (*(vu16 *)REG_ADDR_PKX_CONTROL & PKX_CONTROL_INBETWEEN))
     {
-        if (AddSpriteToOamBuffer(&gSprites[spritePriorities[i] & 0xFF], &oamIndex))
-            break;
+        u32 lastBuild = sOamBuild;
+        sOamBuild = sOamBuild == 255 ? 1 : sOamBuild + 1;
+        sOamMotionFresh = TRUE;
+        sOamMotionBuilding = TRUE;
+        for (i = 0, oamIndex = 0; i < toSort; i++)
+        {
+            u32 index = spritePriorities[i] & 0xFF;
+            SetSpriteMotion(index, &gSprites[index], lastBuild);
+            if (AddSpriteToOamBuffer(&gSprites[index], &oamIndex))
+                break;
+        }
+        // Entries used last time and not now hold nothing
+        for (i = oamIndex; i < sOamMotionUsed; i++)
+            sOamMotion[OamHardwareIndex(i)] = MOTION_NONE;
+        sOamMotionUsed = oamIndex;
+        sOamMotionBuilding = FALSE;
+    }
+    else
+    {
+        for (i = 0, oamIndex = 0; i < toSort; i++)
+        {
+            if (AddSpriteToOamBuffer(&gSprites[spritePriorities[i] & 0xFF], &oamIndex))
+                break;
+        }
     }
 
     {
@@ -624,6 +689,7 @@ u32 CreateSpriteAt(u32 index, const struct SpriteTemplate *template, s16 x, s16 
         assertf(FALSE, "createsprite with unloaded pal: %u", template->paletteTag);
     }
     struct Sprite *sprite = &gSprites[index];
+    sSpriteLastBuild[index] = 0; // a new sprite: no previous position
 
     ResetSprite(sprite);
 
@@ -736,6 +802,21 @@ void LoadOam(void)
                 CpuCopy32(sOamBufferExt, (void *)(PKX_OAM + 128 * sizeof(struct OamData)), sOamExtLoadCount * sizeof(struct OamData));
                 sOamExtLoadCount = 0;
             }
+        }
+    }
+    if (sPkxMotion)
+    {
+        // Sprites that weren't rebuilt since the last load stood still
+        if (sOamMotionFresh && !gMain.oamLoadDisabled)
+        {
+            CpuCopy32(sOamMotion, (void *)PKX_MOTION, sizeof(sOamMotion));
+            sOamMotionFresh = FALSE;
+            sOamMotionCleared = FALSE;
+        }
+        else if (!sOamMotionCleared)
+        {
+            CpuFill32(0x80808080, (void *)PKX_MOTION, sizeof(sOamMotion));
+            sOamMotionCleared = TRUE;
         }
     }
 }
@@ -1974,6 +2055,8 @@ static bool32 AddToOamBuffer(u16 *oamIndex, const struct OamData *oam, bool32 co
     *OamSlot(*oamIndex) = *oam;
     if (gPkxObjExtended)
         sOamAttr[OamHardwareIndex(*oamIndex)] = attr;
+    if (sOamMotionBuilding)
+        sOamMotion[OamHardwareIndex(*oamIndex)] = sCurMotion;
     (*oamIndex)++;
 
     if (copyToObjWin)
@@ -1984,6 +2067,8 @@ static bool32 AddToOamBuffer(u16 *oamIndex, const struct OamData *oam, bool32 co
         OamSlot(*oamIndex)->objMode = ST_OAM_OBJ_WINDOW;
         if (gPkxObjExtended)
             sOamAttr[OamHardwareIndex(*oamIndex)] = attr;
+        if (sOamMotionBuilding)
+            sOamMotion[OamHardwareIndex(*oamIndex)] = sCurMotion;
         (*oamIndex)++;
     }
 
