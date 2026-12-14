@@ -1,4 +1,5 @@
 #include "global.h"
+#include "rtl_text.h"
 #include "item.h"
 #include "berry.h"
 #include "pokeball.h"
@@ -802,7 +803,7 @@ static enum Item SanitizeBagItemId(enum Item itemId)
         return ITEM_NONE;
     }
 
-    assertf(GetItemPocket(itemId) < POCKETS_COUNT, "invalid bag item pocket: %S", gItemsInfo[itemId].name)
+    assertf(GetItemPocket(itemId) < POCKETS_COUNT, "invalid bag item pocket: %S", TranslateText(gItemsInfo[itemId].name))
     {
         return ITEM_NONE;
     }
@@ -812,7 +813,7 @@ static enum Item SanitizeBagItemId(enum Item itemId)
 
 const u8 *GetItemName(enum Item itemId)
 {
-    const u8 *name = gItemsInfo[SanitizeItemId(itemId)].name;
+    const u8 *name = TranslateText(gItemsInfo[SanitizeItemId(itemId)].name);
 
     return name == NULL ? gQuestionMarksItemName : name;
 }
@@ -829,7 +830,7 @@ static bool32 DoesItemHavePluralName(enum Item itemId)
 
 static const u8 *GetItemPluralName(enum Item itemId)
 {
-    return gItemsInfo[SanitizeItemId(itemId)].pluralName;
+    return TranslateText(gItemsInfo[SanitizeItemId(itemId)].pluralName);
 }
 
 const u8 *GetItemEffect(enum Item itemId)
@@ -863,7 +864,7 @@ u32 GetItemHoldEffectParam(enum Item itemId)
 
 const u8 *GetItemDescription(enum Item itemId)
 {
-    return gItemsInfo[SanitizeItemId(itemId)].description;
+    return TranslateText(gItemsInfo[SanitizeItemId(itemId)].description);
 }
 
 u8 GetItemImportance(enum Item itemId)

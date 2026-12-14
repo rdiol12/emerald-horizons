@@ -8,11 +8,13 @@
 #include "m4a.h"
 #include "main.h"
 #include "malloc.h"
+#include "rtl_text.h"
 #include "menu.h"
 #include "palette.h"
 #include "sound.h"
 #include "sprite.h"
 #include "string_util.h"
+#include "strings.h"
 #include "text.h"
 #include "window.h"
 #include "constants/songs.h"
@@ -52,6 +54,7 @@ static u32 GetGlyphWidth_SmallNarrower(u16, bool32);
 static u32 GetGlyphWidth_ShortNarrow(u16, bool32);
 static u32 GetGlyphWidth_ShortNarrower(u16, bool32);
 static struct TextPrinter *AllocateTextPrinter(void);
+static s32 GetRtlDrawX(struct TextPrinter *textPrinter, u32 width);
 static u32 GetNumTextPrinters(void);
 static void FreeFinishedTextPrinters(void);
 static void SpriteCB_TextCursor(struct Sprite *sprite);
@@ -466,16 +469,68 @@ void AddSpriteTextPrinterParameterized6(u8 spriteId, u8 fontId, u8 left, u8 top,
     AddTextPrinter(&printer, speed, NULL);
 }
 
+// Swaps in the translation of the text, and for Hebrew/Arabic text makes a copy
+// ready to draw right to left. Returns that heap copy (or NULL).
+static u8 *PrepareTextForPrinter(struct TextPrinterTemplate *printerTemplate, struct TextPrinter *printer)
+{
+    const u8 *str = printerTemplate->currentChar;
+    const u8 *translated;
+    u8 *buffer;
+    u32 len;
+
+    if (str == NULL)
+        return NULL;
+    translated = TranslateText(str);
+    if (IsTextLanguageRtl() && printerTemplate->type == WINDOW_TEXT_PRINTER
+     && (str == gText_SelectorArrow || str == gText_SelectorArrow2 || str == gText_SelectorArrow3))
+    {
+        // Menu cursors sit on the right and point left (see RtlMenuCursorX)
+        printer->rtl = TRUE;
+        printer->mirrorGlyphs = TRUE;
+    }
+    if (StringHasRtlChars(translated))
+    {
+        if (printerTemplate->type == WINDOW_TEXT_PRINTER)
+        {
+            printer->rtl = TRUE;
+            return RtlPrepareForPrinting(translated, FALSE);
+        }
+        return RtlPrepareForPrinting(translated, TRUE);
+    }
+    if (translated == str)
+        return NULL;
+    // A translation can live in a short-lived buffer: keep a copy
+    len = StringLength(translated) + 1;
+    buffer = Alloc(len);
+    if (buffer != NULL)
+        memcpy(buffer, translated, len);
+    return buffer;
+}
+
+// Where a menu cursor drawn at x goes: mirrored to the right side in Hebrew/Arabic.
+u32 RtlMenuCursorX(u32 windowId, u32 x, u32 width)
+{
+    s32 mirrored;
+    if (!IsTextLanguageRtl())
+        return x;
+    mirrored = GetWindowAttribute(windowId, WINDOW_WIDTH) * 8 - x - width;
+    return mirrored < 0 ? 0 : mirrored;
+}
+
 bool32 AddTextPrinter(struct TextPrinterTemplate *printerTemplate, u8 speed, void (*callback)(struct TextPrinterTemplate *, u16))
 {
     if (!gFonts)
         return FALSE;
 
     struct TextPrinter sTempTextPrinter = {0};
+    u8 *rtlBuffer = PrepareTextForPrinter(printerTemplate, &sTempTextPrinter);
 
     sTempTextPrinter.active = TRUE;
     sTempTextPrinter.state = RENDER_STATE_HANDLE_CHAR;
     sTempTextPrinter.printerTemplate = *printerTemplate;
+    if (rtlBuffer != NULL)
+        sTempTextPrinter.printerTemplate.currentChar = rtlBuffer;
+    sTempTextPrinter.rtlBuffer = rtlBuffer;
     sTempTextPrinter.callback = callback;
     sTempTextPrinter.textSpeed = speed;
 
@@ -498,6 +553,8 @@ bool32 AddTextPrinter(struct TextPrinterTemplate *printerTemplate, u8 speed, voi
         }
         else
         {
+            if (rtlBuffer != NULL)
+                Free(rtlBuffer);
             return FALSE;
         }
     }
@@ -524,6 +581,8 @@ bool32 AddTextPrinter(struct TextPrinterTemplate *printerTemplate, u8 speed, voi
                 break;
             }
         }
+        if (rtlBuffer != NULL)
+            Free(rtlBuffer);
     }
     gDisableTextPrinters = FALSE;
     return TRUE;
@@ -970,9 +1029,51 @@ u32 CopyGlyphToVRAM(struct TextPrinter *textPrinter)
 #define nextX data[1]
 #define nextY data[2]
 
+static s32 GetRtlDrawX(struct TextPrinter *textPrinter, u32 width)
+{
+    return (s32)GetWindowAttribute(textPrinter->printerTemplate.windowId, WINDOW_WIDTH) * 8
+         - textPrinter->printerTemplate.currentX - width;
+}
+
+// Flips gCurGlyph left to right (menu cursors in Hebrew/Arabic)
+static void MirrorCurGlyph(void)
+{
+    u32 w = gCurGlyph.width > 8 ? 8 : gCurGlyph.width;
+    u32 half, row;
+    u32 *buffers[2] = {gCurGlyph.gfxBufferTop, gCurGlyph.gfxBufferBottom};
+    for (half = 0; half < 2; half++)
+    {
+        for (row = 0; row < 8; row++)
+        {
+            u32 v = buffers[half][row], out = 0, x;
+            for (x = 0; x < w; x++)
+                out |= ((v >> (x * 4)) & 0xF) << ((w - 1 - x) * 4);
+            buffers[half][row] = (v & ~(0xFFFFFFFF >> (32 - w * 4))) | out;
+        }
+    }
+}
+
 static void PrintGlyph(struct TextPrinter *textPrinter)
 {
-    u32 cutOffAmount = CopyGlyphToVRAM(textPrinter);
+    u32 cutOffAmount;
+
+    if (textPrinter->rtl && textPrinter->printerTemplate.type == WINDOW_TEXT_PRINTER)
+    {
+        // Right to left: currentX counts from the right edge
+        u32 logicalX = textPrinter->printerTemplate.currentX;
+        s32 drawX = GetRtlDrawX(textPrinter, gCurGlyph.width);
+        if (textPrinter->mirrorGlyphs)
+            MirrorCurGlyph();
+        if (drawX >= 0)
+        {
+            textPrinter->printerTemplate.currentX = drawX;
+            CopyGlyphToVRAM(textPrinter);
+        }
+        textPrinter->printerTemplate.currentX = logicalX + gCurGlyph.width;
+        return;
+    }
+
+    cutOffAmount = CopyGlyphToVRAM(textPrinter);
 
     //  Handle switching to next sprite here
     if (textPrinter->printerTemplate.type == SPRITE_TEXT_PRINTER
@@ -1033,7 +1134,7 @@ void ClearTextSpan(struct TextPrinter *textPrinter, u32 width)
 
         FillBitmapRect4Bit(
             &pixels_data,
-            textPrinter->printerTemplate.currentX,
+            textPrinter->rtl ? (u32)max(0, GetRtlDrawX(textPrinter, width)) : textPrinter->printerTemplate.currentX,
             textPrinter->printerTemplate.currentY,
             width,
             *glyphHeight,
@@ -1174,6 +1275,13 @@ void TextPrinterInitDownArrowCounters(struct TextPrinter *textPrinter)
     }
 }
 
+static u32 DownArrowX(struct TextPrinter *textPrinter)
+{
+    if (textPrinter->rtl && textPrinter->printerTemplate.type == WINDOW_TEXT_PRINTER)
+        return max(0, GetRtlDrawX(textPrinter, 8));
+    return textPrinter->printerTemplate.currentX;
+}
+
 void TextPrinterDrawDownArrow(struct TextPrinter *textPrinter)
 {
     const u8 *arrowTiles;
@@ -1189,7 +1297,7 @@ void TextPrinterDrawDownArrow(struct TextPrinter *textPrinter)
             FillWindowPixelRect(
                 textPrinter->printerTemplate.windowId,
                 textPrinter->printerTemplate.color.background << 4 | textPrinter->printerTemplate.color.background,
-                textPrinter->printerTemplate.currentX,
+                DownArrowX(textPrinter),
                 textPrinter->printerTemplate.currentY,
                 8,
                 16);
@@ -1212,7 +1320,7 @@ void TextPrinterDrawDownArrow(struct TextPrinter *textPrinter)
                 sDownArrowYCoords[textPrinter->downArrowYPosIdx],
                 8,
                 16,
-                textPrinter->printerTemplate.currentX,
+                DownArrowX(textPrinter),
                 textPrinter->printerTemplate.currentY,
                 8,
                 16);
@@ -1229,7 +1337,7 @@ void TextPrinterClearDownArrow(struct TextPrinter *textPrinter)
     FillWindowPixelRect(
         textPrinter->printerTemplate.windowId,
         textPrinter->printerTemplate.color.background << 4 | textPrinter->printerTemplate.color.background,
-        textPrinter->printerTemplate.currentX,
+        DownArrowX(textPrinter),
         textPrinter->printerTemplate.currentY,
         8,
         16);
@@ -1324,6 +1432,28 @@ void DrawDownArrow(u8 windowId, u16 x, u16 y, u8 bgColor, bool32 drawArrow, u8 *
             ++*yCoordIndex;
         }
     }
+}
+
+static void DecompressRtlGlyph(u32 c, u32 fontId)
+{
+    u32 index = GetRtlGlyphIndex(c);
+    bool32 small = (fontId == FONT_SMALL || fontId == FONT_SMALL_NARROW || fontId == FONT_SMALL_NARROWER);
+    const u16 *glyphs = GetRtlGlyphData(index, small);
+
+    gCurGlyph.width = GetRtlGlyphWidth(index);
+    if (gCurGlyph.width <= 8)
+    {
+        DecompressGlyphTile(glyphs, gCurGlyph.gfxBufferTop);
+        DecompressGlyphTile(glyphs + 0x10, gCurGlyph.gfxBufferBottom);
+    }
+    else
+    {
+        DecompressGlyphTile(glyphs, gCurGlyph.gfxBufferTop);
+        DecompressGlyphTile(glyphs + 0x8, gCurGlyph.gfxBufferTop + 8);
+        DecompressGlyphTile(glyphs + 0x10, gCurGlyph.gfxBufferBottom);
+        DecompressGlyphTile(glyphs + 0x18, gCurGlyph.gfxBufferBottom + 8);
+    }
+    gCurGlyph.height = small ? 12 : 15;
 }
 
 static u16 RenderText(struct TextPrinter *textPrinter)
@@ -1463,6 +1593,10 @@ static u16 RenderText(struct TextPrinter *textPrinter)
                 currChar = *textPrinter->printerTemplate.currentChar | 0x100;
                 textPrinter->printerTemplate.currentChar++;
                 break;
+            case EXT_CTRL_CODE_RTL_GLYPH:
+                currChar = *textPrinter->printerTemplate.currentChar + RTL_GLYPH_BASE;
+                textPrinter->printerTemplate.currentChar++;
+                break;
             case EXT_CTRL_CODE_PLAY_SE:
                 currChar = *textPrinter->printerTemplate.currentChar;
                 textPrinter->printerTemplate.currentChar++;
@@ -1554,7 +1688,15 @@ static u16 RenderText(struct TextPrinter *textPrinter)
             if (textPrinter->printerTemplate.type == WINDOW_TEXT_PRINTER)
             {
                 currChar = *textPrinter->printerTemplate.currentChar++;
-                gCurGlyph.width = DrawKeypadIcon(textPrinter->printerTemplate.windowId, currChar, textPrinter->printerTemplate.currentX, textPrinter->printerTemplate.currentY);
+                if (textPrinter->rtl)
+                {
+                    s32 drawX = GetRtlDrawX(textPrinter, GetKeypadIconWidth(currChar));
+                    gCurGlyph.width = DrawKeypadIcon(textPrinter->printerTemplate.windowId, currChar, max(0, drawX), textPrinter->printerTemplate.currentY);
+                }
+                else
+                {
+                    gCurGlyph.width = DrawKeypadIcon(textPrinter->printerTemplate.windowId, currChar, textPrinter->printerTemplate.currentX, textPrinter->printerTemplate.currentY);
+                }
                 textPrinter->printerTemplate.currentX += gCurGlyph.width + textPrinter->printerTemplate.letterSpacing;
                 return RENDER_PRINT;
             }
@@ -1579,6 +1721,13 @@ static u16 RenderText(struct TextPrinter *textPrinter)
         case EOS:
             textPrinter->isInUse = FALSE;
             return RENDER_FINISH;
+        }
+
+        if (!textPrinter->japanese && IsRtlChar(currChar))
+        {
+            DecompressRtlGlyph(currChar, textPrinter->fontId);
+            PrintGlyph(textPrinter);
+            return RENDER_PRINT;
         }
 
         switch (textPrinter->fontId)
@@ -1842,6 +1991,7 @@ s32 GetStringWidth(u8 fontId, const u8 *str, s16 letterSpacing)
     width = 0;
     lineWidth = 0;
     bufferPointer = 0;
+    str = TranslateText(str);
 
     while (*str != EOS)
     {
@@ -1916,6 +2066,9 @@ s32 GetStringWidth(u8 fontId, const u8 *str, s16 letterSpacing)
                     return 0;
                 if (letterSpacing == -1)
                     localLetterSpacing = GetFontAttribute(*str, FONTATTR_LETTER_SPACING);
+                break;
+            case EXT_CTRL_CODE_RTL_GLYPH:
+                lineWidth += GetRtlGlyphWidth(*++str);
                 break;
             case EXT_CTRL_CODE_CLEAR:
                 glyphWidth = *++str;
@@ -2237,6 +2390,8 @@ static void DecompressGlyph_Small(u16 glyphId, bool32 isJapanese)
 
 static u32 GetGlyphWidth_Small(u16 glyphId, bool32 isJapanese)
 {
+    if (!isJapanese && IsRtlChar(glyphId))
+        return GetRtlGlyphWidth(GetRtlGlyphIndex(glyphId));
     if (isJapanese == TRUE)
         return 8;
     else
@@ -2279,6 +2434,8 @@ static void DecompressGlyph_Narrow(u16 glyphId, bool32 isJapanese)
 
 static u32 GetGlyphWidth_Narrow(u16 glyphId, bool32 isJapanese)
 {
+    if (!isJapanese && IsRtlChar(glyphId))
+        return GetRtlGlyphWidth(GetRtlGlyphIndex(glyphId));
     if (isJapanese == TRUE)
         return 8;
     else
@@ -2321,6 +2478,8 @@ static void DecompressGlyph_SmallNarrow(u16 glyphId, bool32 isJapanese)
 
 static u32 GetGlyphWidth_SmallNarrow(u16 glyphId, bool32 isJapanese)
 {
+    if (!isJapanese && IsRtlChar(glyphId))
+        return GetRtlGlyphWidth(GetRtlGlyphIndex(glyphId));
     if (isJapanese == TRUE)
         return 8;
     else
@@ -2365,6 +2524,8 @@ static void DecompressGlyph_Short(u16 glyphId, bool32 isJapanese)
 
 static u32 GetGlyphWidth_Short(u16 glyphId, bool32 isJapanese)
 {
+    if (!isJapanese && IsRtlChar(glyphId))
+        return GetRtlGlyphWidth(GetRtlGlyphIndex(glyphId));
     if (isJapanese == TRUE)
         return gFontShortJapaneseGlyphWidths[glyphId];
     else
@@ -2407,6 +2568,8 @@ static void DecompressGlyph_Normal(u16 glyphId, bool32 isJapanese)
 
 static u32 GetGlyphWidth_Normal(u16 glyphId, bool32 isJapanese)
 {
+    if (!isJapanese && IsRtlChar(glyphId))
+        return GetRtlGlyphWidth(GetRtlGlyphIndex(glyphId));
     if (isJapanese == TRUE)
         return 8;
     else
@@ -2460,6 +2623,8 @@ static void DecompressGlyph_Narrower(u16 glyphId, bool32 isJapanese)
 
 static u32 GetGlyphWidth_Narrower(u16 glyphId, bool32 isJapanese)
 {
+    if (!isJapanese && IsRtlChar(glyphId))
+        return GetRtlGlyphWidth(GetRtlGlyphIndex(glyphId));
     if (isJapanese == TRUE)
         return 8;
     else
@@ -2502,6 +2667,8 @@ static void DecompressGlyph_SmallNarrower(u16 glyphId, bool32 isJapanese)
 
 static u32 GetGlyphWidth_SmallNarrower(u16 glyphId, bool32 isJapanese)
 {
+    if (!isJapanese && IsRtlChar(glyphId))
+        return GetRtlGlyphWidth(GetRtlGlyphIndex(glyphId));
     if (isJapanese == TRUE)
         return 8;
     else
@@ -2546,6 +2713,8 @@ static void DecompressGlyph_ShortNarrow(u16 glyphId, bool32 isJapanese)
 
 static u32 GetGlyphWidth_ShortNarrow(u16 glyphId, bool32 isJapanese)
 {
+    if (!isJapanese && IsRtlChar(glyphId))
+        return GetRtlGlyphWidth(GetRtlGlyphIndex(glyphId));
     if (isJapanese == TRUE)
         return gFontShortJapaneseGlyphWidths[glyphId];
     else
@@ -2590,6 +2759,8 @@ static void DecompressGlyph_ShortNarrower(u16 glyphId, bool32 isJapanese)
 
 static u32 GetGlyphWidth_ShortNarrower(u16 glyphId, bool32 isJapanese)
 {
+    if (!isJapanese && IsRtlChar(glyphId))
+        return GetRtlGlyphWidth(GetRtlGlyphIndex(glyphId));
     if (isJapanese == TRUE)
         return gFontShortJapaneseGlyphWidths[glyphId];
     else
@@ -2713,6 +2884,8 @@ static void FreeFinishedTextPrinters(void)
         {
             struct TextPrinter *printer = sFirstTextPrinter;
             sFirstTextPrinter = sFirstTextPrinter->nextPrinter;
+            if (printer->rtlBuffer != NULL)
+                Free(printer->rtlBuffer);
             Free(printer);
         }
         else
@@ -2733,6 +2906,8 @@ static void FreeFinishedTextPrinters(void)
         if (!currentPrinter->isInUse)
         {
             prevPrinter->nextPrinter = currentPrinter->nextPrinter;
+            if (currentPrinter->rtlBuffer != NULL)
+                Free(currentPrinter->rtlBuffer);
             Free(currentPrinter);
             currentPrinter = prevPrinter->nextPrinter;
         }

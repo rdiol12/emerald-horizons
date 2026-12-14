@@ -1,4 +1,5 @@
 #include "global.h"
+#include "rtl_text.h"
 #include "research.h"
 #include "stormwild.h"
 #include "world.h"
@@ -3213,24 +3214,24 @@ const u8 *GetSpeciesName(enum Species species)
 {
     species = SanitizeSpeciesId(species);
     if (gSpeciesInfo[species].speciesName[0] == 0)
-        return gSpeciesInfo[SPECIES_NONE].speciesName;
-    return gSpeciesInfo[species].speciesName;
+        return TranslateText(gSpeciesInfo[SPECIES_NONE].speciesName);
+    return TranslateText(gSpeciesInfo[species].speciesName);
 }
 
 const u8 *GetSpeciesCategory(enum Species species)
 {
     species = SanitizeSpeciesId(species);
     if (gSpeciesInfo[species].categoryName[0] == 0)
-        return gSpeciesInfo[SPECIES_NONE].categoryName;
-    return gSpeciesInfo[species].categoryName;
+        return TranslateText(gSpeciesInfo[SPECIES_NONE].categoryName);
+    return TranslateText(gSpeciesInfo[species].categoryName);
 }
 
 const u8 *GetSpeciesPokedexDescription(enum Species species)
 {
     species = SanitizeSpeciesId(species);
     if (gSpeciesInfo[species].description == NULL)
-        return gSpeciesInfo[SPECIES_NONE].description;
-    return gSpeciesInfo[species].description;
+        return TranslateText(gSpeciesInfo[SPECIES_NONE].description);
+    return TranslateText(gSpeciesInfo[species].description);
 }
 
 u32 GetSpeciesHeight(enum Species species)

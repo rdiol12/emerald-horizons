@@ -134,9 +134,12 @@ struct TextPrinter
     u8 minLetterSpacing;
 
     u8 textSpeed;
-    u8 padding[3];
+    bool8 rtl;          // draws right to left from the window's right edge (Hebrew/Arabic)
+    bool8 mirrorGlyphs; // flips each glyph (menu cursors pointing left)
+    u8 padding[1];
 
     struct TextPrinter *nextPrinter;
+    u8 *rtlBuffer;      // the text being printed, prepared by src/rtl_text.c; freed with the printer
 
 };
 
@@ -201,6 +204,7 @@ union TextColor SaveTextColors(void);
 void RestoreTextColors(union TextColor color);
 void DecompressGlyphTile(const void *src_, void *dest_);
 u32 CopyGlyphToVRAM(struct TextPrinter *textPrinter);
+u32 RtlMenuCursorX(u32 windowId, u32 x, u32 width);
 void ClearTextSpan(struct TextPrinter *textPrinter, u32 width);
 
 void TextPrinterInitDownArrowCounters(struct TextPrinter *textPrinter);
