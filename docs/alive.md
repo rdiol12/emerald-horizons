@@ -14,7 +14,7 @@ Our objects use local ids 52-69 (`include/constants/alive.h`).
 | 5 | Ambient life | `alive_ambient.c` | Birds hop about and fly off when the player gets close, fish jump in water, flocks fly over. |
 | 6 | Towns that grow | `alive_projects.c` | Eight towns have a foreman collecting money for a garden, park or plaza. Online everyone's gifts count (`APROJ`); when it's funded it's built on the map, and gives a daily gift. |
 | 7 | Surprise events | `alive_events.c` | Up to 5 a day on routes: a stampede that drops berries, a lost child to walk to a town, a Pokémon stuck up a tree, a washed-up crate, a hurt wild Pokémon to heal (it may join you). Online, deeds make the news (`AEV`). |
-| 8 | Weather changes the map | `alive_weather.c` | Rain opens puddles on routes, snow leaves footprints and drifts you push through, and on dry days small ponds dry up and sometimes leave an item. When the weather changes while you are on the map it builds up gradually: snow whitens all the ground together until it lies, and melts off it together leaving meltwater pools that dry up later, and puddles form and dry up one at a time. |
+| 8 | Weather changes the map | `alive_weather.c` | Rain opens puddles on routes, snow leaves footprints and drifts you push through, and on dry days small ponds dry up and sometimes leave an item. When the weather changes while you are on the map it builds up gradually: snow whitens all the ground together until it lies, and melts off it together leaving meltwater pools that dry up later, and puddles form and dry up one at a time. While snow falls, the player and the Pokémon around (the follower and wild ones) that stand still collect snow on their heads, a dusting, then a small pile, then a big one; walking off shakes it off in a burst, and it melts once the snow stops (`alive_snowcap.c`). |
 | 9 | Town Pokémon | `alive_town.c` | Resident Pokémon in towns (Zigzagoon digging by the Center, Vigoroth hauling boxes in Rustboro, Wingull on the shore...). They sleep at night and sometimes find you an item. |
 | 10 | NPC chatter | `alive_talk.c` | Nearby townsfolk walk up to each other and chat in captions about the time of day, rovers, and the player. |
 
@@ -29,5 +29,7 @@ Our objects use local ids 52-69 (`include/constants/alive.h`).
 
 ## Art
 
-The snow drift (`graphics/alive/snow_drift.png`) and the Zzz bubble
+![Snow piling up on the player and shaken off](images/alive-snow-caps.gif)
+
+The snow pile on heads (`graphics/alive/snow_cap.png`, drawn by `tools/alive_shots/draw_snow_cap.py`), the snow drift (`graphics/alive/snow_drift.png`) and the Zzz bubble
 (`tools/alive_shots/sprites.py`) are new, drawn in the Emerald style.

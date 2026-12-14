@@ -423,6 +423,8 @@ void Seasons_OnMapTransition(void)
 {
     u32 season = Seasons_Get();
 
+    sLook.valid = FALSE; // a new map (even the same one again) starts in its weather
+
     if (ShouldSnow())
         SetSavedWeather(WEATHER_SNOW);
     if (!IsMapTypeOutdoors(gMapHeader.mapType))

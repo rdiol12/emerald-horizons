@@ -521,6 +521,7 @@ void AliveWeather_TakeFind(void)
 void AliveWeather_OnMapTransition(void)
 {
     memset(&sWeather, 0, sizeof(sWeather));
+    AliveSnowCap_Reset();
     if (gAliveShowcase.weather != 0)
         SetSavedWeather(gAliveShowcase.weather);
 }
@@ -616,6 +617,7 @@ void AliveWeather_Update(void)
         FollowWeather();
     UpdateSnowCover();
     UpdatePuddles();
+    AliveSnowCap_Update();
     switch (sWeather.change)
     {
     case CHANGE_SNOW:

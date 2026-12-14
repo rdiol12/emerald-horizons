@@ -117,6 +117,9 @@ const u8 *AliveEvents_GetTalkScript(struct ObjectEvent *obj);
 void AliveWeather_OnMapLoad(void);
 void AliveWeather_OnMapTransition(void);
 void AliveWeather_Update(void);
+// Snow piling up on heads (alive_snowcap.c).
+void AliveSnowCap_Update(void);
+void AliveSnowCap_Reset(void);
 bool32 AliveWeather_OnBump(struct ObjectEvent *obj);
 bool32 AliveWeather_IsWeatherObject(struct ObjectEvent *obj);
 const u8 *AliveWeather_GetTalkScript(struct ObjectEvent *obj);
