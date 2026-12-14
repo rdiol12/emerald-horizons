@@ -10,7 +10,7 @@ that changes the world as you play.
 **In this README:** [Battles](#battles-happen-right-on-the-map) ·
 [Play together](#play-together) · [New maps](#new-maps) ·
 [New Pokémon](#new-pokémon) · [Weather](#weather-that-changes-the-world) ·
-[More to do](#lots-more-to-do) · [How to play](#how-to-play)
+[Smooth graphics](#smooth-graphics) · [More to do](#lots-more-to-do) · [How to play](#how-to-play)
 
 ## Battles happen right on the map
 
@@ -97,6 +97,17 @@ small ponds freeze over until you can walk on them.
 
 The seasons change the whole map too, from cherry blossom in spring to
 snow in winter, and day turns into night.
+
+## Smooth graphics
+
+Our players draw the game through a smoothing filter (OmniScale, an
+hqx-style pixel art scaler), so trees, roofs and characters get clean
+rounded edges instead of blocky steps when the picture is blown up. It's on
+by default on the phone apps and the desktop player; turn it off under
+☰ > Smooth graphics on a phone, or Audio/Video > Smooth graphics on a
+computer.
+
+![Walking in Oldale Town, plain pixels on the left and smooth graphics on the right](docs/images/smooth-graphics.gif)
 
 ## Lots more to do
 

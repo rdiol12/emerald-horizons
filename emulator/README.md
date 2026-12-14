@@ -194,6 +194,17 @@ Widescreen is on unless the player turns it off:
 - SDL: `-C pkxWidescreen=0` for the normal 240×160 frame.
 - Phone apps: ☰ > Widescreen (the app restarts the game).
 
+Smooth graphics is on unless the player turns it off. It draws the game through
+OmniScale, an hqx-style pixel art scaler by Lior Halphon (MIT, from mGBA's own shader
+set), so edges and curves come out smooth instead of blocky when the picture is blown
+up. The shader lives in `emulator/smooth/smooth.fs`, shared by every player:
+
+- Qt: Audio/Video > Smooth graphics. A shader picked in Settings > Shaders wins over it.
+- SDL: `-C pkxSmooth=0` for plain pixels. The filter needs an OpenGL 3.2 context; where
+  the driver has none the player draws plain pixels as before.
+- Phone apps: ☰ > Smooth graphics (WebGL 2, see `mobile/www/smooth.js`; switches at once).
+- Photos the game takes (world features) keep the game's own pixels on every player.
+
 Fast forward plays the sound sped up instead of dropping it, on every player:
 
 - Qt: fast forward speed defaults to 3x (stock mGBA: unbounded, which drops the sound).

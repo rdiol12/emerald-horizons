@@ -42,7 +42,8 @@ the phone for the landscape layout. ▶▶ is fast forward (offline is best for
 it). The game saves to the phone whenever it saves in game. ☰ opens the
 menu: **Export save** (a `.sav` file, to keep or move), **Import save** (a
 `.sav` from mGBA, Delta, Pizza Boy and others), **Restart game** and
-**Change ROM**, **Widescreen** (on by default, see emulator/README.md) and
+**Change ROM**, **Smooth graphics** and **Widescreen** (both on by default, see
+emulator/README.md) and
 **Notifications** (see below).
 
 ### Notifications

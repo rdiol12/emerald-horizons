@@ -39,6 +39,9 @@ source_tree() {
     for p in "$HERE"/patches/*.patch; do
         git -C "$SRC" apply --whitespace=nowarn "$p"
     done
+    # The smooth filter's shader (emulator/smooth/smooth.fs) as a C string for gles2.c
+    sed -e 's/\\/\\\\/g' -e 's/"/\\"/g' -e 's/^/"/' -e 's/$/\\n"/' \
+        "$HERE/smooth/smooth.fs" > "$SRC/src/platform/opengl/pokimon-smooth.inc"
     git -C "$SRC" -c user.name=pokimon -c user.email=pokimon@invalid commit -q -am "Pokimon extended hardware"
     echo "patched mGBA source: $SRC ($(git -C "$SRC" rev-parse --short HEAD))"
 }
