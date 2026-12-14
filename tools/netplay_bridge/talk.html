@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emerald Horizons: chat and voice</title>
+<style>
+:root { color-scheme: dark; --bg: #14181d; --card: #1e242b; --line: #2d3640; --text: #e7edf3; --dim: #93a1ae; --go: #3ec27a; --hot: #e0564e; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.45 system-ui, sans-serif; background: var(--bg); color: var(--text); }
+main { max-width: 34rem; margin: 0 auto; padding: 1rem; display: grid; gap: .8rem; }
+h1 { font-size: 1.15rem; margin: 0; }
+.status { color: var(--dim); font-size: .9rem; }
+.status b { color: var(--text); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: .75rem; }
+#log { height: 15rem; overflow-y: auto; display: flex; flex-direction: column; gap: .3rem; }
+#log .line { overflow-wrap: anywhere; }
+#log .who { font-weight: 600; color: #8ec5ff; }
+#log .me .who { color: #ffd27a; }
+#log .note { color: var(--dim); font-style: italic; }
+form { display: flex; gap: .5rem; }
+input[type=text] { flex: 1; min-width: 0; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: .55rem .7rem; }
+button { font: inherit; color: var(--text); background: #2b3540; border: 1px solid var(--line); border-radius: 8px; padding: .5rem .8rem; cursor: pointer; }
+button:hover { background: #34404c; }
+button.on { background: var(--go); border-color: var(--go); color: #08130c; }
+#emoji { display: flex; flex-wrap: wrap; gap: .25rem; }
+#emoji button { padding: .2rem .35rem; font-size: 1.2rem; line-height: 1.2; background: transparent; border-color: transparent; }
+#emoji button:hover { background: #2b3540; }
+.voice { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.meter { flex: 1; min-width: 6rem; height: .5rem; background: var(--bg); border-radius: 4px; overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0; background: var(--go); transition: width .08s; }
+#speakers { color: var(--dim); font-size: .9rem; width: 100%; }
+#speakers b { color: var(--go); }
+.hint { color: var(--dim); font-size: .85rem; margin: 0; }
+</style>
+</head>
+<body>
+<main>
+  <div>
+    <h1>Chat and voice</h1>
+    <div class="status" id="status">Connecting…</div>
+  </div>
+
+  <div class="card" id="log" aria-live="polite"></div>
+
+  <div class="card">
+    <form id="say">
+      <input type="text" id="text" maxlength="80" autocomplete="off" placeholder="Say something (40 characters)" aria-label="Message">
+      <button type="submit">Send</button>
+    </form>
+    <div id="emoji" aria-label="Emoji"></div>
+    <p class="hint">Your line shows in a balloon above your trainer for everyone on your map.</p>
+  </div>
+
+  <div class="card voice">
+    <button id="mic" aria-pressed="false">🎤 Mic off</button>
+    <button id="hear" class="on" aria-pressed="true">🔊 Hearing on</button>
+    <div class="meter" title="Your mic level"><i id="level"></i></div>
+    <div id="speakers"></div>
+    <p class="hint">Voice reaches players within about 12 steps of you on the same map, louder the closer they stand. Hold <b>V</b> to talk while the mic is off.</p>
+  </div>
+</main>
+
+<script src="talk_voice.js"></script>
+<script>
+'use strict';
+const $ = (id) => document.getElementById(id);
+const status = $('status');
+const log = $('log');
+const names = new Map();
+let me = null;
+let ws = null;
+
+// #host:port:key, from the netplay bridge's console line (or the server's /talk page).
+const [host, port, key] = decodeURIComponent(location.hash.slice(1)).split(':');
+
+function addLine(cls, who, text) {
+    const div = document.createElement('div');
+    div.className = 'line ' + cls;
+    if (who) {
+        const b = document.createElement('span');
+        b.className = 'who';
+        b.textContent = who + ': ';
+        div.appendChild(b);
+    }
+    div.appendChild(document.createTextNode(text));
+    log.appendChild(div);
+    log.scrollTop = log.scrollHeight;
+}
+
+const voice = TalkVoice.createVoice({
+    send: (line) => ws && ws.readyState === 1 && ws.send(line),
+    onLevel: (v) => { $('level').style.width = Math.round(v * 100) + '%'; },
+});
+
+function showSpeakers() {
+    const ids = voice.speaking();
+    $('speakers').innerHTML = ids.length
+        ? 'Talking: ' + ids.map((id) => `<b>${(names.get(id) || 'player ' + id).replace(/[<&]/g, '')}</b>`).join(', ')
+        : '';
+}
+setInterval(showSpeakers, 250);
+
+function connect() {
+    if (!host || !port || !key) {
+        status.textContent = 'This page needs the link the game prints in mGBA\'s scripting window.';
+        return;
+    }
+    const scheme = location.protocol === 'https:' ? 'wss' : 'ws';
+    ws = new WebSocket(`${scheme}://${host}:${port}/talk/ws`);
+    ws.onopen = () => ws.send('JOIN ' + key);
+    ws.onmessage = (e) => {
+        const line = String(e.data);
+        const [cmd, a, b] = line.split(' ');
+        if (cmd === 'JOINED') {
+            me = Number(a);
+            names.set(me, b);
+            status.innerHTML = 'Connected as <b></b>.';
+            status.querySelector('b').textContent = b;
+            addLine('note', '', 'Joined. Type below, or turn the mic on to talk to players near you.');
+        } else if (cmd === 'NOKEY') {
+            status.textContent = 'The game is offline or restarted. Open the new link it prints.';
+        } else if (cmd === 'SAY') {
+            const id = Number(a);
+            names.set(id, b);
+            const text = line.split(' ').slice(3).join(' ');
+            addLine(id === me ? 'me' : '', b, TalkVoice.fromWire(text));
+        } else if (cmd === 'VOICE') {
+            voice.play(line);
+        }
+    };
+    ws.onclose = () => {
+        if (!status.textContent.startsWith('The game')) status.textContent = 'Disconnected. Retrying…';
+        setTimeout(connect, 3000);
+    };
+}
+
+for (const [code, emoji] of TalkVoice.EMOJI) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = emoji;
+    b.title = ':' + code + ':';
+    b.onclick = () => { $('text').value += emoji; $('text').focus(); };
+    $('emoji').appendChild(b);
+}
+
+$('say').onsubmit = (e) => {
+    e.preventDefault();
+    const text = TalkVoice.toWire($('text').value);
+    if (text && ws && ws.readyState === 1) ws.send('SAY ' + text);
+    $('text').value = '';
+};
+
+async function setMic(on) {
+    try {
+        if (on) await voice.startMic(); else voice.stopMic();
+    } catch (err) {
+        addLine('note', '', 'No microphone: ' + err.message
+            + (window.isSecureContext ? '' : ' (browsers only allow the mic on https or a page opened from disk)'));
+        on = false;
+    }
+    $('mic').classList.toggle('on', on);
+    $('mic').setAttribute('aria-pressed', on);
+    $('mic').textContent = on ? '🎤 Mic on' : '🎤 Mic off';
+}
+
+$('mic').onclick = () => setMic(!voice.micOn);
+$('hear').onclick = async () => {
+    voice.muted = !voice.muted;
+    await voice.context();
+    $('hear').classList.toggle('on', !voice.muted);
+    $('hear').setAttribute('aria-pressed', !voice.muted);
+    $('hear').textContent = voice.muted ? '🔇 Hearing off' : '🔊 Hearing on';
+};
+// Browsers start sound only after a click or key press.
+document.addEventListener('pointerdown', () => voice.context(), { once: true });
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'v' && document.activeElement !== $('text') && !e.repeat && !voice.micOn) {
+        setMic(true);
+        const up = (u) => { if (u.key === 'v') { setMic(false); document.removeEventListener('keyup', up); } };
+        document.addEventListener('keyup', up);
+    }
+});
+
+connect();
+</script>
+</body>
+</html>

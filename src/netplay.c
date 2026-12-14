@@ -4,6 +4,7 @@
 #include "netplay.h"
 #include "hoenn_multi.h"
 #include "emote_wheel.h"
+#include "player_chat.h"
 #include "rovers.h"
 #include "battle.h"
 #include "battle_frontier.h"
@@ -427,6 +428,24 @@ static bool32 TryStartInviteScript(void)
 }
 
 // Called every overworld frame from DoCB1_Overworld. Returns TRUE if it started a script.
+bool32 Netplay_GetAvatarLocalId(u16 playerId, u8 *localId)
+{
+    u32 slot;
+
+    if (playerId == 0)
+        return FALSE;
+    for (slot = 0; slot < NETPLAY_MAX_REMOTES; slot++)
+    {
+        if (sAvatarIds[slot] == playerId && Netplay_GetRemoteSlot(slot)->id == playerId
+         && IsRemoteHere(Netplay_GetRemoteSlot(slot)))
+        {
+            *localId = LOCALID_NETPLAY_PLAYER_START + slot;
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
 bool32 Netplay_OverworldUpdate(void)
 {
     u32 i;
@@ -435,6 +454,7 @@ bool32 Netplay_OverworldUpdate(void)
     PublishLocalPlayer();
     for (i = 0; i < NETPLAY_MAX_REMOTES; i++)
         SyncAvatar(i);
+    PlayerChat_Update(); // chat balloons (src/player_chat.c)
 
     // Back from the battle or trade once the link has finished: the session is
     // over. The save after a link battle can leave the link open but idle.
@@ -2038,6 +2058,21 @@ static void ShowRemoteEmote(u16 peerId, u8 emote)
 
 static void OnEmoteChosen(u8 emote)
 {
+    if (emote == EMOTE_MIC)
+    {
+        ScriptUnfreezeObjectEvents();
+        UnlockPlayerFieldControls();
+        PlayerChat_ToggleMic(); // voice chat (docs/talk.md)
+        return;
+    }
+    if (emote == EMOTE_TYPE)
+    {
+        // SELECT: type a line instead (src/player_chat.c). Controls stay
+        // locked until the typing strip closes.
+        ScriptUnfreezeObjectEvents();
+        PlayerChat_StartTyping();
+        return;
+    }
     ScriptUnfreezeObjectEvents();
     UnlockPlayerFieldControls();
     if (emote == EMOTE_NONE)

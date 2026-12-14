@@ -43,9 +43,11 @@ copy(join(modules, 'wasmoon/dist/glue.wasm'), 'glue.wasm');
 
 const lua = join(dist, 'lua');
 mkdirSync(lua, { recursive: true });
-for (const name of ['netplay_world.lua', 'netplay_bridge.lua', 'netplay_ext.lua']) {
+for (const name of ['netplay_world.lua', 'netplay_bridge.lua', 'netplay_ext.lua', 'netplay_chat.lua']) {
     cpSync(join(repo, 'tools/netplay_bridge', name), join(lua, name));
 }
+// Chat text and voice, shared with the desktop talk page.
+cpSync(join(repo, 'tools/netplay_bridge/talk_voice.js'), join(dist, 'talk_voice.js'));
 
 const patch = process.argv[2] || process.env.POKIMON_PATCH;
 if (patch) {

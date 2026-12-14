@@ -49,6 +49,11 @@ send it, or B to close. L and R turn the page:
 - MORE (new art): thumbs up, LOL, phew, sleepy, sparkle, fired up, cool, wave.
 - PHRASES: HI!, GG!, BATTLE?, TRADE?, THANKS!, BYE!, FOLLOW ME!, NICE!
 
+**SELECT** on the wheel opens a typing strip at the bottom of the map to
+type a line of your own instead: it shows in a speech balloon above your
+head. **START** switches your mic on or off for proximity voice
+([talk.md](talk.md)).
+
 The emote pops up in a bubble above your head for everyone on the map.
 Phrases show a speech bubble and the line of text with your name, as before.
 The wheel opens on the page and emote you used last.

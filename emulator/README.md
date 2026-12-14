@@ -204,3 +204,22 @@ Fast forward plays the sound sped up instead of dropping it, on every player:
 ## Planned (later versions)
 
 Nothing yet. Ask in the project if something else hits a GBA limit.
+
+## Voice for scripts (`_voice`)
+
+`patches/0002-pokimon-voice.patch` gives Lua scripts a microphone and speakers, so the
+netplay bridge can run proximity voice inside the emulator (docs/talk.md): no extra page
+or program. The Qt player records with QtMultimedia; other frontends report it as
+unavailable. Frames are 20 ms of 8 kHz mu-law, base64 encoded, as the server relays them.
+
+| Function | What it does |
+| --- | --- |
+| `_voice.available()` | 1 when this build has a microphone backend |
+| `_voice.start()` / `_voice.stop()` | open or close the microphone (asynchronous) |
+| `_voice.state()` | -1 failed (no mic or no permission), 0 off, 1 starting, 2 live |
+| `_voice.read()` | next frame to send; `"-"` for a silent frame; `""` when none is ready |
+| `_voice.play(id, volume, pan, frame)` | plays a frame from player `id`, volume 0..1, pan -1..1 |
+| `_voice.stats()` | `"frames peak"` played since the last call (tests) |
+
+`MGBA_VOICE_TEST=1` (mgba-headless) and the e2e harness use a test backend: a 440 Hz tone
+stands in for the microphone and playback is only counted.

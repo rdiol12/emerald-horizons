@@ -9,6 +9,7 @@ import android.view.View;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
 import android.view.WindowManager;
+import android.webkit.PermissionRequest;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -36,6 +37,9 @@ public class MainActivity extends Activity {
     private static final int PICK_FILE = 1;
     private static final int CREATE_FILE = 2;
     private static final int ASK_NOTIFY = 3;
+    private static final int ASK_MIC = 4;
+    /** The page's mic request (voice chat) waiting on Android's permission dialog. */
+    private PermissionRequest pendingMic;
     private static final Map<String, String> MIME = new HashMap<>();
 
     static {
@@ -99,6 +103,26 @@ public class MainActivity extends Activity {
                 pick.setType("*/*"); // .gba, .bps and .sav have no common MIME type
                 startActivityForResult(Intent.createChooser(pick, "Choose a file"), PICK_FILE);
                 return true;
+            }
+
+            // Voice chat (www/chat.js): the page asks for the microphone.
+            @Override
+            public void onPermissionRequest(PermissionRequest request) {
+                boolean mic = false;
+                for (String r : request.getResources()) {
+                    if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(r)) mic = true;
+                }
+                if (!mic || !request.getOrigin().toString().startsWith(ORIGIN)) {
+                    request.deny();
+                    return;
+                }
+                if (checkSelfPermission(android.Manifest.permission.RECORD_AUDIO) == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                    request.grant(new String[] { PermissionRequest.RESOURCE_AUDIO_CAPTURE });
+                    return;
+                }
+                if (pendingMic != null) pendingMic.deny();
+                pendingMic = request;
+                requestPermissions(new String[] { android.Manifest.permission.RECORD_AUDIO }, ASK_MIC);
             }
         });
         Notifier.schedule(this);
@@ -209,6 +233,18 @@ public class MainActivity extends Activity {
                 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[] { android.Manifest.permission.POST_NOTIFICATIONS }, ASK_NOTIFY);
         }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int code, String[] permissions, int[] results) {
+        super.onRequestPermissionsResult(code, permissions, results);
+        if (code != ASK_MIC || pendingMic == null) return;
+        if (results.length > 0 && results[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            pendingMic.grant(new String[] { PermissionRequest.RESOURCE_AUDIO_CAPTURE });
+        } else {
+            pendingMic.deny();
+        }
+        pendingMic = null;
     }
 
     @Override

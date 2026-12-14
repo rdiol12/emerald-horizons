@@ -71,6 +71,12 @@ NetplayBridge = {
 }
 local Ext = run("netplay_ext.lua", SOURCES.ext)
 if type(Ext) == "table" and Ext.find then fastFinder(Ext, "find") end
+-- Chat balloons (netplay_chat.lua); the app's chat button and mic talk to
+-- the server directly (www/chat.js).
+if SOURCES.chat and SOURCES.chat ~= "" then
+    local Chat = run("netplay_chat.lua", SOURCES.chat)
+    if type(Chat) == "table" and Chat.find then fastFinder(Chat, "find") end
+end
 
 function PokimonFrame()
     bridge:onFrame()

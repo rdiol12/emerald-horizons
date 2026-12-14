@@ -903,8 +903,15 @@ if emu ~= nil and callbacks ~= nil and socket ~= nil then
         addHook = function(hook) bridge:addHook(hook) end,
         send = function(line) if bridge.connected then net.send(line) end end,
         connected = function() return bridge.connected and bridge.localId ~= 0 end,
+        host = function() return (bridge:serverAddress()) end,
     }
     local dir = (script and script.dir) or "."
+    -- Chat balloons and the talk page (netplay_chat.lua; the server's
+    -- download has it appended instead).
+    if not NetplayChatLoaded then
+        local ok, err = pcall(dofile, dir .. "/netplay_chat.lua")
+        if not ok then console:log("netplay: no chat (" .. tostring(err) .. ")") end
+    end
     local list = io.open(dir .. "/extensions.txt", "r")
     if list then
         for name in list:lines() do

@@ -8,6 +8,7 @@ import { Emulator, loadCore } from './emulator.js';
 import { attachControls } from './controls.js';
 import { startBridge } from './bridge.js';
 import { net } from './net.js';
+import { setupChat, createPhoneVoice } from './chat.js';
 
 const $ = (sel) => document.querySelector(sel);
 const SAVE_EVERY_MS = 3000;
@@ -307,12 +308,15 @@ async function startGame(game) {
         onPress: () => { if (!muted) emu.resumeAudio(); globalThis.navigator.vibrate?.(8); },
     });
     try {
-        bridge = await startBridge(emu, { log: (m) => console.log(m) });
+        // The mic is switched in game; chat.js records and plays for the bridge.
+        bridge = await startBridge(emu, { log: (m) => console.log(m), voice: createPhoneVoice({ toast }) });
     } catch (e) {
         console.warn('online play unavailable', e);
     }
     emu.start();
     $('#loading').hidden = true;
+    // 💬 while online: a slim typing bar under the screen (www/chat.js).
+    setupChat({ net, isOnline: () => !!bridge && bridge.status() === 2, onOpen: release });
 
     setInterval(() => persistSave(), SAVE_EVERY_MS);
     let shown = -1;

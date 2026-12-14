@@ -26,6 +26,7 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSRequiresIPhoneOS: true
+        NSMicrophoneUsageDescription: Voice chat with players standing near you in the game.
         UILaunchScreen:
           UIColorName: ""
         UIRequiresFullScreen: true

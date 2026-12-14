@@ -28,11 +28,21 @@
 <section id="game" class="screen" hidden>
   <header class="bar">
     <span id="status" class="status offline" title="Online status"><i></i><span>Offline</span></span>
+    <button id="chat-open" class="chip" aria-label="Chat" aria-pressed="false" hidden>💬</button>
     <button id="sound" class="chip" aria-label="Sound">🔇</button>
     <button id="ff" class="chip" aria-pressed="false">▶▶</button>
     <button id="menu-open" class="chip" aria-label="Menu">☰</button>
   </header>
   <div class="screen-wrap"><canvas id="screen" width="240" height="160"></canvas></div>
+  <form id="chat" class="chat-bar" hidden>
+    <div id="chat-emoji" class="emoji" aria-label="Emoji" hidden></div>
+    <div class="chat-line">
+      <button type="button" id="chat-emoji-toggle" aria-label="Emoji">😊</button>
+      <input type="text" id="chat-text" maxlength="80" autocomplete="off" enterkeyhint="send"
+             placeholder="Say something" aria-label="Message">
+      <button type="submit" class="send">Send</button>
+    </div>
+  </form>
   <div id="pad" class="pad">
     <div class="shoulders">
       <button class="btn shoulder" data-key="l">L</button>
@@ -85,6 +95,7 @@
 
 <div id="loading" class="loading">Loading…</div>
 
+<script src="talk_voice.js"></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>
