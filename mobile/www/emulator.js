@@ -48,7 +48,7 @@ export class Emulator {
         this.lastTick = 0;
         this.refresh = 1000 / 60; // time between screen refreshes, measured
         this.lastRun = 0; // when the newest game frame was run
-        this.shownBehind = -1; // what is on screen: steps behind the newest frame, -1 nothing yet
+        this.shownAhead = 0; // what is on screen: steps ahead of the newest frame
         this.shownFrame = -1;
         this.running = false;
         this.frame = 0;
@@ -271,8 +271,8 @@ export class Emulator {
         this.ctx.putImageData(this.image, 0, 0);
     }
 
-    // A frame `behind`/`scale` of the way back toward the last one, drawn
-    // `scale` times the size (0 behind: the newest frame, enlarged).
+    // A frame `behind`/`scale` of the way back toward the last one (negative:
+    // that far ahead), drawn `scale` times the size (0: the newest frame, enlarged).
     renderScaled(behind, scale) {
         const mod = this.mod;
         // The smooth filter scales whole game pixels itself: hand it the passes
@@ -461,9 +461,12 @@ export class Emulator {
         return this.fps === 0 && this.refresh < 1000 / 130 ? 4 : 2;
     }
 
-    // Puts on screen the newest game frame, or one between it and the frame
-    // before: a game frame is shown in full one frame period after it ran,
-    // and the screen refreshes in between show the steps toward it.
+    // Puts on screen the newest game frame as soon as it has run, then, on
+    // the screen refreshes before the next one, steps ahead of it: everything
+    // carried on the way it was moving. Showing steps behind it instead would
+    // be exact but would show every new frame half a frame late; this way 120
+    // reacts as fast as 60. The guess is off by at most a step when something
+    // stops or turns, for one refresh.
     present(now) {
         const scale = this.inBetweenScale();
         const on = scale > 1;
@@ -481,14 +484,15 @@ export class Emulator {
             return;
         }
         const period = 1000 / this.framerate;
-        // How far along toward the newest frame this refresh is
-        const along = Math.min(1, (now - this.lastRun + this.refresh) / period);
-        let behind = Math.round((1 - along) * scale);
-        if (this.fps === 120 && behind) behind = scale / 2; // 120: just the middle step
-        if (this.frame === this.shownFrame && behind >= this.shownBehind) return; // nothing new
+        // How far past the newest frame this refresh is
+        let ahead = this.frame === this.shownFrame
+            ? Math.min(scale - 1, Math.round((now - this.lastRun) / period * scale))
+            : 0;
+        if (this.fps === 120 && ahead) ahead = scale / 2; // 120: just the middle step
+        if (this.frame === this.shownFrame && ahead <= this.shownAhead) return; // nothing new
         this.shownFrame = this.frame;
-        this.shownBehind = behind;
-        this.renderScaled(behind, scale);
+        this.shownAhead = ahead;
+        this.renderScaled(-ahead, scale);
         this.countShown(now);
     }
 

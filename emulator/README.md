@@ -202,6 +202,10 @@ where it was a frame earlier. This is what the phone app's ☰ > FPS 120 and Unl
   steps) or 4× (quarter-pixel steps) the size. Each of its sub-pixel columns and rows is an
   ordinary frame drawn with the layers moved by whole pixels, line by line with that frame's
   own registers, so raster effects stay. Usually 1–4 such frames per in-between frame.
+- Ahead or behind: `behind` > 0 draws a step back toward the frame before (exact); < 0 a
+  step ahead of the newest frame, its movement carried on (a guess, off by at most a step
+  for one refresh when something stops or turns). The phone app shows each new frame at
+  once and then steps ahead, so 120 and Unlimited react as fast as 60.
 - Players: `GBAVideoRenderer.pkxSetInBetween` / `pkxInBetween` (software renderer only;
   `patches/0004-pokimon-inbetween-frames.patch`), and in the phone app's core
   `mgbawasm_set_inbetween(on)` and `mgbawasm_render_inbetween(behind, scale)`

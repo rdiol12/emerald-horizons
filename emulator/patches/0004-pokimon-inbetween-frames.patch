@@ -31,17 +31,18 @@ index 9ef080f..f7dacdc 100644
  
  void GBAVideoSoftwareRendererCreate(struct GBAVideoSoftwareRenderer* renderer);
 diff --git a/include/mgba/internal/gba/video.h b/include/mgba/internal/gba/video.h
-index bc9ca16..4fa44ea 100644
+index bc9ca16..1fb9efe 100644
 --- a/include/mgba/internal/gba/video.h
 +++ b/include/mgba/internal/gba/video.h
-@@ -202,6 +202,16 @@ struct GBAVideoRenderer {
+@@ -202,6 +202,17 @@ struct GBAVideoRenderer {
  	uint16_t* vram;
  	union GBAOAM* oam;
  	struct GBAPKXVideo* pkx; // only the software renderer draws it
 +	// v7: in-between frames (only the software renderer has them; NULL elsewhere).
 +	// pkxSetInBetween turns keeping the state they need on or off.
 +	// pkxInBetween draws the frame `behind` / `scale` of the way back toward the
-+	// last one, at `scale` times the size, into `out` (32-bit colors).
++	// last one, at `scale` times the size, into `out` (32-bit colors). A negative
++	// `behind` is that far ahead instead: the newest frame's movement carried on.
 +	void (*pkxSetInBetween)(struct GBAVideoRenderer* renderer, bool on);
 +	bool (*pkxInBetween)(struct GBAVideoRenderer* renderer, int behind, int scale, uint32_t* out, size_t stride);
 +	// The same frame as up to scale*scale separate passes at the normal size, for a
@@ -51,7 +52,7 @@ index bc9ca16..4fa44ea 100644
  	unsigned pkxWidth; // v6: frame width, GBA_VIDEO_HORIZONTAL_PIXELS or GBA_PKX_WIDE_PIXELS (0 means normal)
  	struct mCacheSet* cache;
  
-@@ -238,6 +248,9 @@ struct GBAVideoRenderer {
+@@ -238,6 +249,9 @@ struct GBAVideoRenderer {
  #define GBA_PKX_WIDE_PIXELS 320
  #define GBA_PKX_WIDE_MARGIN ((GBA_PKX_WIDE_PIXELS - GBA_VIDEO_HORIZONTAL_PIXELS) / 2)
  #define GBA_PKX_WIDE_MAP_OFFSET 0x4000
@@ -61,7 +62,7 @@ index bc9ca16..4fa44ea 100644
  #define GBA_PKX_WIDE_MAP_SIZE 0x800
  #define GBA_PKX_WIDE_OBJ 0x10
  DECL_BITFIELD(GBAPKXObjAttr, uint8_t);
-@@ -261,6 +274,8 @@ struct GBAPKXVideo {
+@@ -261,6 +275,8 @@ struct GBAPKXVideo {
  	uint8_t wideLayers; // drawn in the side areas: bits 0-3 BG0-BG3, bit 4 sprites
  	uint8_t wideMapLayers; // bits 0-3: that 32x32 background is 64x32, right half from wideMaps
  	bool wideMapDirty;
@@ -120,7 +121,7 @@ index 56cbb70..20b5c71 100644
  		gba->video.pkx.oamDirty = true;
  	}
 diff --git a/src/gba/renderers/video-software.c b/src/gba/renderers/video-software.c
-index 1c779aa..6076860 100644
+index 1c779aa..75054d5 100644
 --- a/src/gba/renderers/video-software.c
 +++ b/src/gba/renderers/video-software.c
 @@ -48,6 +48,10 @@ static void _updatePalettes(struct GBAVideoSoftwareRenderer* renderer);
@@ -176,7 +177,7 @@ index 1c779aa..6076860 100644
  	bool dirty = softwareRenderer->scanlineDirty[y >> 5] & (1U << (y & 0x1F));
  	if (memcmp(softwareRenderer->nextIo, softwareRenderer->cache[y].io, sizeof(softwareRenderer->nextIo))) {
  		memcpy(softwareRenderer->cache[y].io, softwareRenderer->nextIo, sizeof(softwareRenderer->nextIo));
-@@ -1248,3 +1262,395 @@ void _updateFlags(struct GBAVideoSoftwareRenderer* renderer, struct GBAVideoSoft
+@@ -1248,3 +1262,397 @@ void _updateFlags(struct GBAVideoSoftwareRenderer* renderer, struct GBAVideoSoft
  	background->objwinFlags = objwinFlags;
  	background->variant = background->target1 && GBAWindowControlIsBlendEnable(renderer->currentWindow.packed) && (renderer->blendEffect == BLEND_BRIGHTEN || renderer->blendEffect == BLEND_DARKEN);
  }
@@ -384,7 +385,8 @@ index 1c779aa..6076860 100644
 +	}
 +}
 +
-+// Which whole-pixel moves (k) the layers get in sub-pixel column (or row) p:
++// Which whole-pixel moves (k) the layers get in sub-pixel column (or row) p
++// (a negative behind is ahead: k comes out negative, the layer moves on):
 +// a layer that moved d pixels, drawn `behind`/`scale` of the way back, covers
 +// sub-pixel p of a pixel with what is k = floor((p + behind * d) / scale) pixels back.
 +static int _pkxK(int p, int behind, int d, int scale) {
@@ -495,7 +497,8 @@ index 1c779aa..6076860 100644
 +
 +static bool _pkxInBetweenUsable(struct GBAVideoSoftwareRenderer* live, int behind, int scale) {
 +	struct GBAVideoSoftwarePKXInBetween* ib = live->pkxInBetween;
-+	return ib && ib->valid && behind > 0 && behind < scale;
++	// behind < 0: ahead, the newest frame's movement carried on (a guess)
++	return ib && ib->valid && behind != 0 && behind > -scale && behind < scale;
 +}
 +
 +static bool GBAVideoSoftwareRendererPKXInBetween(struct GBAVideoRenderer* renderer, int behind, int scale, uint32_t* out, size_t stride) {
