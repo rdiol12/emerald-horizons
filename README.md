@@ -56,6 +56,12 @@ Solace.
 
 ![A tour of the new maps](docs/images/areas-tour.gif)
 
+In the middle of Oldale Square stands a big Hanukkah menorah with all nine
+candles lit, and beside it a memorial stone and yellow ribbons in memory of
+October 7, 2023.
+
+![The menorah and the October 7 memorial in Oldale Square](docs/images/oldale-menorah.gif)
+
 ## New Pokémon
 
 **Regional forms** live in the new areas: Starfall Wingull, Pelipper and

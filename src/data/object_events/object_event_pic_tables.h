@@ -386,6 +386,19 @@ static const struct SpriteFrameImage sPicTable_StormCache[] = {
     obj_frame_tiles(gObjectEventPic_StormCache),
 };
 
+static const struct SpriteFrameImage sPicTable_Menorah[] = {
+    overworld_frame(gObjectEventPic_Menorah, 8, 8, 0),
+    overworld_frame(gObjectEventPic_Menorah, 8, 8, 1),
+};
+
+static const struct SpriteFrameImage sPicTable_MemorialStone[] = {
+    obj_frame_tiles(gObjectEventPic_MemorialStone),
+};
+
+static const struct SpriteFrameImage sPicTable_RibbonPost[] = {
+    obj_frame_tiles(gObjectEventPic_RibbonPost),
+};
+
 static const struct SpriteFrameImage sPicTable_FieldDigSpot[] = {
     obj_frame_tiles(gObjectEventPic_FieldDigSpot),
 };

@@ -130,6 +130,9 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_SnowDrift;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StormBeacon;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StormBeaconOn;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StormCache;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Menorah;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MemorialStone;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RibbonPost;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MarketMaster;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Auctioneer;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MagmaMemberF;
@@ -819,6 +822,9 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_STORM_BEACON] =            &gObjectEventGraphicsInfo_StormBeacon,
     [OBJ_EVENT_GFX_STORM_BEACON_ON] =         &gObjectEventGraphicsInfo_StormBeaconOn,
     [OBJ_EVENT_GFX_STORM_CACHE] =             &gObjectEventGraphicsInfo_StormCache,
+    [OBJ_EVENT_GFX_MENORAH] =                 &gObjectEventGraphicsInfo_Menorah,
+    [OBJ_EVENT_GFX_MEMORIAL_STONE] =          &gObjectEventGraphicsInfo_MemorialStone,
+    [OBJ_EVENT_GFX_RIBBON_POST] =             &gObjectEventGraphicsInfo_RibbonPost,
     [OBJ_EVENT_GFX_MARKET_MASTER] =           &gObjectEventGraphicsInfo_MarketMaster,
     [OBJ_EVENT_GFX_AUCTIONEER] =              &gObjectEventGraphicsInfo_Auctioneer,
 };

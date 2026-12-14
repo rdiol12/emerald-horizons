@@ -7451,6 +7451,63 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StormCache = {
     .images = sPicTable_StormCache,
 };
 
+// Oldale Square (tools/menorah/draw_menorah.py): a big Hanukkah menorah with
+// flickering flames, and the October 7 memorial stone and yellow ribbons
+// beside it, in the field ability palette.
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_Menorah = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_FIELD_ABILITY,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 2048,
+    .width = 64,
+    .height = 64,
+    .paletteSlot = PALSLOT_NPC_1,
+    .shadowSize = SHADOW_SIZE_L,
+    .inanimate = TRUE,
+    .compressed = FALSE,
+    .tracks = TRACKS_NONE,
+    .oam = &gObjectEventBaseOam_64x64,
+    .subspriteTables = sOamTables_64x64,
+    .anims = sAnimTable_Menorah,
+    .images = sPicTable_Menorah,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_MemorialStone = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_FIELD_ABILITY,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 512,
+    .width = 32,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_1,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = TRUE,
+    .compressed = FALSE,
+    .tracks = TRACKS_NONE,
+    .oam = &gObjectEventBaseOam_32x32,
+    .subspriteTables = sOamTables_32x32,
+    .anims = sAnimTable_Inanimate,
+    .images = sPicTable_MemorialStone,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_RibbonPost = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_FIELD_ABILITY,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_1,
+    .shadowSize = SHADOW_SIZE_S,
+    .inanimate = TRUE,
+    .compressed = FALSE,
+    .tracks = TRACKS_NONE,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = sOamTables_16x32,
+    .anims = sAnimTable_Inanimate,
+    .images = sPicTable_RibbonPost,
+};
+
 // The Market Hall and Auction House keepers (tools/markets/): the fat man's
 // and the gentleman's frames in their own colours (graphics/markets/).
 

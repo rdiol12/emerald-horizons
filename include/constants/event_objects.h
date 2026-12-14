@@ -436,6 +436,10 @@ enum
     OBJ_EVENT_GFX_STORM_BEACON,
     OBJ_EVENT_GFX_STORM_BEACON_ON,
     OBJ_EVENT_GFX_STORM_CACHE,
+    // Oldale Square's Hanukkah menorah and October 7 memorial (tools/menorah/)
+    OBJ_EVENT_GFX_MENORAH,
+    OBJ_EVENT_GFX_MEMORIAL_STONE,
+    OBJ_EVENT_GFX_RIBBON_POST,
     NUM_OBJ_EVENT_GFX,
 };
 
