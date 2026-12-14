@@ -206,6 +206,10 @@ where it was a frame earlier. This is what the phone app's ☰ > FPS 120 and Unl
   `patches/0004-pokimon-inbetween-frames.patch`), and in the phone app's core
   `mgbawasm_set_inbetween(on)` and `mgbawasm_render_inbetween(behind, scale)`
   (`patches/wasm/0003-pokimon-inbetween-frames.patch`). The desktop players don't use it yet.
+- With the smooth filter on, the phone app asks for the passes separately instead
+  (`pkxInBetweenPasses`, `mgbawasm_render_inbetween_passes`), so OmniScale still sees whole
+  game pixels; each output pixel reads the pass for where it lies inside its game pixel
+  (`mobile/www/smooth.js`).
 - In the game: `SetSpriteMotion` and `LoadOam` (src/sprite.c). A frame where the sprites
   weren't rebuilt (the game lagging) loads "no movement".
 - Savestates from before version 7 still load.
