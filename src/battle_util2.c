@@ -73,36 +73,6 @@ void AllocateBattleResources(void)
     }
 }
 
-void FreeBattleResources(void)
-{
-    if (gBattleTypeFlags & BATTLE_TYPE_TRAINER_TOWER && gMapHeader.regionMapSectionId == MAPSEC_TRAINER_TOWER_2)
-        FreeTrainerTowerBattleStruct();
-    else if (gBattleTypeFlags & BATTLE_TYPE_TRAINER_HILL)
-        FreeTrainerHillBattleStruct();
-
-    gFieldTimers.terrain = 0;
-    if (gBattleResources != NULL)
-    {
-        FREE_AND_SET_NULL(gBattleStruct);
-        FREE_AND_SET_NULL(gAiBattleData);
-        FREE_AND_SET_NULL(gAiThinkingStruct);
-        FREE_AND_SET_NULL(gAiLogicData);
-        FREE_AND_SET_NULL(gAiPartyData);
-        FREE_AND_SET_NULL(gBattleHistory);
-
-        FREE_AND_SET_NULL(gBattleResources->secretBase);
-        FREE_AND_SET_NULL(gBattleResources->battleScriptsStack);
-        FREE_AND_SET_NULL(gBattleResources->battleCallbackStack);
-        FREE_AND_SET_NULL(gBattleResources->beforeLvlUp);
-        FREE_AND_SET_NULL(gBattleResources);
-
-        FREE_AND_SET_NULL(gLinkBattleSendBuffer);
-        FREE_AND_SET_NULL(gLinkBattleRecvBuffer);
-
-        FreeBattleGfxResources();
-    }
-}
-
 struct Pokemon *GetTrainerParty(enum BattleTrainer trainer)
 {
     return gParties[trainer];

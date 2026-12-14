@@ -23,20 +23,6 @@ u8 Mechanics_GetColorVariant(u32 personality)
     return 1 + hash / 4;
 }
 
-const u8 *Mechanics_GetColorVariantName(u8 variant)
-{
-    switch (variant)
-    {
-    case COLOR_AURORA:
-        return COMPOUND_STRING("AURORA");
-    case COLOR_DUSK:
-        return COMPOUND_STRING("DUSK");
-    case COLOR_MIDNIGHT:
-        return COMPOUND_STRING("MIDNIGHT");
-    }
-    return COMPOUND_STRING("");
-}
-
 static u16 ShiftColor(u16 color, u8 variant)
 {
     s32 r = GET_R(color), g = GET_G(color), b = GET_B(color);

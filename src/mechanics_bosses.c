@@ -95,14 +95,6 @@ void Mechanics_SetupBoss(void)
         SetMonData(mon, MON_DATA_HELD_ITEM, &boss->heldItem);
 }
 
-static const struct CaveBoss *GetBattleBoss(u32 battler)
-{
-    if (sBoss == 0 || GetBattlerSide(battler) != B_SIDE_OPPONENT || (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
-     || gBattleMons[battler].species != sBosses[sBoss - 1].species)
-        return NULL;
-    return &sBosses[sBoss - 1];
-}
-
 // Script: after the battle. VAR_RESULT = 0 if it's still there, 1 if it
 // was beaten (VAR_0x8005 = its treasure), 2 if it was caught.
 void Mechanics_EndBoss(void)

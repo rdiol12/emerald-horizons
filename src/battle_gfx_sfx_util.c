@@ -123,28 +123,6 @@ const struct SpriteTemplate gSpriteTemplate_EnemyShadow =
     .oam = &sOamData_EnemyShadow,
 };
 
-// code
-void AllocateBattleSpritesData(void)
-{
-    gBattleSpritesDataPtr = AllocZeroed(sizeof(struct BattleSpriteData));
-    gBattleSpritesDataPtr->battlerData = AllocZeroed(sizeof(struct BattleSpriteInfo) * MAX_BATTLERS_COUNT);
-    gBattleSpritesDataPtr->healthBoxesData = AllocZeroed(sizeof(struct BattleHealthboxInfo) * MAX_BATTLERS_COUNT);
-    gBattleSpritesDataPtr->animationData = AllocZeroed(sizeof(struct BattleAnimationInfo));
-    gBattleSpritesDataPtr->battleBars = AllocZeroed(sizeof(struct BattleBarInfo) * MAX_BATTLERS_COUNT);
-}
-
-void FreeBattleSpritesData(void)
-{
-    if (gBattleSpritesDataPtr == NULL)
-        return;
-
-    FREE_AND_SET_NULL(gBattleSpritesDataPtr->battleBars);
-    FREE_AND_SET_NULL(gBattleSpritesDataPtr->animationData);
-    FREE_AND_SET_NULL(gBattleSpritesDataPtr->healthBoxesData);
-    FREE_AND_SET_NULL(gBattleSpritesDataPtr->battlerData);
-    FREE_AND_SET_NULL(gBattleSpritesDataPtr);
-}
-
 #undef maxGroupNum
 #undef minGroupNum
 #undef selectedGroup
@@ -153,67 +131,6 @@ void FreeBattleSpritesData(void)
 #undef numMovesPerGroup
 #undef numMultipleMoveGroups
 #undef randSelectGroup
-
-static u16 GetBattlePalaceTarget(enum BattlerId battler)
-{
-    if (IsDoubleBattle())
-    {
-        enum BattlerId opposing1, opposing2;
-
-        if (IsOnPlayerSide(battler))
-        {
-            opposing1 = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
-            opposing2 = GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT);
-        }
-        else
-        {
-            opposing1 = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
-            opposing2 = GetBattlerAtPosition(B_POSITION_PLAYER_RIGHT);
-        }
-
-        if (gBattleMons[opposing1].hp == gBattleMons[opposing2].hp)
-            return (GetBattlerLeftFoe(battler) + (Random() & 2)) << 8;
-
-        switch (gNaturesInfo[GetNatureFromPersonality(gBattleMons[battler].personality)].battlePalaceSmokescreen)
-        {
-        case PALACE_TARGET_STRONGER:
-            if (gBattleMons[opposing1].hp > gBattleMons[opposing2].hp)
-                return opposing1 << 8;
-            else
-                return opposing2 << 8;
-        case PALACE_TARGET_WEAKER:
-            if (gBattleMons[opposing1].hp < gBattleMons[opposing2].hp)
-                return opposing1 << 8;
-            else
-                return opposing2 << 8;
-        case PALACE_TARGET_RANDOM:
-            return (GetBattlerLeftFoe(battler) + (Random() & 2)) << 8;
-        }
-    }
-
-    return GetOppositeBattler(battler) << 8;
-}
-
-// Wait for the Pokémon to finish appearing out from the Poké Ball on send out
-void SpriteCB_WaitForBattlerBallReleaseAnim(struct Sprite *sprite)
-{
-    u8 spriteId = sprite->data[1];
-
-    if (!gSprites[spriteId].affineAnimEnded)
-        return;
-    if (gSprites[spriteId].invisible)
-        return;
-
-    if (gSprites[spriteId].animPaused)
-    {
-        gSprites[spriteId].animPaused = 0;
-    }
-    else
-    {
-        if (gSprites[spriteId].animEnded)
-            sprite->callback = SpriteCallbackDummy;
-    }
-}
 
 static void UNUSED UnusedDoBattleSpriteAffineAnim(struct Sprite *sprite, bool8 pointless)
 {
@@ -245,18 +162,6 @@ void SpriteCB_TrainerSlideIn(struct Sprite *sprite)
     }
 }
 
-void SpriteCB_TrainerSpawn(struct Sprite *sprite)
-{
-    if (!(gIntroSlideFlags & 1))
-    {
-        sprite->x2 = 0;
-        if (sprite->y2 != 0)
-            sprite->callback = SpriteCB_TrainerSlideVertical;
-        else
-            sprite->callback = SpriteCallbackDummy;
-    }
-}
-
 // Slide up to 0 if necessary (used by multi battle intro)
 static void SpriteCB_TrainerSlideVertical(struct Sprite *sprite)
 {
@@ -267,159 +172,13 @@ static void SpriteCB_TrainerSlideVertical(struct Sprite *sprite)
 
 #undef sSpeedX
 
-void InitAndLaunchChosenStatusAnimation(enum BattlerId battler, bool32 isVolatile, u32 status)
-{
-    gBattleSpritesDataPtr->healthBoxesData[battler].statusAnimActive = 1;
-    if (!isVolatile)
-    {
-        if (status == STATUS1_FREEZE)
-            LaunchStatusAnimation(battler, B_ANIM_STATUS_FRZ);
-        else if (status == STATUS1_FROSTBITE)
-            LaunchStatusAnimation(battler, B_ANIM_STATUS_FRB);
-        else if (status == STATUS1_POISON || status & STATUS1_TOXIC_POISON)
-            LaunchStatusAnimation(battler, B_ANIM_STATUS_PSN);
-        else if (status == STATUS1_BURN)
-            LaunchStatusAnimation(battler, B_ANIM_STATUS_BRN);
-        else if (status & STATUS1_SLEEP)
-            LaunchStatusAnimation(battler, B_ANIM_STATUS_SLP);
-        else if (status == STATUS1_PARALYSIS)
-            LaunchStatusAnimation(battler, B_ANIM_STATUS_PRZ);
-        else // no animation
-            gBattleSpritesDataPtr->healthBoxesData[battler].statusAnimActive = 0;
-    }
-    else
-    {
-        if (status == VOLATILE_INFATUATION)
-            LaunchStatusAnimation(battler, B_ANIM_STATUS_INFATUATION);
-        else if (status == VOLATILE_CONFUSION)
-            LaunchStatusAnimation(battler, B_ANIM_STATUS_CONFUSION);
-        else if (status == VOLATILE_CURSED)
-            LaunchStatusAnimation(battler, B_ANIM_STATUS_CURSED);
-        else if (status == VOLATILE_NIGHTMARE)
-            LaunchStatusAnimation(battler, B_ANIM_STATUS_NIGHTMARE);
-        else // no animation
-            gBattleSpritesDataPtr->healthBoxesData[battler].statusAnimActive = 0;
-    }
-}
-
 #define tBattlerId data[0]
-
-bool8 TryHandleLaunchBattleTableAnimation(u8 activeBattler, u8 atkBattler, u8 defBattler, u8 tableId, u16 argument)
-{
-    u8 taskId;
-
-    if (gBattleSpritesDataPtr->battlerData[activeBattler].behindSubstitute
-        && !ShouldAnimBeDoneRegardlessOfSubstitute(tableId))
-    {
-        return TRUE;
-    }
-    if (gBattleSpritesDataPtr->battlerData[activeBattler].behindSubstitute
-        && tableId == B_ANIM_SUBSTITUTE_FADE
-        && gSprites[gBattlerSpriteIds[activeBattler]].invisible)
-    {
-        LoadBattleMonGfxAndAnimate(activeBattler, TRUE, gBattlerSpriteIds[activeBattler]);
-        ClearBehindSubstituteBit(activeBattler);
-        return TRUE;
-    }
-
-    if (tableId == B_ANIM_ILLUSION_OFF)
-        gBattleStruct->illusion[activeBattler].state = ILLUSION_OFF;
-
-    gBattleAnimAttacker = atkBattler;
-    gBattleAnimTarget = defBattler;
-    gBattleSpritesDataPtr->animationData->animArg = argument;
-    LaunchBattleAnimation(ANIM_TYPE_GENERAL, tableId);
-    taskId = CreateTask(Task_ClearBitWhenBattleTableAnimDone, 10);
-    gTasks[taskId].tBattlerId = activeBattler;
-    gBattleSpritesDataPtr->healthBoxesData[gTasks[taskId].tBattlerId].animFromTableActive = 1;
-
-    return FALSE;
-}
-
-static void Task_ClearBitWhenBattleTableAnimDone(u8 taskId)
-{
-    gAnimScriptCallback();
-    if (!gAnimScriptActive)
-    {
-        gBattleSpritesDataPtr->healthBoxesData[gTasks[taskId].tBattlerId].animFromTableActive = 0;
-        DestroyTask(taskId);
-    }
-}
 
 #undef tBattlerId
 
-static bool8 ShouldAnimBeDoneRegardlessOfSubstitute(u8 animId)
-{
-    switch (animId)
-    {
-    case B_ANIM_ILLUSION_OFF:
-    case B_ANIM_FOCUS_PUNCH_SETUP:
-    case B_ANIM_SWAP_TO_SUBSTITUTE:
-    case B_ANIM_SWAP_FROM_SUBSTITUTE:
-    case B_ANIM_SUBSTITUTE_FADE:
-    case B_ANIM_RAIN_CONTINUES:
-    case B_ANIM_SUN_CONTINUES:
-    case B_ANIM_SANDSTORM_CONTINUES:
-    case B_ANIM_HAIL_CONTINUES:
-    case B_ANIM_SNOW_CONTINUES:
-    case B_ANIM_FOG_CONTINUES:
-    case B_ANIM_SNATCH_MOVE:
-    case B_ANIM_STATS_CHANGE:
-        return TRUE;
-    default:
-        return FALSE;
-    }
-}
-
 #define tBattlerId data[0]
 
-void InitAndLaunchSpecialAnimation(enum BattlerId activeBattler, enum BattlerId atkBattler, enum BattlerId defBattler, u8 tableId)
-{
-    u8 taskId;
-
-    gBattleAnimAttacker = atkBattler;
-    gBattleAnimTarget = defBattler;
-    LaunchBattleAnimation(ANIM_TYPE_SPECIAL, tableId);
-    taskId = CreateTask(Task_ClearBitWhenSpecialAnimDone, 10);
-    gTasks[taskId].tBattlerId = activeBattler;
-    gBattleSpritesDataPtr->healthBoxesData[gTasks[taskId].tBattlerId].specialAnimActive = 1;
-}
-
-static void Task_ClearBitWhenSpecialAnimDone(u8 taskId)
-{
-    gAnimScriptCallback();
-    if (!gAnimScriptActive)
-    {
-        gBattleSpritesDataPtr->healthBoxesData[gTasks[taskId].tBattlerId].specialAnimActive = 0;
-        DestroyTask(taskId);
-    }
-}
-
 #undef tBattlerId
-
-// Check if SE has finished or 30 calls, whichever comes first
-bool8 IsBattleSEPlaying(enum BattlerId battler)
-{
-    u8 zero = 0;
-
-    if (IsSEPlaying())
-    {
-        gBattleSpritesDataPtr->healthBoxesData[battler].soundTimer++;
-        if (gBattleSpritesDataPtr->healthBoxesData[battler].soundTimer < 30)
-            return TRUE;
-
-        m4aMPlayStop(&gMPlayInfo_SE1);
-        m4aMPlayStop(&gMPlayInfo_SE2);
-    }
-    if (zero == 0)
-    {
-        gBattleSpritesDataPtr->healthBoxesData[battler].soundTimer = 0;
-        return FALSE;
-    }
-
-    // Never reached
-    return TRUE;
-}
 
 void BattleLoadMonSpriteGfx(struct Pokemon *mon, enum BattlerId battler)
 {
@@ -478,197 +237,9 @@ void BattleLoadMonSpriteGfx(struct Pokemon *mon, enum BattlerId battler)
 
 }
 
-void BattleGfxSfxDummy2(enum Species species)
-{
-}
-
-void DecompressTrainerFrontPic(enum TrainerPicID trainerPicId, enum BattlerId battler)
-{
-    enum BattlerPosition position = GetBattlerPosition(battler);
-    DecompressDataWithHeaderWram(GetTrainerFrontPicData(trainerPicId), gMonSpritesGfxPtr->spritesGfx[position]);
-    LoadSpritePaletteWithTag(GetTrainerFrontPicPalette(trainerPicId), GetTrainerPicTag(trainerPicId, TRUE));
-}
-
-void FreeTrainerFrontPicPalette(enum TrainerPicID trainerPicId)
-{
-    FreeSpritePaletteByTag(GetTrainerPicTag(trainerPicId, TRUE));
-}
-
-bool8 BattleLoadAllHealthBoxesGfx(u8 state)
-{
-    bool8 retVal = FALSE;
-
-    if (state != 0)
-    {
-        if (state == 1)
-        {
-            LoadSpritePalette(&sSpritePalettes_HealthBoxHealthBar[0]);
-            LoadSpritePalette(&sSpritePalettes_HealthBoxHealthBar[1]);
-            CategoryIcons_LoadSpritesGfx();
-        }
-        else if (!IsDoubleBattle())
-        {
-            if (state == 2)
-            {
-                if (gBattleTypeFlags & BATTLE_TYPE_SAFARI)
-                    LoadCompressedSpriteSheet(&sSpriteSheet_SafariHealthbox);
-                else
-                    LoadCompressedSpriteSheet(&sSpriteSheet_SinglesPlayerHealthbox);
-            }
-            else if (state == 3)
-            {
-                if (B_HP_PERCENTAGE_DISPLAY)
-                    LoadCompressedSpriteSheet(&sSpriteSheet_SinglesOpponentLargeHealthbox);
-                else
-                    LoadCompressedSpriteSheet(&sSpriteSheet_SinglesOpponentHealthbox);
-            }
-            else if (state == 4)
-            {
-                LoadCompressedSpriteSheet(&sSpriteSheets_HealthBar[GetBattlerPosition(B_BATTLER_0)]);
-            }
-            else if (state == 5)
-            {
-                LoadCompressedSpriteSheet(&sSpriteSheets_HealthBar[GetBattlerPosition(B_BATTLER_1)]);
-            }
-            else
-            {
-                retVal = TRUE;
-            }
-        }
-        else
-        {
-            if (state == 2)
-            {
-                switch (GetBattlerCoordsIndex(GetBattlerAtPosition(B_POSITION_PLAYER_LEFT)))
-                {
-                default:
-                    LoadCompressedSpriteSheet(&sSpriteSheets_DoublesPlayerHealthbox[0]);
-                    break;
-                case BATTLE_COORDS_SINGLES:
-                    LoadCompressedSpriteSheet(&sSpriteSheet_SinglesPlayerHealthbox);
-                    break;
-                }
-            }
-            else if (state == 3)
-                LoadCompressedSpriteSheet(&sSpriteSheets_DoublesPlayerHealthbox[1]);
-            else if (state == 4)
-                LoadCompressedSpriteSheet(&sSpriteSheets_DoublesOpponentHealthbox[0]);
-            else if (state == 5)
-                LoadCompressedSpriteSheet(&sSpriteSheets_DoublesOpponentHealthbox[1]);
-            else if (state == 6)
-                LoadCompressedSpriteSheet(&sSpriteSheets_HealthBar[GetBattlerPosition(B_BATTLER_0)]);
-            else if (state == 7)
-                LoadCompressedSpriteSheet(&sSpriteSheets_HealthBar[GetBattlerPosition(B_BATTLER_1)]);
-            else if (state == 8)
-                LoadCompressedSpriteSheet(&sSpriteSheets_HealthBar[GetBattlerPosition(B_BATTLER_2)]);
-            else if (state == 9)
-                LoadCompressedSpriteSheet(&sSpriteSheets_HealthBar[GetBattlerPosition(B_BATTLER_3)]);
-            else
-                retVal = TRUE;
-        }
-    }
-
-    return retVal;
-}
-
 void LoadBattleBarGfx(u8 unused)
 {
     DecompressDataWithHeaderWram(gBattleInterfaceGfx_BattleBar, gMonSpritesGfxPtr->barFontGfx);
-}
-
-bool8 BattleInitAllSprites(u8 *state1, u8 *battler)
-{
-    bool8 retVal = FALSE;
-
-    switch (*state1)
-    {
-    case 0:
-        ClearSpritesBattlerHealthboxAnimData();
-        (*state1)++;
-        break;
-    case 1:
-        if (!BattleLoadAllHealthBoxesGfx(*battler))
-        {
-            (*battler)++;
-        }
-        else
-        {
-            *battler = 0;
-            (*state1)++;
-        }
-        break;
-    case 2:
-        (*state1)++;
-        break;
-    case 3:
-        if ((gBattleTypeFlags & BATTLE_TYPE_SAFARI) && *battler == 0)
-            gHealthboxSpriteIds[*battler] = CreateSafariPlayerHealthboxSprites();
-        else
-            gHealthboxSpriteIds[*battler] = CreateBattlerHealthboxSprites(*battler);
-
-        (*battler)++;
-        if (*battler == gBattlersCount)
-        {
-            *battler = 0;
-            (*state1)++;
-        }
-        break;
-    case 4:
-        InitBattlerHealthboxCoords(*battler);
-        if (GetBattlerPosition(*battler) <= B_POSITION_OPPONENT_LEFT)
-            DummyBattleInterfaceFunc(gHealthboxSpriteIds[*battler], FALSE);
-        else
-            DummyBattleInterfaceFunc(gHealthboxSpriteIds[*battler], TRUE);
-
-        (*battler)++;
-        if (*battler == gBattlersCount)
-        {
-            *battler = 0;
-            (*state1)++;
-        }
-        break;
-    case 5:
-        if (!IsOnPlayerSide(*battler) || !(gBattleTypeFlags & BATTLE_TYPE_SAFARI))
-            UpdateHealthboxAttribute(gHealthboxSpriteIds[*battler], GetBattlerMon(*battler), HEALTHBOX_ALL);
-        SetHealthboxSpriteInvisible(gHealthboxSpriteIds[*battler]);
-        (*battler)++;
-        if (*battler == gBattlersCount)
-        {
-            *battler = 0;
-            (*state1)++;
-        }
-        break;
-    case 6:
-        LoadAndCreateEnemyShadowSprites();
-        BufferBattlePartyCurrentOrder();
-        retVal = TRUE;
-        break;
-    }
-
-    return retVal;
-}
-
-void ClearSpritesHealthboxAnimData(void)
-{
-    memset(gBattleSpritesDataPtr->healthBoxesData, 0, sizeof(struct BattleHealthboxInfo) * MAX_BATTLERS_COUNT);
-    memset(gBattleSpritesDataPtr->animationData, 0, sizeof(struct BattleAnimationInfo));
-}
-
-static void ClearSpritesBattlerHealthboxAnimData(void)
-{
-    ClearSpritesHealthboxAnimData();
-    memset(gBattleSpritesDataPtr->battlerData, 0, sizeof(struct BattleSpriteInfo) * MAX_BATTLERS_COUNT);
-}
-
-void CopyAllBattleSpritesInvisibilities(void)
-{
-    for (enum BattlerId i = 0; i < gBattlersCount; i++)
-        gBattleSpritesDataPtr->battlerData[i].invisible = gSprites[gBattlerSpriteIds[i]].invisible;
-}
-
-void CopyBattleSpriteInvisibility(enum BattlerId battler)
-{
-    gBattleSpritesDataPtr->battlerData[battler].invisible = gSprites[gBattlerSpriteIds[battler]].invisible;
 }
 
 void HandleSpeciesGfxDataChange(enum BattlerId battlerAtk, enum BattlerId battlerDef, u8 changeType)
@@ -794,13 +365,6 @@ void LoadBattleMonGfxAndAnimate(enum BattlerId battler, bool8 loadMonSprite, u8 
         gSprites[spriteId].y = GetBattlerSpriteDefault_Y(battler);
 }
 
-void TrySetBehindSubstituteSpriteBit(enum BattlerId battler, enum Move move)
-{
-    enum BattleMoveEffects effect = GetMoveEffect(move);
-    if (effect == EFFECT_SUBSTITUTE || effect == EFFECT_SHED_TAIL)
-        gBattleSpritesDataPtr->battlerData[battler].behindSubstitute = 1;
-}
-
 void ClearBehindSubstituteBit(enum BattlerId battler)
 {
     gBattleSpritesDataPtr->battlerData[battler].behindSubstitute = 0;
@@ -836,17 +400,6 @@ void HandleLowHpMusicChange(struct Pokemon *mon, enum BattlerId battler)
     }
 }
 
-void BattleStopLowHpSound(void)
-{
-    enum BattlerId playerBattler = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
-
-    gBattleSpritesDataPtr->battlerData[playerBattler].lowHpSong = 0;
-    if (IsDoubleBattle())
-        gBattleSpritesDataPtr->battlerData[GetPartnerBattler(playerBattler)].lowHpSong = 0;
-
-    m4aSongNumStop(SE_LOW_HEALTH);
-}
-
 void HandleBattleLowHpMusicChange(void)
 {
     if (gMain.inBattle)
@@ -864,26 +417,6 @@ void HandleBattleLowHpMusicChange(void)
         {
             if (GetMonData(&mon2, MON_DATA_HP) != 0)
                 HandleLowHpMusicChange(&mon2, playerBattler2);
-        }
-    }
-}
-
-void SetBattlerSpriteAffineMode(u8 affineMode)
-{
-    for (enum BattlerId i = 0; i < gBattlersCount; i++)
-    {
-        if (IsBattlerSpritePresent(i))
-        {
-            gSprites[gBattlerSpriteIds[i]].oam.affineMode = affineMode;
-            if (affineMode == ST_OAM_AFFINE_OFF)
-            {
-                gBattleSpritesDataPtr->healthBoxesData[i].matrixNum = gSprites[gBattlerSpriteIds[i]].oam.matrixNum;
-                gSprites[gBattlerSpriteIds[i]].oam.matrixNum = 0;
-            }
-            else
-            {
-                gSprites[gBattlerSpriteIds[i]].oam.matrixNum = gBattleSpritesDataPtr->healthBoxesData[i].matrixNum;
-            }
         }
     }
 }
@@ -943,43 +476,6 @@ void CreateEnemyShadowSprite(enum BattlerId battler)
             sprite->tBaseTileNum = sprite->oam.tileNum;
             sprite->invisible = TRUE;
         }
-    }
-}
-
-void LoadAndCreateEnemyShadowSprites(void)
-{
-    enum BattlerId battler;
-    enum BattlerId i;
-
-    if (B_ENEMY_MON_SHADOW_STYLE >= GEN_4 && P_GBA_STYLE_SPECIES_GFX == FALSE)
-    {
-        LoadCompressedSpriteSheet(&gSpriteSheet_EnemyShadowsSized);
-
-        // initialize shadow sprite ids
-        for (i = 0; i < gBattlersCount; i++)
-        {
-            gBattleSpritesDataPtr->healthBoxesData[i].shadowSpriteIdPrimary = MAX_SPRITES;
-            gBattleSpritesDataPtr->healthBoxesData[i].shadowSpriteIdSecondary = MAX_SPRITES;
-        }
-    }
-    else
-    {
-        LoadCompressedSpriteSheet(&gSpriteSheet_EnemyShadow);
-
-        // initialize shadow sprite ids
-        for (i = 0; i < gBattlersCount; i++)
-        {
-            gBattleSpritesDataPtr->healthBoxesData[i].shadowSpriteIdPrimary = MAX_SPRITES;
-        }
-    }
-
-    battler = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
-    CreateEnemyShadowSprite(battler);
-
-    if (IsDoubleBattle())
-    {
-        battler = GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT);
-        CreateEnemyShadowSprite(battler);
     }
 }
 
@@ -1099,45 +595,6 @@ void SetBattlerShadowSpriteCallback(enum BattlerId battler, enum Species species
     }
 }
 
-void HideBattlerShadowSprite(enum BattlerId battler)
-{
-    gSprites[gBattleSpritesDataPtr->healthBoxesData[battler].shadowSpriteIdPrimary].callback = SpriteCB_SetInvisible;
-    if (B_ENEMY_MON_SHADOW_STYLE >= GEN_4 && P_GBA_STYLE_SPECIES_GFX == FALSE)
-        gSprites[gBattleSpritesDataPtr->healthBoxesData[battler].shadowSpriteIdSecondary].callback = SpriteCB_SetInvisible;
-}
-
-// Color the background tiles surrounding the action selection and move windows
-void FillAroundBattleWindows(void)
-{
-    u16 *vramPtr = (u16 *)(VRAM + 0x240);
-    s32 i;
-    s32 j;
-
-    for (i = 0; i < 9; i++)
-    {
-        for (j = 0; j < 16; j++)
-        {
-            if (!(*vramPtr & 0xF000))
-                *vramPtr |= 0xF000;
-            if (!(*vramPtr & 0x0F00))
-                *vramPtr |= 0x0F00;
-            if (!(*vramPtr & 0x00F0))
-                *vramPtr |= 0x00F0;
-            if (!(*vramPtr & 0x000F))
-                *vramPtr |= 0x000F;
-            vramPtr++;
-        }
-    }
-}
-
-void ClearTemporarySpeciesSpriteData(enum BattlerId battler, bool32 dontClearTransform, bool32 dontClearSubstitute)
-{
-    if (!dontClearTransform)
-        gBattleSpritesDataPtr->battlerData[battler].transformSpecies = SPECIES_NONE;
-    if (!dontClearSubstitute)
-        ClearBehindSubstituteBit(battler);
-}
-
 void AllocateMonSpritesGfx(void)
 {
     gMonSpritesGfxPtr = NULL;
@@ -1197,13 +654,3 @@ bool32 ShouldPlayNormalMonCry(struct Pokemon *mon)
     return TRUE;
 }
 
-void DecompressGhostFrontPic(enum BattlerId battler)
-{
-    u16 palOffset;
-    enum BattlerPosition position = GetBattlerPosition(battler);
-
-    DecompressDataWithHeaderWram(gGhostFrontPic, gMonSpritesGfxPtr->spritesGfx[position]);
-    palOffset = OBJ_PLTT_ID(battler);
-    LoadPalette(gGhostPalette, palOffset, PLTT_SIZE_4BPP);
-    LoadPalette(gGhostPalette, BG_PLTT_ID(8) + BG_PLTT_ID(battler), PLTT_SIZE_4BPP);
-}

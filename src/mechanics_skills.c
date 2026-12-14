@@ -81,13 +81,6 @@ bool32 Mechanics_TryKeepBattleItem(u16 item)
     return TRUE;
 }
 
-u32 Mechanics_BoostCatchOdds(u32 odds)
-{
-    if (Mechanics_HasSkill(SKILL_BALL_EXPERT))
-        return odds * 5 / 4;
-    return odds;
-}
-
 u32 Mechanics_BoostPrizeMoney(u32 money)
 {
     if (Mechanics_HasSkill(SKILL_BIG_EARNER))
