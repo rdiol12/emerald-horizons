@@ -1,0 +1,10 @@
+{
+"GUIDE": "מדריך",
+"THINGS TO DO": "מה לעשות",
+"GUIDE MAP": "מפת מדריך",
+"PLAYERS NEARBY": "שחקנים קרובים",
+"INVITE FRIENDS": "הזמנת חברים",
+"New in your GUIDE: {STR_VAR_1}!\\nR > GUIDE shows where it starts.": "חדש במדריך שלך: {STR_VAR_1}!\\nR > מדריך מראה איפה זה מתחיל.",
+"New in your GUIDE: {STR_VAR_1}\\nand {STR_VAR_2} more! See R > GUIDE.": "חדש במדריך שלך: {STR_VAR_1}\\nועוד {STR_VAR_2}! ראה R > מדריך.",
+"Tell your friends you're online and\\ninvite them to play?": "להגיד לחברים שלך שאתה מחובר\\nולהזמין אותם לשחק?"
+}

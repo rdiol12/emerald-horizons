@@ -1,0 +1,10 @@
+{
+"Something glitters inside this rock.\\pYou'd need proper digging tools to\\nget at it.": "شيء يلمع داخل هذه الصخرة.\\pستحتاج إلى أدوات حفر مناسبة للوصول إليه.",
+"You already dug here today. The rock\\nneeds time to settle.": "لقد حفرت هنا اليوم بالفعل. الصخرة تحتاج إلى وقت لتستقر.",
+"Something glitters inside this rock.\\nDig into it?": "شيء يلمع داخل هذه الصخرة.\\nهل تحفر فيها؟",
+"The finds went into your BAG.": "ذهبت المكتشفات إلى حقيبتك.",
+"Hoo! You've got the look of someone\\nwho likes poking around in caves.\\pThere's treasure under all of Hoenn:\\nshards, evolution stones, fossils…\\pI'm too old to dig it all up myself.\\nHere, take my spare tools!": "هوو! تبدو كمن يحب التنقيب في الكهوف.\\pهناك كنوز تحت كل هوين: شظايا وأحجار تطور وأحافير…\\pأنا أكبر من أن أستخرجها كلها بنفسي. تفضل، خذ أدواتي الاحتياطية!",
+"{PLAYER} received the DIGGING TOOLS!": "استلم {PLAYER} أدوات الحفر!",
+"Look for rocks with a glint in them,\\nin caves all over Hoenn.\\pThe pick digs deep, the hammer digs\\nwide but shakes the whole wall.\\pDig too much and it caves in, so be\\nsmart about it! Each rock refills\\lovernight.": "ابحث عن صخور فيها لمعان في كهوف هوين.\\pالمعول يحفر عميقا، والمطرقة تحفر بعرض لكنها تهز الجدار كله.\\pإذا حفرت كثيرا ينهار الكهف، فكن ذكيا! كل صخرة تمتلئ من جديد بين ليلة وضحاها.",
+"Found anything good? You've dug up\\n{STR_VAR_1} treasures so far!": "هل وجدت شيئا جيدا؟ استخرجت {STR_VAR_1} كنزا حتى الآن!"
+}

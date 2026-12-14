@@ -1,0 +1,15 @@
+{
+"flower garden": "גן הפרחים",
+"pond park": "פארק הבריכה",
+"founder's plaza": "כיכר המייסד",
+"market garden": "גן השוק",
+"city plaza": "כיכר העיר",
+"canopy garden": "גן החופה",
+"seaside promenade": "טיילת הים",
+"beach park": "פארק החוף",
+"Lovely day, isn't it?": "יום יפה, נכון?",
+"Welcome to our new {STR_VAR_1}!\\nEveryone built it together.\\pThe biggest gift came from\\n{STR_VAR_2}. Bless them!": "ברוכים הבאים אל {STR_VAR_1}! כולם בנו אותו יחד.\\pהתרומה הגדולה ביותר הגיעה מ{STR_VAR_2}. שיהיו מבורכים!",
+"Welcome to our new {STR_VAR_1}!\\nEveryone built it together.\\pI look after it now. Isn't it\\nlovely?": "ברוכים הבאים אל {STR_VAR_1}! כולם בנו אותו יחד.\\pאני דואג לו עכשיו. לא יפה?",
+"We're building a {STR_VAR_1} here!\\nEvery TRAINER on the server helps.\\pIt's {STR_VAR_2}% funded. We still need\\n¥{STR_VAR_3}.": "אנחנו בונים כאן את {STR_VAR_1}! כל מאמן בשרת עוזר.\\pהגענו ל-{STR_VAR_2}% מהמימון. חסרים לנו עוד ¥{STR_VAR_3}.",
+"We're building a {STR_VAR_1} here!\\pIt's {STR_VAR_2}% funded. We still need\\n¥{STR_VAR_3}.": "אנחנו בונים כאן את {STR_VAR_1}!\\pהגענו ל-{STR_VAR_2}% מהמימון. חסרים לנו עוד ¥{STR_VAR_3}."
+}

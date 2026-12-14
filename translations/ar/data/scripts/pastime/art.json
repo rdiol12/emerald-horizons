@@ -1,0 +1,12 @@
+{
+"Welcome to my ART STUDIO! Anyone\\ncan paint here, it's by numbers!": "أهلا بك في مرسمي! يستطيع أي شخص الرسم هنا، بالأرقام!",
+"What would you like to paint?": "ماذا تريد أن ترسم؟",
+"Each blank square has a dot of the\\ncolor it should be. Fill them in!\\pGet 90% right and the museum will\\nhang it, and pay you for it!": "كل مربع فارغ فيه نقطة بلون يجب أن يكون عليه. املأها!\\pأصب 90% وسيعلقها المتحف ويدفع لك ثمنها!",
+"A: paint  L/R: color\\nSTART: finished!": "A: ارسم  L/R: اللون\\pSTART: انتهيت!",
+"Let's see… The {STR_VAR_2}…\\n{STR_VAR_1}% just right!": "لنرى… {STR_VAR_2}…\\p{STR_VAR_1}% صحيح تماما!",
+"A masterpiece! It goes up in\\nthe gallery!": "تحفة فنية! ستعلق في المعرض!",
+"The museum paid ¥{STR_VAR_3}\\nfor your painting!": "دفع المتحف ¥{STR_VAR_3} ثمنا للوحتك!",
+"Every painting of yours hangs in the\\ngallery now! Take this, artist!": "كل لوحاتك معلقة في المعرض الآن! خذ هذا أيها الفنان!",
+"Not bad, but it needs 90% for the\\ngallery. Try again any time!": "ليس سيئا، لكن المعرض يحتاج إلى 90%. حاول مجددا في أي وقت!",
+"Keep painting!": "واصل الرسم!"
+}

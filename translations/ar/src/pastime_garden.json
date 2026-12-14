@@ -1,0 +1,21 @@
+{
+"SPROUT": "برعم",
+"BLOOM": "زهرة",
+"GREEN THUMB": "يد خضراء",
+"MASTER GARDENER": "بستاني ماهر",
+"Empty soil": "تربة فارغة",
+"Planted": "مزروع",
+"Sprouted": "أنبت",
+"Growing": "ينمو",
+"Flowering": "مزهر",
+"{COLOR GREEN}{SHADOW LIGHT_GREEN}Ripe!": "{COLOR GREEN}{SHADOW LIGHT_GREEN}ناضج!",
+"Budding": "يتبرعم",
+"Plot ": "قطعة ",
+"Rank{CLEAR_TO 40}": "الرتبة{CLEAR_TO 40}",
+" pts": " نقطة",
+"Show{CLEAR_TO 40}": "عرض{CLEAR_TO 40}",
+" (done)": " (تم)",
+"Side-by-side Berries may mutate!": "الثمار المتجاورة قد تتحور!",
+"The garden is at Route 104's north end": "الحديقة في شمال الطريق 104",
+"COMMUNITY GARDEN": "الحديقة المجتمعية"
+}

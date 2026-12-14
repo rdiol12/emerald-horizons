@@ -1,0 +1,21 @@
+{
+"Come back any time!": "عد في أي وقت!",
+"Nice playing! Here's a prize!": "لعب جميل! إليك جائزة!",
+"That's your new best!": "هذا رقمك القياسي الجديد!",
+"Welcome to SUNFAIR LANES! Five\\nframes, two balls a frame.\\pStop the needle right in the middle\\nof the green for a STRIKE!\\pWant to bowl a game?": "أهلا بك في ممرات صن فير! خمسة أشواط، وكرتان في كل شوط.\\pأوقف المؤشر في منتصف الأخضر تماما لتحصل على ضربة كاملة!\\pهل تريد لعب جولة؟",
+"That's the game! You scored\\n{STR_VAR_1}. Your best is {STR_VAR_2}.": "انتهت اللعبة! سجلت {STR_VAR_1}. أفضل نتيجة لك {STR_VAR_2}.",
+"Three holes of mini golf, par 3\\neach. Mind the pond on the last!\\pThe closer to the middle of the\\ngreen you stop, the better the shot.\\pWant to play a round?": "ثلاث حفر من الغولف المصغر، وكل منها بمعيار 3. احذر البركة في الأخيرة!\\pكلما أوقفت المؤشر أقرب إلى منتصف الأخضر كانت الضربة أفضل.\\pهل تريد لعب جولة؟",
+"All done! {STR_VAR_1} strokes (par 9).\\nYour best round is {STR_VAR_2}.": "انتهى! {STR_VAR_1} ضربات (المعيار 9).\\pأفضل جولة لك {STR_VAR_2}.",
+"A POKéMON soccer shootout! Five\\nkicks each.\\pPick a side to shoot, then stop the\\nneedle. A perfect shot beats any\\lkeeper! Then you're in goal.\\pReady to play?": "مواجهة ركلات بوكيمون! خمس ركلات لكل منا.\\pاختر الجهة التي ستسدد نحوها، ثم أوقف المؤشر. التسديدة المثالية تهزم أي حارس! ثم تقف أنت في المرمى.\\pهل أنت مستعد؟",
+"LEFT": "يسار",
+"MIDDLE": "وسط",
+"RIGHT": "يمين",
+"{STR_VAR_1} - {STR_VAR_2}! You win the\\nshootout!": "{STR_VAR_1} - {STR_VAR_2}! لقد فزت بالمواجهة!",
+"{STR_VAR_1} - {STR_VAR_2}! A draw! Good\\ngame!": "{STR_VAR_1} - {STR_VAR_2}! تعادل! لعبة جيدة!",
+"{STR_VAR_1} - {STR_VAR_2}… They win this\\ntime. Try again!": "{STR_VAR_1} - {STR_VAR_2}… فازوا هذه المرة. حاول مجددا!",
+"Ride the SUNFAIR WHEEL! You can\\nsee the whole carnival from the top.\\pIt's ¥100 a ride. Hop on?": "اركب عجلة صن فير! ترى الكرنفال كله من القمة.\\pالركوب بسعر ¥100. هل تصعد؟",
+"Step right in! Hold on tight!": "اصعد! تمسك جيدا!",
+"Up, up… to the very top!": "إلى الأعلى… إلى القمة تماما!",
+"Hope you enjoyed the view!": "أتمنى أن تكون قد استمتعت بالمنظر!",
+"Sorry, it's ¥100 a ride.": "آسف، الركوب بسعر ¥100."
+}

@@ -1,0 +1,18 @@
+{
+" cm": " سم",
+"LANDED! {STR_VAR_1}, {STR_VAR_2}": "تم الصيد! {STR_VAR_1}، {STR_VAR_2}",
+"A new personal record!": "رقم شخصي جديد!",
+"Not your biggest yet.": "ليس أكبر ما اصطدته بعد.",
+"Biggest fish: none yet": "أكبر سمكة: لا شيء بعد",
+"Biggest fish: {STR_VAR_1} {STR_VAR_2}": "أكبر سمكة: {STR_VAR_1} {STR_VAR_2}",
+"Fish landed: {STR_VAR_1}": "أسماك مصطادة: {STR_VAR_1}",
+"Berries picked: {STR_VAR_1}": "ثمار مقطوفة: {STR_VAR_1}",
+"Best harvest from one tree: {STR_VAR_1}": "أفضل حصاد من شجرة: {STR_VAR_1}",
+"Shiny chain: none": "سلسلة اللمعان: لا شيء",
+"Shiny chain: {STR_VAR_1} x{STR_VAR_2}": "سلسلة اللمعان: {STR_VAR_1} x{STR_VAR_2}",
+"Hardcore run: on, {STR_VAR_1} lost": "تحدي الصعب: مفعل، خسر {STR_VAR_1}",
+"Hardcore run: over, {STR_VAR_1} lost": "تحدي الصعب: انتهى، خسر {STR_VAR_1}",
+"Hardcore run: not started": "تحدي الصعب: لم يبدأ",
+"Photos taken: {STR_VAR_1}": "صور ملتقطة: {STR_VAR_1}",
+"Safari hunts entered: {STR_VAR_1}": "رحلات صيد السفاري: {STR_VAR_1}"
+}

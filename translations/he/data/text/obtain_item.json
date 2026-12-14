@@ -1,0 +1,17 @@
+{
+"Obtained the {STR_VAR_2}!": "קיבלת את {STR_VAR_2}!",
+"The BAG is full…": "התיק מלא…",
+"{PLAYER} put away the {STR_VAR_2}\\nin the {STR_VAR_3} POCKET.": "{PLAYER} שם את {STR_VAR_2} בכיס {STR_VAR_3}.",
+"{PLAYER} found one {STR_VAR_2}!": "{PLAYER} מצא {STR_VAR_2}!",
+"Too bad!\\nThe BAG is full…": "חבל! התיק מלא…",
+"{PLAYER} put away the {STR_VAR_2}\\nin the BAG.": "{PLAYER} שם את {STR_VAR_2} בתיק.",
+"Too bad! There's no room left for\\nanother {STR_VAR_2}…": "חבל! אין עוד מקום ל-{STR_VAR_2} נוסף…",
+"The {STR_VAR_2} was transferred\\nto the PC.": "{STR_VAR_2} הועבר למחשב.",
+"Obtained {STR_VAR_1} {STR_VAR_2}!": "קיבלת {STR_VAR_1} {STR_VAR_2}!",
+"{PLAYER} found {STR_VAR_1} {STR_VAR_2}!": "{PLAYER} מצא {STR_VAR_1} {STR_VAR_2}!",
+"{PLAYER} put the COINS away in\\nthe COIN CASE.": "{PLAYER} שם את המטבעות בקופסת המטבעות.",
+"{PLAYER} found\\n{STR_VAR_1} {STR_VAR_2}!": "{PLAYER} מצא {STR_VAR_1} {STR_VAR_2}!",
+"{PLAYER} found\\n{STR_VAR_1} {STR_VAR_2}(s)!": "{PLAYER} מצא {STR_VAR_1} {STR_VAR_2}!",
+"Too bad!\\nThe COIN CASE is full…": "חבל! קופסת המטבעות מלאה…",
+"Too bad!\\nThere's nothing to put them in…": "חבל! אין איפה לשים אותם…"
+}

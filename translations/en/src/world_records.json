@@ -1,0 +1,50 @@
+[
+{
+"en": " cm"
+},
+{
+"en": "LANDED! {STR_VAR_1}, {STR_VAR_2}"
+},
+{
+"en": "A new personal record!"
+},
+{
+"en": "Not your biggest yet."
+},
+{
+"en": "Biggest fish: none yet"
+},
+{
+"en": "Biggest fish: {STR_VAR_1} {STR_VAR_2}"
+},
+{
+"en": "Fish landed: {STR_VAR_1}"
+},
+{
+"en": "Berries picked: {STR_VAR_1}"
+},
+{
+"en": "Best harvest from one tree: {STR_VAR_1}"
+},
+{
+"en": "Shiny chain: none"
+},
+{
+"en": "Shiny chain: {STR_VAR_1} x{STR_VAR_2}"
+},
+{
+"en": "Hardcore run: on, {STR_VAR_1} lost"
+},
+{
+"en": "Hardcore run: over, {STR_VAR_1} lost"
+},
+{
+"en": "Hardcore run: not started"
+},
+{
+"en": "Photos taken: {STR_VAR_1}"
+},
+{
+"en": "Safari hunts entered: {STR_VAR_1}"
+}
+]

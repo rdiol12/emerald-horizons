@@ -1,0 +1,6 @@
+{
+"{PLAYER} handed over the\\n{STR_VAR_1}.": "{PLAYER} מסר את ה{STR_VAR_1}.",
+"{PLAYER} found a {STR_VAR_1}!": "{PLAYER} מצא {STR_VAR_1}!",
+"There's a name on it: {STR_VAR_2},\\n{STR_VAR_3}.\\pSomeone there must be missing it.": "יש עליו שם: {STR_VAR_2}, {STR_VAR_3}.\\pמישהו שם בטח מתגעגע אליו.",
+"It's {STR_VAR_2}'s {STR_VAR_1}!\\nBetter take it back to {STR_VAR_3}.": "זה ה{STR_VAR_1} של {STR_VAR_2}! כדאי להחזיר אותו ל{STR_VAR_3}."
+}

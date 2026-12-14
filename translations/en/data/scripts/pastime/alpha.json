@@ -1,0 +1,26 @@
+[
+{
+"en": "A huge {STR_VAR_1} stands in the way!\\nIt's an ALPHA, Lv. {STR_VAR_2}!"
+},
+{
+"en": "It looks restless…\\nTry to calm it?"
+},
+{
+"en": "Move slowly… Press A while the\\nmarker is in the zone, every time!"
+},
+{
+"en": "The {STR_VAR_1} relaxed and sniffed\\n{PLAYER}'s hand…"
+},
+{
+"en": "The ALPHA {STR_VAR_1} decided to\\ncome along with {PLAYER}!"
+},
+{
+"en": "There's no room in the party, so it\\nwas sent to the PC."
+},
+{
+"en": "…but there's no room for it in the\\nparty or the PC. It wandered off."
+},
+{
+"en": "The {STR_VAR_1} got startled!\\nIt attacks!"
+}
+]

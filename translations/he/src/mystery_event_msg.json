@@ -1,0 +1,13 @@
+{
+"Obtained a {STR_VAR_2} BERRY!\\nDad has it at PETALBURG GYM.": "קיבלת פרי יער {STR_VAR_2}!\\nאבא שומר אותו במכון פטלבורג.",
+"The {STR_VAR_1} BERRY transformed into\\none {STR_VAR_2} BERRY.": "פרי היער {STR_VAR_1} הפך\\nלפרי יער {STR_VAR_2}.",
+"The {STR_VAR_1} BERRY has already been\\nobtained.": "פרי היער {STR_VAR_1} כבר\\nהתקבל.",
+"A special RIBBON was awarded to\\nyour party POKéMON.": "סרט מיוחד הוענק\\nלפוקימון בצוות שלך.",
+"The POKéDEX has been upgraded\\nwith the NATIONAL MODE.": "הפוקידקס שודרג\\nעם המצב הארצי.",
+"A rare word has been added.": "נוספה מילה נדירה.",
+"{STR_VAR_1} was sent over!": "{STR_VAR_1} נשלח אליך!",
+"Your party is full.\\n{STR_VAR_1} could not be sent over.": "הצוות שלך מלא.\\nאי אפשר היה לשלוח את {STR_VAR_1}.",
+"A new TRAINER has arrived in\\nHOENN.": "מאמן חדש הגיע\\nלהואן.",
+"A new adversary has arrived in the\\nBATTLE TOWER.": "יריב חדש הגיע\\nלמגדל הקרב.",
+"This data can't be used in\\nthis version.": "אי אפשר להשתמש בנתונים האלה\\nבגרסה הזו."
+}

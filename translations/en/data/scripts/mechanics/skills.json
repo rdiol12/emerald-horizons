@@ -1,0 +1,23 @@
+[
+{
+"en": "Welcome! I teach TRAINER SKILLS,\\nthe tricks good TRAINERS use.\\pEvery second GYM BADGE you earn,\\nI have a new skill for you.\\pYou can only keep one in mind at a\\ntime, but come back to switch."
+},
+{
+"en": "Come back with a GYM BADGE and I'll\\nteach you your first skill!"
+},
+{
+"en": "Skill on right now: {STR_VAR_1}."
+},
+{
+"en": "Which skill do you want to use?"
+},
+{
+"en": "Use {STR_VAR_1}?"
+},
+{
+"en": "{STR_VAR_1} is on! Good luck out\\nthere."
+},
+{
+"en": "Study hard, train harder!"
+}
+]

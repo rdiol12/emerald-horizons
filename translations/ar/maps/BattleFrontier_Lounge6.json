@@ -1,0 +1,7 @@
+{
+"My POKéMON is a {STR_VAR_2}.\\nDo you know it?\\lIt's quite cute and rather nice.\\pThis little one, I could trade with\\npride!\\pWould you like to trade me a {STR_VAR_1}\\nfor my {STR_VAR_2}?": "بوكيموني هو {STR_VAR_2}.\\nهل تعرفه؟\\lإنه لطيف جدا وجميل نوعا ما.\\pهذا الصغير، أستطيع مبادلته\\nبفخر!\\pهل تود أن تبادلني {STR_VAR_1}\\nب{STR_VAR_2} الخاص بي؟",
+"Oh, it's adorable!\\nThank you!\\lI promise I'll be good to it!\\pOh! I hope you'll be good to\\nmy {STR_VAR_2}, too!": "أوه، إنه رائع!\\nشكرا لك!\\lأعدك أنني سأعتني به جيدا!\\pأوه! آمل أن تعتني جيدا\\nب{STR_VAR_2} الخاص بي أيضا!",
+"Oh, I'm sorry!\\nI don't intend to trade for anything\\lbut a {STR_VAR_1}.": "أوه، أنا آسفة!\\nلا أنوي المبادلة بأي شيء\\lغير {STR_VAR_1}.",
+"Oh, you won't?\\nWell, that's fine, too.\\lPlease come visit us again.": "أوه، لن تبادل؟\\nحسنا، لا بأس.\\lتفضل بزيارتنا مرة أخرى.",
+"Giggle!\\nA SKITTY is so much cuter than I had\\limagined. I'm delighted!": "هيهي!\\nسكيتي ألطف بكثير مما تخيلت.\\lأنا مسرورة!"
+}

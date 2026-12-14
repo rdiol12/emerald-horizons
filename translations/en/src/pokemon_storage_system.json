@@ -1,0 +1,218 @@
+[
+{
+"en": "There is just one POKéMON with you."
+},
+{
+"en": "Your party is full!"
+},
+{
+"en": "BOX"
+},
+{
+"en": "WITHDRAW POKéMON"
+},
+{
+"en": "Move POKéMON stored in BOXES to\\nyour party."
+},
+{
+"en": "DEPOSIT POKéMON"
+},
+{
+"en": "Store POKéMON in your party in BOXES."
+},
+{
+"en": "MOVE POKéMON"
+},
+{
+"en": "Organize the POKéMON in BOXES and\\nin your party."
+},
+{
+"en": "MOVE ITEMS"
+},
+{
+"en": "Move items held by any POKéMON\\nin a BOX or your party."
+},
+{
+"en": "SEE YA!"
+},
+{
+"en": "Return to the previous menu."
+},
+{
+"en": "{DYNAMIC 0} is selected."
+},
+{
+"en": "Exit from the BOX?"
+},
+{
+"en": "What do you want to do?"
+},
+{
+"en": "Please pick a theme."
+},
+{
+"en": "Pick the wallpaper."
+},
+{
+"en": "Jump to which BOX?"
+},
+{
+"en": "Deposit in which BOX?"
+},
+{
+"en": "{DYNAMIC 0} was deposited."
+},
+{
+"en": "The BOX is full."
+},
+{
+"en": "Release this POKéMON?"
+},
+{
+"en": "{DYNAMIC 0} was released."
+},
+{
+"en": "Bye-bye, {DYNAMIC 0}!"
+},
+{
+"en": "Mark your POKéMON."
+},
+{
+"en": "You're holding a POKéMON!"
+},
+{
+"en": "Which one will you take?"
+},
+{
+"en": "You can't release an EGG."
+},
+{
+"en": "Continue BOX operations?"
+},
+{
+"en": "{DYNAMIC 0} came back!"
+},
+{
+"en": "Was it worried about you?"
+},
+{
+"en": "Please remove the MAIL."
+},
+{
+"en": "GIVE to a POKéMON?"
+},
+{
+"en": "Placed item in the BAG."
+},
+{
+"en": "The BAG is full."
+},
+{
+"en": "Put this item in the BAG?"
+},
+{
+"en": "{DYNAMIC 0} is now held."
+},
+{
+"en": "Changed to {DYNAMIC 0}."
+},
+{
+"en": "MAIL can't be stored!"
+},
+{
+"en": "STORE"
+},
+{
+"en": "WITHDRAW"
+},
+{
+"en": "MOVE"
+},
+{
+"en": "SHIFT"
+},
+{
+"en": "PLACE"
+},
+{
+"en": "SUMMARY"
+},
+{
+"en": "RELEASE"
+},
+{
+"en": "MARK"
+},
+{
+"en": "JUMP"
+},
+{
+"en": "WALLPAPER"
+},
+{
+"en": "TAKE"
+},
+{
+"en": "SWITCH"
+},
+{
+"en": "BAG"
+},
+{
+"en": "INFO"
+},
+{
+"en": "SCENERY 1"
+},
+{
+"en": "SCENERY 2"
+},
+{
+"en": "SCENERY 3"
+},
+{
+"en": "ETCETERA"
+},
+{
+"en": "FOREST"
+},
+{
+"en": "CITY"
+},
+{
+"en": "SAVANNA"
+},
+{
+"en": "CRAG"
+},
+{
+"en": "VOLCANO"
+},
+{
+"en": "CAVE"
+},
+{
+"en": "BEACH"
+},
+{
+"en": "SEAFLOOR"
+},
+{
+"en": "RIVER"
+},
+{
+"en": "SKY"
+},
+{
+"en": "POLKA-DOT"
+},
+{
+"en": "POKéCENTER"
+},
+{
+"en": "MACHINE"
+},
+{
+"en": "SIMPLE"
+}
+]

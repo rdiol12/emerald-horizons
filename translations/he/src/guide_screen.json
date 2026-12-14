@@ -1,0 +1,9 @@
+{
+"NEW!": "חדש!",
+"TO DO": "לביצוע",
+"VISITED": "ביקרת",
+"DONE": "בוצע",
+"BADGE ": "תג ",
+"{STR_VAR_1} NEW, {STR_VAR_2} TO DO": "{STR_VAR_1} חדשים, {STR_VAR_2} לביצוע",
+"Markers show where something waits.": "הסימונים מראים איפה משהו מחכה."
+}

@@ -1,0 +1,22 @@
+{
+"Rain": "גשם",
+"Thunderstorm": "סופת רעמים",
+"Snow": "שלג",
+"RAINSTORM": "סערת גשם",
+"SNOW SQUALL": "סופת שלג",
+"ASSISTANT": "עוזר",
+"RESEARCHER": "חוקר",
+"METEOROLOGIST": "מטאורולוג",
+" reading taken! (": " - מדידה נרשמה! (",
+"Now": "עכשיו",
+"In ": "בעוד ",
+"Stand in a front's weather to take a reading": "עמוד במזג האוויר של חזית כדי למדוד",
+"WEATHER FORECAST": "תחזית מזג אוויר",
+"Readings to report{CLEAR_TO 152}": "מדידות לדיווח{CLEAR_TO 152}",
+"{COLOR GREEN}{SHADOW LIGHT_GREEN}LOGGED": "{COLOR GREEN}{SHADOW LIGHT_GREEN}נרשם",
+" now{CLEAR_TO 112}": " עכשיו{CLEAR_TO 112}",
+"Readings reported{CLEAR_TO 152}": "מדידות שדווחו{CLEAR_TO 152}",
+"Visit the WEATHER INSTITUTE on Route 119": "בקר במכון מזג האוויר בשביל 119",
+"Log all four kinds for a bonus!": "רשום את כל ארבעת הסוגים לבונוס!",
+"Report readings at the WEATHER INSTITUTE": "דווח על מדידות במכון מזג האוויר"
+}

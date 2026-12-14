@@ -1,0 +1,21 @@
+{
+"RIDE": "רכיבה",
+"ADVENTURE": "הרפתקה",
+"ACHIEVEMENTS": "הישגים",
+"QUESTS": "משימות",
+"LEADERBOARDS": "מובילים",
+"BIGGEST FISH": "הדג הגדול",
+"BERRY PICKERS": "קוטפי גרגרים",
+"HARDCORE LADDER": "סולם הארדקור",
+"SAFARI HUNT": "ציד ספארי",
+"SAFARI HUNT: catch the biggest\\n{STR_VAR_1}! {STR_VAR_2} minutes left.\\pSee the standings?": "ציד ספארי: תפוס את {STR_VAR_1} הגדול ביותר! נשארו {STR_VAR_2} דקות.\\pלראות את הדירוג?",
+"Safari hunts are played online.\\nPick JOIN ONLINE on the title screen.": "ציד ספארי משחקים באינטרנט. בחר הצטרפות לאונליין במסך הפתיחה.",
+"Waiting for the server to announce\\nthe next hunt…": "ממתין שהשרת יכריז על הציד הבא…",
+"Snap! The photo is in the online\\ngallery.": "קליק! התמונה נמצאת בגלריה המקוונת.",
+"Snap! Photos are saved by the\\nnetplay bridge, and shared online.": "קליק! התמונות נשמרות על ידי גשר המשחק המקוון ומשותפות באינטרנט.",
+"PHOTO": "תמונה",
+"PASTIMES": "תחביבים",
+"RESEARCH": "מחקר",
+"None of your Pokémon can carry you.\\pBig Pokémon like PONYTA, ARCANINE,\\nRHYHORN or MUDSDALE can be ridden.": "אף אחד מהפוקימון שלך לא יכול לשאת אותך.\\pאפשר לרכוב על פוקימון גדולים כמו פוניטה, ארקנין, ריהורן או מדסדייל.",
+"{STR_VAR_1} can't carry you here.": "{STR_VAR_1} לא יכול לשאת אותך כאן."
+}

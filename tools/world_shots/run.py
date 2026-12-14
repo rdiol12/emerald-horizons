@@ -25,7 +25,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 root = os.path.abspath(os.path.join(here, "..", ".."))
 e2e = os.path.join(root, "tools", "netplay_bridge", "e2e")
 
-SYMBOLS = ["gNetplayMailbox", "gMain", "gParties", "gPartiesCount", "CB2_Overworld", "BattleMainCB2", "sLockFieldControls",
+SYMBOLS = ["gNetplayMailbox", "gMain", "gParties", "gPartiesCount", "CB2_Overworld", "sLockFieldControls",
            "gLink", "gLinkStatus", "gReceivedRemoteLinkPlayers", "gLinkCallback", "gReadyToCloseLink",
            "gBattleMons", "gSaveBlock1Ptr", "gSaveBlock2Ptr", "gWorldShowcase", "gObjectEvents",
            "gSpecialVar_Result", "gWorldMailbox", "gWorldTimingMeter", "gAliveShowcase",
@@ -135,6 +135,8 @@ end
 
 
 def main():
+    # More symbols for a scenario: SHOT_EXTRA_SYMBOLS="gTasks,Task_Foo"
+    SYMBOLS.extend(x for x in os.environ.get("SHOT_EXTRA_SYMBOLS", "").split(",") if x)
     scenario, out = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
     frames = sys.argv[3] if len(sys.argv) > 3 else "200000"
     players = int(sys.argv[4]) if len(sys.argv) > 4 else 1

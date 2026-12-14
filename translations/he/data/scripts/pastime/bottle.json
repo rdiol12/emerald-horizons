@@ -1,0 +1,8 @@
+{
+"A bottle washed up on the beach!\\nThere's a letter inside…": "בקבוק נסחף אל החוף! יש בתוכו מכתב…",
+"There's a torn piece of a map, too.\\nThat's {STR_VAR_2} of the 4 pieces of this map.": "יש גם חתיכה קרועה ממפה. זו חתיכה {STR_VAR_2} מתוך 4 של המפה הזאת.",
+"The pieces fit! The map is whole:\\nit shows {STR_VAR_1}!": "החתיכות מתאימות! המפה שלמה: היא מראה את {STR_VAR_1}!",
+"On the back, it says:\\p{STR_VAR_3}": "מאחור כתוב:\\p{STR_VAR_3}",
+"This is the spot marked with an X on\\nCAPTAIN MARLOW's map!\\p{PLAYER} dug into the sand…": "זה המקום המסומן ב-X במפה של הקפטן מארלו!\\p{PLAYER} חפר בחול…",
+"There's a note tied to it:\\n“Well done, friend.  MARLOW”": "קשור אליו פתק:\\n“כל הכבוד, חבר.  מארלו”"
+}

@@ -14,6 +14,7 @@ enum FieldCombatKind
     FIELD_COMBAT_WILD,       // a wild Pokémon; can be caught, no script
     FIELD_COMBAT_WILD_SCRIPTED, // setwildbattle/dowildbattle, legendaries, the starter: a script waits
     FIELD_COMBAT_TRAINER,    // a trainer's party, one Pokémon at a time; a script waits
+    FIELD_COMBAT_PVP,        // another player online: each game moves its own Pokémon; a script waits
 };
 
 enum FieldCombatState
@@ -62,6 +63,26 @@ void FieldCombat_StartScriptedWild(void);
 void FieldCombat_StartFirstBattle(void);
 // The parties are gParties[B_TRAINER_OPPONENT_A] (and _B for two trainers).
 void FieldCombat_StartTrainer(void);
+// A fight with the player we're in a netplay battle session with
+// (special, data/scripts/netplay.inc). The parties are exchanged first;
+// the players' own parties are as before afterwards, as in a link battle.
+void FieldCombat_StartPvp(void);
+// A battle set up for the old battle screen (gBattleTypeFlags, the parties
+// in gParties) fought on the map instead: a trainer if gBattleTypeFlags has
+// BATTLE_TYPE_TRAINER, otherwise a wild Pokémon. endCallback (what was
+// gMain.savedCallback) runs at the end as after the battle screen; where it
+// sends the game back to the field, the fight just ends there.
+void FieldCombat_StartLegacy(void (*endCallback)(void));
+// A trainer whose parties are already in gParties[B_TRAINER_OPPONENT_A/_B]
+// (two when gBattleTypeFlags has BATTLE_TYPE_TWO_OPPONENTS), from a script:
+// Battle Frontier facilities, secret bases, e-Reader trainers... Battle
+// Frontier rules (FieldCombat_SetFacility).
+void FieldCombat_StartFacilityTrainer(void (*onEnd)(void));
+// After any FieldCombat_Start*: no experience, prize money, catching or
+// whiting out; onEnd (may be NULL) runs once it is over, before the script
+// that started it goes on. In the Battle Pike and Pyramid, wild fights get
+// these rules on their own.
+void FieldCombat_SetFacility(void (*onEnd)(void));
 
 extern const u8 FieldCombat_EventScript_TrainerDefeated[];
 

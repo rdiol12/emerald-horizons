@@ -19,7 +19,7 @@ import run as world_run  # noqa: E402
 _spec = importlib.util.spec_from_file_location("mechanics_run", os.path.join(here, "..", "mechanics_shots", "run.py"))
 mech_run = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(mech_run)
-world_run.SYMBOLS += ["gFieldCombat", "gObjectEvents", "gPlayerAvatar", "gSprites"]
+world_run.SYMBOLS += ["gFieldCombat", "gObjectEvents", "gPlayerAvatar", "gSprites", "gNumSafariBalls"]
 world_run.HELPERS += """
 function Driver.setKeys(keys) E.setKeys(keys) end
 

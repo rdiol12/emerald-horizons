@@ -1,0 +1,22 @@
+{
+"NONE": "لا شيء",
+"SUNNY CLOUDS": "غيوم مشمسة",
+"SUNNY": "مشمس",
+"RAIN": "مطر",
+"SNOW": "ثلج",
+"RAIN THUNDERSTORM": "عاصفة رعدية ممطرة",
+"FOG HORIZONTAL": "ضباب أفقي",
+"VOLCANIC ASH": "رماد بركاني",
+"SANDSTORM": "عاصفة رملية",
+"FOG DIAGONAL": "ضباب مائل",
+"UNDERWATER": "تحت الماء",
+"SHADE": "ظل",
+"DROUGHT": "جفاف",
+"DOWNPOUR": "مطر غزير",
+"UNDERWATER BUBBLES": "فقاعات تحت الماء",
+"ABNORMAL(NOT WORKING)": "غير طبيعي (لا يعمل)",
+"ROUTE119 CYCLE": "دورة الطريق 119",
+"ROUTE123 CYCLE": "دورة الطريق 123",
+"FOG": "ضباب",
+"NOT DEFINED!!!": "غير محدد!!!"
+}

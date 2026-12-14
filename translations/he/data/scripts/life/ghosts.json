@@ -1,0 +1,7 @@
+{
+"A ghostly trainer shimmers into view…\\pIt's the team of {STR_VAR_1}, a trainer\\nsomewhere out there in the world!\\pThis ghost team has won {STR_VAR_2} and\\nlost {STR_VAR_3} battles.": "מאמן רפאים מופיע בנצנוץ…\\pזו הקבוצה של {STR_VAR_1}, מאמן\\nאי שם בעולם!\\pקבוצת הרפאים הזאת ניצחה ב-{STR_VAR_2}\\nקרבות והפסידה ב-{STR_VAR_3}.",
+"Battle {STR_VAR_1}'s ghost team?": "להילחם בקבוצת הרפאים של {STR_VAR_1}?",
+"The ghost raises a hand and its\\nPOKéMON step forward!": "הרוח מרימה יד והפוקימון\\nשלה צועדים קדימה!",
+"{STR_VAR_1}'s ghost team bows and fades\\naway. {STR_VAR_1} will hear about this!": "קבוצת הרפאים של {STR_VAR_1} משתחווה\\nונעלמת. {STR_VAR_1} ישמע על זה!",
+"The ghost nods and fades away…": "הרוח מהנהנת ונעלמת…"
+}

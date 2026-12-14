@@ -1,0 +1,2537 @@
+[
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} surrounds itself with a protective mist!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} is getting pumped!"
+},
+{
+"en": "{B_BUFF1} is preventing switching out with its {B_LAST_ABILITY} Ability!\\p"
+},
+{
+"en": " sharply"
+},
+{
+"en": "rose!"
+},
+{
+"en": "fell!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX}'s {B_BUFF1} rose{B_BUFF2}!"
+},
+{
+"en": "{PLAY_SE SE_FLEE}You got away safely!\\p"
+},
+{
+"en": "You defeated {B_LINK_OPPONENT1_NAME}!"
+},
+{
+"en": "You defeated {B_LINK_OPPONENT1_NAME} and {B_LINK_OPPONENT2_NAME}!"
+},
+{
+"en": "You lost against {B_LINK_OPPONENT1_NAME}!"
+},
+{
+"en": "You lost to {B_LINK_OPPONENT1_NAME} and {B_LINK_OPPONENT2_NAME}!"
+},
+{
+"en": "You battled to a draw against {B_LINK_OPPONENT1_NAME}!"
+},
+{
+"en": "You battled to a draw against {B_LINK_OPPONENT1_NAME} and {B_LINK_OPPONENT2_NAME}!"
+},
+{
+"en": "{PLAY_SE SE_FLEE}{B_LINK_OPPONENT1_NAME} fled!"
+},
+{
+"en": "{PLAY_SE SE_FLEE}{B_LINK_OPPONENT1_NAME} and {B_LINK_OPPONENT2_NAME} fled!"
+},
+{
+"en": "You defeated {B_TRAINER1_NAME_WITH_CLASS}!\\p"
+},
+{
+"en": "You encountered a wild {B_OPPONENT_MON1_NAME}!\\p"
+},
+{
+"en": "You encountered a wild {B_OPPONENT_MON1_NAME}!\\nIts colors are unusual…\\p"
+},
+{
+"en": "You encountered a wild {B_OPPONENT_MON1_NAME}!{PAUSE 127}"
+},
+{
+"en": "Oh! A wild {B_OPPONENT_MON1_NAME} and {B_OPPONENT_MON2_NAME} appeared!\\p"
+},
+{
+"en": "The GHOST appeared!\\pDarn!\\nThe GHOST can't be ID'd!\\p"
+},
+{
+"en": "The GHOST appeared!\\p"
+},
+{
+"en": "You are challenged by {B_TRAINER1_NAME_WITH_CLASS}!\\p"
+},
+{
+"en": "You are challenged by {B_LINK_OPPONENT1_NAME}!"
+},
+{
+"en": "You are challenged by {B_LINK_OPPONENT1_NAME} and {B_LINK_OPPONENT2_NAME}!"
+},
+{
+"en": "{B_TRAINER1_NAME_WITH_CLASS} sent out {B_OPPONENT_MON1_NAME}!"
+},
+{
+"en": "{B_TRAINER1_NAME_WITH_CLASS} sent out {B_OPPONENT_MON1_NAME} and {B_OPPONENT_MON2_NAME}!"
+},
+{
+"en": "{B_TRAINER1_NAME_WITH_CLASS} sent out {B_BUFF1}!"
+},
+{
+"en": "{B_LINK_OPPONENT1_NAME} sent out {B_LINK_OPPONENT_MON1_NAME}!"
+},
+{
+"en": "{B_LINK_OPPONENT1_NAME} sent out {B_BUFF1}!"
+},
+{
+"en": "{B_LINK_OPPONENT2_NAME} sent out {B_BUFF1}!"
+},
+{
+"en": "{B_LINK_OPPONENT1_NAME} sent out {B_OPPONENT_MON1_NAME} and {B_OPPONENT_MON2_NAME}!"
+},
+{
+"en": "{B_LINK_OPPONENT1_NAME} sent out {B_LINK_OPPONENT_MON1_NAME}! {B_LINK_OPPONENT2_NAME} sent out {B_LINK_OPPONENT_MON2_NAME}!"
+},
+{
+"en": "{B_LINK_OPPONENT1_NAME} sent out {B_LINK_OPPONENT_MON2_NAME}!"
+},
+{
+"en": "Go! {B_PLAYER_MON1_NAME}!"
+},
+{
+"en": "Go! {B_PLAYER_MON1_NAME} and {B_PLAYER_MON2_NAME}!"
+},
+{
+"en": "Go! {B_BUFF1}!"
+},
+{
+"en": "You're in charge, {B_BUFF1}!"
+},
+{
+"en": "Go for it, {B_BUFF1}!"
+},
+{
+"en": "Be careful, {B_PLAYER_MON1_NAME}!"
+},
+{
+"en": "Your opponent's weak! Get 'em, {B_BUFF1}!"
+},
+{
+"en": "{B_LINK_PARTNER_NAME} sent out {B_LINK_PLAYER_MON1_NAME}! Go, {B_LINK_PLAYER_MON2_NAME}!"
+},
+{
+"en": "{B_LINK_PARTNER_NAME} sent out {B_LINK_PLAYER_MON2_NAME}! Go, {B_LINK_PLAYER_MON1_NAME}!"
+},
+{
+"en": "{B_LINK_PARTNER_NAME} sent out {B_BUFF1}!"
+},
+{
+"en": "{B_LINK_PARTNER_NAME} withdrew {B_LINK_PLAYER_MON1_NAME}!"
+},
+{
+"en": "{B_LINK_PARTNER_NAME} withdrew {B_LINK_PLAYER_MON2_NAME}!"
+},
+{
+"en": "{B_BUFF1}, that's enough! Come back!"
+},
+{
+"en": "{B_BUFF1}, come back!"
+},
+{
+"en": "OK, {B_BUFF1}! Come back!"
+},
+{
+"en": "Good job, {B_BUFF1}! Come back!"
+},
+{
+"en": "{B_TRAINER1_NAME_WITH_CLASS} withdrew {B_BUFF1}!"
+},
+{
+"en": "{B_PLAYER_NAME} withdrew {B_BUFF1}!"
+},
+{
+"en": "{B_PLAYER_NAME} sent out {B_BUFF1}!"
+},
+{
+"en": "{B_PLAYER_NAME} sent out {B_PLAYER_MON1_NAME}!"
+},
+{
+"en": "{B_TRAINER2_NAME_WITH_CLASS} withdrew {B_BUFF1}!"
+},
+{
+"en": "{B_LINK_OPPONENT1_NAME} withdrew {B_BUFF1}!"
+},
+{
+"en": "{B_LINK_OPPONENT2_NAME} withdrew {B_BUFF1}!"
+},
+{
+"en": "The wild "
+},
+{
+"en": "The opposing "
+},
+{
+"en": "the wild "
+},
+{
+"en": "the opposing "
+},
+{
+"en": "Opposing"
+},
+{
+"en": "Ally"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} used {B_BUFF3}!"
+},
+{
+"en": "HP"
+},
+{
+"en": "Attack"
+},
+{
+"en": "Defense"
+},
+{
+"en": "Speed"
+},
+{
+"en": "Sp. Atk"
+},
+{
+"en": "Sp. Def"
+},
+{
+"en": "accuracy"
+},
+{
+"en": "evasiveness"
+},
+{
+"en": "was too spicy!"
+},
+{
+"en": "was too dry!"
+},
+{
+"en": "was too sweet!"
+},
+{
+"en": "was too bitter!"
+},
+{
+"en": "was too sour!"
+},
+{
+"en": "someone's"
+},
+{
+"en": "LANETTE's"
+},
+{
+"en": "ENIGMA BERRY"
+},
+{
+"en": " BERRY"
+},
+{
+"en": "You defeated {B_TRAINER1_NAME_WITH_CLASS} and {B_TRAINER2_NAME_WITH_CLASS}!\\p"
+},
+{
+"en": " drastically"
+},
+{
+"en": "severely "
+},
+{
+"en": "{B_BUFF1} gained{B_BUFF2} {B_BUFF3} Exp. Points!\\p"
+},
+{
+"en": "{B_BUFF1} grew to Lv. {B_BUFF2}!{WAIT_SE}\\p"
+},
+{
+"en": "{B_BUFF1} learned {B_BUFF2}!{WAIT_SE}\\p"
+},
+{
+"en": "{B_BUFF1} wants to learn the move {B_BUFF2}.\\p"
+},
+{
+"en": "However, {B_BUFF1} already knows four moves.\\p"
+},
+{
+"en": "Should another move be forgotten and replaced with {B_BUFF2}?"
+},
+{
+"en": "{B_BUFF1} forgot {B_BUFF2}…\\p"
+},
+{
+"en": "{PAUSE 32}Do you want to give up on having {B_BUFF1} learn {B_BUFF2}?"
+},
+{
+"en": "{B_BUFF1} did not learn {B_BUFF2}.\\p"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} learned {B_BUFF1}!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} protected itself!"
+},
+{
+"en": "It doesn't affect {B_DEF_NAME_WITH_PREFIX2}…"
+},
+{
+"en": "It doesn't affect {B_SCR_NAME_WITH_PREFIX2}…"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} fainted!\\p"
+},
+{
+"en": "You got ¥{B_BUFF1} for winning!\\p"
+},
+{
+"en": "You have no more Pokémon that can fight!\\p"
+},
+{
+"en": "You panicked and dropped ¥{B_BUFF1}…"
+},
+{
+"en": "You gave ¥{B_BUFF1} to the winner…"
+},
+{
+"en": "You were overwhelmed by your defeat!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} prevents escape with {B_SCR_ABILITY}!\\p"
+},
+{
+"en": "The Pokémon was hit {B_BUFF1} time{B_BUFF2}!"
+},
+{
+"en": "{B_EFF_NAME_WITH_PREFIX} fell asleep!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s {B_BUFF1} made {B_EFF_NAME_WITH_PREFIX2} sleep!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} is already asleep!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} is already asleep!"
+},
+{
+"en": "{B_EFF_NAME_WITH_PREFIX} was poisoned!"
+},
+{
+"en": "{B_EFF_NAME_WITH_PREFIX} was poisoned by {B_SCR_NAME_WITH_PREFIX2}'s {B_BUFF1}!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} was hurt by its poisoning!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} is already poisoned!"
+},
+{
+"en": "{B_EFF_NAME_WITH_PREFIX} was badly poisoned!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} had its energy drained!"
+},
+{
+"en": "{B_EFF_NAME_WITH_PREFIX} was burned!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s {B_BUFF1} burned {B_EFF_NAME_WITH_PREFIX2}!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} was hurt by its burn!"
+},
+{
+"en": "{B_EFF_NAME_WITH_PREFIX} was frozen solid!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s {B_BUFF1} froze {B_EFF_NAME_WITH_PREFIX2} solid!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} is frozen solid!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} thawed out!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s {B_CURRENT_MOVE} melted the ice!"
+},
+{
+"en": "{B_EFF_NAME_WITH_PREFIX} is paralyzed, so it may be unable to move!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s {B_BUFF1} paralyzed {B_EFF_NAME_WITH_PREFIX2}, so it may be unable to move!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} couldn't move because it's paralyzed!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} is already paralyzed!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} was cured of paralysis!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s {B_BUFF1} won't go any higher!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s {B_BUFF1} won't go any lower!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} is confused!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} snapped out of its confusion!"
+},
+{
+"en": "{B_EFF_NAME_WITH_PREFIX} became confused!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} is already confused!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} fell in love!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} is in love with {B_SCR_NAME_WITH_PREFIX2}!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} is immobilized by love!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} transformed into the {B_BUFF1} type!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} flinched and couldn't move!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX}'s HP was restored."
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX}'s HP is full!"
+},
+{
+"en": "Light Screen made {B_ATK_TEAM2} side stronger against special moves!"
+},
+{
+"en": "Reflect made {B_ATK_TEAM2} side stronger against physical moves!"
+},
+{
+"en": "Aurora Veil made {B_ATK_TEAM2} side stronger against physical and special moves!"
+},
+{
+"en": "{B_ATK_TEAM1} side became cloaked in a mystical veil!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} is protected by Safeguard!"
+},
+{
+"en": "{B_ATK_TEAM1} side is no longer protected by the mystical veil!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} went to sleep!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} slept and restored its HP!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} whipped up a whirlwind!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} absorbed light!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} tucked in its head!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} flew up high!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} burrowed its way under the ground!"
+},
+{
+"en": "{B_EFF_NAME_WITH_PREFIX} was squeezed by {B_SCR_NAME_WITH_PREFIX2}!"
+},
+{
+"en": "{B_EFF_NAME_WITH_PREFIX} became trapped in the vortex!"
+},
+{
+"en": "{B_EFF_NAME_WITH_PREFIX} was wrapped by {B_SCR_NAME_WITH_PREFIX2}!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} clamped down on {B_EFF_NAME_WITH_PREFIX2}!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} is hurt by {B_BUFF1}!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} was freed from {B_BUFF1}!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} kept going and crashed!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} is protected by the mist!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} was damaged by the recoil!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} protected itself!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} is buffeted by the sandstorm!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} is buffeted by the hail!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} was seeded!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} avoided the attack!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} avoided the attack!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s health is sapped by Leech Seed!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} is fast asleep."
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} woke up!"
+},
+{
+"en": "The uproar woke {B_EFF_NAME_WITH_PREFIX2}!"
+},
+{
+"en": "{B_EFF_NAME_WITH_PREFIX} caused an uproar!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} is making an uproar!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} calmed down."
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} stockpiled {B_BUFF1}!"
+},
+{
+"en": "But {B_DEF_NAME_WITH_PREFIX2} can't sleep in an uproar!"
+},
+{
+"en": "But the uproar kept {B_DEF_NAME_WITH_PREFIX2} awake!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} stayed awake!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} is storing energy!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} unleashed its energy!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} became confused due to fatigue!"
+},
+{
+"en": "You picked up ¥{B_BUFF1}!\\p"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} is unaffected!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} transformed into {B_BUFF1}!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} put in a substitute!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} already has a substitute!"
+},
+{
+"en": "The substitute took damage for {B_DEF_NAME_WITH_PREFIX2}!\\p"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s substitute faded!\\p"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} must recharge!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX}'s rage is building!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX}'s {B_BUFF1} was disabled!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX}'s {B_CURRENT_MOVE} is disabled!\\p"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s move is no longer disabled!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} must do an encore!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} can only use {B_CURRENT_MOVE}!\\p"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} ended its encore!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} took aim at {B_DEF_NAME_WITH_PREFIX2}!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} sketched {B_BUFF1}!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} is hoping to take its attacker down with it!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} took its attacker down with it!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} lost {B_BUFF2} PP from {B_BUFF1}!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} stole {B_BUFF2}'s {B_LAST_ITEM}!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} can no longer escape!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} began having a nightmare!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} is locked in a nightmare!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} cut its own HP and put a curse on {B_DEF_NAME_WITH_PREFIX2}!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} is afflicted by the curse!"
+},
+{
+"en": "Spikes were scattered on the ground all around {B_DEF_TEAM2} side!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} was hurt by the spikes!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} was identified!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX}'s perish count fell to {B_BUFF1}!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} braced itself!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} endured the hit!"
+},
+{
+"en": "Magnitude {B_BUFF1}!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} cut its own HP and maximized its Attack!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} copied {B_EFF_NAME_WITH_PREFIX2}'s stat changes!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} was freed from Leech Seed!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} blew away Spikes!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} fled from battle!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} foresaw an attack!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} took the {B_BUFF1} attack!"
+},
+{
+"en": "{B_BUFF1}'s attack!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} became the center of attention!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} began charging power!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX}'s Nature Power turned into {B_CURRENT_MOVE}!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX}'s status returned to normal!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} has no moves left that it can use!\\p"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} was subjected to torment!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} can't use the same move twice in a row due to the torment!\\p"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} is tightening its focus!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} fell for the taunt!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} can't use {B_CURRENT_MOVE} after the taunt!\\p"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} is ready to help {B_DEF_NAME_WITH_PREFIX2}!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} switched items with its target!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} copied {B_DEF_NAME_WITH_PREFIX2}'s Ability!"
+},
+{
+"en": "{B_BUFF1}'s wish came true!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} planted its roots!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} absorbed nutrients with its roots!"
+},
+{
+"en": "{B_EFF_NAME_WITH_PREFIX} is anchored in place with its roots!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} grew drowsy!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} knocked off {B_EFF_NAME_WITH_PREFIX2}'s {B_LAST_ITEM}!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} swapped Abilities with its target!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} sealed any moves its target shares with it!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} can't use its sealed {B_CURRENT_MOVE}!\\p"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} wants its target to bear a grudge!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} lost all of {B_BUFF1}'s PP due to the grudge!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} shrouded itself with Magic Coat!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} bounced the {B_CURRENT_MOVE} back!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} is waiting for a target to make a move!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} snatched {B_SCR_NAME_WITH_PREFIX2}'s move!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s {B_SCR_ABILITY} made it rain!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} was protected by {B_DEF_ABILITY}!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX}'s {B_DEF_ABILITY} prevents {B_ATK_NAME_WITH_PREFIX2} from using {B_CURRENT_MOVE}!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} had its HP restored."
+},
+{
+"en": "{B_EFF_NAME_WITH_PREFIX}'s type changed to {B_BUFF1}!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX}'s {B_DEF_ABILITY} prevents romance!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} cannot be confused!"
+},
+{
+"en": "The power of {B_SCR_NAME_WITH_PREFIX}'s Fire-type moves rose!"
+},
+{
+"en": "{B_EFF_NAME_WITH_PREFIX} is anchored in place with its suction cups!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s stats were not lowered!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} was hurt by {B_DEF_NAME_WITH_PREFIX2}'s {B_BUFF1}!"
+},
+{
+"en": "It traced {B_BUFF1}'s {B_BUFF2}!"
+},
+{
+"en": "harshly "
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s {B_BUFF1} rose{B_BUFF2}!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s {B_BUFF1} {B_BUFF2}fell!"
+},
+{
+"en": "A critical hit!"
+},
+{
+"en": "It's a one-hit KO!"
+},
+{
+"en": "One…{PAUSE 10}two…{PAUSE 10}and…{PAUSE 10}{PAUSE 20}{PLAY_SE SE_BALL_BOUNCE_1}ta-da!\\p"
+},
+{
+"en": "And…\\p"
+},
+{
+"en": "It's not very effective…"
+},
+{
+"en": "It's super effective!"
+},
+{
+"en": "{PLAY_SE SE_FLEE}The wild {B_BUFF1} fled!"
+},
+{
+"en": "No! There's no running from a Trainer battle!\\p"
+},
+{
+"en": "You can't escape!\\p"
+},
+{
+"en": "PROF. BIRCH: Don't leave me like this!\\p"
+},
+{
+"en": "But nothing happened!"
+},
+{
+"en": "But it failed!"
+},
+{
+"en": "It hurt itself in its confusion!"
+},
+{
+"en": "It started to rain!"
+},
+{
+"en": "A downpour started!"
+},
+{
+"en": "Rain continues to fall."
+},
+{
+"en": "The downpour continues."
+},
+{
+"en": "The rain stopped."
+},
+{
+"en": "A sandstorm kicked up!"
+},
+{
+"en": "The sandstorm is raging."
+},
+{
+"en": "The sandstorm subsided."
+},
+{
+"en": "The sunlight turned harsh!"
+},
+{
+"en": "The sunlight is strong."
+},
+{
+"en": "The sunlight faded."
+},
+{
+"en": "It started to hail!"
+},
+{
+"en": "The hail is crashing down."
+},
+{
+"en": "The hail stopped."
+},
+{
+"en": "All stat changes were eliminated!"
+},
+{
+"en": "Coins were scattered everywhere!"
+},
+{
+"en": "But it does not have enough HP left to make a substitute!"
+},
+{
+"en": "The battlers shared their pain!"
+},
+{
+"en": "A bell chimed!"
+},
+{
+"en": "All Pokémon that heard the song will faint in three turns!"
+},
+{
+"en": "There's no PP left for this move!\\p"
+},
+{
+"en": "But there was no PP left for the move!"
+},
+{
+"en": "You used {B_LAST_ITEM}!"
+},
+{
+"en": "The Trainer blocked your Poké Ball!"
+},
+{
+"en": "Don't be a thief!"
+},
+{
+"en": "It dodged your thrown Poké Ball! This Pokémon can't be caught!"
+},
+{
+"en": "Oh no! The Pokémon broke free!"
+},
+{
+"en": "Aww! It appeared to be caught!"
+},
+{
+"en": "Aargh! Almost had it!"
+},
+{
+"en": "Gah! It was so close, too!"
+},
+{
+"en": "Gotcha! {B_DEF_NAME} was caught!{WAIT_SE}{PLAY_BGM MUS_CAUGHT}\\p"
+},
+{
+"en": "Gotcha! {B_DEF_NAME} was caught!{WAIT_SE}{PLAY_BGM MUS_CAUGHT}{PAUSE 127}"
+},
+{
+"en": "Would you like to give {B_DEF_NAME} a nickname?"
+},
+{
+"en": "{B_DEF_NAME}'s data has been added to the Pokédex!\\p"
+},
+{
+"en": "It's raining!"
+},
+{
+"en": "The sandstorm is raging!"
+},
+{
+"en": "You couldn't get away!\\p"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} ignored orders and kept sleeping!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} ignored orders!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} began to nap!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} is loafing around!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} won't obey!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} turned away!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} pretended not to notice!"
+},
+{
+"en": "{B_TRAINER1_NAME_WITH_CLASS} is about to send out {B_BUFF2}. Will you switch your Pokémon?"
+},
+{
+"en": "{B_PLAYER_NAME} crept closer to {B_OPPONENT_MON1_NAME}!"
+},
+{
+"en": "{B_PLAYER_NAME} can't get any closer!"
+},
+{
+"en": "{B_OPPONENT_MON1_NAME} is watching carefully!"
+},
+{
+"en": "{B_OPPONENT_MON1_NAME} is curious about the {B_BUFF1}!"
+},
+{
+"en": "{B_OPPONENT_MON1_NAME} is enthralled by the {B_BUFF1}!"
+},
+{
+"en": "{B_OPPONENT_MON1_NAME} completely ignored the {B_BUFF1}!"
+},
+{
+"en": "{B_PLAYER_NAME} threw a {POKEBLOCK} at the {B_OPPONENT_MON1_NAME}!"
+},
+{
+"en": "{PLAY_SE SE_DING_DONG}ANNOUNCER: You're out of Safari Balls! Game over!\\p"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} cured its paralysis!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} cured its poison!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} cured its burn!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} defrosted it!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} woke it up!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} snapped it out of its confusion!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} cured its {B_BUFF1} problem!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} restored its health using its {B_LAST_ITEM}!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} restored PP to its move {B_BUFF1} using its {B_LAST_ITEM}!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} returned its stats to normal using its {B_LAST_ITEM}!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} restored a little HP using its {B_LAST_ITEM}!"
+},
+{
+"en": "{B_LAST_ITEM} only allows the use of {B_CURRENT_MOVE}!\\p"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} hung on using its {B_LAST_ITEM}!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} had its HP restored."
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s {B_SCR_ABILITY} whipped up a sandstorm!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s {B_BUFF1} was not lowered!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} fell in love!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s item cannot be removed!"
+},
+{
+"en": "{B_EFF_NAME_WITH_PREFIX} sucked up the liquid ooze!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} transformed!"
+},
+{
+"en": "Electricity's power was weakened!"
+},
+{
+"en": "Fire's power was weakened!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} hid underwater!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} sprang up!"
+},
+{
+"en": "HM moves can't be forgotten now.\\p"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} found one {B_LAST_ITEM}!"
+},
+{
+"en": "A soothing aroma wafted through the area!"
+},
+{
+"en": "Items can't be used now.{PAUSE 64}"
+},
+{
+"en": "The {B_LAST_ITEM}{B_BUFF2} boosted {B_SCR_NAME_WITH_PREFIX2}'s {B_BUFF1}!"
+},
+{
+"en": "The {B_LAST_ITEM}{B_BUFF2} lowered {B_SCR_NAME_WITH_PREFIX2}'s {B_BUFF1}!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} used the {B_LAST_ITEM} to get pumped!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s {B_SCR_ABILITY} made {B_CURRENT_MOVE} useless!"
+},
+{
+"en": "{B_EFF_NAME_WITH_PREFIX} became trapped by the quicksand!"
+},
+{
+"en": " a boosted"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s {B_SCR_ABILITY} intensified the sun's rays!"
+},
+{
+"en": "You throw a Ball now, right? I… I'll do my best!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} took the attack!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} chose Doom Desire as its destiny!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} lost its focus and couldn't move!"
+},
+{
+"en": "Use next Pokémon?"
+},
+{
+"en": "{PLAY_SE SE_FLEE}{B_ATK_NAME_WITH_PREFIX} fled using its {B_LAST_ITEM}!\\p"
+},
+{
+"en": "{PLAY_SE SE_FLEE}{B_ATK_NAME_WITH_PREFIX} fled using {B_ATK_ABILITY}!\\p"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} was dragged out!\\p"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} normalized its status!"
+},
+{
+"en": "{B_ATK_TRAINER_NAME_WITH_CLASS} used {B_LAST_ITEM}!"
+},
+{
+"en": "The Box is full! You can't catch any more!\\p"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} made it ineffective!"
+},
+{
+"en": "{B_EFF_NAME_WITH_PREFIX}'s {B_EFF_ABILITY} prevents flinching!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} is already burned!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s {B_SCR_ABILITY} blocks {B_CURRENT_MOVE}!"
+},
+{
+"en": "{B_ATK_TEAM1} side's {B_BUFF1} wore off!"
+},
+{
+"en": "The wall shattered!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s {B_SCR_ABILITY} cured its {B_BUFF1} problem!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} can't escape!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} obtained {B_BUFF1}."
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} obtained {B_BUFF2}."
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} obtained {B_BUFF1}.\\p{B_DEF_NAME_WITH_PREFIX} obtained {B_BUFF2}."
+},
+{
+"en": "But it had no effect!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} appears incapable of using its power!"
+},
+{
+"en": "A glint appears in {B_SCR_NAME_WITH_PREFIX2}'s eyes!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} is getting into position!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} began growling deeply!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} is eager for more!"
+},
+{
+"en": "{B_PLAYER_MON1_NAME} defeated the opponent {B_OPPONENT_MON1_NAME} in a REFEREE's decision!"
+},
+{
+"en": "{B_PLAYER_MON1_NAME} lost to the opponent {B_OPPONENT_MON1_NAME} in a REFEREE's decision!"
+},
+{
+"en": "{B_PLAYER_MON1_NAME} tied the opponent {B_OPPONENT_MON1_NAME} in a REFEREE's decision!"
+},
+{
+"en": "Would you like to forfeit the match and quit now?"
+},
+{
+"en": "The match was forfeited."
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} endured the hit using {B_DEF_ABILITY}!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} became fully charged due to its {B_LAST_ITEM}!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} was hurt by the {B_LAST_ITEM}!"
+},
+{
+"en": "Gravity intensified!"
+},
+{
+"en": "{B_EFF_NAME_WITH_PREFIX} woke up!"
+},
+{
+"en": "A tailwind started blowing on {B_ATK_TEAM2} side!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} went back to {B_ATK_TRAINER_NAME}!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} can't use items anymore!"
+},
+{
+"en": "{B_EFF_NAME_WITH_PREFIX} flung its {B_LAST_ITEM}!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} was prevented from healing!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} switched its Attack and Defense!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX}'s Ability was suppressed!"
+},
+{
+"en": "Lucky Chant shielded {B_ATK_TEAM2} side from critical hits!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} acquired {B_DEF_ABILITY}!"
+},
+{
+"en": "Toxic spikes were scattered on the ground all around {B_DEF_TEAM2} side!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} switched stat changes with its target!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} surrounded itself with a veil of water!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} levitated with electromagnetism!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} twisted the dimensions!"
+},
+{
+"en": "Pointed stones float in the air on {B_DEF_TEAM2} side!"
+},
+{
+"en": "{B_EFF_NAME_WITH_PREFIX} became trapped by swirling magma!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} vanished instantly!"
+},
+{
+"en": "{B_CURRENT_MOVE} now protects {B_ATK_TEAM2} side!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} shared its guard with the target!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} shared its power with the target!"
+},
+{
+"en": "It created a bizarre area in which Defense and Sp. Def stats are swapped!"
+},
+{
+"en": "{B_EFF_NAME_WITH_PREFIX} became nimble!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} was hurled into the air!"
+},
+{
+"en": "It created a bizarre area in which Pokémon's held items lose their effects!"
+},
+{
+"en": "{B_EFF_NAME_WITH_PREFIX} fell straight down!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} transformed into the {B_BUFF1} type!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} took the kind offer!"
+},
+{
+"en": "{B_EFF_NAME_WITH_PREFIX}'s stat changes were removed!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} and {B_SCR_NAME_WITH_PREFIX2} switched places!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} became the same type as {B_DEF_NAME_WITH_PREFIX2}!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} can use items again!"
+},
+{
+"en": "electromagnetism"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s {B_BUFF1} wore off!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} was freed from the telekinesis!"
+},
+{
+"en": "{B_ATK_TEAM1} side's tailwind petered out!"
+},
+{
+"en": "{B_ATK_TEAM1} side's Lucky Chant wore off!"
+},
+{
+"en": "The twisted dimensions returned to normal!"
+},
+{
+"en": "Wonder Room wore off, and Defense and Sp. Def stats returned to normal!"
+},
+{
+"en": "Magic Room wore off, and held items' effects returned to normal!"
+},
+{
+"en": "The effects of Mud Sport have faded."
+},
+{
+"en": "The effects of Water Sport have faded."
+},
+{
+"en": "Gravity returned to normal!"
+},
+{
+"en": "A veil of water restored {B_ATK_NAME_WITH_PREFIX2}'s HP!"
+},
+{
+"en": "The electricity disappeared from the battlefield."
+},
+{
+"en": "The mist disappeared from the battlefield."
+},
+{
+"en": "The weirdness disappeared from the battlefield!"
+},
+{
+"en": "The grass disappeared from the battlefield."
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX}'s {B_DEF_ABILITY} {B_BUFF2}raised its {B_BUFF1}!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} maxed its {B_BUFF1}!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX}'s {B_ATK_ABILITY} {B_BUFF2}raised its {B_BUFF1}!"
+},
+{
+"en": "The poisoning healed {B_ATK_NAME_WITH_PREFIX2} a little bit!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} is tormented!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} breaks the mold!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} is radiating a bursting aura!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} is radiating a blazing aura!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} is slow to get going!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} finally got its act together!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX}'s {B_ATK_ABILITY} takes its toll!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} was hurt!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} shuddered!"
+},
+{
+"en": "{B_SCR_ABILITY} alerted {B_SCR_NAME_WITH_PREFIX2} to {B_EFF_NAME_WITH_PREFIX2}'s {B_BUFF1}!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX}'s {B_ATK_ABILITY} healed it a little bit!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} was frisked, revealing its {B_LAST_ITEM}!"
+},
+{
+"en": "{B_EFF_TEAM1} side is too nervous to eat Berries!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} harvested its {B_LAST_ITEM}!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX}'s {B_ATK_ABILITY} transformed it into the {B_BUFF1} type!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} shared its {B_LAST_ITEM} with {B_EFF_NAME_WITH_PREFIX2}!"
+},
+{
+"en": "Pointed stones dug into {B_SCR_NAME_WITH_PREFIX2}!"
+},
+{
+"en": "The toxic spikes disappeared from the ground around {B_EFF_TEAM2} side!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} was poisoned!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} was badly poisoned!"
+},
+{
+"en": "{B_EFF_NAME_WITH_PREFIX} was caught in a sticky web!"
+},
+{
+"en": "The healing wish came true for {B_SCR_NAME_WITH_PREFIX2}!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} regained health!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} became cloaked in mystical moonlight!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX}'s {B_BUFF1} was disabled!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} acquired {B_ATK_ABILITY}!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX}'s {B_DEF_ABILITY} {B_BUFF2}lowered its {B_BUFF1}!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX}'s {B_BUFF1} won't go any higher!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX}'s {B_CURRENT_MOVE} was bounced back!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} transformed into {B_DEF_NAME_WITH_PREFIX2}!"
+},
+{
+"en": "The effects of the {B_LAST_ITEM} prevent status moves from being used!\\p"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} can't use {B_CURRENT_MOVE} because of gravity!\\p"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} was prevented from healing!\\p"
+},
+{
+"en": "This move effect is not done yet!\\p"
+},
+{
+"en": "A sticky web has been laid out on the ground on {B_DEF_TEAM2} side!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX}'s move was postponed!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} blew away Toxic Spikes!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} blew away Sticky Web!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} blew away Stealth Rock!"
+},
+{
+"en": "A deluge of ions showers the battlefield!"
+},
+{
+"en": "All stat changes on {B_DEF_NAME_WITH_PREFIX2} were inverted!"
+},
+{
+"en": "Mist swirled around the battlefield!"
+},
+{
+"en": "Grass grew to cover the battlefield!"
+},
+{
+"en": "An electric current ran across the battlefield!"
+},
+{
+"en": "The battlefield got weird!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX}'s moves have been electrified!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX}'s {B_LAST_ITEM} is reacting to {B_ATK_TRAINER_NAME}'s Mega Ring!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} has Mega Evolved into Mega {B_BUFF1}!"
+},
+{
+"en": "{B_EFF_NAME_WITH_PREFIX} has been afflicted with an infestation by {B_SCR_NAME_WITH_PREFIX2}!"
+},
+{
+"en": "It won't have any effect on {B_DEF_NAME_WITH_PREFIX2}!"
+},
+{
+"en": "The bursting flames hit {B_EFF_NAME_WITH_PREFIX2}!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} received {B_LAST_ITEM} from {B_ATK_NAME_WITH_PREFIX2}!"
+},
+{
+"en": "{B_BUFF1} type was added to {B_DEF_NAME_WITH_PREFIX2}!"
+},
+{
+"en": "{B_EFF_NAME_WITH_PREFIX} fell for the feint!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} cannot use {B_CURRENT_MOVE}!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} is covered in powder!"
+},
+{
+"en": "When the flame touched the powder on the Pokémon, it exploded!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} hasn't eaten any held Berries, so it can't possibly belch!\\p"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} stole the target's boosted stats!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} fell from the sky due to the gravity!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} surrounds itself with a protective mist!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} is healed by the grassy terrain!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} surrounds itself with electrified terrain!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} is protected by the Psychic Terrain!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} is not affected thanks to its {B_LAST_ITEM}!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} surrounded itself with a veil of petals!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} surrounded itself with a veil of petals!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} is protected by an aromatic veil!"
+},
+{
+"en": "Congratulations, {B_PLAYER_NAME}!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} followed {B_ATK_NAME_WITH_PREFIX2}'s instructions!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} can use sound-based moves again!"
+},
+{
+"en": "The effects of Throat Chop prevent {B_ATK_NAME_WITH_PREFIX2} from using certain moves!\\p"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} concentrated intensely!"
+},
+{
+"en": "The {B_LAST_ITEM} strengthened {B_ATK_NAME_WITH_PREFIX2}'s power!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} lessened the damage it took!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} floats in the air with its Air Balloon!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX}'s Air Balloon popped!"
+},
+{
+"en": "{B_EFF_NAME_WITH_PREFIX}'s {B_LAST_ITEM} was burnt up!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} stole and ate its target's {B_LAST_ITEM}!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s illusion wore off!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} cured {B_DEF_NAME_WITH_PREFIX2}'s problem!"
+},
+{
+"en": "{B_EFF_NAME_WITH_PREFIX} burned itself out!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} was cured of {B_SCR_NAME_WITH_PREFIX2}!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s {B_SCR_ABILITY} {B_BUFF2}raised its {B_BUFF1}!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s {B_SCR_ABILITY} was taken over!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} is absorbing power!"
+},
+{
+"en": "No one will be able to leave the battlefield during the next turn!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} fell in love because of the {B_LAST_ITEM}!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} became cloaked in a freezing light!"
+},
+{
+"en": "The effects of the {B_LAST_ITEM} held by {B_SCR_NAME_WITH_PREFIX2} prevents its stats from being lowered!"
+},
+{
+"en": "{B_ATK_TRAINER_NAME}'s fervent wish has reached {B_ATK_NAME_WITH_PREFIX2}!"
+},
+{
+"en": "The effects of the weather disappeared."
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} is exerting its pressure!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} is radiating a dark aura!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} is radiating a fairy aura!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} reversed all other Pokémon's auras!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} is drowsing!"
+},
+{
+"en": "All screens on the field were cleansed!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} found a {B_LAST_ITEM}!"
+},
+{
+"en": "Both Pokémon will faint in three turns!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX}'s aura flared to life!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} has two Abilities!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} can act faster than normal, thanks to its {B_BUFF1}!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} boosted the accuracy of its next move using {B_LAST_ITEM}!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} shook off the taunt!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} got over its infatuation!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX}'s item cannot be removed!"
+},
+{
+"en": "The {B_LAST_ITEM} attached itself to {B_ATK_NAME_WITH_PREFIX2}!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX}'s burn was cured!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} held up its Red Card against {B_ATK_NAME_WITH_PREFIX2}!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} is switched out with the {B_LAST_ITEM}!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} cured its infatuation status using its {B_LAST_ITEM}!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} is no longer tormented!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} is no longer prevented from healing!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} became fully charged due to its bond with its trainer!\\p"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} became Ash-Greninja!\\p"
+},
+{
+"en": "The sunlight turned extremely harsh!"
+},
+{
+"en": "The extremely harsh sunlight faded!"
+},
+{
+"en": "The Water-type attack evaporated in the extremely harsh sunlight!"
+},
+{
+"en": "The extremely harsh sunlight was not lessened at all!"
+},
+{
+"en": "A heavy rain began to fall!"
+},
+{
+"en": "The heavy rain has lifted!"
+},
+{
+"en": "The Fire-type attack fizzled out in the heavy rain!"
+},
+{
+"en": "There is no relief from this heavy rain!"
+},
+{
+"en": "Mysterious strong winds are protecting Flying-type Pokémon!"
+},
+{
+"en": "The mysterious strong winds have dissipated!"
+},
+{
+"en": "The mysterious strong winds blow on regardless!"
+},
+{
+"en": "The mysterious strong winds weakened the attack!"
+},
+{
+"en": "It can't use the move because it doesn't have a Berry!\\p"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s Primal Reversion! It reverted to its primal state!"
+},
+{
+"en": "But {B_ATK_NAME_WITH_PREFIX2} can't use the move!"
+},
+{
+"en": "But {B_ATK_NAME_WITH_PREFIX2} can't use it the way it is now!"
+},
+{
+"en": "It broke through {B_EFF_NAME_WITH_PREFIX2}'s protection!"
+},
+{
+"en": "{B_ATK_ABILITY} only allows the use of {B_CURRENT_MOVE}!\\p"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} swapped Abilities with its target!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} was cured of its poisoning!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s type changed to {B_BUFF1}!"
+},
+{
+"en": "Neither Pokémon can run away!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} can no longer escape because it used No Retreat!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} became weaker to fire!"
+},
+{
+"en": "{B_EFF_NAME_WITH_PREFIX} is about to be attacked by its {B_LAST_ITEM}!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} can no longer escape because of Octolock!"
+},
+{
+"en": "Neutralizing gas filled the area!"
+},
+{
+"en": "The effects of the neutralizing gas wore off!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} is too heavy to be lifted!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} took {B_DEF_NAME_WITH_PREFIX2} into the sky!"
+},
+{
+"en": "{B_EFF_NAME_WITH_PREFIX} got trapped by a snap trap!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} is overflowing with space power!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} started heating up its beak!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} swapped the battle effects affecting each side of the field!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} surrounded itself with its Z-Power!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} unleashes its full-force Z-Move!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} returned its decreased stats to normal using its Z-Power!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} boosted its stats using its Z-Power!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} boosted its critical-hit ratio using its Z-Power!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} restored its HP using its Z-Power!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s HP was restored by the Z-Power!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} managed to expel the poison so you wouldn't worry!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} shook itself awake so you wouldn't worry!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} gathered all its energy to break through its paralysis so you wouldn't worry!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} cured its burn through sheer determination so you wouldn't worry!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} melted the ice with its fiery determination so you wouldn't worry!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} toughed it out so you wouldn't feel sad!"
+},
+{
+"en": "{B_EFF_NAME_WITH_PREFIX} used up all its electricity!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} switched {B_BUFF1} with its target!"
+},
+{
+"en": "Being hit by {B_CURRENT_MOVE} charged {B_EFF_NAME_WITH_PREFIX2} with power!"
+},
+{
+"en": "The harsh sunlight activated {B_SCR_NAME_WITH_PREFIX2}'s Protosynthesis!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} turned the sunlight harsh, sending its ancient pulse into a frenzy!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} basked in the sunlight, sending its ancient pulse into a frenzy!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s {B_BUFF1} was heightened!"
+},
+{
+"en": "The Electric Terrain activated {B_SCR_NAME_WITH_PREFIX2}'s Quark Drive!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} turned the ground into Electric Terrain, energizing its futuristic engine!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} used the Electric Terrain to energize its futuristic engine!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s {B_SCR_ABILITY} weakened the {B_BUFF1} of all surrounding Pokémon!\\p"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} gained strength from the fallen!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s {B_SCR_ABILITY} prevents {B_DEF_NAME_WITH_PREFIX2}'s {B_DEF_ABILITY} from working!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} set a shell trap!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX}'s shell trap didn't work!"
+},
+{
+"en": "The spikes disappeared from the ground around {B_ATK_TEAM2} side!"
+},
+{
+"en": "The toxic spikes disappeared from the ground around {B_ATK_TEAM2} side!"
+},
+{
+"en": "The sticky web has disappeared from the ground on {B_ATK_TEAM2} side!"
+},
+{
+"en": "The pointed stones disappeared from {B_ATK_TEAM2} side!"
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} couldn't fully protect itself and got hurt!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX}'s stockpiled effect wore off!"
+},
+{
+"en": "{B_BUFF1} was revived and is ready to fight again!"
+},
+{
+"en": "{B_BUFF1} had its HP restored."
+},
+{
+"en": "{B_BUFF1} had its status healed!"
+},
+{
+"en": "The PP of {B_BUFF1}'s {B_BUFF2} was restored!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} trapped {B_EFF_NAME_WITH_PREFIX2}!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} was hurt by its frostbite!"
+},
+{
+"en": "{B_EFF_NAME_WITH_PREFIX} got frostbite!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s {B_LAST_ITEM} cured its frostbite!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} cured its frostbite through sheer determination so you wouldn't worry!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s frostbite was cured!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s {B_CURRENT_MOVE} cured its frostbite!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} used its Mirror Herb to mirror its opponent's stat changes!"
+},
+{
+"en": "It started to snow!"
+},
+{
+"en": "Snow continues to fall."
+},
+{
+"en": "The snow stopped."
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} corroded {B_DEF_NAME_WITH_PREFIX2}'s {B_LAST_ITEM}!"
+},
+{
+"en": "Bright light is about to burst out of {B_ATK_NAME_WITH_PREFIX2}!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} regained its true power through Ultra Burst!"
+},
+{
+"en": "The rest of your team gained Exp. Points thanks to the Exp. Share!\\p"
+},
+{
+"en": "{B_BUFF1} cannot be used!\\p"
+},
+{
+"en": "{B_EFF_NAME_WITH_PREFIX} is being salt cured!"
+},
+{
+"en": "{B_EFF_NAME_WITH_PREFIX} got covered in sticky candy syrup!"
+},
+{
+"en": "Sharp-pointed pieces of steel started floating around {B_DEF_TEAM2} Pokémon!"
+},
+{
+"en": "The sharp steel bit into {B_DEF_NAME_WITH_PREFIX2}!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} blew away sharp steel!"
+},
+{
+"en": "The pieces of steel surrounding {B_ATK_TEAM2} Pokémon disappeared!"
+},
+{
+"en": "{B_EFF_TEAM1} Pokémon got trapped with vines!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} is hurt by G-Max Vine Lash's ferocious beating!"
+},
+{
+"en": "{B_EFF_TEAM1} Pokémon got caught in a vortex of water!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} is hurt by G-Max Cannonade's vortex!"
+},
+{
+"en": "{B_EFF_TEAM1} Pokémon were surrounded by fire!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} is burning up within G-Max Wildfire's flames!"
+},
+{
+"en": "{B_EFF_TEAM1} Pokémon became surrounded by rocks!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} is hurt by rocks thrown out by G-Max Volcalith!"
+},
+{
+"en": "The move was blocked by the power of Dynamax!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} underwent a heroic transformation!"
+},
+{
+"en": "The two moves have become one! It's a combined move!{PAUSE 16}"
+},
+{
+"en": "A rainbow appeared in the sky on {B_EFF_TEAM2} side!"
+},
+{
+"en": "The rainbow on {B_ATK_TEAM2} side disappeared!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} is waiting for {B_ATK_PARTNER_NAME}'s move…{PAUSE 16}"
+},
+{
+"en": "A sea of fire enveloped {B_EFF_TEAM2} side!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} was hurt by the sea of fire!"
+},
+{
+"en": "The sea of fire around {B_ATK_TEAM2} side disappeared!"
+},
+{
+"en": "A swamp enveloped {B_EFF_TEAM2} side!"
+},
+{
+"en": "The swamp around {B_ATK_TEAM2} side disappeared!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} is preparing to tell a chillingly bad joke!"
+},
+{
+"en": "{B_EFF_NAME_WITH_PREFIX} drank down all the matcha that {B_SCR_NAME_WITH_PREFIX2} made!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} absorbed electricity!"
+},
+{
+"en": "The {B_LAST_ITEM} was used up…"
+},
+{
+"en": "{B_EFF_NAME_WITH_PREFIX} lost its {B_BUFF1} type!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} shed its tail to create a decoy!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} became cloaked in a harsh light!"
+},
+{
+"en": "A supersweet aroma is wafting from the syrup covering {B_EFF_NAME_WITH_PREFIX2}!"
+},
+{
+"en": "The dimensions were twisted!"
+},
+{
+"en": "A bizarre area was created in which Pokémon's held items lose their effects!"
+},
+{
+"en": "A bizarre area was created in which Defense and Sp. Def stats are swapped!"
+},
+{
+"en": "Tidying up complete!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} terastallized into the {B_BUFF1} type!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} used its {B_LAST_ITEM} to activate {B_SCR_ABILITY}!"
+},
+{
+"en": "Fog crept up as thick as soup!"
+},
+{
+"en": "The fog is deep…"
+},
+{
+"en": "The fog lifted."
+},
+{
+"en": "{B_DEF_NAME_WITH_PREFIX} made its shell gleam! It's distorting type matchups!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} is going all out for this attack!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} was swallowed by {B_BUFF1} and became {B_BUFF1}'s commander!"
+},
+{
+"en": "{B_PLAYER_NAME} played the {B_LAST_ITEM}.\\pNow, that's a catchy tune!"
+},
+{
+"en": "{B_PLAYER_NAME} played the {B_LAST_ITEM}."
+},
+{
+"en": "The Pokémon hearing the flute awoke!"
+},
+{
+"en": "The sunlight is harsh!"
+},
+{
+"en": "It's hailing!"
+},
+{
+"en": "It's snowing!"
+},
+{
+"en": "The battlefield is covered with grass!"
+},
+{
+"en": "Mist swirls around the battlefield!"
+},
+{
+"en": "An electric current is running across the battlefield!"
+},
+{
+"en": "The battlefield seems weird!"
+},
+{
+"en": "Waggling a finger let it use {B_CURRENT_MOVE}!"
+},
+{
+"en": "Sleep Clause kept {B_DEF_NAME_WITH_PREFIX2} awake!"
+},
+{
+"en": "It's super effective on {B_DEF_NAME_WITH_PREFIX2} and {B_DEF_PARTNER_NAME}!"
+},
+{
+"en": "It's not very effective on {B_DEF_NAME_WITH_PREFIX2} and {B_DEF_PARTNER_NAME}."
+},
+{
+"en": "It doesn't affect {B_DEF_NAME_WITH_PREFIX2} and {B_DEF_PARTNER_NAME}…"
+},
+{
+"en": "Add {B_DEF_NAME} to your party?"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} grew huge into its Dynamax form!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} grew huge into its Gigantamax form!"
+},
+{
+"en": "Time to Dynamax!"
+},
+{
+"en": "Time to Gigantamax!"
+},
+{
+"en": "Would you like to give up on this battle and quit now? Quitting the battle is the same as losing the battle."
+},
+{
+"en": "You sense the presence of many!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} transformed into its Complete Forme!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX}'s Ability is protected by the effects of its {B_LAST_ITEM}!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} is too scared to move!"
+},
+{
+"en": "GHOST: Get out…… Get out……"
+},
+{
+"en": "SILPH SCOPE unveiled the GHOST's\\nidentity!"
+},
+{
+"en": "The GHOST was MAROWAK!\\p"
+},
+{
+"en": "{B_TRAINER1_NAME}: {B_OPPONENT_MON1_NAME}, come back!"
+},
+{
+"en": "{B_PLAYER_NAME} threw a ROCK\\nat the {B_OPPONENT_MON1_NAME}!"
+},
+{
+"en": "{B_PLAYER_NAME} threw some BAIT\\nat the {B_OPPONENT_MON1_NAME}!"
+},
+{
+"en": "{B_OPPONENT_MON1_NAME} is angry!"
+},
+{
+"en": "{B_OPPONENT_MON1_NAME} is eating!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s disguise was busted!"
+},
+{
+"en": "{B_SCR_ABILITY} triggered!"
+},
+{
+"en": "{B_SCR_ABILITY} ended!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} was cured of paralysis!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} was cured of its poisoning!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s burn was cured!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} woke up!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX} snapped out of its confusion!"
+},
+{
+"en": "{B_BUFF1} was cured of paralysis!"
+},
+{
+"en": "{B_BUFF1} was cured of its poisoning!"
+},
+{
+"en": "{B_BUFF1}'s burn was cured!"
+},
+{
+"en": "{B_BUFF1} woke up!"
+},
+{
+"en": "{B_BUFF1} thawed out!"
+},
+{
+"en": "{B_BUFF1}'s frostbite was cured!"
+},
+{
+"en": "{B_SCR_NAME_WITH_PREFIX}'s Attack was not lowered!"
+},
+{
+"en": "{B_DEF_NAME} is weak!\\nThrow a Poké Ball now!"
+},
+{
+"en": "This move can't be used!\\p"
+},
+{
+"en": "{B_DEF_TEAM1} side's Reflect wore off!"
+},
+{
+"en": "{B_DEF_TEAM1} side's Light Screen wore off!"
+},
+{
+"en": "{B_DEF_TEAM1} side's Aurora Veil wore off!"
+},
+{
+"en": "It's mostly ineffective…"
+},
+{
+"en": "It's extremely effective!"
+},
+{
+"en": "It's not very effective on {B_DEF_NAME_WITH_PREFIX2}."
+},
+{
+"en": "It's super effective on {B_DEF_NAME_WITH_PREFIX2}!"
+},
+{
+"en": "It's mostly ineffective on {B_DEF_NAME_WITH_PREFIX2}."
+},
+{
+"en": "It's extremely effective on {B_DEF_NAME_WITH_PREFIX2}!"
+},
+{
+"en": "It's extremely effective on {B_DEF_NAME_WITH_PREFIX2} and {B_DEF_PARTNER_NAME}!"
+},
+{
+"en": "It's mostly ineffective on {B_DEF_NAME_WITH_PREFIX2} and {B_DEF_PARTNER_NAME}."
+},
+{
+"en": "A critical hit on {B_DEF_NAME_WITH_PREFIX2}!"
+},
+{
+"en": "{B_ATK_NAME_WITH_PREFIX} lost some of its HP!"
+},
+{
+"en": "What?\\n{STR_VAR_1} is evolving!"
+},
+{
+"en": "Congratulations! Your {STR_VAR_1}\\nevolved into {STR_VAR_2}!{WAIT_SE}\\p"
+},
+{
+"en": "Huh? {STR_VAR_1}\\nstopped evolving!\\p"
+},
+{
+"en": "What will\\n{B_BUFF1} do?"
+},
+{
+"en": "What will\\n{B_PLAYER_NAME} do?"
+},
+{
+"en": "What will\\nWALLY do?"
+},
+{
+"en": "{PAUSE 16}Link standby…"
+},
+{
+"en": "Battle{CLEAR_TO 56}Bag\\nPokémon{CLEAR_TO 56}Run"
+},
+{
+"en": "Ball{CLEAR_TO 56}{POKEBLOCK}\\nGo Near{CLEAR_TO 56}Run"
+},
+{
+"en": "{PALETTE 5}{COLOR_HIGHLIGHT_SHADOW 13 14 15}BALL{CLEAR_TO 56}BAIT\\nROCK{CLEAR_TO 56}RUN"
+},
+{
+"en": "PP "
+},
+{
+"en": "TYPE/"
+},
+{
+"en": "{PALETTE 5}{BACKGROUND DYNAMIC_COLOR5}{TEXT_COLORS DYNAMIC_COLOR4 DYNAMIC_COLOR6 DYNAMIC_COLOR5}PP\\nTYPE/"
+},
+{
+"en": "{PALETTE 5}{BACKGROUND DYNAMIC_COLOR5}{TEXT_COLORS DYNAMIC_COLOR4 DYNAMIC_COLOR6 DYNAMIC_COLOR5}Which move should\\nbe forgotten?"
+},
+{
+"en": "{PALETTE 5}{BACKGROUND DYNAMIC_COLOR5}{TEXT_COLORS DYNAMIC_COLOR4 DYNAMIC_COLOR6 DYNAMIC_COLOR5}Catch\\nDon't catch"
+},
+{
+"en": "{PALETTE 5}{BACKGROUND DYNAMIC_COLOR5}{TEXT_COLORS DYNAMIC_COLOR4 DYNAMIC_COLOR6 DYNAMIC_COLOR5}Yes\\nNo"
+},
+{
+"en": "{PALETTE 5}{BACKGROUND DYNAMIC_COLOR5}{TEXT_COLORS DYNAMIC_COLOR4 DYNAMIC_COLOR6 DYNAMIC_COLOR5}Switch\\nwhich?"
+},
+{
+"en": "Safari Balls"
+},
+{
+"en": "Left: $"
+},
+{
+"en": "sleep"
+},
+{
+"en": "poison"
+},
+{
+"en": "burn"
+},
+{
+"en": "paralysis"
+},
+{
+"en": "ice"
+},
+{
+"en": "confusion"
+},
+{
+"en": "love"
+},
+{
+"en": " and "
+},
+{
+"en": "are"
+},
+{
+"en": "Bad Egg"
+},
+{
+"en": "WALLY"
+},
+{
+"en": "{BACKGROUND TRANSPARENT}{ACCENT TRANSPARENT}Win"
+},
+{
+"en": "{BACKGROUND TRANSPARENT}{ACCENT TRANSPARENT}Loss"
+},
+{
+"en": "{BACKGROUND TRANSPARENT}{ACCENT TRANSPARENT}Draw"
+},
+{
+"en": "BATTLE TOURNEY"
+},
+{
+"en": "Round 1"
+},
+{
+"en": "Round 2"
+},
+{
+"en": "Semifinal"
+},
+{
+"en": "Final"
+},
+{
+"en": "The great new hope!\\p"
+},
+{
+"en": "Will the championship dream come true?!\\p"
+},
+{
+"en": "A former champion!\\p"
+},
+{
+"en": "The previous champion!\\p"
+},
+{
+"en": "The unbeaten champion!\\p"
+},
+{
+"en": "VS"
+},
+{
+"en": "Mind"
+},
+{
+"en": "Skill"
+},
+{
+"en": "Body"
+},
+{
+"en": "{B_BUFF1}{CLEAR 13}Judgment{CLEAR 13}{B_BUFF2}"
+},
+{
+"en": "{B_TRAINER1_NAME_WITH_CLASS} sent out {B_OPPONENT_MON1_NAME}!\\p{B_TRAINER2_NAME_WITH_CLASS} sent out {B_OPPONENT_MON2_NAME}!"
+},
+{
+"en": "{B_TRAINER2_NAME_WITH_CLASS} sent out {B_BUFF1}!"
+},
+{
+"en": "You are challenged by {B_TRAINER1_NAME_WITH_CLASS} and {B_TRAINER2_NAME_WITH_CLASS}!\\p"
+},
+{
+"en": "{B_PARTNER_NAME_WITH_CLASS} sent out {B_PLAYER_MON2_NAME}! Go, {B_PLAYER_MON1_NAME}!"
+},
+{
+"en": "{B_PARTNER_NAME_WITH_CLASS} sent out {B_PLAYER_MON1_NAME}! Go, {B_PLAYER_MON2_NAME}!"
+},
+{
+"en": "{B_PARTNER_NAME_WITH_CLASS} sent out {B_PLAYER_MON1_NAME}!"
+},
+{
+"en": "{B_PARTNER_NAME_WITH_CLASS} sent out {B_PLAYER_MON2_NAME}!"
+},
+{
+"en": "{B_PARTNER_NAME_WITH_CLASS} withdrew {B_PLAYER_MON1_NAME}!"
+},
+{
+"en": "{B_PARTNER_NAME_WITH_CLASS} withdrew {B_PLAYER_MON2_NAME}!"
+},
+{
+"en": "REFEREE: If nothing is decided in 3 turns, we will go to judging!"
+},
+{
+"en": "REFEREE: That's it! We will now go to judging to determine the winner!"
+},
+{
+"en": "REFEREE: Judging category 1, Mind! The POKéMON showing the most guts!\\p"
+},
+{
+"en": "REFEREE: Judging category 2, Skill! The POKéMON using moves the best!\\p"
+},
+{
+"en": "REFEREE: Judging category 3, Body! The POKéMON with the most vitality!\\p"
+},
+{
+"en": "REFEREE: Judgment: {B_BUFF1} to {B_BUFF2}! The winner is {B_PLAYER_NAME}'s {B_PLAYER_MON1_NAME}!\\p"
+},
+{
+"en": "REFEREE: Judgment: {B_BUFF1} to {B_BUFF2}! The winner is {B_TRAINER1_NAME}'s {B_OPPONENT_MON1_NAME}!\\p"
+},
+{
+"en": "REFEREE: Judgment: 3 to 3! We have a draw!\\p"
+},
+{
+"en": "REFEREE: {B_PLAYER_MON1_NAME} VS {B_OPPONENT_MON1_NAME}! Commence battling!"
+},
+{
+"en": "You lost to {B_TRAINER1_NAME_WITH_CLASS}!"
+},
+{
+"en": "You battled to a draw against {B_TRAINER1_NAME_WITH_CLASS}!"
+},
+{
+"en": "Would you like to record your battle\\non your Frontier Pass?"
+},
+{
+"en": "{B_PLAYER_NAME}'s battle result was recorded\\non the Frontier Pass."
+},
+{
+"en": "You are challenged by {B_LINK_OPPONENT1_NAME}!\\p"
+},
+{
+"en": "Your"
+},
+{
+"en": "The opposing"
+},
+{
+"en": "your"
+},
+{
+"en": "the opposing"
+}
+]

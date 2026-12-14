@@ -1,0 +1,62 @@
+[
+{
+"en": "Scenery"
+},
+{
+"en": "Facing you"
+},
+{
+"en": "On the move"
+},
+{
+"en": "Side view"
+},
+{
+"en": "From behind"
+},
+{
+"en": "No Pokémon\\nin this shot."
+},
+{
+"en": "Close-up +{STR_VAR_1}"
+},
+{
+"en": "Distance +{STR_VAR_1}"
+},
+{
+"en": "Centered +200"
+},
+{
+"en": "Off-center +100"
+},
+{
+"en": "Edge of shot"
+},
+{
+"en": "Group +{STR_VAR_1}"
+},
+{
+"en": "Rare! x3"
+},
+{
+"en": "Uncommon x2"
+},
+{
+"en": "Shiny! x2"
+},
+{
+"en": "SCORE {STR_VAR_1}"
+},
+{
+"en": "New best photo!"
+},
+{
+"en": "Shots left: {STR_VAR_1}"
+},
+{
+"en": ", shiny!"
+},
+{
+"en": "PHOTO ALBUM: best shots"
+}
+]

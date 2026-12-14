@@ -1,0 +1,18 @@
+{
+"Welcome back, manager!\\nThe STARFALL HOTEL awaits.\\pShall we go in?": "ברוך שובך, מנהל! מלון סטארפול מחכה.\\pנכנסים?",
+"Right this way!": "דרך כאן!",
+"Enjoy the island air, manager!": "תיהנה מאוויר האי, מנהל!",
+"Manager! You've served {STR_VAR_1} of\\n{STR_VAR_2} guests today.\\pShall we check them out and collect\\ntoday's room money and tips?": "מנהל! שירתת {STR_VAR_1} מתוך {STR_VAR_2} אורחים היום.\\pנשחרר אותם ונאסוף את כסף החדרים והטיפים של היום?",
+"The guests have checked out.\\nNew ones arrive tomorrow!": "האורחים עזבו. חדשים מגיעים מחר!",
+"Manager! {STR_VAR_2} guests are in the\\nlobby, and nobody's been served yet.\\pTalk to them and bring what they\\nask for. Happy guests pay more!": "מנהל! {STR_VAR_2} אורחים בלובי, ועדיין אף אחד לא קיבל שירות.\\pדבר איתם והבא להם מה שהם מבקשים. אורחים מרוצים משלמים יותר!",
+"That's all for today, manager.\\nNew guests arrive tomorrow!": "זה הכול להיום, מנהל. אורחים חדשים מגיעים מחר!",
+"We're a {STR_VAR_3}-star hotel.\\nFor ¥{STR_VAR_1}, we can renovate to\\l{STR_VAR_2} stars. More guests, better rates!\\pShall we renovate?": "אנחנו מלון {STR_VAR_3} כוכבים. תמורת ¥{STR_VAR_1} אפשר לשפץ ל-{STR_VAR_2} כוכבים. יותר אורחים, תעריפים טובים יותר!\\pנשפץ?",
+"The STARFALL HOTEL is now a\\n{STR_VAR_2}-star hotel!": "מלון סטארפול הוא עכשיו מלון {STR_VAR_2} כוכבים!",
+"We can't afford that yet, manager.": "אנחנו עדיין לא יכולים להרשות לעצמנו את זה, מנהל.",
+"Good luck out there, manager!": "בהצלחה שם בחוץ, מנהל!",
+"Give the {STR_VAR_1}?": "לתת את ה{STR_VAR_1}?",
+"Thank you so much!\\nHere's a tip of ¥{STR_VAR_2} for the desk.": "תודה רבה! הנה טיפ של ¥{STR_VAR_2} לדלפק.",
+"STEVEN: And take this. A METAL COAT\\nfrom my collection. It's in your BAG.": "סטיבן: וקח גם את זה. מעיל מתכת מהאוסף שלי. הוא בתיק שלך.",
+"You don't have a {STR_VAR_1}…\\nBetter find one!": "אין לך {STR_VAR_1}… כדאי למצוא אחד!",
+"Oh. Maybe later, then.": "אה. אולי אחר כך, אם כך."
+}

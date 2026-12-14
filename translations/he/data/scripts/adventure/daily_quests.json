@@ -1,0 +1,11 @@
+{
+"I've got a little favour to ask today.\\p{STR_VAR_1}!\\nI'll give you a {STR_VAR_2} for it.\\pWill you do it?": "יש לי בקשה קטנה להיום.\\p{STR_VAR_1}!\\nאתן לך {STR_VAR_2} בתמורה.\\pמסכים?",
+"Thank you! Come back here when it's\\ndone. R > ADVENTURE shows how far\\lalong you are.": "תודה! חזור לכאן כשזה יסתיים.\\nR > הרפתקה מראה כמה התקדמת.",
+"Oh, okay. I'll be here all day if you\\nchange your mind.": "אה, בסדר. אהיה כאן כל היום\\nאם תשנה את דעתך.",
+"How's it going?\\n{STR_VAR_1}…": "איך מתקדם?\\n{STR_VAR_1}…",
+"You did it! Here's your reward.": "הצלחת! הנה הפרס שלך.",
+"{PLAYER} received a {STR_VAR_2}\\nand ¥{STR_VAR_3}!": "{PLAYER} קיבל {STR_VAR_2}\\nו-¥{STR_VAR_3}!",
+"See you tomorrow! I'll have something\\nnew for you.": "נתראה מחר! יהיה לי משהו\\nחדש בשבילך.",
+"Thanks again for today! Come back\\ntomorrow for a new request.": "תודה שוב על היום! חזור\\nמחר לבקשה חדשה.",
+"You did it! But your BAG is full…\\nMake some room and come back.": "הצלחת! אבל התיק שלך מלא…\\nפנה קצת מקום וחזור."
+}

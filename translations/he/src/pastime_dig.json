@@ -1,0 +1,12 @@
+{
+"ROUTE 112": "שביל 112",
+"ROUTE 111": "שביל 111",
+"{PLAYER} dug up ": "{PLAYER} חפר וגילה ",
+",\\nbut the BAG is full…": ",\\nאבל התיק מלא…",
+"Nothing came out this time…": "הפעם לא יצא כלום…",
+"Dug today": "נחפר היום",
+"{COLOR GREEN}{SHADOW LIGHT_GREEN}Ready to dig": "{COLOR GREEN}{SHADOW LIGHT_GREEN}מוכן לחפירה",
+"Finds{CLEAR_TO 96}": "ממצאים{CLEAR_TO 96}",
+"Fossils{CLEAR_TO 96}": "מאובנים{CLEAR_TO 96}",
+"Each site can be dug once a day": "אפשר לחפור בכל אתר פעם ביום"
+}

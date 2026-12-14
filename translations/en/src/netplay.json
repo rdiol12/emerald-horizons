@@ -1,0 +1,287 @@
+[
+{
+"en": "Someone"
+},
+{
+"en": "TEST0"
+},
+{
+"en": "ADD"
+},
+{
+"en": "REMOVE"
+},
+{
+"en": "MONEY"
+},
+{
+"en": "ACCEPT"
+},
+{
+"en": "QUIT"
+},
+{
+"en": "The other player"
+},
+{
+"en": "EGG"
+},
+{
+"en": "No POKéMON"
+},
+{
+"en": " - OK!"
+},
+{
+"en": "YOUR OFFER"
+},
+{
+"en": "'S OFFER"
+},
+{
+"en": "Money: ¥"
+},
+{
+"en": "{UP_ARROW}{DOWN_ARROW} change  A: OK"
+},
+{
+"en": "Both accepted! Making the deal…"
+},
+{
+"en": "Take back which POKéMON? B: back"
+},
+{
+"en": "Waiting for the other offer…"
+},
+{
+"en": "You accepted. Waiting for them…"
+},
+{
+"en": "They accepted this deal."
+},
+{
+"en": "Make your offer, then ACCEPT."
+},
+{
+"en": "Your offer is full."
+},
+{
+"en": "You aren't offering any POKéMON."
+},
+{
+"en": "Wait for the other offer first."
+},
+{
+"en": "Nobody is offering anything."
+},
+{
+"en": "Your party would be empty or over 6."
+},
+{
+"en": "That POKéMON is already offered."
+},
+{
+"en": "You: no rated battles yet"
+},
+{
+"en": "No rated battles yet."
+},
+{
+"en": "PvP LADDER"
+},
+{
+"en": "TIER"
+},
+{
+"en": "RATING"
+},
+{
+"en": "Loading the ladder…"
+},
+{
+"en": "Not online. Pick JOIN ONLINE\\non the title menu to play online."
+},
+{
+"en": "They're offline."
+},
+{
+"en": "They're busy right now."
+},
+{
+"en": "They're out on the water."
+},
+{
+"en": "You can only travel to friends\\nwho are outdoors."
+},
+{
+"en": "You haven't been there yet."
+},
+{
+"en": "Press SELECT again to remove. B: keep"
+},
+{
+"en": "A: TRAVEL  SELECT: REMOVE  B: BACK"
+},
+{
+"en": "offline"
+},
+{
+"en": " (busy)"
+},
+{
+"en": "No friends yet. Talk to a player and\\npick Add friend."
+},
+{
+"en": "Loading…"
+},
+{
+"en": "FRIENDS"
+},
+{
+"en": "WHERE"
+},
+{
+"en": "Not online."
+},
+{
+"en": "BRONZE"
+},
+{
+"en": "SILVER"
+},
+{
+"en": "GOLD"
+},
+{
+"en": "PLATINUM"
+},
+{
+"en": "DIAMOND"
+},
+{
+"en": "Season "
+},
+{
+"en": " reward: "
+},
+{
+"en": "!  A: CLAIM"
+},
+{
+"en": "Finish in a tier to win its POKéMON."
+},
+{
+"en": "END-OF-SEASON PRIZE"
+},
+{
+"en": "You: "
+},
+{
+"en": ", rating "
+},
+{
+"en": "You: no rated battles this season yet"
+},
+{
+"en": "LADDER SEASON "
+},
+{
+"en": " day left"
+},
+{
+"en": " days left"
+},
+{
+"en": "You received {STR_VAR_1}! Saving…"
+},
+{
+"en": "Nothing to claim."
+},
+{
+"en": "The server didn't answer.  B: back"
+},
+{
+"en": "You received {STR_VAR_1}!  B: back"
+},
+{
+"en": "Make room in your party first."
+},
+{
+"en": "MARKET BOARD"
+},
+{
+"en": "  page "
+},
+{
+"en": "Sell {STR_VAR_1} for how much?"
+},
+{
+"en": "{DPAD_UPDOWN} change  {DPAD_LEFTRIGHT} digit  A: list it  B: back"
+},
+{
+"en": "Nothing for sale yet."
+},
+{
+"en": "YOURS"
+},
+{
+"en": "Take back {STR_VAR_1}? A: yes  B: no"
+},
+{
+"en": "Buy {STR_VAR_1} for {STR_VAR_2}? A: yes  B: no"
+},
+{
+"en": "A: buy  SELECT: sell  {DPAD_LEFTRIGHT} page  B: exit"
+},
+{
+"en": "Eggs can't go on the board."
+},
+{
+"en": "Someone got there first."
+},
+{
+"en": "You can list up to 5 POKéMON at a time."
+},
+{
+"en": "That's your own listing."
+},
+{
+"en": "Sold {STR_VAR_1} since your last visit: +{STR_VAR_2}!"
+},
+{
+"en": "You bought {STR_VAR_1}!"
+},
+{
+"en": "{STR_VAR_1} is back with you."
+},
+{
+"en": "{STR_VAR_1} is on the board!"
+},
+{
+"en": "You can't sell your last POKéMON."
+},
+{
+"en": "LIVE BATTLES"
+},
+{
+"en": "No one is battling right now."
+},
+{
+"en": "{STR_VAR_1}  vs  {STR_VAR_2}"
+},
+{
+"en": "A: watch  B: back"
+},
+{
+"en": "WATCHING {STR_VAR_1} vs {STR_VAR_2}"
+},
+{
+"en": "The battle is over."
+},
+{
+"en": "Waiting for the battle…"
+},
+{
+"en": "B: stop watching"
+}
+]

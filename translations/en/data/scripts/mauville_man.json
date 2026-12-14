@@ -1,0 +1,434 @@
+[
+{
+"en": "Hi, I'm the TRADER.\\nWant to trade decorations with me?"
+},
+{
+"en": "Oh…\\nYou've left me feeling the blues…"
+},
+{
+"en": "But we've traded decorations already,\\nyou and I."
+},
+{
+"en": "If you see any decorative item that\\nyou want of mine, speak up."
+},
+{
+"en": "You don't want anything?\\nI feel unwanted…"
+},
+{
+"en": "That decorative item once belonged\\nto {STR_VAR_1}.\\pDo you want it?"
+},
+{
+"en": "Uh… Wait a second. You don't have a\\nsingle piece of decoration!"
+},
+{
+"en": "Okay, pick the decoration that you'll\\ntrade to me."
+},
+{
+"en": "You won't trade with me?\\nI feel unwanted…"
+},
+{
+"en": "You've got all the {STR_VAR_2}S that can\\nbe stored. You've no room for this."
+},
+{
+"en": "Okay, so we'll trade my {STR_VAR_3}\\nfor your {STR_VAR_2}?"
+},
+{
+"en": "That piece of decoration is in use.\\nYou can't trade it."
+},
+{
+"en": "Then we'll trade!\\nI'll send my decoration to your PC."
+},
+{
+"en": "Oops! Sorry! That's a really rare\\npiece of decoration.\\lI can't trade that one away!\\pCan I interest you in something else?"
+},
+{
+"en": "I'm the STORYTELLER.\\nI'll tell you tales of legendary\\lTRAINERS.\\pWill you hear my tale?"
+},
+{
+"en": "I know of these legends.\\nWhich tale will you have me tell?"
+},
+{
+"en": "But, I know of no legendary TRAINERS.\\nHence, I know no tales.\\pWhere does one find a TRAINER worthy\\nof a legendary tale?"
+},
+{
+"en": "What's that?!\\nYou… You…\\p{STR_VAR_2}\\n{STR_VAR_1} time(s)?!\\pThat is indeed magnificent!\\nIt's the birth of a new legend!"
+},
+{
+"en": "It gets me thinking, could there be\\nother TRAINERS with more impressive\\llegends awaiting discovery?"
+},
+{
+"en": "Are you a TRAINER?\\pThen tell me, have you any tales that\\nare even remotely legendary?"
+},
+{
+"en": "Incidentally… Would you care to hear\\nanother legendary tale?"
+},
+{
+"en": "Hmm…\\nI'm not satisfied…\\pI wish you would bring me news worthy\\nof being called a legend."
+},
+{
+"en": "I wish more people would be interested\\nin hearing my epic tales of legendary\\lTRAINERS."
+},
+{
+"en": "The Save-Happy TRAINER"
+},
+{
+"en": "Saved the game"
+},
+{
+"en": "This is a tale of a TRAINER\\nnamed {STR_VAR_3}.\\pThis TRAINER saved the game\\n{STR_VAR_1} times!\\pA more cautious TRAINER than\\n{STR_VAR_3} one will never find!"
+},
+{
+"en": "The Trendsetter TRAINER"
+},
+{
+"en": "Started trends"
+},
+{
+"en": "This is a tale of a TRAINER\\nnamed {STR_VAR_3}.\\pThis TRAINER started new trends\\n{STR_VAR_1} times!\\p{STR_VAR_3} is setting trends for all\\nthe HOENN region!"
+},
+{
+"en": "The BERRY-Planting TRAINER"
+},
+{
+"en": "Planted BERRIES"
+},
+{
+"en": "This is a tale of a TRAINER\\nnamed {STR_VAR_3}.\\pThis TRAINER planted BERRIES\\n{STR_VAR_1} times!\\p{STR_VAR_3} is a legendary lover of\\nBERRIES!"
+},
+{
+"en": "The BIKE-Loving TRAINER"
+},
+{
+"en": "Traded BIKES"
+},
+{
+"en": "This is a tale of a TRAINER\\nnamed {STR_VAR_3}.\\pThis TRAINER swapped BIKES\\n{STR_VAR_1} times!\\p{STR_VAR_3} must love BIKES deeply\\nand passionately!"
+},
+{
+"en": "The Interviewed TRAINER"
+},
+{
+"en": "Got interviewed"
+},
+{
+"en": "This is a tale of a TRAINER\\nnamed {STR_VAR_3}.\\pThis TRAINER got interviewed\\n{STR_VAR_1} times!\\p{STR_VAR_3} must be a TRAINER who's\\nattracting much attention!"
+},
+{
+"en": "The Battle-Happy TRAINER"
+},
+{
+"en": "Battled"
+},
+{
+"en": "This is a tale of a TRAINER\\nnamed {STR_VAR_3}.\\pThis TRAINER battled {STR_VAR_1} times!\\p{STR_VAR_3} must be a TRAINER who can\\nnever refuse a chance to battle!"
+},
+{
+"en": "The POKéMON-Catching TRAINER"
+},
+{
+"en": "Caught POKéMON"
+},
+{
+"en": "This is a tale of a TRAINER\\nnamed {STR_VAR_3}.\\pThis TRAINER caught\\n{STR_VAR_1} POKéMON!\\p{STR_VAR_3} is a legendary catcher of\\nwild POKéMON!"
+},
+{
+"en": "The Fishing TRAINER"
+},
+{
+"en": "Caught POKéMON with a ROD"
+},
+{
+"en": "This is a tale of a TRAINER\\nnamed {STR_VAR_3}.\\pThis TRAINER caught\\n{STR_VAR_1} POKéMON while fishing!\\p{STR_VAR_3} is a legendary fishing\\nexpert!"
+},
+{
+"en": "The EGG-Warming TRAINER"
+},
+{
+"en": "Hatched EGGS"
+},
+{
+"en": "This is a tale of a TRAINER\\nnamed {STR_VAR_3}.\\pThis TRAINER hatched {STR_VAR_1} POKéMON\\nfrom EGGS!\\p{STR_VAR_3} is a legendary warmer\\nof EGGS!"
+},
+{
+"en": "The Evolver TRAINER"
+},
+{
+"en": "Evolved POKéMON"
+},
+{
+"en": "This is a tale of a TRAINER\\nnamed {STR_VAR_3}.\\pThis TRAINER made {STR_VAR_1} POKéMON\\nevolve!\\p{STR_VAR_3} is the ultimate evolver\\nof POKéMON!"
+},
+{
+"en": "The POKéMON CENTER-Loving TRAINER"
+},
+{
+"en": "Used POKéMON CENTERS"
+},
+{
+"en": "This is a tale of a TRAINER\\nnamed {STR_VAR_3}.\\pThis TRAINER healed POKéMON\\n{STR_VAR_1} times at POKéMON CENTERS!\\pThere could be no greater lover of\\nPOKéMON CENTERS than {STR_VAR_3}!"
+},
+{
+"en": "The Homebody TRAINER"
+},
+{
+"en": "Rested POKéMON at home"
+},
+{
+"en": "This is a tale of a TRAINER\\nnamed {STR_VAR_3}.\\pThis TRAINER healed POKéMON\\n{STR_VAR_1} times at home!\\pThere could be no more of a homebody\\nthan {STR_VAR_3}!"
+},
+{
+"en": "The SAFARI-Loving TRAINER"
+},
+{
+"en": "Entered the SAFARI ZONE"
+},
+{
+"en": "This is a tale of a TRAINER\\nnamed {STR_VAR_3}.\\pThis TRAINER went into the SAFARI ZONE\\n{STR_VAR_1} times!\\p{STR_VAR_3} is a TRAINER whose wild side\\nmust come out in the SAFARI ZONE!"
+},
+{
+"en": "The CUT-Frenzy TRAINER"
+},
+{
+"en": "Used CUT"
+},
+{
+"en": "This is a tale of a TRAINER\\nnamed {STR_VAR_3}.\\pThis TRAINER used CUT\\n{STR_VAR_1} times!\\p{STR_VAR_3} is a TRAINER who just must\\nlove to CUT!"
+},
+{
+"en": "The ROCK-SMASHING TRAINER"
+},
+{
+"en": "Smashed rocks"
+},
+{
+"en": "This is a tale of a TRAINER\\nnamed {STR_VAR_3}.\\pThis TRAINER used ROCK SMASH\\n{STR_VAR_1} times!\\p{STR_VAR_3} must be a TRAINER who\\ncan't leave a stone unsmashed!"
+},
+{
+"en": "The Move-Loving TRAINER"
+},
+{
+"en": "Moved the SECRET BASE"
+},
+{
+"en": "This is a tale of a TRAINER\\nnamed {STR_VAR_3}.\\pThis TRAINER moved the SECRET BASE\\n{STR_VAR_1} times!\\p{STR_VAR_3} is a TRAINER who loves\\nto move houses often!"
+},
+{
+"en": "The SPLASH-Happy TRAINER"
+},
+{
+"en": "Used SPLASH"
+},
+{
+"en": "This is a tale of a TRAINER\\nnamed {STR_VAR_3}.\\pThis TRAINER used SPLASH\\n{STR_VAR_1} times!\\p{STR_VAR_3} is a TRAINER who must love\\nSPLASHING around!"
+},
+{
+"en": "The Tenacious TRAINER"
+},
+{
+"en": "Resorted to using STRUGGLE"
+},
+{
+"en": "This is a tale of a TRAINER\\nnamed {STR_VAR_3}.\\pThis TRAINER had to rely on STRUGGLE\\n{STR_VAR_1} times!\\p{STR_VAR_3} is a tenacious TRAINER\\nwho never gives in to adversity!"
+},
+{
+"en": "The SLOT Champ"
+},
+{
+"en": "Won the jackpot on the SLOTS"
+},
+{
+"en": "This is a tale of a TRAINER\\nnamed {STR_VAR_3}.\\pThis TRAINER won the jackpot on\\nthe SLOTS {STR_VAR_1} times.\\p{STR_VAR_3} is a TRAINER who was lucky\\non the SLOTS!"
+},
+{
+"en": "The ROULETTE Champ"
+},
+{
+"en": "Had consecutive ROULETTE wins of"
+},
+{
+"en": "This is a tale of a TRAINER\\nnamed {STR_VAR_3}.\\pThis TRAINER won in ROULETTE\\n{STR_VAR_1} times in a row.\\p{STR_VAR_3} was lucky when the ball\\nbounced in ROULETTE!"
+},
+{
+"en": "The BATTLE TOWER Challenger"
+},
+{
+"en": "Took the BATTLE TOWER challenge"
+},
+{
+"en": "This is a tale of a TRAINER\\nnamed {STR_VAR_3}.\\pThis TRAINER took the BATTLE TOWER\\nchallenge {STR_VAR_1} times!\\p{STR_VAR_3} is a TRAINER who aspires\\nfor excellence in the BATTLE TOWER!"
+},
+{
+"en": "The Blend-Loving TRAINER"
+},
+{
+"en": "Made {POKEBLOCK}S"
+},
+{
+"en": "This is a tale of a TRAINER\\nnamed {STR_VAR_3}.\\pThis TRAINER made {POKEBLOCK}S\\n{STR_VAR_1} times!\\pThere is none better at using a BERRY\\nBLENDER than {STR_VAR_3}!"
+},
+{
+"en": "The CONTEST-Loving TRAINER"
+},
+{
+"en": "Entered CONTESTS"
+},
+{
+"en": "This is a tale of a TRAINER\\nnamed {STR_VAR_3}.\\pThis TRAINER entered CONTESTS\\n{STR_VAR_1} times!\\p{STR_VAR_3} must love showing off\\nPOKéMON to others!"
+},
+{
+"en": "The CONTEST Master"
+},
+{
+"en": "Won CONTESTS"
+},
+{
+"en": "This is a tale of a TRAINER\\nnamed {STR_VAR_3}.\\pThis TRAINER won CONTESTS\\n{STR_VAR_1} times!\\p{STR_VAR_3} must be an incredible\\nCONTEST master!"
+},
+{
+"en": "The Happy Shopper"
+},
+{
+"en": "Shopped"
+},
+{
+"en": "This is a tale of a TRAINER\\nnamed {STR_VAR_3}.\\pThis TRAINER bought items in shops\\n{STR_VAR_1} times!\\p{STR_VAR_3} must be one of those\\npeople who are born to shop."
+},
+{
+"en": "The Item-Finding TRAINER"
+},
+{
+"en": "Used an ITEMFINDER"
+},
+{
+"en": "This is a tale of a TRAINER\\nnamed {STR_VAR_3}.\\pThis TRAINER used an ITEMFINDER\\n{STR_VAR_1} times!\\p{STR_VAR_3} must enjoy scouring the\\nground for hidden items!"
+},
+{
+"en": "The Rain-Soaked TRAINER"
+},
+{
+"en": "Got rained on"
+},
+{
+"en": "This is a tale of a TRAINER\\nnamed {STR_VAR_3}.\\pThis TRAINER got soaked by rain\\n{STR_VAR_1} times!\\p{STR_VAR_3}'s charisma must even\\nattract rain!"
+},
+{
+"en": "The Avid POKéDEX Reader"
+},
+{
+"en": "Checked a POKéDEX"
+},
+{
+"en": "This is a tale of a TRAINER\\nnamed {STR_VAR_3}.\\pThis TRAINER checked a POKéDEX\\n{STR_VAR_1} times!\\p{STR_VAR_3} must love inspecting\\nPOKéMON in a POKéDEX!"
+},
+{
+"en": "The RIBBON Collector"
+},
+{
+"en": "Received RIBBONS"
+},
+{
+"en": "This is a tale of a TRAINER\\nnamed {STR_VAR_3}.\\pThis TRAINER received RIBBONS\\n{STR_VAR_1} times!\\p{STR_VAR_3} must be a TRAINER who\\nloves to collect RIBBONS!"
+},
+{
+"en": "The Ledge-Jumping TRAINER"
+},
+{
+"en": "Jumped down ledges"
+},
+{
+"en": "This is a tale of a TRAINER\\nnamed {STR_VAR_3}.\\pThis TRAINER jumped down ledges\\n{STR_VAR_1} times!\\pIf there's a ledge to be jumped,\\n{STR_VAR_3} can't ignore it!"
+},
+{
+"en": "The Legendary TV Viewer"
+},
+{
+"en": "Watched TV"
+},
+{
+"en": "This is a tale of a TRAINER\\nnamed {STR_VAR_3}.\\pThis TRAINER watched TV\\n{STR_VAR_1} times!\\p{STR_VAR_3} must love watching TV!"
+},
+{
+"en": "The Time-Conscious TRAINER"
+},
+{
+"en": "Checked the time"
+},
+{
+"en": "This is a tale of a TRAINER\\nnamed {STR_VAR_3}.\\pThis TRAINER checked the time\\n{STR_VAR_1} times!\\p{STR_VAR_3} must be a punctual TRAINER\\nwho's conscious of the time."
+},
+{
+"en": "The POKéMON LOTTERY Wizard"
+},
+{
+"en": "Won POKéMON LOTTERIES"
+},
+{
+"en": "This is a tale of a TRAINER\\nnamed {STR_VAR_3}.\\pThis TRAINER won POKéMON LOTTERIES\\n{STR_VAR_1} times!\\p{STR_VAR_3} must have many friends\\nto trade POKéMON with!"
+},
+{
+"en": "The DAY CARE-Using Trainer"
+},
+{
+"en": "Left POKéMON at the DAY CARE"
+},
+{
+"en": "This is a tale of a TRAINER\\nnamed {STR_VAR_3}.\\pThis TRAINER left POKéMON with the\\nDAY CARE {STR_VAR_1} times!\\p{STR_VAR_3} must be a real go-getter\\nwho raises POKéMON aggressively!"
+},
+{
+"en": "The CABLE CAR-Loving TRAINER"
+},
+{
+"en": "Rode the CABLE CAR"
+},
+{
+"en": "This is a tale of a TRAINER\\nnamed {STR_VAR_3}.\\pThis TRAINER rode the CABLE CAR\\n{STR_VAR_1} times!\\p{STR_VAR_3} must be a busy TRAINER\\nwho's up and down all the time!"
+},
+{
+"en": "The Hot Spring-Loving TRAINER"
+},
+{
+"en": "Bathed in hot springs"
+},
+{
+"en": "This is a tale of a TRAINER\\nnamed {STR_VAR_3}.\\pThis TRAINER bathed in hot springs\\n{STR_VAR_1} times!\\p{STR_VAR_3} must be a TRAINER with\\nbaby-smooth skin!"
+},
+{
+"en": "I'm GIDDY!\\nI have a scintillating story for you!\\pWould you like to hear my story?"
+},
+{
+"en": "Also, I was thinking…"
+},
+{
+"en": "That's about it, I think…\\pWe should chat again!\\nBye-bye!"
+},
+{
+"en": "Hi, I'm the BARD.\\nWould you like to hear my song?"
+},
+{
+"en": "Oh, what a moving song…\\nI wish I could play it for others…"
+},
+{
+"en": "So?\\nHow do you like my song?\\pBut I'm none too happy about\\nthe lyrics.\\pHow would you like to write some\\nnew lyrics for me?"
+},
+{
+"en": "Thank you kindly!\\nLet me sing it for you."
+},
+{
+"en": "Was that how you wanted your song\\nto go?"
+},
+{
+"en": "Okay! That's it, then.\\nI'll sing this song for a while."
+},
+{
+"en": "Hey, yo! They call me the HIPSTER.\\nI'll teach you what's hip and happening."
+},
+{
+"en": "But, hey, I taught you what's hip and\\nhappening already.\\pI'd like to spread the good word to\\nother folks."
+},
+{
+"en": "But, hey, you already know a lot about\\nwhat's hip and happening.\\pI've got nothing new to teach you!"
+},
+{
+"en": "Hey, have you heard about\\n“{STR_VAR_1}”?\\pWhat's it mean? Well…\\nAsk your daddy or mommy, okay?"
+}
+]

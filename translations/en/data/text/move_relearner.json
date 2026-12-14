@@ -1,0 +1,56 @@
+[
+{
+"en": "Hi, I'm the Move Relearner.\\nWould you like to learn new moves?"
+},
+{
+"en": "Level Up Moves"
+},
+{
+"en": "Egg Moves"
+},
+{
+"en": "TM Moves"
+},
+{
+"en": "Tutor Moves"
+},
+{
+"en": "See ya!"
+},
+{
+"en": "Is there anything else I may do for you?"
+},
+{
+"en": "Please choose your Pokémon."
+},
+{
+"en": "You have no Pokémon."
+},
+{
+"en": "Sorry…\\nBut an Egg can't learn moves."
+},
+{
+"en": "Sorry…\\pIt doesn't appear as if I have any move\\nI can teach that Pokémon."
+},
+{
+"en": "level up move"
+},
+{
+"en": "egg move"
+},
+{
+"en": "TM move"
+},
+{
+"en": "tutor move"
+},
+{
+"en": "move"
+},
+{
+"en": "Which {STR_VAR_3} should I teach?"
+},
+{
+"en": "Thank you for using our services.\\nPlease come again!"
+}
+]

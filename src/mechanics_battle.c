@@ -1,4 +1,5 @@
 #include "global.h"
+#include "field_combat.h"
 #include "battle.h"
 #include "battle_frontier.h"
 #include "battle_setup.h"
@@ -161,16 +162,6 @@ static void CB2_EndFacilityBattle(void)
     SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
 }
 
-static void Task_StartFacilityBattle(u8 taskId)
-{
-    if (IsBattleTransitionDone() == TRUE)
-    {
-        gMain.savedCallback = CB2_EndFacilityBattle;
-        SetMainCallback2(CB2_InitBattle);
-        DestroyTask(taskId);
-    }
-}
-
 // Starts a battle against TRAINER_BATTLE_PARAM.opponentA (a Battle Frontier
 // trainer), whose party is already in gParties[B_TRAINER_OPPONENT_A].
 // Script: follow with waitstate.
@@ -182,9 +173,7 @@ void Mechanics_StartFacilityBattle(void)
     gFacilityTrainerMons = gBattleFrontierMons;
     gBattleScripting.specialTrainerBattleType = FACILITY_BATTLE_TOWER;
     gBattleTypeFlags = BATTLE_TYPE_TRAINER | BATTLE_TYPE_BATTLE_TOWER;
-    CreateTask(Task_StartFacilityBattle, 1);
-    PlayMapChosenOrBattleBGM(0);
-    BattleTransition_StartOnField(GetSpecialBattleTransition(B_TRANSITION_GROUP_B_TOWER));
+    FieldCombat_StartLegacy(CB2_EndFacilityBattle); // on the map (src/field_combat.c)
 }
 
 // The Slateport Battle Tent's referee ---------------------------------------
@@ -226,11 +215,6 @@ static const u8 *const sRuleHelp[RULESET_COUNT + 1] =
         "POKéMON on the ground can't get status\n"
         "conditions, and DRAGON moves are weak."),
 };
-
-const u8 *Mechanics_GetRuleName(u8 ruleSet)
-{
-    return ruleSet <= RULESET_COUNT && sRuleNames[ruleSet] ? sRuleNames[ruleSet] : COMPOUND_STRING("");
-}
 
 // Script: VAR_0x8005 = RULESET_*. gStringVar4 = how it works.
 void Mechanics_GetRuleHelp(void)

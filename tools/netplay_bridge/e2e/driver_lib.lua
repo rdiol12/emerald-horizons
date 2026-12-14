@@ -79,7 +79,8 @@ function Driver.mb8(off) return E.read8(MB + off) end
 function Driver.mb16(off) return E.read16(MB + off) end
 function Driver.callback2() return E.read32(SYM.gMain + 4) & ~1 end
 function Driver.inOverworld() return Driver.callback2() == SYM.CB2_Overworld end
-function Driver.inBattle() return Driver.callback2() == SYM.BattleMainCB2 end
+-- The battle screen is gone (fights happen on the map): never in it.
+function Driver.inBattle() return SYM.BattleMainCB2 ~= nil and Driver.callback2() == SYM.BattleMainCB2 end
 function Driver.online() return Driver.mb8(0x009) == 2 end
 function Driver.remoteCount()
     local n = 0

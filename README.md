@@ -43,6 +43,13 @@ out.
 
 ![Another player walking around Oldale Town](docs/images/online-together.gif)
 
+**Battle other players right where you meet them.** Talk to someone and
+pick Battle: you each send a Pokémon out and fight it out on the map, both
+steering your own. It's a friendly match, so your party is back to how it
+was afterwards, and the result goes on the ladder.
+
+![Two players battling in Oldale Town](docs/images/field-combat-pvp.gif)
+
 ## Talk to each other
 
 Say something and it pops up in a speech balloon over your head, emoji
@@ -67,6 +74,22 @@ ship takes you to **Solmara**, a whole second region, starting at Port
 Solace.
 
 ![A tour of the new maps](docs/images/areas-tour.gif)
+
+In the middle of Oldale Square stands a big Hanukkah menorah with all nine
+candles lit, and in front of it three memorial stones and yellow ribbons in
+memory of October 7, 2023: one for the day, one for Yossi Tahar, and one
+with some of the names.
+
+![The menorah and the October 7 memorial in Oldale Square](docs/images/oldale-menorah.gif)
+
+A guide by the stones takes you to the Nova festival memorial grove, made
+like the real memorial site near Re'im. In a dusty field ringed by trees,
+24 of the people murdered there each have their own memorial, a symbol of
+their faith with red anemones at its foot, and reading it tells their story.
+There's also a circle of red flowers, the concrete shelter covered in
+posters, and a cloth of forty butterflies for those taken hostage.
+
+![The Nova festival memorial grove](docs/images/nova-memorial.gif)
 
 ## New Pokémon
 
@@ -107,8 +130,26 @@ small ponds freeze over until you can walk on them.
 
 ![Rain, sandstorm, wind and a frozen pond](docs/images/alive-weather-more.gif)
 
+Frozen ponds are real ice: take one step and you slide all the way across.
+Ponds only freeze once you can Surf, so they never open a shortcut early.
+
+![Sliding across a frozen pond](docs/images/alive-ice-ponds.gif)
+
 The seasons change the whole map too, from cherry blossom in spring to
 snow in winter, and day turns into night.
+
+## Play in English, Hebrew or Arabic
+
+A new game starts by asking for a language: English, עברית or العربية. The whole
+game is translated, from Birch's welcome to every map's dialogue, menus, battle
+messages, Pokédex entries, moves and items. Hebrew and Arabic read right to left,
+and Arabic letters join the way they should.
+
+![Choosing a language](docs/images/language-menu.gif)
+![The game in Hebrew](docs/images/language-hebrew.gif)
+![The game in Arabic](docs/images/language-arabic.gif)
+
+Translations live in `translations/` (see its README for how to fix or add one).
 
 ## Lots more to do
 

@@ -1,0 +1,13 @@
+{
+"I track the storms that drift\\nacross HOENN, one place an hour.\\pI can forecast where they'll be,\\nbut I need readings from inside!\\pWill you chase the weather for\\nthe lab?": "أتتبع العواصف التي تجوب هوين، مكانا واحدا كل ساعة.\\pأستطيع توقع أماكنها، لكنني أحتاج إلى قراءات من الداخل!\\pهل ستطارد الطقس من أجل المختبر؟",
+"Wonderful! Just stand in a storm's\\nweather and your POKéNAV takes a\\lreading, one an hour.\\pRain, thunderstorms, sandstorms\\nand snow! Bring them to me.": "رائع! قف في طقس العاصفة وسيأخذ بوكي ناف قراءة، واحدة كل ساعة.\\pمطر وعواصف رعدية وعواصف رملية وثلج! أحضرها لي.",
+"Ah, our {STR_VAR_1}! Out\\nchasing storms?": "آه، {STR_VAR_1} لدينا! هل تطارد العواصف؟",
+"What do you need?": "ماذا تحتاج؟",
+"FORECAST": "التوقعات",
+"REPORT READINGS": "سلم القراءات",
+"Readings handed in: {STR_VAR_1}.\\nThat's {STR_VAR_2} Research Points!": "القراءات المسلمة: {STR_VAR_1}.\\pهذه {STR_VAR_2} نقطة بحث!",
+"And you've logged every kind of\\nweather! 10 bonus points!": "وسجلت كل أنواع الطقس! 10 نقاط إضافية!",
+"Your lab rank is now\\n{STR_VAR_3}! Take this, too.": "رتبة مختبرك الآن {STR_VAR_3}!\\pخذ هذا أيضا.",
+"No readings yet? Check the\\nFORECAST and go find a storm!": "لا قراءات بعد؟ تفقد التوقعات واذهب لتجد عاصفة!",
+"Watch the skies!": "راقب السماء!"
+}

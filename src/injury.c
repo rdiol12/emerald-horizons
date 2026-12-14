@@ -231,57 +231,6 @@ s32 Injury_ModifyStat(struct BoxPokemon *boxMon, u32 stat, s32 value)
     return value > 0 ? value : 1;
 }
 
-// Adds damage to a part. Returns TRUE if anything changed.
-static bool32 AddDamage(struct Pokemon *mon, u32 minPct, u32 maxPct)
-{
-    struct InjuryState st;
-    u32 species = GetMonData(mon, MON_DATA_SPECIES);
-    u32 part, avail, count, pick;
-
-    GetState(&mon->box, &st);
-    if (IsOpenWound(&st))
-        return FALSE; // Already as bad as it gets until treated.
-
-    if (st.part == INJURY_PART_NONE)
-    {
-        avail = GetSpeciesParts(species) & ~st.lost;
-        for (count = 0, part = INJURY_PART_EYE; part < INJURY_PART_COUNT; part++)
-            if (avail & INJURY_PART_BIT(part))
-                count++;
-        if (count == 0)
-            return FALSE;
-        pick = Random2() % count;
-        for (part = INJURY_PART_EYE; part < INJURY_PART_COUNT; part++)
-        {
-            if ((avail & INJURY_PART_BIT(part)) && pick-- == 0)
-                break;
-        }
-        st.part = part;
-        st.damage = 0;
-    }
-
-    st.damage += minPct + Random2() % (maxPct - minPct + 1);
-    st.damage -= st.damage % INJURY_DAMAGE_UNIT;
-    if (st.damage >= 100)
-    {
-        st.damage = 100;
-        st.lost |= INJURY_PART_BIT(st.part);
-    }
-    st.flags |= INJURY_FLAG_NOTIFY;
-    SetState(&mon->box, &st);
-    return TRUE;
-}
-
-static void AddScar(struct Pokemon *mon)
-{
-    u32 flags = GetMonData(mon, MON_DATA_INJURY_FLAGS);
-    if (!(flags & INJURY_FLAG_SCAR))
-    {
-        flags |= INJURY_FLAG_SCAR | INJURY_FLAG_NEW_SCAR;
-        SetMonData(mon, MON_DATA_INJURY_FLAGS, &flags);
-    }
-}
-
 void Injury_Set(struct Pokemon *mon, u32 part, u32 percent, u32 lostMask, u32 flags)
 {
     struct InjuryState st = { .part = part, .damage = percent, .lost = lostMask, .flags = flags };
@@ -293,55 +242,6 @@ void Injury_Set(struct Pokemon *mon, u32 part, u32 percent, u32 lostMask, u32 fl
 
 // ---------------------------------------------------------------------------
 // Battle
-
-static bool32 CanInjureInBattle(u32 battler)
-{
-#if TESTING
-    return FALSE;
-#else
-    // Roaming trainers' Pokémon get hurt too (src/rovers.c): both sides of a
-    // battle the player watches, and a rover the player battles.
-    if (Rovers_InjuresBattler(battler))
-        return TRUE;
-    if (!IsOnPlayerSide(battler))
-        return FALSE;
-    // Temporary or borrowed parties, replays and tutorials.
-    if (gBattleTypeFlags & (BATTLE_TYPE_SAFARI | BATTLE_TYPE_FRONTIER | BATTLE_TYPE_RECORDED | BATTLE_TYPE_RECORDED_LINK
-                          | BATTLE_TYPE_POKEDUDE | BATTLE_TYPE_FIRST_BATTLE | BATTLE_TYPE_CATCH_TUTORIAL
-                          | BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_TRAINER_HILL))
-        return FALSE;
-    if (GetBattlerParty(battler) != gParties[B_TRAINER_PLAYER])
-        return FALSE;
-    // In a link multi battle, only touch our own Pokémon.
-    if ((gBattleTypeFlags & BATTLE_TYPE_LINK) && (gBattleTypeFlags & BATTLE_TYPE_MULTI)
-     && GetBattlerMultiplayerId(battler) != GetMultiplayerId())
-        return FALSE;
-    return TRUE;
-#endif
-}
-
-// Random2() is used on purpose: it is not part of the battle RNG, so rolling
-// for our own Pokémon in a link battle can't desync the two games.
-void Injury_OnCriticalHit(u32 battler)
-{
-    struct Pokemon *mon;
-
-    if (!CanInjureInBattle(battler))
-        return;
-    mon = GetBattlerMon(battler);
-    if (Random2() % 100 < CRIT_INJURY_CHANCE)
-        AddDamage(mon, CRIT_DAMAGE_MIN, CRIT_DAMAGE_MAX);
-    if (Random2() % 100 < CRIT_SCAR_CHANCE)
-        AddScar(mon);
-}
-
-void Injury_OnBattlerFainted(u32 battler)
-{
-    if (!CanInjureInBattle(battler))
-        return;
-    if (Random2() % 100 < FAINT_INJURY_CHANCE)
-        AddDamage(GetBattlerMon(battler), FAINT_DAMAGE_MIN, FAINT_DAMAGE_MAX);
-}
 
 // ---------------------------------------------------------------------------
 // Field

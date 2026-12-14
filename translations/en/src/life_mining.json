@@ -1,0 +1,26 @@
+[
+{
+"en": "WALL"
+},
+{
+"en": "FOUND {STR_VAR_1}/{STR_VAR_2}"
+},
+{
+"en": "A: PICK  B: HAMMER  START: STOP\\nUncover the treasures before it falls!"
+},
+{
+"en": "You dug up {STR_VAR_1}!"
+},
+{
+"en": "The wall gave way…\\nNothing was dug up."
+},
+{
+"en": "You stopped digging.\\nNothing was dug up."
+},
+{
+"en": "Everything dug up! In the bag:"
+},
+{
+"en": "In the bag:"
+}
+]

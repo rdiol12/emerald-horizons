@@ -1197,6 +1197,20 @@ static const union AnimCmd *const sAnimTable_Inanimate[] = {
     [ANIM_STAY_STILL] = sAnim_StayStill,
 };
 
+// The menorah's candle flames flicker between two frames.
+static const union AnimCmd sAnim_MenorahFlicker[] =
+{
+    ANIMCMD_FRAME(0, 18),
+    ANIMCMD_FRAME(1, 14),
+    ANIMCMD_FRAME(0, 22),
+    ANIMCMD_FRAME(1, 10),
+    ANIMCMD_JUMP(0),
+};
+
+static const union AnimCmd *const sAnimTable_Menorah[] = {
+    [ANIM_STAY_STILL] = sAnim_MenorahFlicker,
+};
+
 static const union AnimCmd *const sAnimTable_QuintyPlump[] = {
     [ANIM_STD_FACE_SOUTH] = sAnim_QuintyPlumpFaceSouth,
     [ANIM_STD_FACE_NORTH] = sAnim_QuintyPlumpFaceNorth,

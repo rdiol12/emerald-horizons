@@ -1,0 +1,13 @@
+{
+"The minimum wager at this table\\nis {STR_VAR_1}. Do you want to play?": "الحد الأدنى للرهان على هذه الطاولة\\nهو {STR_VAR_1}. هل تريد اللعب؟",
+"Special rate table right now!": "طاولة بسعر خاص الآن!",
+"Place your wager with the + Control\\nPad, then press the A Button.": "ضع رهانك بواسطة لوحة التحكم +\\nثم اضغط الزر A.",
+"It's a hit!": "إصابة!",
+"Jackpot!": "الجائزة الكبرى!",
+"Nothing doing!": "لا شيء!",
+"You've won {STR_VAR_1} COINS!": "ربحت {STR_VAR_1} عملة!",
+"No COINS left…": "لم تبق عملات…",
+"Keep playing?": "هل تواصل اللعب؟",
+"The ROULETTE board will be cleared.": "سيتم مسح لوحة الروليت.",
+"Your COIN CASE is full!\\nCoins can be exchanged for prizes.": "علبة عملاتك ممتلئة!\\nيمكن استبدال العملات بجوائز."
+}

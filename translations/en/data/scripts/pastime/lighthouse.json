@@ -1,0 +1,26 @@
+[
+{
+"en": "I keep the harbor light. Ships come\\nin at night, and the rocks off this\\lisland have sunk many a careless one.\\pMy eyes aren't what they were.\\nCome back after dark, would you?\\lFrom seven in the evening."
+},
+{
+"en": "Ah, there you are. The ships will be\\ncoming in soon.\\pWill you keep the light for me\\ntonight?"
+},
+{
+"en": "Turn the beam LEFT and RIGHT. Hold it\\non a ship until her crew sees the\\lrocks and steers clear.\\pA ship left in the dark runs aground.\\nHere they come!"
+},
+{
+"en": "That's your best shift yet!"
+},
+{
+"en": "You guided {STR_VAR_1} ships past the rocks.\\nHere's your pay: ¥{STR_VAR_2}."
+},
+{
+"en": "Not one ship lost! A sailor left this\\nwith me for the keeper. It's yours."
+},
+{
+"en": "Thank you. Get some sleep now."
+},
+{
+"en": "You've done your shift for tonight.\\nCome back tomorrow night."
+}
+]

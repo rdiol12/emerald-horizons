@@ -1,0 +1,2021 @@
+[
+{
+"en": "A Ball that has\\ntraveled across\\nspace and time."
+},
+{
+"en": "A tool used for\\ncatching wild\\nPokémon."
+},
+{
+"en": "A good Ball with a\\nhigher catch rate\\nthan a Poké Ball."
+},
+{
+"en": "A better Ball with\\na higher catch rate\\nthan a Great Ball."
+},
+{
+"en": "The best Ball that\\ncatches a Pokémon\\nwithout fail."
+},
+{
+"en": "A rare Ball made\\nin commemoration\\nof some event."
+},
+{
+"en": "A remedial Ball\\nthat restores\\ncaught Pokémon."
+},
+{
+"en": "A Ball that works\\nwell on Water- and\\nBug-type Pokémon."
+},
+{
+"en": "A Ball that works\\nbetter on weaker\\nPokémon."
+},
+{
+"en": "A Ball that works\\nbetter at night\\nor in dark places."
+},
+{
+"en": "A Ball that gains\\npower in battles\\ntaking many turns."
+},
+{
+"en": "A Ball that works\\nbetter at the\\nstart of a battle."
+},
+{
+"en": "A Ball that works\\nbetter on Pokémon\\ncaught before."
+},
+{
+"en": "A cozy Ball that\\nmakes Pokémon\\nquickly friendly."
+},
+{
+"en": "A Ball that works\\nbetter on lower-\\nlevel Pokémon."
+},
+{
+"en": "A Ball that works\\nbetter on Pokémon\\nhooked by a Rod."
+},
+{
+"en": "A Ball that works\\nbetter on Moon\\nStone evolvers."
+},
+{
+"en": "A Ball that makes\\ncaught Pokémon\\nmore friendly."
+},
+{
+"en": "A Ball that works\\nbetter on the\\nopposite gender."
+},
+{
+"en": "A Ball that works\\nbetter on fast\\nPokémon."
+},
+{
+"en": "A Ball that works\\nbetter on very\\nheavy Pokémon."
+},
+{
+"en": "A special Ball that\\nis used only in the\\nSafari Zone."
+},
+{
+"en": "A special Ball that\\nis used in the Bug-\\nCatching Contest."
+},
+{
+"en": "A special Poké Ball\\nfor the Pal Park."
+},
+{
+"en": "A special Poké Ball\\ndesigned to catch\\nUltra Beasts."
+},
+{
+"en": "A rare Ball crafted\\nto commemorate a\\nspecial occasion."
+},
+{
+"en": "Restores the HP of\\na Pokémon by\\n20 points."
+},
+{
+"en": "Fully restores the\\nHP of a Pokémon."
+},
+{
+"en": "Fully restores the\\nHP and status of a\\nPokémon."
+},
+{
+"en": "Revives a fainted\\nPokémon with half\\nits HP."
+},
+{
+"en": "Revives a fainted\\nPokémon with all\\nits HP."
+},
+{
+"en": "A nutritious milk\\nthat restores HP\\nby 100 points."
+},
+{
+"en": "A bitter powder\\nthat heals all\\nstatus problems."
+},
+{
+"en": "A very bitter herb\\nthat revives a\\nfainted Pokémon."
+},
+{
+"en": "Heals a poisoned\\nPokémon."
+},
+{
+"en": "Heals a paralyzed\\nPokémon."
+},
+{
+"en": "Heals Pokémon\\nof a burn."
+},
+{
+"en": "Awakens a sleeping\\nPokémon."
+},
+{
+"en": "Heals all the\\nstatus problems of\\none Pokémon."
+},
+{
+"en": "Restores the PP\\nof a selected move\\nby 10."
+},
+{
+"en": "Fully restores the\\nPP of a selected\\nmove."
+},
+{
+"en": "Restores the PP\\nof all moves by 10."
+},
+{
+"en": "Fully restores the\\nPP of a Pokémon's\\nmoves."
+},
+{
+"en": "A 100% pure juice\\nthat restores HP\\nby 20 points."
+},
+{
+"en": "Fully revives and\\nrestores all\\nfainted Pokémon."
+},
+{
+"en": "A sweet chocolate\\nthat restores HP\\nby 20 points."
+},
+{
+"en": "A local specialty\\nthat heals all\\nstatus problems."
+},
+{
+"en": "Raises the base HP\\nof one Pokémon."
+},
+{
+"en": "Raises the base\\nAttack stat of one\\nPokémon."
+},
+{
+"en": "Raises the base\\nDefense stat of\\none Pokémon."
+},
+{
+"en": "Raises the base\\nSp. Atk stat of one\\nPokémon."
+},
+{
+"en": "Raises the base\\nSp. Def stat of one\\nPokémon."
+},
+{
+"en": "Raises the base\\nSpeed stat of one\\nPokémon."
+},
+{
+"en": "Raises the maximum\\nPP of a selected\\nmove."
+},
+{
+"en": "Raises the PP of a\\nmove to its maximum\\npoints."
+},
+{
+"en": "A capsule that\\nallows a Pokémon to\\nswitch Abilities."
+},
+{
+"en": "Changes a regular\\nAbility to a\\nrarer Ability."
+},
+{
+"en": "When smelled, it\\nraises Attack and\\nlowers Defense."
+},
+{
+"en": "When smelled, it\\nraises Attack and\\nlowers Sp. Atk."
+},
+{
+"en": "When smelled, it\\nraises Attack and\\nlowers Sp. Def."
+},
+{
+"en": "When smelled, it\\nraises Attack and\\nlowers Speed."
+},
+{
+"en": "When smelled, it\\nraises Defense and\\nlowers Attack."
+},
+{
+"en": "When smelled, it\\nraises Defense and\\nlowers Sp. Atk."
+},
+{
+"en": "When smelled, it\\nraises Defense and\\nlowers Sp. Def."
+},
+{
+"en": "When smelled, it\\nraises Defense and\\nlowers Speed."
+},
+{
+"en": "When smelled, it\\nraises Sp. Atk and\\nlowers Attack."
+},
+{
+"en": "When smelled, it\\nraises Sp. Atk and\\nlowers Defense."
+},
+{
+"en": "When smelled, it\\nraises Sp. Atk and\\nlowers Sp. Def."
+},
+{
+"en": "When smelled, it\\nraises Sp. Atk and\\nlowers Speed."
+},
+{
+"en": "When smelled, it\\nraises Sp. Def and\\nlowers Attack."
+},
+{
+"en": "When smelled, it\\nraises Sp. Def and\\nlowers Defense."
+},
+{
+"en": "When smelled, it\\nraises Sp. Def and\\nlowers Sp. Atk."
+},
+{
+"en": "When smelled, it\\nraises Sp. Def and\\nlowers Speed."
+},
+{
+"en": "When smelled, it\\nraises Speed and\\nlowers Attack."
+},
+{
+"en": "When smelled, it\\nraises Speed and\\nlowers Defense."
+},
+{
+"en": "When smelled, it\\nraises Speed and\\nlowers Sp. Atk."
+},
+{
+"en": "When smelled, it\\nraises Speed and\\nlowers Sp. Def."
+},
+{
+"en": "When smelled, it\\nmakes a Pokémon's\\nstats grow equally."
+},
+{
+"en": "Raises the level\\nof a Pokémon by\\none."
+},
+{
+"en": "Grants a very small\\namount of Exp. to\\na single Pokémon."
+},
+{
+"en": "Grants a small\\namount of Exp. to\\na single Pokémon."
+},
+{
+"en": "Grants a moderate\\namount of Exp. to\\na single Pokémon."
+},
+{
+"en": "Grants a large\\namount of Exp. to\\na single Pokémon."
+},
+{
+"en": "Grants a very large\\namount of Exp. to\\na single Pokémon."
+},
+{
+"en": "Raises the Dynamax\\nLevel of a single\\nPokémon by one."
+},
+{
+"en": "A glass flute that\\nawakens sleeping\\nPokémon."
+},
+{
+"en": "A glass flute that\\nsnaps Pokémon\\nout of confusion."
+},
+{
+"en": "A glass flute that\\nsnaps Pokémon\\nout of attraction."
+},
+{
+"en": "A glass flute that\\nkeeps away wild\\nPokémon."
+},
+{
+"en": "A glass flute that\\nlures wild Pokémon."
+},
+{
+"en": "Repels weak wild\\nPokémon for 100\\nsteps."
+},
+{
+"en": "Repels weak wild\\nPokémon for 200\\nsteps."
+},
+{
+"en": "Repels weak wild\\nPokémon for 250\\nsteps."
+},
+{
+"en": "Makes Pokémon more\\nlikely to appear\\nfor 100 steps."
+},
+{
+"en": "Makes Pokémon more\\nlikely to appear\\nfor 200 steps."
+},
+{
+"en": "Makes Pokémon more\\nlikely to appear\\nfor 250 steps."
+},
+{
+"en": "Use to escape\\ninstantly from a\\ncave or a dungeon."
+},
+{
+"en": "Raises the\\ncritical-hit ratio\\nduring one battle."
+},
+{
+"en": "Prevents stat\\nlowering when\\nused in battle."
+},
+{
+"en": "Use to flee from\\nany battle with\\na wild Pokémon."
+},
+{
+"en": "Mushrooms that\\nraise all stats\\nduring one battle."
+},
+{
+"en": "A beautiful bottle\\ncap that gives off\\na silver gleam."
+},
+{
+"en": "A beautiful bottle\\ncap that gives off\\na golden gleam."
+},
+{
+"en": "A nugget of pure\\ngold. Can be sold at\\na high price."
+},
+{
+"en": "A big nugget of\\ngold. Can be sold at\\na high price."
+},
+{
+"en": "A plain mushroom\\nthat would sell\\nat a cheap price."
+},
+{
+"en": "A rare mushroom\\nthat would sell at a\\nhigh price."
+},
+{
+"en": "Gives off a nice\\nfragrance. It would\\nsell at a high price."
+},
+{
+"en": "A pretty pearl\\nthat would sell at a\\ncheap price."
+},
+{
+"en": "A lovely large pearl\\nthat would sell at a\\nhigh price."
+},
+{
+"en": "Very large pearls\\nthat would sell at a\\nhigh price."
+},
+{
+"en": "Beautiful red sand.\\nCan be sold at a\\nhigh price."
+},
+{
+"en": "A red gem shard.\\nIt would sell for a\\nvery high price."
+},
+{
+"en": "A fallen shard of\\na comet. It would\\nsell at a high price."
+},
+{
+"en": "Salt obtained from\\ndeep inside the\\nShoal Cave."
+},
+{
+"en": "A seashell found\\ndeep inside the\\nShoal Cave."
+},
+{
+"en": "A shard from an\\nancient item. Can\\nbe sold cheaply."
+},
+{
+"en": "A lovely scale.\\nIt is coveted by\\ncollectors."
+},
+{
+"en": "A sweet honey that\\nattracts wild\\nPokémon when used."
+},
+{
+"en": "A bone for study\\nthat would sell at a\\nhigh price."
+},
+{
+"en": "A vital item. Voices\\ncan be heard from\\nit occasionally."
+},
+{
+"en": "A regular feather\\nthat has no effect\\non Pokémon."
+},
+{
+"en": "A copper coin used\\nby a civilization\\n3,000 years ago."
+},
+{
+"en": "A silver coin used\\nby a civilization\\n3,000 years ago."
+},
+{
+"en": "A gold coin used\\nby a civilization\\n3,000 years ago."
+},
+{
+"en": "A fragile vase made\\nby a civilization\\n3,000 years ago."
+},
+{
+"en": "A bracelet made\\nby a civilization\\n3,000 years ago."
+},
+{
+"en": "A stone figure made\\nby a civilization\\n3,000 years ago."
+},
+{
+"en": "A heavy crown made\\nby a civilization\\n3,000 years ago."
+},
+{
+"en": "An ornament that\\ndepicts a Pokémon\\nfrom Alola."
+},
+{
+"en": "A piece of an\\nancient marine\\nPokémon's seashell."
+},
+{
+"en": "A piece of an\\nancient marine\\nPokémon's shell."
+},
+{
+"en": "A stone containing\\nthe genes of an\\nancient Pokémon."
+},
+{
+"en": "A fossil of an\\nancient, seafloor-\\ndwelling Pokémon."
+},
+{
+"en": "A part of an\\nancient land\\nPokémon's collar."
+},
+{
+"en": "A part of an\\nancient land\\nPokémon's head."
+},
+{
+"en": "A part of an\\nancient sea\\nPokémon's back."
+},
+{
+"en": "A part of an\\nancient sky\\nPokémon's wing."
+},
+{
+"en": "A piece of an\\nancient land\\nPokémon's jaw."
+},
+{
+"en": "An impression of an\\nancient land\\nPokémon's skin sail."
+},
+{
+"en": "A fossil of an\\nancient, sky-\\nsoaring Pokémon."
+},
+{
+"en": "A fossil of an\\nancient, sea-\\ndwelling Pokémon."
+},
+{
+"en": "A fossil of an\\nancient, land-\\nroaming Pokémon."
+},
+{
+"en": "It appears to be\\nunsuitable for\\nthe soil."
+},
+{
+"en": "A red Apricorn.\\nIt assails your\\nnostrils."
+},
+{
+"en": "A blue Apricorn.\\nIt smells a bit\\nlike grass."
+},
+{
+"en": "A yellow Apricorn.\\nIt has a light,\\nrefreshing scent."
+},
+{
+"en": "A green Apricorn.\\nIt has an aromatic,\\nmysterious scent."
+},
+{
+"en": "A pink Apricorn.\\nIt has a nice,\\nsweet scent."
+},
+{
+"en": "A white Apricorn.\\nIt doesn't smell\\nlike anything."
+},
+{
+"en": "A black Apricorn.\\nIts scent is\\nindescribable."
+},
+{
+"en": "Throw one into a\\nden to attract a\\nDynamax Pokémon."
+},
+{
+"en": "A twig from a tree\\ncalled Galarica\\nthat grows in Galar."
+},
+{
+"en": "Rare ore that\\ncan be obtained on\\nthe Isle of Armor."
+},
+{
+"en": "Mysterious ore\\nobtained in\\nthe Max Lair."
+},
+{
+"en": "A Zigzagoon-print\\nMail to be held by\\na Pokémon."
+},
+{
+"en": "A Wingull-print\\nMail to be held by\\na Pokémon."
+},
+{
+"en": "A Pikachu-print\\nMail to be held by\\na Pokémon."
+},
+{
+"en": "A Magnemite-print\\nMail to be held by\\na Pokémon."
+},
+{
+"en": "A Slakoth-print\\nMail to be held by\\na Pokémon."
+},
+{
+"en": "A Wailmer-print\\nMail to be held by\\na Pokémon."
+},
+{
+"en": "Mail featuring a\\nsketch of the\\nholding Pokémon."
+},
+{
+"en": "A Duskull-print\\nMail to be held by\\na Pokémon."
+},
+{
+"en": "A Bellossom-print\\nMail to be held by\\na Pokémon."
+},
+{
+"en": "A gorgeous-print\\nMail to be held\\nby a Pokémon."
+},
+{
+"en": "Mail featuring the\\ndrawings of three\\nPokémon."
+},
+{
+"en": "Makes certain\\nspecies of Pokémon\\nevolve."
+},
+{
+"en": "A peculiar apple\\nthat makes certain\\nPokémon evolve."
+},
+{
+"en": "A peculiar teapot\\nthat makes certain\\nPokémon evolve."
+},
+{
+"en": "A cuff that\\nmakes Galarian\\nSlowpoke happy."
+},
+{
+"en": "A wreath that\\nmakes Galarian\\nSlowpoke happy."
+},
+{
+"en": "A strange scale\\nheld by Dragon-\\ntype Pokémon."
+},
+{
+"en": "A peculiar box made\\nby Silph Co."
+},
+{
+"en": "A protective item.\\nIt is loved by\\na certain Pokémon."
+},
+{
+"en": "A box of electric\\nenergy loved by\\na certain Pokémon."
+},
+{
+"en": "A box of magma\\nenergy loved by\\na certain Pokémon."
+},
+{
+"en": "A transparent\\ndevice overflowing\\nwith dubious data."
+},
+{
+"en": "A cloth imbued with\\nenergy loved by\\na certain Pokémon."
+},
+{
+"en": "A mysterious scale\\nthat makes certain\\nPokémon evolve."
+},
+{
+"en": "A soft and sweet\\ntreat loved by\\na certain Pokémon."
+},
+{
+"en": "A sachet with\\nperfumes loved by\\na certain Pokémon."
+},
+{
+"en": "Strawberry-shaped\\nsweet. When held by\\nMilcery, it's happy."
+},
+{
+"en": "A heart-shaped\\nsweet. When held by\\nMilcery, it's happy."
+},
+{
+"en": "A berry-shaped\\nsweet. When held by\\nMilcery, it's happy."
+},
+{
+"en": "A clover-shaped\\nsweet. When held by\\nMilcery, it's happy."
+},
+{
+"en": "A flower-shaped\\nsweet. When held by\\nMilcery, it's happy."
+},
+{
+"en": "A star-shaped\\nsweet. When held by\\nMilcery, it's happy."
+},
+{
+"en": "A ribbon-shaped\\nsweet. When held by\\nMilcery, it's happy."
+},
+{
+"en": "A wondrous hold\\nitem that prevents\\nevolution."
+},
+{
+"en": "Flower nectar that\\nchanges the form\\nof certain Pokémon."
+},
+{
+"en": "A held item that\\nraises the power of\\nFire-type moves."
+},
+{
+"en": "A held item that\\nraises the power of\\nWater-type moves."
+},
+{
+"en": "A held item that\\nboosts Electric-\\ntype moves."
+},
+{
+"en": "A held item that\\nraises the power of\\nGrass-type moves."
+},
+{
+"en": "A held item that\\nraises the power of\\nIce-type moves."
+},
+{
+"en": "A held item that\\nboosts Fighting-\\ntype moves."
+},
+{
+"en": "A held item that\\nraises the power of\\nPoison-type moves."
+},
+{
+"en": "A held item that\\nraises the power of\\nGround-type moves."
+},
+{
+"en": "A held item that\\nraises the power of\\nFlying-type moves."
+},
+{
+"en": "A held item that\\nboosts Psychic-\\ntype moves."
+},
+{
+"en": "A held item that\\nraises the power of\\nBug-type moves."
+},
+{
+"en": "A held item that\\nraises the power of\\nRock-type moves."
+},
+{
+"en": "A held item that\\nraises the power of\\nGhost-type moves."
+},
+{
+"en": "A held item that\\nraises the power of\\nDragon-type moves."
+},
+{
+"en": "A held item that\\nraises the power of\\nDark-type moves."
+},
+{
+"en": "A held item that\\nraises the power of\\nSteel-type moves."
+},
+{
+"en": "A held item that\\nraises the power of\\nFairy-type moves."
+},
+{
+"en": "Changes Techno\\nBlast to a\\nWater-type move."
+},
+{
+"en": "Changes Techno\\nBlast to an\\nElectric move."
+},
+{
+"en": "Changes Techno\\nBlast to a\\nFire-type move."
+},
+{
+"en": "Changes Techno\\nBlast to an\\nIce-type move."
+},
+{
+"en": "Contains Fire-\\ntype data. Changes\\nSilvally's type."
+},
+{
+"en": "Contains Water-\\ntype data. Changes\\nSilvally's type."
+},
+{
+"en": "Contains Electric-\\ntype data. Changes\\nSilvally's type."
+},
+{
+"en": "Contains Grass-\\ntype data. Changes\\nSilvally's type."
+},
+{
+"en": "Contains Ice-\\ntype data. Changes\\nSilvally's type."
+},
+{
+"en": "Contains Fighting-\\ntype data. Changes\\nSilvally's type."
+},
+{
+"en": "Contains Poison-\\ntype data. Changes\\nSilvally's type."
+},
+{
+"en": "Contains Ground-\\ntype data. Changes\\nSilvally's type."
+},
+{
+"en": "Contains Flying-\\ntype data. Changes\\nSilvally's type."
+},
+{
+"en": "Contains Psychic-\\ntype data. Changes\\nSilvally's type."
+},
+{
+"en": "Contains Bug-\\ntype data. Changes\\nSilvally's type."
+},
+{
+"en": "Contains Rock-\\ntype data. Changes\\nSilvally's type."
+},
+{
+"en": "Contains Ghost-\\ntype data. Changes\\nSilvally's type."
+},
+{
+"en": "Contains Dragon-\\ntype data. Changes\\nSilvally's type."
+},
+{
+"en": "Contains Dark-\\ntype data. Changes\\nSilvally's type."
+},
+{
+"en": "Contains Steel-\\ntype data. Changes\\nSilvally's type."
+},
+{
+"en": "Contains Fairy-\\ntype data. Changes\\nSilvally's type."
+},
+{
+"en": "A hero used this\\nsword to halt a\\nterrible disaster."
+},
+{
+"en": "A hero used this\\nshield to halt a\\nterrible disaster."
+},
+{
+"en": "A red, glowing orb\\nsaid to contain an\\nancient power."
+},
+{
+"en": "A blue, glowing orb\\nsaid to contain an\\nancient power."
+},
+{
+"en": "This stone enables\\nVenusaur to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nCharizard to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nBlastoise to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nBeedrill to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nPidgeot to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nAlakazam to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nSlowbro to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nGengar to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nKangaskhan to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nPinsir to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nGyarados to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nAerodactyl to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nMewtwo to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nAmpharos to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nSteelix to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nScizor to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nHeracross to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nHoundoom to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nTyranitar to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nSceptile to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nBlaziken to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nSwampert to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nGardevoir to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nSableye to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nMawile to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nAggron to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nMedicham to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nManectric to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nSharpedo to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nCamerupt to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nAltaria to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nBanette to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nAbsol to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nGlalie to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nSalamence to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nMetagross to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nLatias to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nLatios to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nLopunny to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nGarchomp to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nLucario to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nAbomasnow to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nGallade to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nAudino to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nDiancie to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nClefable to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nVictreebel to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nStarmie to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nDragonite to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nMeganium to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nFeraligatr to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nSkarmory to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nFroslass to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nEmboar to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nExcadrill to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nScolipede to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nScrafty to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nEelektross to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nChandelure to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nChesnaught to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nDelphox to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nGreninja to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nPyroar to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nFloette to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nMalamar to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nBarbaracle to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nDragalge to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nHawlucha to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nZygarde to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nDrampa to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nFalinks to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nHeatran to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nDarkrai to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nZeraora to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nRaichu to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nChimecho to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nStaraptor to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nGolurk to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nMeowstic to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nCrabominable to\\nMega in battle."
+},
+{
+"en": "This stone enables\\nGolisopod to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nMagearna to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nScovillain to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nBaxcalibur to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nTatsugiri to Mega\\nEvolve in battle."
+},
+{
+"en": "This stone enables\\nGlimmora to Mega\\nEvolve in battle."
+},
+{
+"en": "Boosts the power\\nof a Normal-\\ntype move once."
+},
+{
+"en": "Boosts the power\\nof a Fire-\\ntype move once."
+},
+{
+"en": "Boosts the power\\nof a Water-\\ntype move once."
+},
+{
+"en": "Boosts the power\\nof an Electric-\\ntype move once."
+},
+{
+"en": "Boosts the power\\nof a Grass-\\ntype move once."
+},
+{
+"en": "Boosts the power\\nof an Ice-\\ntype move once."
+},
+{
+"en": "Boosts the power\\nof a Fighting-\\ntype move once."
+},
+{
+"en": "Boosts the power\\nof a Poison-\\ntype move once."
+},
+{
+"en": "Boosts the power\\nof a Ground-\\ntype move once."
+},
+{
+"en": "Boosts the power\\nof a Flying-\\ntype move once."
+},
+{
+"en": "Boosts the power\\nof a Psychic-\\ntype move once."
+},
+{
+"en": "Boosts the power\\nof a Bug-\\ntype move once."
+},
+{
+"en": "Boosts the power\\nof a Rock-\\ntype move once."
+},
+{
+"en": "Boosts the power\\nof a Ghost-\\ntype move once."
+},
+{
+"en": "Boosts the power\\nof a Dragon-\\ntype move once."
+},
+{
+"en": "Boosts the power\\nof a Dark-\\ntype move once."
+},
+{
+"en": "Boosts the power\\nof a Steel-\\ntype move once."
+},
+{
+"en": "Boosts the power\\nof a Fairy-\\ntype move once."
+},
+{
+"en": "Upgrades Normal-\\ntype moves to\\nZ-Moves."
+},
+{
+"en": "Upgrades Fire-\\ntype moves to\\nZ-Moves."
+},
+{
+"en": "Upgrades Water-\\ntype moves to\\nZ-Moves."
+},
+{
+"en": "Upgrades Electric-\\ntype moves to\\nZ-Moves."
+},
+{
+"en": "Upgrades Grass-\\ntype moves to\\nZ-Moves."
+},
+{
+"en": "Upgrades Ice-\\ntype moves to\\nZ-Moves."
+},
+{
+"en": "Upgrades Fighting-\\ntype moves to\\nZ-Moves."
+},
+{
+"en": "Upgrades Poison-\\ntype moves to\\nZ-Moves."
+},
+{
+"en": "Upgrades Ground-\\ntype moves to\\nZ-Moves."
+},
+{
+"en": "Upgrades Flying-\\ntype moves to\\nZ-Moves."
+},
+{
+"en": "Upgrades Psychic-\\ntype moves to\\nZ-Moves."
+},
+{
+"en": "Upgrades Bug-\\ntype moves to\\nZ-Moves."
+},
+{
+"en": "Upgrades Rock-\\ntype moves to\\nZ-Moves."
+},
+{
+"en": "Upgrades Ghost-\\ntype moves to\\nZ-Moves."
+},
+{
+"en": "Upgrades Dragon-\\ntype moves to\\nZ-Moves."
+},
+{
+"en": "Upgrades Dark-\\ntype moves to\\nZ-Moves."
+},
+{
+"en": "Upgrades Steel-\\ntype moves to\\nZ-Moves."
+},
+{
+"en": "Upgrades Fairy-\\ntype moves to\\nZ-Moves."
+},
+{
+"en": "Upgrades Pikachu's\\nVolt Tackle\\nto a Z-Move."
+},
+{
+"en": "Upgrades Eevee's\\nLast Resort\\nto a Z-Move."
+},
+{
+"en": "Upgrades Snorlax's\\nGiga Impact\\nto a Z-Move."
+},
+{
+"en": "Upgrades Mew's\\nPsychic\\nto a Z-Move."
+},
+{
+"en": "Upgrades Decidueye\\nSpirit Shackle\\nto a Z-Move."
+},
+{
+"en": "Upgrade Incineroar\\nDarkest Lariat\\nto a Z-Move."
+},
+{
+"en": "Upgrade Primarina's\\nSparkling Aria\\nto a Z-Move."
+},
+{
+"en": "Upgrade Lycanroc's\\nStone Edge\\nto a Z-Move."
+},
+{
+"en": "Upgrades Mimikyu's\\nPlay Rough\\nto a Z-Move."
+},
+{
+"en": "Upgrades Kommo-o's\\nClanging Scales\\nto a Z-Move."
+},
+{
+"en": "Upgrade the tapu's\\nNature's Madness\\nto a Z-Move."
+},
+{
+"en": "Upgrade Solgaleo's\\nSunsteel Strike\\nto a Z-Move."
+},
+{
+"en": "Upgrades Lunala's\\nMoongeist Beam\\nto a Z-Move."
+},
+{
+"en": "Upgrade Marshadow\\nSpectral Thief\\nto a Z-Move."
+},
+{
+"en": "Upgrades Alolan\\nRaichu Thunderbolt\\nto a Z-Move."
+},
+{
+"en": "Upgrade Pikachu in\\na cap's Thunderbolt\\nto a Z-Move."
+},
+{
+"en": "Upgrade Necrozma's\\nPhoton Geyser\\nto a Z-Move."
+},
+{
+"en": "A held item that \\nboosts Cubone or\\nMarowak's Attack."
+},
+{
+"en": "A held item that\\nraises Chansey's\\ncritical-hit rate."
+},
+{
+"en": "A held item that\\nboosts Ditto's\\nDefense."
+},
+{
+"en": "A held item that\\nboosts Ditto's\\nSpeed."
+},
+{
+"en": "A held item that\\nboosts the Sp. Def\\nof Clamperl."
+},
+{
+"en": "A held item that\\nboosts the Sp. Atk\\nof Clamperl."
+},
+{
+"en": "Boosts Dialga's\\nDragon- and Steel-\\ntype moves."
+},
+{
+"en": "Boosts Palkia's\\nDragon- and Water-\\ntype moves."
+},
+{
+"en": "Boosts Giratina's\\nDragon- and Ghost-\\ntype moves."
+},
+{
+"en": "A held item that\\ncuts the\\nfoe's accuracy."
+},
+{
+"en": "An item that makes\\nthe holder move\\nslower than usual."
+},
+{
+"en": "Doubles money in\\nbattle if the\\nholder takes part."
+},
+{
+"en": "A held item that\\nhelps repel wild\\nPokémon."
+},
+{
+"en": "A held item that\\nraises Cool in\\nContests."
+},
+{
+"en": "A held item that\\nraises Beauty in\\nContests."
+},
+{
+"en": "A held item that\\nraises Cute in\\nContests."
+},
+{
+"en": "A held item that\\nraises Smart in\\nContests."
+},
+{
+"en": "A held item that\\nraises Tough in\\nContests."
+},
+{
+"en": "Promotes growth,\\nbut reduces\\nSpeed in battle."
+},
+{
+"en": "Promotes HP\\ngain, but cuts\\nSpeed in battle."
+},
+{
+"en": "Promotes Attack\\ngain, but cuts\\nSpeed in battle."
+},
+{
+"en": "Promotes Defense\\ngain, but cuts\\nSpeed in battle."
+},
+{
+"en": "Promotes Sp. Atk\\ngain, but cuts\\nSpeed in battle."
+},
+{
+"en": "Promotes Sp. Def\\ngain, but cuts\\nSpeed in battle."
+},
+{
+"en": "Promotes Speed\\ngain, but cuts\\nSpeed in battle."
+},
+{
+"en": "A held item that\\nraises the power of\\nNormal-type moves."
+},
+{
+"en": "Boosts Attack,\\nbut permits\\nonly one move."
+},
+{
+"en": "Boosts Sp. Atk,\\nbut permits\\nonly one move."
+},
+{
+"en": "Boosts Speed,\\nbut permits\\nonly one move."
+},
+{
+"en": "A bizarre orb that\\nburns the\\nholder in battle."
+},
+{
+"en": "A bizarre orb that\\nbadly poisons the\\nholder in battle."
+},
+{
+"en": "Extends rain\\nwhen the\\nholder summons it."
+},
+{
+"en": "Extends harsh\\nsunlight when the\\nholder summons it."
+},
+{
+"en": "Extends a\\nsandstorm when the\\nholder summons it."
+},
+{
+"en": "Extends hail or\\nsnow when the\\nholder summons it."
+},
+{
+"en": "Raises Defense on\\nElectric Terrain,\\nbut only once."
+},
+{
+"en": "Raises Sp. Def on\\nPsychic Terrain,\\nbut only once."
+},
+{
+"en": "Raises Sp. Def on\\nMisty Terrain,\\nbut only once."
+},
+{
+"en": "Raises Defense on\\nGrassy Terrain,\\nbut only once."
+},
+{
+"en": "Ups Sp. Atk if the\\nholder is hurt by\\na Water-type move."
+},
+{
+"en": "Ups Attack if the\\nholder is hurt by\\nan Electric move."
+},
+{
+"en": "Ups Sp. Def if the\\nholder is hurt by\\na Water-type move."
+},
+{
+"en": "Ups Attack if the\\nholder is hurt by\\nan Ice-type move."
+},
+{
+"en": "A held item that\\ncasts a glare to\\nreduce accuracy."
+},
+{
+"en": "A held item that\\nrestores any\\nlowered stat once."
+},
+{
+"en": "A held item that\\ngets Exp. Points\\nfrom battles."
+},
+{
+"en": "A held item that\\noccasionally allows\\nthe first strike."
+},
+{
+"en": "A held item that\\ncalms spirits and\\nfosters friendship."
+},
+{
+"en": "A held item that\\nmay cause flinching\\nwhen the foe is hit."
+},
+{
+"en": "A held item that\\nassures fleeing\\nfrom wild Pokémon."
+},
+{
+"en": "A held item that\\noccasionally\\nprevents fainting."
+},
+{
+"en": "A held item that\\nboosts Exp. Points\\nearned in battle."
+},
+{
+"en": "A held item that\\nimproves the\\ncritical-hit rate."
+},
+{
+"en": "A held item that\\ngradually restores\\nHP in battle."
+},
+{
+"en": "A held item that\\nrestores HP upon\\nstriking the foe."
+},
+{
+"en": "A magnifying lens\\nthat boosts the\\naccuracy of moves."
+},
+{
+"en": "A headband that\\nslightly boosts\\nphysical moves."
+},
+{
+"en": "Thick glasses that\\nslightly boost\\nspecial moves."
+},
+{
+"en": "A well-worn belt\\nthat boosts super\\neffective moves."
+},
+{
+"en": "Barrier moves\\nlike Light Screen\\nlast longer."
+},
+{
+"en": "Boosts moves, but\\ncuts HP when the\\nholder lands hits."
+},
+{
+"en": "Allows immediate\\nuse of a move that\\nrequires charging."
+},
+{
+"en": "If the holder has\\nfull HP, it endures\\none KO with 1 HP."
+},
+{
+"en": "Boosts accuracy if\\nthe holder moves\\nafter the foe."
+},
+{
+"en": "Boosts the power\\nof a move that is\\nused repeatedly."
+},
+{
+"en": "Cuts Speed and\\nmakes Ground moves\\nhit the holder."
+},
+{
+"en": "If the holder falls\\nin love, the foe\\ndoes too."
+},
+{
+"en": "Gradually restores\\nPoison-types' HP.\\nDamages all others."
+},
+{
+"en": "Multi-turn moves\\nlike Bind and Wrap\\nlast longer."
+},
+{
+"en": "Damages the holder\\neach turn. Latches\\non from contact."
+},
+{
+"en": "Enables the holder\\nto switch out\\nwithout fail."
+},
+{
+"en": "Boosts the amount\\nof HP restored from\\nHP-stealing moves."
+},
+{
+"en": "Ups the defensive\\nstats of Pokémon\\nthat can evolve."
+},
+{
+"en": "A light stone that\\nreduces the weight\\nof the holder."
+},
+{
+"en": "Damages foes that\\nmake contact with\\nthe holder."
+},
+{
+"en": "Makes the holder\\nfloat, but bursts\\nif hit by an attack."
+},
+{
+"en": "Foes that hit the\\nholder are removed\\nfrom the battle."
+},
+{
+"en": "Moves that have no\\neffect due to type\\nwill hit the holder."
+},
+{
+"en": "Boosts the power\\nof the holder's\\nbinding moves."
+},
+{
+"en": "If the holder is\\nhit, it will be\\nswitched out."
+},
+{
+"en": "If hit super\\neffectively, ups\\noffenses sharply."
+},
+{
+"en": "Boosts Sp. Def, but\\nprevents the use\\nof status moves."
+},
+{
+"en": "Protects from\\nweather damage,\\npowder and spores."
+},
+{
+"en": "This orb raises\\nSpeed if the holder\\nis intimidated."
+},
+{
+"en": "Extends terrain\\nduration when the\\nholder summons it."
+},
+{
+"en": "Protects from\\neffects triggered\\nby making contact."
+},
+{
+"en": "Raises Sp. Atk if\\nthe holder uses a\\nsound-based move."
+},
+{
+"en": "If the holder's\\nstats are lowered,\\nit'll be switched."
+},
+{
+"en": "Protects from the\\neffects of traps\\nset on the field."
+},
+{
+"en": "Sharply ups speed\\nif a move misses\\ndue to accuracy."
+},
+{
+"en": "Lowers the holder's\\nSpeed when Trick\\nRoom takes effect."
+},
+{
+"en": "Protects from the\\neffects of rain\\nand harsh sunlight."
+},
+{
+"en": "A held item that\\nheals paralysis\\nin battle."
+},
+{
+"en": "A held item that\\nawakens Pokémon\\nin battle."
+},
+{
+"en": "A held item that\\nheals poisoning\\nin battle."
+},
+{
+"en": "A held item that\\nheals a burn in\\nbattle."
+},
+{
+"en": "A held item that\\nrestores 10 PP in\\nbattle."
+},
+{
+"en": "A held item that\\nrestores 10 HP in\\nbattle."
+},
+{
+"en": "A held item that\\nheals confusion\\nin battle."
+},
+{
+"en": "A held item that\\nheals any status\\nproblem in battle."
+},
+{
+"en": "A held item that\\nrestores a little\\nHP in battle."
+},
+{
+"en": "Restores HP, but\\nconfuses if the\\nflavor is hated."
+},
+{
+"en": "{POKEBLOCK} ingredient.\\nPlant in loamy soil\\nto grow Razz."
+},
+{
+"en": "{POKEBLOCK} ingredient.\\nPlant in loamy soil\\nto grow Bluk."
+},
+{
+"en": "{POKEBLOCK} ingredient.\\nPlant in loamy soil\\nto grow Nanab."
+},
+{
+"en": "{POKEBLOCK} ingredient.\\nPlant in loamy soil\\nto grow Wepear."
+},
+{
+"en": "{POKEBLOCK} ingredient.\\nPlant in loamy soil\\nto grow Pinap."
+},
+{
+"en": "Makes a Pokémon\\nfriendly but lowers\\nbase HP."
+},
+{
+"en": "Makes a Pokémon\\nfriendly but lowers\\nbase Attack."
+},
+{
+"en": "Makes a Pokémon\\nfriendly but lowers\\nbase Defense."
+},
+{
+"en": "Makes a Pokémon\\nfriendly but lowers\\nbase Sp. Atk."
+},
+{
+"en": "Makes a Pokémon\\nfriendly but lowers\\nbase Sp. Def."
+},
+{
+"en": "Makes a Pokémon\\nfriendly but lowers\\nbase Speed."
+},
+{
+"en": "{POKEBLOCK} ingredient.\\nPlant in loamy soil\\nto grow Cornn."
+},
+{
+"en": "{POKEBLOCK} ingredient.\\nPlant in loamy soil\\nto grow Magost."
+},
+{
+"en": "{POKEBLOCK} ingredient.\\nPlant in loamy soil\\nto grow Rabuta."
+},
+{
+"en": "{POKEBLOCK} ingredient.\\nPlant in loamy soil\\nto grow Nomel."
+},
+{
+"en": "{POKEBLOCK} ingredient.\\nPlant in loamy soil\\nto grow Spelon."
+},
+{
+"en": "{POKEBLOCK} ingredient.\\nPlant in loamy soil\\nto grow Pamtre."
+},
+{
+"en": "{POKEBLOCK} ingredient.\\nPlant in loamy soil\\nto grow Watmel."
+},
+{
+"en": "{POKEBLOCK} ingredient.\\nPlant in loamy soil\\nto grow Durin."
+},
+{
+"en": "{POKEBLOCK} ingredient.\\nPlant in loamy soil\\nto grow Belue."
+},
+{
+"en": "A held item that\\nweakens one\\nNormal-type move."
+},
+{
+"en": "Weakens one\\nsupereffective\\nFire-type move."
+},
+{
+"en": "Weakens one\\nsupereffective\\nWater-type move."
+},
+{
+"en": "Weakens one\\nsupereffective\\nElectric move."
+},
+{
+"en": "Weakens one\\nsupereffective\\nGrass-type move."
+},
+{
+"en": "Weakens one\\nsupereffective\\nIce-type move."
+},
+{
+"en": "Weakens one\\nsupereffective\\nFighting move."
+},
+{
+"en": "Weakens one\\nsupereffective\\nPoison-type move."
+},
+{
+"en": "Weakens one\\nsupereffective\\nGround-type move."
+},
+{
+"en": "Weakens one\\nsupereffective\\nFlying-type move."
+},
+{
+"en": "Weakens one\\nsupereffective\\nPsychic-type move."
+},
+{
+"en": "Weakens one\\nsupereffective\\nBug-type move."
+},
+{
+"en": "Weakens one\\nsupereffective\\nRock-type move."
+},
+{
+"en": "Weakens one\\nsupereffective\\nGhost-type move."
+},
+{
+"en": "Weakens one\\nsupereffective\\nDragon-type move."
+},
+{
+"en": "Weakens one\\nsupereffective\\nDark-type move."
+},
+{
+"en": "Weakens one\\nsupereffective\\nSteel-type move."
+},
+{
+"en": "Weakens one\\nsupereffective\\nFairy-type move."
+},
+{
+"en": "A held item that\\nraises Attack in\\na pinch."
+},
+{
+"en": "A held item that\\nraises Defense in\\na pinch."
+},
+{
+"en": "A held item that\\nraises Speed in\\na pinch."
+},
+{
+"en": "A held item that\\nraises Sp. Atk in\\na pinch."
+},
+{
+"en": "A held item that\\nraises Sp. Def in\\na pinch."
+},
+{
+"en": "A held item that\\nups the critical-\\nhit rate in a pinch."
+},
+{
+"en": "A held item that\\nsharply raises a\\nstat in a pinch."
+},
+{
+"en": "Restores HP when\\nhit by a super\\neffective move."
+},
+{
+"en": "A held item that\\nboosts accuracy in\\na pinch."
+},
+{
+"en": "The holder gets\\nto move first just\\nonce in a pinch."
+},
+{
+"en": "If hit by a physical\\nmove, the foe will\\nalso take damage."
+},
+{
+"en": "If hit by a special\\nmove, the foe will\\nalso take damage."
+},
+{
+"en": "If hit by a physical\\nmove, it raises the\\nholder's Defense."
+},
+{
+"en": "If hit by a special\\nmove, it raises the\\nholder's Sp. Def."
+},
+{
+"en": "{POKEBLOCK} ingredient.\\nPlant in loamy soil\\nto grow a mystery."
+},
+{
+"en": "Powerful, but fails\\nif the user is\\nhit by the foe."
+},
+{
+"en": "Hooks and slashes\\nthe foe with long,\\nsharp claws."
+},
+{
+"en": "Generates an\\nultrasonic wave\\nthat may confuse."
+},
+{
+"en": "Raises Sp. Atk and\\nSp. Def by focusing\\nthe mind."
+},
+{
+"en": "A roar that makes\\nthe foe switch or\\nends the battle."
+},
+{
+"en": "Poisons the foe\\nwith a toxin that\\ngradually worsens."
+},
+{
+"en": "Bulks up the body\\nto raise both\\nAttack & Defense."
+},
+{
+"en": "Shoots 2 to 5 seeds\\nin a row to strike\\nthe foe."
+},
+{
+"en": "The type\\nvaries among\\ndifferent Pokémon."
+},
+{
+"en": "Boosts the power\\nof Fire-type moves\\nfor 5 turns."
+},
+{
+"en": "Creates a wall of\\nlight that reduces\\nspecial damage."
+},
+{
+"en": "Negates all damage,\\nbut may fail if used\\nin succession."
+},
+{
+"en": "Boosts the power\\nof Water-type\\nmoves for 5 turns."
+},
+{
+"en": "Recovers half the\\nHP of the damage \\nthis move inflicts."
+},
+{
+"en": "Guards allies from\\nstatus problems\\nfor 5 turns."
+},
+{
+"en": "The less the user\\nlikes you, the more\\npowerful this move."
+},
+{
+"en": "Absorbs sunlight in\\nthe 1st turn, then\\nattacks next turn."
+},
+{
+"en": "Slams the foe with\\na hard tail. It may\\nlower Defense."
+},
+{
+"en": "A powerful electric\\nattack that may\\ncause paralysis."
+},
+{
+"en": "Strikes the foe\\nwith a thunderbolt.\\nIt may paralyze."
+},
+{
+"en": "Causes a quake\\nthat hits all\\nother Pokémon."
+},
+{
+"en": "The more the user\\nlikes you, the more\\npowerful this move."
+},
+{
+"en": "Digs underground\\nthe 1st turn, then\\nstrikes next turn."
+},
+{
+"en": "A powerful psychic\\nattack that may\\nlower Sp. Def."
+},
+{
+"en": "Hurls a dark lump\\nat the foe. It may\\nlower Sp. Def."
+},
+{
+"en": "Destroys barriers\\nlike Light Screen\\nand causes damage."
+},
+{
+"en": "Creates illusory\\ncopies to raise\\nevasiveness."
+},
+{
+"en": "Creates a wall of\\nlight that weakens\\nphysical attacks."
+},
+{
+"en": "Zaps the foe with a\\njolt of electricity\\nthat never misses."
+},
+{
+"en": "Looses a stream of\\nfire that may burn\\nthe foe."
+},
+{
+"en": "Hurls sludge at the\\nfoe. It may poison\\nthe foe."
+},
+{
+"en": "Causes a sandstorm\\nthat hits\\nover 5 turns."
+},
+{
+"en": "A powerful fire\\nattack that may\\nburn the foe."
+},
+{
+"en": "Stops the foe from\\nmoving with rocks.\\nMay lower Speed."
+},
+{
+"en": "An extremely fast\\nattack that can't\\nbe avoided."
+},
+{
+"en": "Prevents the foe\\nfrom using the same\\nmove in a row."
+},
+{
+"en": "Boosts power when\\npoisoned, burned,\\nor paralyzed."
+},
+{
+"en": "Adds an effect to\\nattack depending\\non the location."
+},
+{
+"en": "The user sleeps for\\n2 turns to restore\\nhealth and status."
+},
+{
+"en": "Makes it tough for\\nthe opposite\\ngender to attack."
+},
+{
+"en": "While attacking,\\nit steals the\\nfoe's held item."
+},
+{
+"en": "Slams into the\\nfoe. This may\\nraise Defense."
+},
+{
+"en": "Switches Abilities\\nwith the foe on the\\nturn this is used."
+},
+{
+"en": "Steals the next\\nhealing or stat-\\nchanging move."
+},
+{
+"en": "Enables full-power\\nattack, but harshly\\nlowers Sp. Atk."
+},
+{
+"en": "Attacks the foe\\nwith sharp blades\\nor claws."
+},
+{
+"en": "Flies up on the\\nfirst turn, then\\nattacks next turn."
+},
+{
+"en": "Builds enormous\\npower, then slams\\nthe foe."
+},
+{
+"en": "Looses a powerful\\nblast of light that\\nlowers accuracy."
+},
+{
+"en": "A rock-crushingly\\ntough attack that\\nmay lower Defense."
+},
+{
+"en": "Dives underwater\\nthe 1st turn, then\\nattacks next turn."
+},
+{
+"en": "Increases the\\nchance of finding\\nPokémon Eggs."
+},
+{
+"en": "Increases the\\nchance of finding\\nShiny Pokémon."
+},
+{
+"en": "Increases the\\nchance of getting\\na critical catch."
+},
+{
+"en": "Increases the\\nExp. Points that\\nPokémon can get."
+},
+{
+"en": "Use to have Rotom\\nhop in and out of\\nthe devices listed."
+},
+{
+"en": "A flower given as\\nan expression of\\ngratitude."
+},
+{
+"en": "Returns a\\nPokémon back to\\nits original shape."
+},
+{
+"en": "A splicer that\\nfuses Kyurem and\\na certain Pokémon."
+},
+{
+"en": "An item to change\\nZygarde's forms."
+},
+{
+"en": "A bottle used to\\nseal a certain\\nPokémon long ago."
+},
+{
+"en": "Fuses or separates\\nNecrozma and\\nSolgaleo."
+},
+{
+"en": "Fuses or separates\\nNecrozma and\\nLunala."
+},
+{
+"en": "Unites or\\nseparates Calyrex\\nand its steed."
+},
+{
+"en": "Enables Pokémon\\nwith Mega Stones\\nto Mega Evolve."
+},
+{
+"en": "A ring that\\nenables Pokémon\\nto use Z-Power."
+},
+{
+"en": "Allows Pokémon to\\nDynamax when at\\na Power Spot."
+},
+{
+"en": "A folding bicycle\\nthat is faster than\\nthe Running Shoes."
+},
+{
+"en": "A folding bicycle\\nthat doubles your\\nspeed or better."
+},
+{
+"en": "A folding bicycle\\ncapable of jumps\\nand wheelies."
+},
+{
+"en": "Use by any body of\\nwater to fish for\\nwild Pokémon."
+},
+{
+"en": "A decent fishing\\nrod for catching\\nwild Pokémon."
+},
+{
+"en": "The best fishing\\nrod for catching\\nwild Pokémon."
+},
+{
+"en": "A device that\\nsignals an invisible\\nitem by sound."
+},
+{
+"en": "Can be viewed\\nanytime. Shows your\\npresent location."
+},
+{
+"en": "A rechargeable unit\\nthat flags battle-\\nready Trainers."
+},
+{
+"en": "A convenient case\\nthat holds TMs and\\nHMs."
+},
+{
+"en": "A convenient\\ncontainer that\\nholds Berries."
+},
+{
+"en": "Allows access to\\nthe Pokémon\\nStorage System."
+},
+{
+"en": "A case that holds\\nup to 9,999 Coins."
+},
+{
+"en": "Stores Berry\\nPowder made using\\na Berry Crusher."
+},
+{
+"en": "A tool used for\\nwatering Berries\\nand plants."
+},
+{
+"en": "A tool that can\\nsearch out Pokémon\\nhiding in grass."
+},
+{
+"en": "A case for holding\\n{POKEBLOCK}s made with\\na Berry Blender."
+},
+{
+"en": "A sack used to\\ngather and hold\\nvolcanic ash."
+},
+{
+"en": "A sweet-sounding\\nflute that awakens\\nPokémon."
+},
+{
+"en": "Stores information\\non famous people\\nfor instant recall."
+},
+{
+"en": "A TV set tuned to\\nan advice program\\nfor Trainers."
+},
+{
+"en": "The ticket required\\nfor sailing on a\\nferry."
+},
+{
+"en": "The ticket for a\\nferry to a distant\\nsouthern island."
+},
+{
+"en": "A ticket required\\nto board the ship\\nto Navel Rock."
+},
+{
+"en": "A ticket required\\nto board the ship\\nto Birth Island."
+},
+{
+"en": "A faded sea chart\\nthat shows the way\\nto a certain island."
+},
+{
+"en": "A letter to Steven\\nfrom the President\\nof the Devon Corp."
+},
+{
+"en": "A package that\\ncontains Devon's\\nmachine parts."
+},
+{
+"en": "Nifty goggles that\\nprotect eyes from\\ndesert sandstorms."
+},
+{
+"en": "A device by Devon\\nthat signals any\\nunseeable Pokémon."
+},
+{
+"en": "The key for New\\nMauville beneath\\nMauville City."
+},
+{
+"en": "A device found\\ninside the\\nAbandoned Ship."
+},
+{
+"en": "The key to the\\nstorage inside the\\nAbandoned Ship."
+},
+{
+"en": "A key that opens a\\ndoor inside the\\nAbandoned Ship."
+},
+{
+"en": "A rock that allows\\na certain Pokémon\\nto change Formes."
+},
+{
+"en": "A medal-like item in\\nthe same shape as\\nTeam Magma's mark."
+},
+{
+"en": "The pass required\\nfor entering\\nPokémon Contests."
+},
+{
+"en": "A parcel for Prof.\\nOak from a Pokémon\\nMart's clerk."
+},
+{
+"en": "The key to the\\nCinnabar Island\\nGym's entrance."
+},
+{
+"en": "A voucher for\\nobtaining a bicycle\\nfrom the Bike Shop."
+},
+{
+"en": "Gold dentures lost\\nby the Safari\\nZone's Warden."
+},
+{
+"en": "A card-type door\\nkey used in Silph\\nCo's office."
+},
+{
+"en": "An elevator key\\nused in Team\\nRocket's Hideout."
+},
+{
+"en": "Silph Co's scope\\nmakes unseeable\\nPokémon visible."
+},
+{
+"en": "A pass for ferries\\nbetween One, Two,\\nand Three Island."
+},
+{
+"en": "For ferries serving\\nVermilion and the\\nSevii Islands."
+},
+{
+"en": "A thirst-quenching\\ntea prepared by an\\nold lady."
+},
+{
+"en": "An exquisite, red-\\nglowing gem that\\nsymbolizes passion."
+},
+{
+"en": "A brilliant blue gem\\nthat symbolizes\\nhonesty."
+},
+{
+"en": "Guards the holder\\nfrom having its\\nAbility changed."
+},
+{
+"en": "Protects the\\nholder from\\nstat-lowering."
+},
+{
+"en": "Boosts punching\\nmoves and prevents\\ncontact with foes."
+},
+{
+"en": "Conceals the\\nholder from\\nadditional effects."
+},
+{
+"en": "The holder's\\nmultistrike moves\\nhit more times."
+},
+{
+"en": "A set of armor\\nthat makes certain\\nPokémon evolve."
+},
+{
+"en": "Ups the strength\\nof Pokémon with\\ncertain Abilities."
+},
+{
+"en": "A large bamboo\\nshoot. It's popular\\nwith gourmands."
+},
+{
+"en": "A dropped material\\nGimmighoul hoard\\nand treasure."
+},
+{
+"en": "A shard of a blade.\\nBisharp that head\\na group hold it."
+},
+{
+"en": "Mirrors a foe's\\nstat increases,\\nbut only once."
+},
+{
+"en": "A peculiar scroll\\nthat makes certain\\nPokémon evolve."
+},
+{
+"en": "When charged, it\\ncan cause Pokémon\\nto Terastallize."
+},
+{
+"en": "A small bamboo\\nshoot. It's popular\\nwith gourmands."
+},
+{
+"en": "Shards that may\\nform when a Tera\\nPokémon falls."
+},
+{
+"en": "A glowing gem that\\nallows Dialga\\nto change form."
+},
+{
+"en": "A glowing gem that\\nallows Giratina\\nto change form."
+},
+{
+"en": "A glowing gem that\\nallows Palkia\\nto change form."
+},
+{
+"en": "A black stone.\\nIt is loved by\\na certain Pokémon."
+},
+{
+"en": "A string exuding\\nenergy loved by\\ncertain Pokémon."
+},
+{
+"en": "A block of material.\\nIt is loved by\\na certain Pokémon."
+},
+{
+"en": "Sharply raises\\nAttack, but causes\\nlasting confusion."
+},
+{
+"en": "A peculiar teacup\\nthat makes certain\\nPokémon evolve."
+},
+{
+"en": "Allows Ogerpon to\\nwield the Rock\\ntype in battle."
+},
+{
+"en": "Allows Ogerpon to\\nwield the Water\\ntype in battle."
+},
+{
+"en": "Allows Ogerpon to\\nwield the Fire\\ntype in battle."
+},
+{
+"en": "A cake that causes\\na Pokémon to lose\\nall its base stats."
+},
+{
+"en": "Increases the\\nnumber of Tera\\nShards from raids."
+},
+{
+"en": "A peculiar metal\\nthat makes certain\\nPokémon evolve."
+},
+{
+"en": "A bitter powder\\nthat restores HP\\nby 20 points."
+},
+{
+"en": "A wooden toy in the\\nimage of a Pokémon.\\nIt can be sold."
+}
+]

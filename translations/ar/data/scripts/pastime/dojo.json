@@ -1,0 +1,16 @@
+{
+"Hoo-hah! Welcome to the BATTLE DOJO!\\pYou wear the {STR_VAR_1} belt and\\nhave {STR_VAR_2} Dojo Points.": "هو-ها! أهلا بك في دوجو المعارك!\\pأنت ترتدي حزام {STR_VAR_1} ولديك {STR_VAR_2} نقطة دوجو.",
+"Train, or learn a move?": "تدرب، أم تتعلم حركة؟",
+"TRAIN": "تدرب",
+"LEARN A MOVE": "تعلم حركة",
+"Five drills! Press A when the\\nneedle hits green. Hoo-hah!": "خمس تمارين! اضغط A عندما يصل المؤشر إلى الأخضر. هو-ها!",
+"You earned {STR_VAR_1} Dojo Points!\\nYou have {STR_VAR_2} now.": "ربحت {STR_VAR_1} نقطة دوجو!\\pلديك الآن {STR_VAR_2}.",
+"Splendid! You've earned the\\n{STR_VAR_3} belt!": "رائع! لقد ربحت حزام {STR_VAR_3}!",
+"That's three sessions today.\\nRest up and come back tomorrow!": "هذه ثلاث حصص اليوم.\\pارتح وعد غدا!",
+"Which move shall I teach?": "أي حركة أعلمك؟",
+"{STR_VAR_1} for {STR_VAR_3} Dojo Points.\\nAny {STR_VAR_2}-type Pokémon can\\llearn it. Which one?": "{STR_VAR_1} مقابل {STR_VAR_3} نقطة دوجو. يمكن لأي بوكيمون من نوع {STR_VAR_2} تعلمها. أيها تريد؟",
+"Hoo-hah! Use it well!": "هو-ها! استخدمها جيدا!",
+"{STR_VAR_1} is for the {STR_VAR_2}\\nbelt and up. Keep training!": "{STR_VAR_1} لحزام {STR_VAR_2} وما فوق. واصل التدرب!",
+"{STR_VAR_1} costs {STR_VAR_3} Dojo\\nPoints. Keep training!": "{STR_VAR_1} تكلف {STR_VAR_3} نقطة دوجو. واصل التدرب!",
+"Train hard! Hoo-hah!": "تدرب بجد! هو-ها!"
+}

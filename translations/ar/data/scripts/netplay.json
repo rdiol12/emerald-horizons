@@ -1,0 +1,21 @@
+{
+"What would you like to do\\nwith {STR_VAR_1}?": "ماذا تريد أن تفعل مع {STR_VAR_1}؟",
+"Trade": "تبادل",
+"Buy/Sell": "شراء/بيع",
+"Add friend": "إضافة صديق",
+"{STR_VAR_1} is now on your friend list!\\pSee where your friends are with\\nSTART {RIGHT_ARROW} ONLINE {RIGHT_ARROW} FRIENDS.": "{STR_VAR_1} أصبح في قائمة أصدقائك!\\pاعرف أين أصدقاؤك من START {RIGHT_ARROW} ONLINE {RIGHT_ARROW} FRIENDS.",
+"Your friend list is full.\\nRemove someone first.": "قائمة أصدقائك ممتلئة.\\pأزل أحدهم أولا.",
+"The server didn't answer.": "الخادم لم يجب.",
+"Cancel": "إلغاء",
+"Waiting for {STR_VAR_1} to answer…\\nPress B to cancel.": "بانتظار رد {STR_VAR_1}…\\pاضغط B للإلغاء.",
+"{STR_VAR_1} can't right now.": "{STR_VAR_1} لا يستطيع الآن.",
+"{STR_VAR_1} wants to trade with you.\\nAccept?": "{STR_VAR_1} يريد التبادل معك.\\pهل تقبل؟",
+"Connecting…": "جار الاتصال…",
+"{STR_VAR_1} is no longer waiting.": "{STR_VAR_1} لم يعد ينتظر.",
+"Linking with the other player…": "جار الاتصال باللاعب الآخر…",
+"The link with the other player\\ncouldn't be made.": "تعذر الاتصال باللاعب الآخر.",
+"{STR_VAR_1} wants to make a deal\\nwith POKéMON or money. Accept?": "{STR_VAR_1} يريد عقد صفقة بالبوكيمون أو المال. هل تقبل؟",
+"MARKET BOARD\\nTrainers buy and sell POKéMON here.\\pPick JOIN ONLINE on the title menu\\nto use it.": "لوحة السوق\\pيشتري المدربون البوكيمون ويبيعونه هنا.\\pاختر JOIN ONLINE من قائمة العنوان لاستخدامها.",
+"The deal is done!": "تمت الصفقة!",
+"{STR_VAR_1} left the deal.": "{STR_VAR_1} غادر الصفقة."
+}

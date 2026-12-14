@@ -1,0 +1,77 @@
+[
+{
+"en": "ROUTE 109"
+},
+{
+"en": "South of SLATEPORT the sand runs\\nto the sea. Dig where it meets\\lthe water on the east side!"
+},
+{
+"en": "ROUTE 132"
+},
+{
+"en": "Out where the currents run east\\nfrom PACIFIDLOG lies a lone isle.\\lDig on its sandy shore!"
+},
+{
+"en": "ROUTE 134"
+},
+{
+"en": "Between PACIFIDLOG and SLATEPORT\\nthe water runs fast past a strip\\lof sand. Dig there, by the rocks!"
+},
+{
+"en": "“To whoever finds this: I am Captain\\nMarlow. I've hidden my treasures\\lwhere no one will look.”"
+},
+{
+"en": "“My crew wanted to spend it all. So I\\ntore the maps up and gave them to\\lthe sea. Let the sea decide!”"
+},
+{
+"en": "“The sand south of the port is soft.\\nA good place to hide a necklace\\lof pearls, I thought.”"
+},
+{
+"en": "“That's the first map whole, if the\\nsea has been kind. Dig, friend!”"
+},
+{
+"en": "“The currents near PACIFIDLOG nearly\\ntook my ship. I found an island\\lthere that no chart shows.”"
+},
+{
+"en": "“My WAILMER pulled the boat ashore.\\nI buried a nugget the size of my\\lfist in the sand.”"
+},
+{
+"en": "“If you're reading this, you're as\\nstubborn as I am. Good.”"
+},
+{
+"en": "“Two maps whole! My old crew never\\ngot this far.”"
+},
+{
+"en": "“The last treasure is the best: a\\nshard of a comet that fell the\\lnight my daughter was born.”"
+},
+{
+"en": "“I hid it near home, between the\\ntwo ports, where the water runs\\lfast.”"
+},
+{
+"en": "“I'm too old to sail now. I watch\\nthe sea from my porch and think\\lof the friend who will find it.”"
+},
+{
+"en": "“The last piece! Go, and may the\\nsea be calm for you.  MARLOW”"
+},
+{
+"en": "Map "
+},
+{
+"en": "{COLOR GREEN}{SHADOW LIGHT_GREEN}DUG UP"
+},
+{
+"en": "Bottle today{CLEAR_TO 112}"
+},
+{
+"en": "No more"
+},
+{
+"en": "Found"
+},
+{
+"en": "{COLOR GREEN}{SHADOW LIGHT_GREEN}On a beach"
+},
+{
+"en": "Bottles wash up on the beaches"
+}
+]

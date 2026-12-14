@@ -1,0 +1,5 @@
+{
+"{STR_VAR_1} ate the\\n{STR_VAR_2}.{PAUSE_UNTIL_PRESS}": "أكل {STR_VAR_1}\\n{STR_VAR_2}.{PAUSE_UNTIL_PRESS}",
+"{STR_VAR_1} happily ate the\\n{STR_VAR_2}.{PAUSE_UNTIL_PRESS}": "أكل {STR_VAR_1}\\n{STR_VAR_2} بسعادة.{PAUSE_UNTIL_PRESS}",
+"{STR_VAR_1} disdainfully ate the\\n{STR_VAR_2}.{PAUSE_UNTIL_PRESS}": "أكل {STR_VAR_1}\\n{STR_VAR_2} باشمئزاز.{PAUSE_UNTIL_PRESS}"
+}

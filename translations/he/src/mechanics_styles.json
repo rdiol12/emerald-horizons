@@ -1,0 +1,7 @@
+{
+"TYPE": "סוג",
+"AGILE": "זריז",
+"STRONG": "חזק",
+"{B_ATK_NAME_WITH_PREFIX} moves in AGILE style!\\nIt's quick, but lighter!": "{B_ATK_NAME_WITH_PREFIX} נע בסגנון זריז!\\nמהיר, אבל קל יותר!",
+"{B_ATK_NAME_WITH_PREFIX} moves in STRONG style!\\nIt's slow, but it hits hard!": "{B_ATK_NAME_WITH_PREFIX} נע בסגנון חזק!\\nאיטי, אבל מכה חזק!"
+}

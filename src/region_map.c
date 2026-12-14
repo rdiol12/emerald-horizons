@@ -1,4 +1,5 @@
 #include "global.h"
+#include "rtl_text.h"
 #include "main.h"
 #include "text.h"
 #include "menu.h"
@@ -1904,7 +1905,7 @@ u8 *GetMapName(u8 *dest, mapsec_u16_t regionMapId, u16 padLength)
     }
     else if (regionMapId < MAPSEC_NONE)
     {
-        str = StringCopy(dest, gRegionMapEntries[regionMapId].name);
+        str = StringCopy(dest, TranslateText(gRegionMapEntries[regionMapId].name));
     }
     else
     {

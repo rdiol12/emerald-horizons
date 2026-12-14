@@ -1,0 +1,13 @@
+{
+"INVERSE": "הפוך",
+"TRICK ROOM": "חדר תעלול",
+"NO ITEMS": "בלי חפצים",
+"WONDER ROOM": "חדר פלא",
+"MISTY FIELD": "שדה ערפל",
+"INVERSE rules turn the type chart\\naround. Super effective becomes not\\lvery effective, and the other way.\\pImmunities become weaknesses, too!\\nFIRE burns right through WATER here.": "חוקי ההפוך הופכים את טבלת הסוגים.\\nיעיל במיוחד הופך ללא יעיל במיוחד,\\nוההפך.\\pגם חסינויות הופכות לחולשות!\\nאש שורפת ישר דרך מים כאן.",
+"TRICK ROOM rules twist the battlefield\\nfor the whole battle.\\pThe slowest POKéMON move first!": "חוקי חדר תעלול מעוותים את שדה הקרב\\nלמשך כל הקרב.\\pהפוקימון האיטיים ביותר זזים ראשונים!",
+"NO ITEMS rules put a MAGIC ROOM over\\nthe whole battle.\\pHeld items don't work, and nobody\\nmay use the BAG.": "חוקי בלי חפצים מציבים חדר קסם\\nמעל כל הקרב.\\pחפצים מוחזקים לא פועלים, ואיש\\nלא רשאי להשתמש בתיק.",
+"WONDER ROOM rules last the whole\\nbattle.\\pEvery POKéMON's DEFENSE and SP. DEF\\nare swapped!": "חוקי חדר פלא נמשכים לאורך כל\\nהקרב.\\pההגנה וההגנה המיוחדת של כל\\nפוקימון מוחלפות!",
+"MISTY FIELD rules cover the ground in\\nmist for the whole battle.\\pPOKéMON on the ground can't get status\\nconditions, and DRAGON moves are weak.": "חוקי שדה ערפל מכסים את הקרקע\\nבערפל לאורך כל הקרב.\\pפוקימון על הקרקע לא יכולים לקבל\\nמצבים מיוחדים, ומהלכי דרקון חלשים.",
+" {COLOR GREEN}WON": " {COLOR GREEN}ניצח"
+}

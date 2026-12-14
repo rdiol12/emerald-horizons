@@ -1,0 +1,11 @@
+{
+"Welcome to the RULES HALL corner!\\nI referee battles with special rules.\\pWin under every rule set, and the\\nBATTLE TENT has a prize for you.\\pYour POKéMON are healed before and\\nafter, and nobody gains EXP.": "أهلا بك في ركن قاعة القواعد! أحكم المعارك ذات القواعد الخاصة.\\pاربح بكل مجموعة قواعد، وستجد جائزة لك في خيمة المعارك.\\pيتم علاج بوكيمونك قبل المعركة وبعدها، ولا أحد يكسب خبرة.",
+"Which rules will you battle under?": "بأي قواعد ستقاتل؟",
+"Ready to battle under these rules?": "هل أنت جاهز للقتال بهذه القواعد؟",
+"Your opponent is {STR_VAR_1}!\\n{STR_VAR_2} rules… Begin!": "خصمك هو {STR_VAR_1}!\\pقواعد {STR_VAR_2}… ابدأوا!",
+"The winner is {PLAYER}!\\nYou've mastered {STR_VAR_2} rules.": "الفائز هو {PLAYER}!\\pلقد أتقنت قواعد {STR_VAR_2}.",
+"You've won under every rule set!\\nHere's your prize.": "لقد فزت بكل مجموعات القواعد!\\pإليك جائزتك.",
+"An ABILITY PATCH switches a POKéMON\\nto its hidden ABILITY. Use it well!": "رقعة القدرة تحول البوكيمون إلى قدرته الخفية. استخدمها جيدا!",
+"That's the match! Rules like these\\ntake practice. Try again anytime.": "هذه هي المباراة! مثل هذه القواعد تحتاج إلى تدريب. حاول مجددا في أي وقت.",
+"The rules will be waiting!": "القواعد ستنتظرك!"
+}

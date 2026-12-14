@@ -794,7 +794,6 @@ static const struct WindowTemplate sWindowTemplate_InviteToActivity = {
 
 static const struct ListMenuItem sInviteToActivityMenuItems[] = {
     { sText_Greetings, ACTIVITY_CARD | LINK_GROUP_CAPACITY(0, 2)},
-    { sText_Battle,    ACTIVITY_BATTLE_SINGLE | IN_UNION_ROOM | LINK_GROUP_CAPACITY(0, 2)},
     { sText_Chat2,     ACTIVITY_CHAT | IN_UNION_ROOM | LINK_GROUP_CAPACITY(0, 2)},
     { sText_Exit,      ACTIVITY_NONE | IN_UNION_ROOM }
 };

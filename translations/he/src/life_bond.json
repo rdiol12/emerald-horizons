@@ -1,0 +1,18 @@
+{
+"Pet it to\\nmake friends!": "ליטוף ייצור\\nחברות!",
+"Bond growing.\\nKeep at it!": "הקשר מתחזק.\\nכך ממשיכים!",
+"Next heart: may\\nhang on with 1 HP.": "לב הבא: אולי ישרוד\\nעם 1 HP.",
+"May hang on\\nwith 1 HP.": "אולי ישרוד\\nעם 1 HP.",
+"More EXP, may\\nshake off status.": "יותר ניסיון, אולי\\nינער מצב קשה.",
+"Best friends!\\nMore crits too.": "החברים הכי טובים!\\nגם יותר מכות קריטיות.",
+"Hold A and rub to pet. SELECT: treat.\\nL/R: switch Pokémon. B: done.": "החזק A ושפשף ללטף. SELECT: פינוק.\\nL/R: החלפת פוקימון. B: סיום.",
+"Pets left: {STR_VAR_2}\\nTreats left: {STR_VAR_3}": "ליטופים שנותרו: {STR_VAR_2}\\nפינוקים שנותרו: {STR_VAR_3}",
+"{STR_VAR_1} is happy, but it has had\\nenough petting for today.": "{STR_VAR_1} שמח, אבל זה\\nמספיק ליטופים להיום.",
+"{STR_VAR_1} leans into your hand!": "{STR_VAR_1} נשען על היד שלך!",
+"Treat: {LEFT_ARROW}{STR_VAR_2} x{STR_VAR_3}{RIGHT_ARROW}\\nA: give it  B: cancel": "פינוק: {LEFT_ARROW}{STR_VAR_2} x{STR_VAR_3}{RIGHT_ARROW}\\nA: לתת  B: ביטול",
+"{STR_VAR_1} is full. Try again\\ntomorrow!": "{STR_VAR_1} שבע. נסה שוב\\nמחר!",
+"{STR_VAR_1} loved the {STR_VAR_2}!\\nIt's its favorite flavor!": "{STR_VAR_1} אהב את {STR_VAR_2}!\\nזה הטעם האהוב עליו!",
+"{STR_VAR_1} ate the {STR_VAR_2},\\nbut it made a face.": "{STR_VAR_1} אכל את {STR_VAR_2},\\nאבל עשה פרצוף.",
+"{STR_VAR_1} happily ate\\nthe {STR_VAR_2}.": "{STR_VAR_1} אכל בשמחה\\nאת {STR_VAR_2}.",
+"You don't have any BERRIES to\\ngive as a treat.": "אין לך פירות יער\\nלתת כפינוק."
+}

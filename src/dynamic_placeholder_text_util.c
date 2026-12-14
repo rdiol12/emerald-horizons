@@ -1,4 +1,5 @@
 #include "global.h"
+#include "rtl_text.h"
 #include "text.h"
 #include "dynamic_placeholder_text_util.h"
 #include "string_util.h"
@@ -22,6 +23,7 @@ void DynamicPlaceholderTextUtil_SetPlaceholderPtr(u8 idx, const u8 *ptr)
 
 u8 *DynamicPlaceholderTextUtil_ExpandPlaceholders(u8 *dest, const u8 *src)
 {
+    src = TranslateText(src);
     while (*src != EOS)
     {
         if (*src != CHAR_DYNAMIC)
@@ -33,7 +35,7 @@ u8 *DynamicPlaceholderTextUtil_ExpandPlaceholders(u8 *dest, const u8 *src)
             src++;
             if (sStringPointers[*src] != NULL)
             {
-                dest = StringCopy(dest, sStringPointers[*src]);
+                dest = StringCopy(dest, TranslateText(sStringPointers[*src]));
             }
             src++;
         }

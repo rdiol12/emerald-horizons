@@ -97,6 +97,15 @@ void SafariZoneRetirePrompt(void)
     ScriptContext_SetupScript(SafariZone_EventScript_RetirePrompt);
 }
 
+// After a real-time fight in the Safari Zone (src/field_combat.c).
+void SafariZone_OnFieldCombatEnd(void)
+{
+    if (gBattleOutcome == B_OUTCOME_CAUGHT)
+        sSafariZoneCaughtMons++;
+    if (gNumSafariBalls == 0)
+        ScriptContext_SetupScript(SafariZone_EventScript_OutOfBalls);
+}
+
 void CB2_EndSafariBattle(void)
 {
     sSafariZonePkblkUses += gBattleResults.pokeblockThrows;

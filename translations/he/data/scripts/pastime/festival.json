@@ -1,0 +1,9 @@
+{
+"Welcome to the {STR_VAR_1}!\\pVisit the three stalls around town\\nand get a stamp at each one.\\pYour card has {STR_VAR_2} of 3 stamps.\\nBring me a full card for a prize!": "ברוך הבא ל{STR_VAR_1}!\\pבקר בשלוש הדוכנים ברחבי העיירה וקבל חותמת בכל אחד.\\pבכרטיס שלך יש {STR_VAR_2} מתוך 3 חותמות. הבא לי כרטיס מלא בשביל פרס!",
+"All three stamps! You've really\\nenjoyed the {STR_VAR_1}!": "כל שלוש החותמות! באמת נהנית מה{STR_VAR_1}!",
+"Thanks for coming! See you at the\\nnext festival!": "תודה שבאת! נתראה בפסטיבל הבא!",
+"Enjoy the {STR_VAR_1}!\\nSee you next season!": "תיהנה מה{STR_VAR_1}! נתראה בעונה הבאה!",
+"Happy {STR_VAR_2}!\\nHere, have {STR_VAR_1}!": "{STR_VAR_2} שמח!\\nהנה, קח {STR_VAR_1}!",
+"Your stamp card got a stamp!": "כרטיס החותמות שלך קיבל חותמת!",
+"You've got our stamp already.\\nEnjoy the festival!": "כבר יש לך את החותמת שלנו. תיהנה מהפסטיבל!"
+}

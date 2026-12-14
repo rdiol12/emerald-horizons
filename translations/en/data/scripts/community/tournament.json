@@ -1,0 +1,17 @@
+[
+{
+"en": "Sign up for the tournament?"
+},
+{
+"en": "Withdraw from the tournament?"
+},
+{
+"en": "You've withdrawn from the cup."
+},
+{
+"en": "See the bracket?"
+},
+{
+"en": "TOURNAMENT: {STR_VAR_2}\\pYour match against {STR_VAR_1} is ready!\\nFind them and challenge them."
+}
+]

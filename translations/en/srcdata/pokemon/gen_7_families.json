@@ -1,0 +1,876 @@
+[
+{
+"en": "Rowlet",
+"max": 10
+},
+{
+"en": "Grass Quill",
+"max": 12
+},
+{
+"en": "This wary Pokémon uses photosynthesis\\nto store up energy during the day, while\\nbecoming active at night. Silently it\\nglides, drawing near to its target."
+},
+{
+"en": "Dartrix",
+"max": 10
+},
+{
+"en": "Blade Quill",
+"max": 12
+},
+{
+"en": "A bit of a dandy, it spends its free time\\npreening its wings. Its preoccupation\\nwith any dirt on its plumage can leave\\nit unable to battle."
+},
+{
+"en": "Decidueye",
+"max": 10
+},
+{
+"en": "Arrow Quill",
+"max": 12
+},
+{
+"en": "Decidueye is cool and cautious.\\nIt fires arrow quills from its wings with\\nsuch precision, they can pierce a pebble\\nat distances of over a hundred yards."
+},
+{
+"en": "The air stored inside the rachises\\nof Decidueye's feathers insulates\\nthe Pokémon against Hisui's extreme\\ncold."
+},
+{
+"en": "Litten",
+"max": 10
+},
+{
+"en": "Fire Cat",
+"max": 12
+},
+{
+"en": "While grooming itself, it builds up fur\\ninside its stomach. It sets the fur alight\\nand spews fiery attacks, which change\\nbased on how it coughs."
+},
+{
+"en": "Torracat",
+"max": 10
+},
+{
+"en": "At its throat, it bears a bell of fire. The\\nbell rings brightly whenever this Pokémon\\nspits fire. With a single punch, it can bend\\nan iron bar right over."
+},
+{
+"en": "Incineroar",
+"max": 10
+},
+{
+"en": "Heel",
+"max": 12
+},
+{
+"en": "This Pokémon has a violent, selfish\\ndisposition. If it's not in the mood to\\nlisten, it will ignore its Trainer's orders\\nwith complete nonchalance."
+},
+{
+"en": "Popplio",
+"max": 10
+},
+{
+"en": "This Pokémon snorts body fluids from\\nits nose, blowing balloons to smash into\\nits foes. It practices diligently so it can\\nlearn to make big bubbles."
+},
+{
+"en": "Brionne",
+"max": 10
+},
+{
+"en": "Pop Star",
+"max": 12
+},
+{
+"en": "It cares deeply for its companions.\\nWhen its Trainer is feeling down, it\\nperforms a cheery dance with a sequence\\nof water balloons  to try and help."
+},
+{
+"en": "Primarina",
+"max": 10
+},
+{
+"en": "Soloist",
+"max": 12
+},
+{
+"en": "It controls its water balloons with song.\\nThe melody is learned from others of\\nits kind and is passed down from one\\ngeneration to the next."
+},
+{
+"en": "Pikipek",
+"max": 10
+},
+{
+"en": "Woodpecker",
+"max": 12
+},
+{
+"en": "This Pokémon feeds on berries, whose\\nleftover seeds become the ammunition for\\nthe attacks it fires off from its mouth.\\nIt uses holes in trees for nesting."
+},
+{
+"en": "Trumbeak",
+"max": 10
+},
+{
+"en": "Bugle Beak",
+"max": 12
+},
+{
+"en": "By bending its beak, it can produce a\\nvariety of calls and brand itself a noisy\\nnuisance for its neighbors. It eats\\nberries and stores their seeds in its beak."
+},
+{
+"en": "Toucannon",
+"max": 10
+},
+{
+"en": "Cannon",
+"max": 12
+},
+{
+"en": "When it battles, within its beak, its\\ninternal gases ignite, explosively\\nlaunching seeds with enough power to\\npulverize boulders."
+},
+{
+"en": "Yungoos",
+"max": 10
+},
+{
+"en": "Loitering",
+"max": 12
+},
+{
+"en": "With its sharp fangs, it will bite anything.\\nIt wanders around in a never-ending\\nsearch for food. At dusk, it collapses\\nand falls asleep on the spot."
+},
+{
+"en": "Gumshoos",
+"max": 10
+},
+{
+"en": "Grubbin",
+"max": 10
+},
+{
+"en": "Larva",
+"max": 12
+},
+{
+"en": "They often gather near places frequented\\nby electric Pokémon in order to avoid being\\nattacked by bird Pokémon, though it\\nnormally lives underground."
+},
+{
+"en": "Charjabug",
+"max": 10
+},
+{
+"en": "From the food it digests, it generates\\nelectricity, and it stores this energy in\\nits electric sac. On camping trips, people\\nare grateful to have one around."
+},
+{
+"en": "Vikavolt",
+"max": 10
+},
+{
+"en": "Crabrawler",
+"max": 10
+},
+{
+"en": "Boxing",
+"max": 12
+},
+{
+"en": "While guarding its weak points with its\\npincers, it looks for an opening and\\nunleashes punches. When it loses, it\\nfoams at the mouth and faints."
+},
+{
+"en": "Crabominable",
+"max": 10
+},
+{
+"en": "Woolly Crab",
+"max": 12
+},
+{
+"en": "It aimed for the top but got lost and\\nended up on a snowy mountain. Being forced\\nto endure the cold, this Pokémon evolved\\nand grew thick fur."
+},
+{
+"en": "It can pulverize reinforced concrete with\\na light swing of one of its fists, each of\\nwhich is covered in a thick layer of ice."
+},
+{
+"en": "Oricorio",
+"max": 10
+},
+{
+"en": "It wins the hearts of its enemies\\nwith its passionate dancing and then\\nuses the opening it creates to\\nburn them up with blazing flames."
+},
+{
+"en": "This form of Oricorio has sipped\\nyellow nectar. It uses nimble steps to\\napproach opponents, then knocks\\nthem out with electric punches."
+},
+{
+"en": "This form of Oricorio has sipped\\npink nectar. It elevates its mind with\\nthe gentle steps of its dance, then\\nunleashes its psychic energy."
+},
+{
+"en": "It charms its opponents with its\\nrefined dancing. When they let their\\nguard down, it places a curse on\\nthem that will bring on their demise."
+},
+{
+"en": "Cutiefly",
+"max": 10
+},
+{
+"en": "Bee Fly",
+"max": 12
+},
+{
+"en": "Myriads of Cutiefly flutter above the\\nheads of people who have auras resembling\\nthose of flowers. It can identify which\\nflowers are about to bloom."
+},
+{
+"en": "Ribombee",
+"max": 10
+},
+{
+"en": "Rockruff",
+"max": 10
+},
+{
+"en": "Lycanroc",
+"max": 10
+},
+{
+"en": "Wolf",
+"max": 12
+},
+{
+"en": "It has a calm and collected\\ndemeanor. It swiftly closes in on its prey,\\nthen slices them with the rocks in\\nits mane."
+},
+{
+"en": "This Pokémon uses its rocky mane\\nto slash any who approach. It will\\neven disobey its Trainer if it dislikes\\nthe orders it was given."
+},
+{
+"en": "These Pokémon have both calm and\\nferocious qualities. It's said that\\nthis form of Lycanroc is the most\\ntroublesome to raise."
+},
+{
+"en": "Wishiwashi",
+"max": 10
+},
+{
+"en": "Small Fry",
+"max": 12
+},
+{
+"en": "Individually, they're incredibly\\nweak. It's by gathering up into\\nschools that they're able to confront\\nopponents."
+},
+{
+"en": "When facing tough opponents, they\\nget into formation. But if they get\\nwounded in battle, they'll scatter\\nand become solitary again."
+},
+{
+"en": "Mareanie",
+"max": 10
+},
+{
+"en": "Brutal Star",
+"max": 12
+},
+{
+"en": "It's found crawling on beaches and\\nseafloors. The coral that grows on\\nCorsola's head is as good as a five-star\\nbanquet to this Pokémon."
+},
+{
+"en": "Toxapex",
+"max": 10
+},
+{
+"en": "Those attacked by Toxapex's poison will\\nsuffer intense pain for three days and\\nthree nights. Post-recovery, there will be\\nsome aftereffects."
+},
+{
+"en": "Mudbray",
+"max": 10
+},
+{
+"en": "Donkey",
+"max": 12
+},
+{
+"en": "The mud stuck to Mudbray's hooves\\nenhances its grip and its powerful running\\ngait. Eating dirt, making mud, and playing\\nin the mire form its daily routine."
+},
+{
+"en": "Mudsdale",
+"max": 10
+},
+{
+"en": "Draft Horse",
+"max": 12
+},
+{
+"en": "Its heavy, mud-covered kicks are its\\nbest means of attack, and it can reduce\\nlarge trucks to scrap without breaking\\na sweat."
+},
+{
+"en": "Dewpider",
+"max": 10
+},
+{
+"en": "It crawls onto the land in search of food.\\nWhen it comes across enemies or potential\\nprey, this Pokémon smashes its\\nwater-bubble-covered head into them."
+},
+{
+"en": "Araquanid",
+"max": 10
+},
+{
+"en": "Fomantis",
+"max": 10
+},
+{
+"en": "Sickle Grass",
+"max": 12
+},
+{
+"en": "During the day, it sleeps and soaks up\\nlight. They give off a sweet and refreshing\\nscent. Cutiefly often gather near the tall\\ngrass where Fomantis are hiding."
+},
+{
+"en": "Lurantis",
+"max": 10
+},
+{
+"en": "Bloom Sickle",
+"max": 12
+},
+{
+"en": "Morelull",
+"max": 10
+},
+{
+"en": "As it drowses the day away, it nourishes\\nitself by sucking from tree roots.\\nIt wakens at the fall of night, wandering\\noff in search of a new tree."
+},
+{
+"en": "Shiinotic",
+"max": 10
+},
+{
+"en": "Forests where Shiinotic live are\\ntreacherous to enter at night.\\nPeople confused by its strange lights\\ncan never find their way home again."
+},
+{
+"en": "Salandit",
+"max": 10
+},
+{
+"en": "Toxic Lizard",
+"max": 12
+},
+{
+"en": "It burns its bodily fluids to create a\\nsweet-smelling poisonous gas. When its\\nenemies become disoriented from inhaling\\nthe gas, it attacks them."
+},
+{
+"en": "Salazzle",
+"max": 10
+},
+{
+"en": "Stufful",
+"max": 10
+},
+{
+"en": "Flailing",
+"max": 12
+},
+{
+"en": "Despite its adorable appearance, when it\\ngets angry and flails about, its arms and\\nlegs could knock a pro wrestler sprawling.\\nIt's an incredibly dangerous Pokémon."
+},
+{
+"en": "Bewear",
+"max": 10
+},
+{
+"en": "Strong Arm",
+"max": 12
+},
+{
+"en": "This Pokémon has the habit of hugging its\\ncompanions. Many Trainers have left this\\nworld after their spines were squashed\\nby its hug."
+},
+{
+"en": "Bounsweet",
+"max": 10
+},
+{
+"en": "A delectable aroma pours from its body. \\nBounsweet's sweat can be watered down\\ninto a juice with just the right amount\\nof sweetness."
+},
+{
+"en": "Steenee",
+"max": 10
+},
+{
+"en": "The sepals on its head developed to\\nprotect its body. These are quite hard, so\\neven if pecked by bird Pokémon, this\\nPokémon is totally fine."
+},
+{
+"en": "Tsareena",
+"max": 10
+},
+{
+"en": "Its long, striking legs aren't just for\\nshow but to be used to kick with skill.\\nIn victory, it shows off by kicking the\\ndefeated, laughing boisterously."
+},
+{
+"en": "Comfey",
+"max": 10
+},
+{
+"en": "Posy Picker",
+"max": 12
+},
+{
+"en": "It attaches flowers to its nutritious\\nvine. Baths prepared with the flowers\\nfrom its vine have a relaxing effect, so\\nthis Pokémon is a hit with many people."
+},
+{
+"en": "Oranguru",
+"max": 10
+},
+{
+"en": "Sage",
+"max": 12
+},
+{
+"en": "Deep in the jungle, high in the lofty\\ncanopy, this Pokémon abides. On rare\\noccasions, it shows up at the beach to\\nmatch wits with Slowking."
+},
+{
+"en": "Passimian",
+"max": 10
+},
+{
+"en": "Teamwork",
+"max": 12
+},
+{
+"en": "They battle with hard berries for weapons.\\nThey form groups of about 20 individuals.\\nTheir techniques are passed from the boss\\nto the group, generation upon generation."
+},
+{
+"en": "Wimpod",
+"max": 10
+},
+{
+"en": "Turn Tail",
+"max": 12
+},
+{
+"en": "This Pokémon is a coward. As it desperately\\ndashes off, the flailing of its many legs\\nleaves a sparkling clean path in its wake.\\nIt lives on beaches and seabeds."
+},
+{
+"en": "Golisopod",
+"max": 10
+},
+{
+"en": "Hard Scale",
+"max": 12
+},
+{
+"en": "It battles skillfully with its six arms,\\nwith a flashing slash of its giant sharp\\nclaws, it cleaves seawater--or even\\nair--right in two."
+},
+{
+"en": "It uses four of its arms to fiercely\\nassail its foes. Once they've been pushed\\nto the brink of defeat, it finishes them\\noff with the arms it kept hidden."
+},
+{
+"en": "Sandygast",
+"max": 10
+},
+{
+"en": "Sand Heap",
+"max": 12
+},
+{
+"en": "It takes control of anyone who puts a\\nhand in its mouth, to add to the pile\\nof its sand-mound body. This Pokémon\\nembodies the grudges of the departed."
+},
+{
+"en": "Palossand",
+"max": 10
+},
+{
+"en": "Sand Castle",
+"max": 12
+},
+{
+"en": "Possessed people controlled by this\\nPokémon transformed its sand mound into\\na castle. As it evolved, its power to curse\\ngrew ever stronger."
+},
+{
+"en": "Pyukumuku",
+"max": 10
+},
+{
+"en": "Sea Cucumber",
+"max": 12
+},
+{
+"en": "It lives in shallow seas, such as areas\\nnear a beach. The sticky mucous that\\ncovers their bodies can be used to soothe\\nsunburned skin. How convenient!"
+},
+{
+"en": "Type: Null",
+"max": 10
+},
+{
+"en": "Synthetic",
+"max": 12
+},
+{
+"en": "Due to the danger that this synthetic\\nPokémon may go on a rampage, it wears a\\ncontrol mask to restrain its capabilities.\\nIt has some hidden special power."
+},
+{
+"en": "Silvally",
+"max": 10
+},
+{
+"en": "Minior",
+"max": 10
+},
+{
+"en": "Meteor",
+"max": 12
+},
+{
+"en": "Komala",
+"max": 10
+},
+{
+"en": "It is born asleep, and it dies asleep.\\nAll its movements are apparently no more\\nthan the results of it tossing and turning\\nin its dreams."
+},
+{
+"en": "Turtonator",
+"max": 10
+},
+{
+"en": "Blast Turtle",
+"max": 12
+},
+{
+"en": "The shell on its back is chemically\\nunstable and explodes violently if struck.\\nThe hole in its stomach is its weak point.\\nIt gushes fire from its nostrils."
+},
+{
+"en": "Togedemaru",
+"max": 10
+},
+{
+"en": "Roly-Poly",
+"max": 12
+},
+{
+"en": "Mimikyu",
+"max": 10
+},
+{
+"en": "Bruxish",
+"max": 10
+},
+{
+"en": "Gnash Teeth",
+"max": 12
+},
+{
+"en": "It stuns its prey with its psychic powers\\nand then grinds them to mush with its\\nstrong teeth. Even Shellder's shell is no\\nmatch for it."
+},
+{
+"en": "Drampa",
+"max": 10
+},
+{
+"en": "Placid",
+"max": 12
+},
+{
+"en": "This Pokémon is friendly to people and\\nloves children most of all. It comes from\\ndeep in the mountains to play with\\nchildren it likes in town."
+},
+{
+"en": "Imposing",
+"max": 12
+},
+{
+"en": "Drampa's cells have been\\ninvigorated, allowing it to regain\\nits youth. It manipulates the\\natmosphere to summon storms."
+},
+{
+"en": "Dhelmise",
+"max": 10
+},
+{
+"en": "Sea Creeper",
+"max": 12
+},
+{
+"en": "The soul of seaweed adrift in the waves\\nbecame reborn as this Pokémon.\\nIt maintains itself with new infusions of\\nseabed detritus and seaweed."
+},
+{
+"en": "Jangmo-o",
+"max": 10
+},
+{
+"en": "Scaly",
+"max": 12
+},
+{
+"en": "It expresses its feelings by smacking its\\nscales. Metallic sounds echo through the\\ntall mountains where Jangmo-o live. They\\ngrow little by little battling one another."
+},
+{
+"en": "Hakamo-o",
+"max": 10
+},
+{
+"en": "It sheds and regrows its scales on a\\ncontinuous basis. The scales become\\nharder each time they're regrown. Its\\nscaly punches tear its foes to shreds."
+},
+{
+"en": "Kommo-o",
+"max": 10
+},
+{
+"en": "Tapu Koko",
+"max": 10
+},
+{
+"en": "Land Spirit",
+"max": 12
+},
+{
+"en": "It confuses its enemies by flying too\\nquickly for the eye to follow. It has a\\nhair-trigger temper but forgets what\\nmade it angry an instant later."
+},
+{
+"en": "Tapu Lele",
+"max": 10
+},
+{
+"en": "A fragrant aroma of flowers follows it.\\nAs it flutters about, it scatters its\\nstrangely glowing scales. Touching them\\nis said to restore good health."
+},
+{
+"en": "Tapu Bulu",
+"max": 10
+},
+{
+"en": "It causes vegetation to grow, and then\\nit absorbs energy from the growth.\\nIt pulls large trees up by the roots and\\nswings them around at its enemies."
+},
+{
+"en": "Tapu Fini",
+"max": 10
+},
+{
+"en": "People say it can create pure water that\\nwill wash away any corruption. The dense\\nfog it creates brings the downfall and\\ndestruction of its confused enemies."
+},
+{
+"en": "Cosmog",
+"max": 10
+},
+{
+"en": "Nebula",
+"max": 12
+},
+{
+"en": "In ages past, it was called the child of\\nthe stars. It's said to be a Pokémon from\\nanother world, but no specific details\\nare known."
+},
+{
+"en": "Cosmoem",
+"max": 10
+},
+{
+"en": "Protostar",
+"max": 12
+},
+{
+"en": "Motionless as if dead, its body is faintly\\nwarm to the touch. There's something\\naccumulating around the black core\\nwithin its hard shell."
+},
+{
+"en": "Solgaleo",
+"max": 10
+},
+{
+"en": "Sunne",
+"max": 12
+},
+{
+"en": "It is said to live in another world.\\nThe intense light it radiates from the\\nsurface of its body can make the darkest\\nof nights light up like midday."
+},
+{
+"en": "Lunala",
+"max": 10
+},
+{
+"en": "Moone",
+"max": 12
+},
+{
+"en": "When its third eye activates, away it flies\\nto another world. This Pokémon devours\\nlight, drawing the moonless dark veil of\\nnight over the brightness of day."
+},
+{
+"en": "Nihilego",
+"max": 10
+},
+{
+"en": "Parasite",
+"max": 12
+},
+{
+"en": "One of several mysterious Ultra Beasts.\\nIt's unclear whether or not this Pokémon\\nis sentient, but sometimes it can be\\nobserved behaving like a young girl."
+},
+{
+"en": "Buzzwole",
+"max": 10
+},
+{
+"en": "Swollen",
+"max": 12
+},
+{
+"en": "This life-form called an Ultra Beast\\nappeared from another world. It shows\\noff its body, but whether that display\\nis a boast or a threat remains unclear."
+},
+{
+"en": "Pheromosa",
+"max": 10
+},
+{
+"en": "Lissome",
+"max": 12
+},
+{
+"en": "One of the dangerous Ultra Beasts,\\nit refuses to touch anything, perhaps\\nbecause it senses some uncleanness\\nin this world."
+},
+{
+"en": "Xurkitree",
+"max": 10
+},
+{
+"en": "Glowing",
+"max": 12
+},
+{
+"en": "One of the mysterious life-forms known\\nas Ultra Beasts. Astonishing electric\\nshocks emanate from its entire body,\\naccording to witnesses."
+},
+{
+"en": "Celesteela",
+"max": 10
+},
+{
+"en": "Launch",
+"max": 12
+},
+{
+"en": "It appeared from the Ultra Wormhole.\\nOne kind of Ultra Beast, witnesses saw\\nit flying across the sky by expelling gas\\nfrom its two arms."
+},
+{
+"en": "Kartana",
+"max": 10
+},
+{
+"en": "Drawn Sword",
+"max": 12
+},
+{
+"en": "This Ultra Beast came from the\\nUltra Wormhole. It seems not to attack\\nenemies on its own, but its sharp body is\\na dangerous weapon in itself."
+},
+{
+"en": "Guzzlord",
+"max": 10
+},
+{
+"en": "Junkivore",
+"max": 12
+},
+{
+"en": "A dangerous Ultra Beast, it has gobbled\\nmountains and swallowed whole buildings,\\naccording to reports. But for some reason\\nits droppings have never been found."
+},
+{
+"en": "Necrozma",
+"max": 10
+},
+{
+"en": "Prism",
+"max": 12
+},
+{
+"en": "Reminiscent of the Ultra Beasts, this\\nlife-form, apparently asleep underground,\\nis thought to have come from another\\nworld in ancient times."
+},
+{
+"en": "This is its form while it is devouring\\nthe light of Solgaleo. It pounces on\\nfoes and then slashes them with the\\nclaws on its four limbs and back."
+},
+{
+"en": "This is its form while it's\\ndevouring the light of Lunala. It grasps\\nfoes in its giant claws and rips them\\napart with brute force."
+},
+{
+"en": "The light pouring out from all over\\nits body affects living things and\\nnature, impacting them in various\\nways."
+},
+{
+"en": "Magearna",
+"max": 10
+},
+{
+"en": "Artificial",
+"max": 12
+},
+{
+"en": "This artificial Pokémon, constructed more\\nthan 500 years ago, can understand human\\nspeech but cannot itself speak. Its true\\nself is its Soul-Heart, an artificial soul."
+},
+{
+"en": "This is its form from almost 500\\nyears ago. Its body is nothing more\\nthan a container-its artificial heart\\nis the actual life-form."
+},
+{
+"en": "This is Magearna once a previously hidden\\nmode activates. The emotions Magearna had\\nbegun to feel now hide away as it fells\\nfoe after foe."
+},
+{
+"en": "A mechanism to remove Magearna's\\nlimitations has lain secretly within\\nMagearna for 500 years. This mechanism\\nis triggered by a Mega Stone."
+},
+{
+"en": "Marshadow",
+"max": 10
+},
+{
+"en": "Gloomdwellr",
+"max": 12
+},
+{
+"en": "Able to conceal itself in the shadows of\\nothers, it never appears before humans,\\nso its very existence is the stuff of myth.\\nThis Pokémon is craven and cowering."
+},
+{
+"en": "Poipole",
+"max": 10
+},
+{
+"en": "This Ultra Beast is well enough\\nliked to be chosen as a\\nfirst partner in its own world."
+},
+{
+"en": "Naganadel",
+"max": 10
+},
+{
+"en": "It stores hundreds of liters of poisonous\\nliquid inside its body. It is one of the\\norganisms known as UBs."
+},
+{
+"en": "Stakataka",
+"max": 10
+},
+{
+"en": "Rampart",
+"max": 12
+},
+{
+"en": "It appeared from an Ultra Wormhole. Each\\none appears to be made up of many life-\\nforms stacked one on top of each other."
+},
+{
+"en": "Blacephalon",
+"max": 10
+},
+{
+"en": "Fireworks",
+"max": 12
+},
+{
+"en": "It slithers toward people and explode\\nits head without warning. It is\\none kind of Ultra Beast."
+},
+{
+"en": "Zeraora",
+"max": 10
+},
+{
+"en": "It approaches its enemies at the speed\\nof lightning, then tears them limb from\\nlimb with its sharp claws."
+},
+{
+"en": "It stores up 10 lightning strikes' worth\\nof electricity. When it stops limiting\\nitself, it's in the strongest class of\\nelectric Pokémon."
+},
+{
+"en": "Meltan",
+"max": 10
+},
+{
+"en": "Hex Nut",
+"max": 12
+},
+{
+"en": "It melts particles of iron and other metals\\nfound in the subsoil, so it can absorb them\\ninto its body of molten steel."
+},
+{
+"en": "Melmetal",
+"max": 10
+},
+{
+"en": "Revered long ago for its capacity to\\ncreate iron from nothing, for some reason\\nit has come back to life after 3,000 years."
+},
+{
+"en": "In a distant land, there are\\nlegends about a cyclopean giant. In fact,\\nthe giant was a Melmetal that was\\nflooded with Gigantamax energy."
+}
+]

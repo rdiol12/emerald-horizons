@@ -1,0 +1,14 @@
+{
+"Welcome to the TRADING POST!\\nNew deals every day!": "ברוך הבא לתחנת המסחר! עסקאות חדשות כל יום!",
+"Here's what I've got today.": "הנה מה שיש לי היום.",
+"Pleasure doing business!": "תענוג לעשות איתך עסקים!",
+"We already made that deal today.\\nCome back tomorrow for new ones!": "כבר עשינו את העסקה הזאת היום. חזור מחר לעסקאות חדשות!",
+"Looks like you don't have enough.": "נראה שאין לך מספיק.",
+"Today I want a {STR_VAR_1}-type\\nPokémon. I'll give you a {STR_VAR_2}\\lfrom far away for it. Deal?": "היום אני רוצה פוקימון מסוג {STR_VAR_1}. אתן לך תמורתו {STR_VAR_2} ממרחקים. עסקה?",
+"I've made today's swap already.\\nCome back tomorrow!": "כבר עשיתי את ההחלפה של היום. חזור מחר!",
+"An Egg? I can't trade for that!": "ביצה? אני לא יכול להחליף תמורתה!",
+"{STR_VAR_3} isn't a {STR_VAR_1} type.\\nThat's not what I'm after.": "{STR_VAR_3} הוא לא מסוג {STR_VAR_1}. זה לא מה שאני מחפש.",
+"{PLAYER} traded {STR_VAR_3}\\nfor {STR_VAR_2}!": "{PLAYER} החליף את {STR_VAR_3} ב-{STR_VAR_2}!",
+"Take good care of {STR_VAR_2}!\\nIt's holding a little gift.": "שמור היטב על {STR_VAR_2}! הוא מחזיק מתנה קטנה.",
+"Come back tomorrow for new deals!": "חזור מחר לעסקאות חדשות!"
+}

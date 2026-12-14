@@ -1,0 +1,29 @@
+[
+{
+"en": "I'm the RANGER of FORTREE.\\nYou're a {STR_VAR_1}, right?\\pPokémon and people need our help!\\nWill you take a mission?"
+},
+{
+"en": "Come back to me when it's done.\\nGood luck, Ranger!"
+},
+{
+"en": "How's your mission going?"
+},
+{
+"en": "Mission complete? Great work!\\nThe region thanks you."
+},
+{
+"en": "You earned {STR_VAR_2} Ranger Points!"
+},
+{
+"en": "You've been promoted to\\n{STR_VAR_1}! Take this!"
+},
+{
+"en": "That's three missions today.\\nRest up, Ranger!"
+},
+{
+"en": "The lost {STR_VAR_1} ran up to you!\\nYou called the RANGER…"
+},
+{
+"en": "The {STR_VAR_1} is on its way home.\\nReport back to the RANGER!"
+}
+]

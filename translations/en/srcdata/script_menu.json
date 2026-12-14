@@ -1,0 +1,482 @@
+[
+{
+"en": "What's a CONTEST?"
+},
+{
+"en": "Types of CONTESTS"
+},
+{
+"en": "Ranks"
+},
+{
+"en": "PACK UP"
+},
+{
+"en": "REGISTRY"
+},
+{
+"en": "MACH"
+},
+{
+"en": "ACRO"
+},
+{
+"en": "PSN"
+},
+{
+"en": "PAR"
+},
+{
+"en": "SLP"
+},
+{
+"en": "BRN"
+},
+{
+"en": "FRZ"
+},
+{
+"en": "DEWFORD"
+},
+{
+"en": "Saw it"
+},
+{
+"en": "Not yet"
+},
+{
+"en": "ODDISH"
+},
+{
+"en": "TAILLOW"
+},
+{
+"en": "LOTAD"
+},
+{
+"en": "DUSTOX"
+},
+{
+"en": "ZUBAT"
+},
+{
+"en": "NINCADA"
+},
+{
+"en": "RALTS"
+},
+{
+"en": "SLAKOTH"
+},
+{
+"en": "SHROOMISH"
+},
+{
+"en": "CARVANHA"
+},
+{
+"en": "BURN HEAL"
+},
+{
+"en": "HARBOR MAIL"
+},
+{
+"en": "Same price"
+},
+{
+"en": "Nothing"
+},
+{
+"en": "They will cost more."
+},
+{
+"en": "They will cost less."
+},
+{
+"en": "Neither"
+},
+{
+"en": "Elderly men"
+},
+{
+"en": "Elderly ladies"
+},
+{
+"en": "Same number"
+},
+{
+"en": "FRESH WATER{CLEAR_TO 72}¥200"
+},
+{
+"en": "SODA POP{CLEAR_TO 72}¥300"
+},
+{
+"en": "LEMONADE{CLEAR_TO 72}¥350"
+},
+{
+"en": "HOW TO RIDE"
+},
+{
+"en": "HOW TO TURN"
+},
+{
+"en": "SANDY SLOPES"
+},
+{
+"en": "WHEELIES"
+},
+{
+"en": "BUNNY-HOPS"
+},
+{
+"en": "Satisfied"
+},
+{
+"en": "Dissatisfied"
+},
+{
+"en": "DEEPSEATOOTH"
+},
+{
+"en": "DEEPSEASCALE"
+},
+{
+"en": "GLASS CHAIR"
+},
+{
+"en": "GLASS DESK"
+},
+{
+"en": "TREECKO DOLL 1,000 COINS"
+},
+{
+"en": "TORCHIC DOLL 1,000 COINS"
+},
+{
+"en": "MUDKIP DOLL   1,000 COINS"
+},
+{
+"en": "TM32{CLEAR_TO 72}1,500 COINS"
+},
+{
+"en": "TM29{CLEAR_TO 72}3,500 COINS"
+},
+{
+"en": "TM35{CLEAR_TO 72}4,000 COINS"
+},
+{
+"en": "TM24{CLEAR_TO 72}4,000 COINS"
+},
+{
+"en": "TM13{CLEAR_TO 72}4,000 COINS"
+},
+{
+"en": "  50 COINS    ¥1,000"
+},
+{
+"en": "500 COINS  ¥10,000"
+},
+{
+"en": "Not so good"
+},
+{
+"en": "Right"
+},
+{
+"en": "Left"
+},
+{
+"en": "RED SHARD"
+},
+{
+"en": "YELLOW SHARD"
+},
+{
+"en": "BLUE SHARD"
+},
+{
+"en": "GREEN SHARD"
+},
+{
+"en": "TOURNEY TREE"
+},
+{
+"en": "READY TO START"
+},
+{
+"en": "TRADE CENTER"
+},
+{
+"en": "COLOSSEUM"
+},
+{
+"en": "RECORD CORNER"
+},
+{
+"en": "SINGLE BATTLE"
+},
+{
+"en": "DOUBLE BATTLE"
+},
+{
+"en": "MULTI BATTLE"
+},
+{
+"en": "POKéMON JUMP"
+},
+{
+"en": "DODRIO BERRY-PICKING"
+},
+{
+"en": "JOIN GROUP"
+},
+{
+"en": "BECOME LEADER"
+},
+{
+"en": "BATTLE BAG"
+},
+{
+"en": "HELD ITEM"
+},
+{
+"en": "LINK CONTEST"
+},
+{
+"en": "ABOUT E-MODE"
+},
+{
+"en": "ABOUT G-MODE"
+},
+{
+"en": "E-MODE"
+},
+{
+"en": "G-MODE"
+},
+{
+"en": "  5BP"
+},
+{
+"en": "10BP"
+},
+{
+"en": "15BP"
+},
+{
+"en": "CLAW FOSSIL"
+},
+{
+"en": "ROOT FOSSIL"
+},
+{
+"en": "TWO STYLES"
+},
+{
+"en": "{PKMN} TYPE & NO."
+},
+{
+"en": "HOLD ITEMS"
+},
+{
+"en": "BATTLE PTS"
+},
+{
+"en": "BATTLE RULES"
+},
+{
+"en": "JUDGE: MIND"
+},
+{
+"en": "JUDGE: SKILL"
+},
+{
+"en": "JUDGE: BODY"
+},
+{
+"en": "TOWER INFO"
+},
+{
+"en": "BATTLE {PKMN}"
+},
+{
+"en": "BATTLE SALON"
+},
+{
+"en": "MATCHUP"
+},
+{
+"en": "DOUBLE KO"
+},
+{
+"en": "BASIC RULES"
+},
+{
+"en": "SWAP: PARTNER"
+},
+{
+"en": "SWAP: NUMBER"
+},
+{
+"en": "SWAP: NOTES"
+},
+{
+"en": "PYRAMID: POKéMON"
+},
+{
+"en": "PYRAMID: TRAINERS"
+},
+{
+"en": "PYRAMID: MAZE"
+},
+{
+"en": "POKéNAV AND BAG"
+},
+{
+"en": "POKéMON ORDER"
+},
+{
+"en": "GO ON"
+},
+{
+"en": "I'll battle now!"
+},
+{
+"en": "I won!"
+},
+{
+"en": "I lost!"
+},
+{
+"en": "I won't tell."
+},
+{
+"en": "Don't remember"
+},
+{
+"en": "FERTILIZE"
+},
+{
+"en": "PLANT BERRY"
+},
+{
+"en": "BICYCLE{CLEAR_TO 73}{FONT_SMALL}¥1,000,000"
+},
+{
+"en": "NO THANKS"
+},
+{
+"en": "Quit looking."
+},
+{
+"en": "SEVII ISLANDS"
+},
+{
+"en": "VERMILION"
+},
+{
+"en": "ABRA{CLEAR_TO 85}{FONT_SMALL} 120 COINS"
+},
+{
+"en": "CLEFAIRY{CLEAR_TO 85}{FONT_SMALL} 750 COINS"
+},
+{
+"en": "PINSIR{CLEAR_TO 75}{FONT_SMALL} 2,500 COINS"
+},
+{
+"en": "DRATINI{CLEAR_TO 75}{FONT_SMALL} 4,600 COINS"
+},
+{
+"en": "PORYGON{CLEAR_TO 75}{FONT_SMALL} 6,500 COINS"
+},
+{
+"en": "TM13{CLEAR_TO 72}{FONT_SMALL}4,000 COINS"
+},
+{
+"en": "TM23{CLEAR_TO 72}{FONT_SMALL}3,500 COINS"
+},
+{
+"en": "TM24{CLEAR_TO 72}{FONT_SMALL}4,000 COINS"
+},
+{
+"en": "TM30{CLEAR_TO 72}{FONT_SMALL}4,500 COINS"
+},
+{
+"en": "TM35{CLEAR_TO 72}{FONT_SMALL}4,000 COINS"
+},
+{
+"en": "SMOKE BALL{CLEAR_TO 90}{FONT_SMALL}800 COINS"
+},
+{
+"en": "MIRACLE SEED{CLEAR_TO 80}{FONT_SMALL}1,000 COINS"
+},
+{
+"en": "CHARCOAL{CLEAR_TO 80}{FONT_SMALL}1,000 COINS"
+},
+{
+"en": "MYSTIC WATER{CLEAR_TO 80}{FONT_SMALL}1,000 COINS"
+},
+{
+"en": "YELLOW FLUTE{CLEAR_TO 80}{FONT_SMALL}1,600 COINS"
+},
+{
+"en": "{FONT_SMALL} 50 COINS{CLEAR_TO 69}¥1,000"
+},
+{
+"en": "{FONT_SMALL}500 COINS{CLEAR_TO 64}¥10,000"
+},
+{
+"en": "LINKED GAME PLAY"
+},
+{
+"en": "DIRECT CORNER"
+},
+{
+"en": "UNION ROOM"
+},
+{
+"en": "FRESH WATER{CLEAR_TO 87}{FONT_SMALL}¥200"
+},
+{
+"en": "SODA POP{CLEAR_TO 87}{FONT_SMALL}¥300"
+},
+{
+"en": "LEMONADE{CLEAR_TO 87}{FONT_SMALL}¥350"
+},
+{
+"en": "FRESH WATER"
+},
+{
+"en": "SODA POP"
+},
+{
+"en": "LEMONADE"
+},
+{
+"en": "HELIX FOSSIL"
+},
+{
+"en": "DOME FOSSIL"
+},
+{
+"en": "OLD AMBER"
+},
+{
+"en": "2 TINYMUSHROOMS"
+},
+{
+"en": "1 BIG MUSHROOM"
+},
+{
+"en": "SEPIA"
+},
+{
+"en": "EGGS"
+},
+{
+"en": "VICTORIES"
+},
+{
+"en": "COINS"
+}
+]

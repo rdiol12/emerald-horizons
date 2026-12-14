@@ -1,0 +1,13 @@
+{
+"Hm! You have the eyes of a TRAINER\\nwho wants more from every move.\\pI teach BATTLE STYLES. A POKéMON can\\nput its move in one of two styles.": "هم! لديك عينا مدرب يريد المزيد من كل حركة.\\pأعلم أساليب المعارك. يمكن للبوكيمون أن يضع حركته في أحد أسلوبين.",
+"AGILE style: the move is lighter,\\nbut it goes before other moves of\\lthe same priority.\\pSTRONG style: the move hits harder,\\nbut it goes after other moves of\\lthe same priority.\\pEither style uses 1 more PP.\\nPress SELECT when you pick a move.": "أسلوب السريع: الحركة أخف، لكنها تنفذ قبل الحركات الأخرى ذات الأولوية نفسها.\\pأسلوب القوي: الحركة أقوى ضربا، لكنها تنفذ بعد الحركات الأخرى ذات الأولوية نفسها.\\pكلا الأسلوبين يستهلك نقطة PP إضافية.\\pاضغط SELECT عند اختيار الحركة.",
+"Show me in a practice battle, two\\nPOKéMON each. Ready?": "أرني في معركة تدريبية، بوكيمونان لكل منا. هل أنت جاهز؟",
+"My student here knows styles too.\\nTry SELECT on the move menu!": "طالبي هنا يعرف الأساليب أيضا.\\pجرب SELECT في قائمة الحركات!",
+"Not yet! Speed and power both have\\ntheir time. Come back and try again.": "ليس بعد! للسرعة والقوة وقتهما. عد وحاول مجددا.",
+"Splendid! You read the battle and\\npicked your moment.": "رائع! قرأت المعركة واخترت لحظتك.",
+"{PLAYER} learned BATTLE STYLES!": "{PLAYER} تعلم أساليب المعارك!",
+"Use them in any battle. Press SELECT\\non the move menu to switch between\\lnormal, AGILE and STRONG.\\pOnly link battles forbid them, so\\neveryone plays fair online.": "استخدمها في أي معركة. اضغط SELECT في قائمة الحركات للتبديل بين العادي والسريع والقوي.\\pمعارك الاتصال وحدها تمنعها، ليلعب الجميع بإنصاف عبر الإنترنت.",
+"Want another practice battle?": "هل تريد معركة تدريبية أخرى؟",
+"Good! Keep your styles sharp.": "جيد! حافظ على حدة أساليبك.",
+"A style is only as good as its timing.": "الأسلوب لا يفيد إلا بحسن توقيته."
+}

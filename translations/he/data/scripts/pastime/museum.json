@@ -1,0 +1,22 @@
+{
+"Welcome to the NATURAL HISTORY\\nWING! I'm the curator.\\pWe're building a hall of fossils\\nand rare Pokémon. Can you help?": "ברוך הבא לאגף להיסטוריה של הטבע! אני האוצר.\\pאנחנו בונים אולם של מאובנים ופוקימונים נדירים. תוכל לעזור?",
+"What have you brought for us?": "מה הבאת לנו?",
+"DONATE FOSSIL": "תרום מאובן",
+"SHOW RARE POKéMON": "הצג פוקימון נדיר",
+"DONATE PHOTOS": "תרום תמונות",
+"Come back with more discoveries!": "חזור עם עוד תגליות!",
+"Oh! Is that a {STR_VAR_1}?\\nMay the museum keep it?": "הו! זה {STR_VAR_1}? המוזיאון יכול לשמור אותו?",
+"{PLAYER} donated the\\n{STR_VAR_1}!": "{PLAYER} תרם את ה{STR_VAR_1}!",
+"Wonderful! We'll build a model of\\n{STR_VAR_2} from it for the hall.": "נפלא! נבנה ממנו דגם של {STR_VAR_2} עבור האולם.",
+"You don't have a fossil we don't\\nalready have.\\pThey turn up in caves, digs and\\ndeep underground.": "אין לך מאובן שעוד אין לנו.\\pהם מתגלים במערות, בחפירות ועמוק מתחת לאדמה.",
+"Show me a rare Pokémon: a legend,\\na shiny, an ULTRA BEAST…\\pDon't worry, it stays with you.\\nWe only take notes and sketches!": "הראה לי פוקימון נדיר: אגדי, מבריק, חיית על אולטרה…\\pאל תדאג, הוא נשאר איתך. אנחנו רק רושמים הערות ומשרטטים!",
+"The curator sketched {STR_VAR_1}\\nfor the rare Pokémon hall!": "האוצר שרטט את {STR_VAR_1} עבור אולם הפוקימונים הנדירים!",
+"Magnificent! Our model makers will\\nget to work right away.": "מרהיב! בוני הדגמים שלנו יתחילו לעבוד מיד.",
+"A fine {STR_VAR_1}, but not a rare\\none, I'm afraid.": "{STR_VAR_1} יפה, אבל לא נדיר, אני חושש.",
+"We already have {STR_VAR_1} in\\nthe hall. Thank you, though!": "כבר יש לנו את {STR_VAR_1} באולם. תודה בכל זאת!",
+"The rare Pokémon hall is full!\\nWhat a collection!": "אולם הפוקימונים הנדירים מלא! איזה אוסף!",
+"An EGG? We'll wait until it hatches,\\nthank you.": "ביצה? נחכה עד שהיא תבקע, תודה.",
+"{STR_VAR_1} new photos! We'll hang them\\non the photo wall.": "{STR_VAR_1} תמונות חדשות! נתלה אותן על קיר התמונות.",
+"Take photos of Pokémon with\\nR > PHOTO, then bring them here!": "צלם פוקימונים עם R > PHOTO, ואז הבא אותם לכאן!",
+"The museum is growing thanks to\\nyou. Please accept this.": "המוזיאון גדל בזכותך. בבקשה קבל את זה."
+}

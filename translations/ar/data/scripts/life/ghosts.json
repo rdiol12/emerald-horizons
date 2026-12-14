@@ -1,0 +1,7 @@
+{
+"A ghostly trainer shimmers into view…\\pIt's the team of {STR_VAR_1}, a trainer\\nsomewhere out there in the world!\\pThis ghost team has won {STR_VAR_2} and\\nlost {STR_VAR_3} battles.": "يظهر مدرب شبحي أمامك…\\pإنه فريق {STR_VAR_1}، مدرب في مكان ما من هذا العالم!\\pفاز هذا الفريق الشبحي في {STR_VAR_2} معركة وخسر {STR_VAR_3} معركة.",
+"Battle {STR_VAR_1}'s ghost team?": "هل تقاتل فريق {STR_VAR_1} الشبحي؟",
+"The ghost raises a hand and its\\nPOKéMON step forward!": "يرفع الشبح يده ويتقدم بوكيمونه!",
+"{STR_VAR_1}'s ghost team bows and fades\\naway. {STR_VAR_1} will hear about this!": "ينحني فريق {STR_VAR_1} الشبحي ويتلاشى. سيسمع {STR_VAR_1} بهذا!",
+"The ghost nods and fades away…": "يومئ الشبح ويتلاشى…"
+}

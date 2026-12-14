@@ -1,0 +1,65 @@
+[
+{
+"en": "This tree looks like it can be\\nCUT down!\\pWould you like to CUT it?"
+},
+{
+"en": "{STR_VAR_1} used {STR_VAR_2}!"
+},
+{
+"en": "This tree looks like it can be\\nCUT down!"
+},
+{
+"en": "This rock appears to be breakable.\\nWould you like to use ROCK SMASH?"
+},
+{
+"en": "It's a rugged rock, but a POKéMON\\nmay be able to smash it."
+},
+{
+"en": "It's a big boulder, but a POKéMON\\nmay be able to push it aside.\\pWould you like to use STRENGTH?"
+},
+{
+"en": "{STR_VAR_1} used STRENGTH!\\p{STR_VAR_1}'s STRENGTH made it\\npossible to move boulders around!"
+},
+{
+"en": "It's a big boulder, but a POKéMON\\nmay be able to push it aside."
+},
+{
+"en": "STRENGTH made it possible to move\\nboulders around."
+},
+{
+"en": "A wall of water is crashing down with\\na mighty roar."
+},
+{
+"en": "It's a large waterfall.\\nWould you like to use WATERFALL?"
+},
+{
+"en": "{STR_VAR_1} used WATERFALL."
+},
+{
+"en": "The sea is deep here. A POKéMON\\nmay be able to go underwater."
+},
+{
+"en": "The sea is deep here.\\nWould you like to use DIVE?"
+},
+{
+"en": "{STR_VAR_1} used DIVE."
+},
+{
+"en": "Light is filtering down from above.\\nA POKéMON may be able to surface."
+},
+{
+"en": "Light is filtering down from above.\\nWould you like to use DIVE?"
+},
+{
+"en": "Looks like there's nothing here…"
+},
+{
+"en": "The cliff is steep.\\nWould you like to use Rock Climb?"
+},
+{
+"en": "{STR_VAR_1} used Rock Climb!"
+},
+{
+"en": "The cliff is steep.\\nA Pokémon may be able to climb it."
+}
+]

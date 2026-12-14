@@ -1,0 +1,11 @@
+{
+"TOWER": "מגדל",
+"LAKE": "אגם",
+"HOLLOW": "שקע",
+"The beacon is lit! Stay right by it\\nto call for a pickup.": "המשואה דולקת! הישאר ממש לידה\\nכדי לקרוא לאיסוף.",
+"The beacon is dark. When one lights\\nup, the storm clock will say where.": "המשואה חשוכה. כשאחת תידלק,\\nשעון הסערה יגיד איפה.",
+"GATE ": "שער ",
+"OUT IN ": "יוצא בעוד ",
+"STORM ": "סערה ",
+"The storm took everything you carried,\\nand every POKéMON you caught in it.": "הסערה לקחה כל מה שנשאת,\\nואת כל פוקימון שתפסת בתוכה."
+}

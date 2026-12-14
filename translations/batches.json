@@ -1,0 +1,5438 @@
+[
+ {
+  "id": 0,
+  "chars": 53810,
+  "items": [
+   {
+    "group": "data/event_scripts",
+    "start": 0,
+    "end": 29,
+    "file": "data/event_scripts"
+   },
+   {
+    "group": "data/scripts/adventure/crafting",
+    "start": 0,
+    "end": 4,
+    "file": "data/scripts/adventure/crafting"
+   },
+   {
+    "group": "data/scripts/adventure/daily_quests",
+    "start": 0,
+    "end": 9,
+    "file": "data/scripts/adventure/daily_quests"
+   },
+   {
+    "group": "data/scripts/adventure/dungeon",
+    "start": 0,
+    "end": 7,
+    "file": "data/scripts/adventure/dungeon"
+   },
+   {
+    "group": "data/scripts/adventure/frontier",
+    "start": 0,
+    "end": 5,
+    "file": "data/scripts/adventure/frontier"
+   },
+   {
+    "group": "data/scripts/adventure/hall_of_fame",
+    "start": 0,
+    "end": 2,
+    "file": "data/scripts/adventure/hall_of_fame"
+   },
+   {
+    "group": "data/scripts/adventure/menu",
+    "start": 0,
+    "end": 9,
+    "file": "data/scripts/adventure/menu"
+   },
+   {
+    "group": "data/scripts/adventure/ranch",
+    "start": 0,
+    "end": 3,
+    "file": "data/scripts/adventure/ranch"
+   },
+   {
+    "group": "data/scripts/adventure/treasure",
+    "start": 0,
+    "end": 11,
+    "file": "data/scripts/adventure/treasure"
+   },
+   {
+    "group": "data/scripts/alive",
+    "start": 0,
+    "end": 28,
+    "file": "data/scripts/alive"
+   },
+   {
+    "group": "data/scripts/apricorn_tree",
+    "start": 0,
+    "end": 7,
+    "file": "data/scripts/apricorn_tree"
+   },
+   {
+    "group": "data/scripts/areas/cobblerock",
+    "start": 0,
+    "end": 4,
+    "file": "data/scripts/areas/cobblerock"
+   },
+   {
+    "group": "data/scripts/areas/coralline",
+    "start": 0,
+    "end": 4,
+    "file": "data/scripts/areas/coralline"
+   },
+   {
+    "group": "data/scripts/areas/crystal",
+    "start": 0,
+    "end": 4,
+    "file": "data/scripts/areas/crystal"
+   },
+   {
+    "group": "data/scripts/areas/elderwood",
+    "start": 0,
+    "end": 4,
+    "file": "data/scripts/areas/elderwood"
+   },
+   {
+    "group": "data/scripts/areas/embersprings",
+    "start": 0,
+    "end": 3,
+    "file": "data/scripts/areas/embersprings"
+   },
+   {
+    "group": "data/scripts/areas/frostcrown",
+    "start": 0,
+    "end": 4,
+    "file": "data/scripts/areas/frostcrown"
+   },
+   {
+    "group": "data/scripts/areas/frostvein",
+    "start": 0,
+    "end": 3,
+    "file": "data/scripts/areas/frostvein"
+   },
+   {
+    "group": "data/scripts/areas/gullwing",
+    "start": 0,
+    "end": 3,
+    "file": "data/scripts/areas/gullwing"
+   },
+   {
+    "group": "data/scripts/areas/hollowmere",
+    "start": 0,
+    "end": 5,
+    "file": "data/scripts/areas/hollowmere"
+   },
+   {
+    "group": "data/scripts/areas/jungle",
+    "start": 0,
+    "end": 4,
+    "file": "data/scripts/areas/jungle"
+   },
+   {
+    "group": "data/scripts/areas/laurel",
+    "start": 0,
+    "end": 3,
+    "file": "data/scripts/areas/laurel"
+   },
+   {
+    "group": "data/scripts/areas/metro",
+    "start": 0,
+    "end": 6,
+    "file": "data/scripts/areas/metro"
+   },
+   {
+    "group": "data/scripts/areas/metro_entrances",
+    "start": 0,
+    "end": 3,
+    "file": "data/scripts/areas/metro_entrances"
+   },
+   {
+    "group": "data/scripts/areas/mirebough",
+    "start": 0,
+    "end": 4,
+    "file": "data/scripts/areas/mirebough"
+   },
+   {
+    "group": "data/scripts/areas/nimbus",
+    "start": 0,
+    "end": 4,
+    "file": "data/scripts/areas/nimbus"
+   },
+   {
+    "group": "data/scripts/areas/oasis",
+    "start": 0,
+    "end": 3,
+    "file": "data/scripts/areas/oasis"
+   },
+   {
+    "group": "data/scripts/areas/park",
+    "start": 0,
+    "end": 4,
+    "file": "data/scripts/areas/park"
+   },
+   {
+    "group": "data/scripts/areas/prison",
+    "start": 0,
+    "end": 4,
+    "file": "data/scripts/areas/prison"
+   },
+   {
+    "group": "data/scripts/areas/skyrope",
+    "start": 0,
+    "end": 3,
+    "file": "data/scripts/areas/skyrope"
+   },
+   {
+    "group": "data/scripts/areas/solmara_flight",
+    "start": 0,
+    "end": 9,
+    "file": "data/scripts/areas/solmara_flight"
+   },
+   {
+    "group": "data/scripts/areas/solmara_ship",
+    "start": 0,
+    "end": 3,
+    "file": "data/scripts/areas/solmara_ship"
+   },
+   {
+    "group": "data/scripts/areas/sunfair",
+    "start": 0,
+    "end": 3,
+    "file": "data/scripts/areas/sunfair"
+   },
+   {
+    "group": "data/scripts/areas/sunscar",
+    "start": 0,
+    "end": 4,
+    "file": "data/scripts/areas/sunscar"
+   },
+   {
+    "group": "data/scripts/areas/voltspire",
+    "start": 0,
+    "end": 4,
+    "file": "data/scripts/areas/voltspire"
+   },
+   {
+    "group": "data/scripts/areas/whisperstem",
+    "start": 0,
+    "end": 3,
+    "file": "data/scripts/areas/whisperstem"
+   },
+   {
+    "group": "data/scripts/battle_frontier",
+    "start": 0,
+    "end": 1,
+    "file": "data/scripts/battle_frontier"
+   },
+   {
+    "group": "data/scripts/berry_blender",
+    "start": 0,
+    "end": 46,
+    "file": "data/scripts/berry_blender"
+   },
+   {
+    "group": "data/scripts/berry_tree",
+    "start": 0,
+    "end": 25,
+    "file": "data/scripts/berry_tree"
+   },
+   {
+    "group": "data/scripts/cable_club_frlg",
+    "start": 0,
+    "end": 70,
+    "file": "data/scripts/cable_club_frlg"
+   },
+   {
+    "group": "data/scripts/community/boss",
+    "start": 0,
+    "end": 2,
+    "file": "data/scripts/community/boss"
+   },
+   {
+    "group": "data/scripts/community/chat",
+    "start": 0,
+    "end": 1,
+    "file": "data/scripts/community/chat"
+   },
+   {
+    "group": "data/scripts/community/common",
+    "start": 0,
+    "end": 1,
+    "file": "data/scripts/community/common"
+   },
+   {
+    "group": "data/scripts/community/contest",
+    "start": 0,
+    "end": 11,
+    "file": "data/scripts/community/contest"
+   },
+   {
+    "group": "data/scripts/community/daycare",
+    "start": 0,
+    "end": 7,
+    "file": "data/scripts/community/daycare"
+   },
+   {
+    "group": "data/scripts/community/legal",
+    "start": 0,
+    "end": 2,
+    "file": "data/scripts/community/legal"
+   },
+   {
+    "group": "data/scripts/community/rematch",
+    "start": 0,
+    "end": 23,
+    "file": "data/scripts/community/rematch"
+   },
+   {
+    "group": "data/scripts/community/rival",
+    "start": 0,
+    "end": 6,
+    "file": "data/scripts/community/rival"
+   },
+   {
+    "group": "data/scripts/community/tournament",
+    "start": 0,
+    "end": 5,
+    "file": "data/scripts/community/tournament"
+   },
+   {
+    "group": "data/scripts/config",
+    "start": 0,
+    "end": 1,
+    "file": "data/scripts/config"
+   },
+   {
+    "group": "data/scripts/contest_hall",
+    "start": 0,
+    "end": 63,
+    "file": "data/scripts/contest_hall"
+   },
+   {
+    "group": "data/scripts/day_care",
+    "start": 0,
+    "end": 32,
+    "file": "data/scripts/day_care"
+   },
+   {
+    "group": "data/scripts/debug",
+    "start": 0,
+    "end": 71,
+    "file": "data/scripts/debug"
+   },
+   {
+    "group": "data/scripts/dexnav",
+    "start": 0,
+    "end": 5,
+    "file": "data/scripts/dexnav"
+   },
+   {
+    "group": "data/scripts/field_ability",
+    "start": 0,
+    "end": 17,
+    "file": "data/scripts/field_ability"
+   },
+   {
+    "group": "data/scripts/field_move_scripts",
+    "start": 0,
+    "end": 21,
+    "file": "data/scripts/field_move_scripts"
+   },
+   {
+    "group": "data/scripts/follower",
+    "start": 0,
+    "end": 4,
+    "file": "data/scripts/follower"
+   },
+   {
+    "group": "data/scripts/guide",
+    "start": 0,
+    "end": 8,
+    "file": "data/scripts/guide"
+   },
+   {
+    "group": "data/scripts/life/auction",
+    "start": 0,
+    "end": 24,
+    "file": "data/scripts/life/auction"
+   },
+   {
+    "group": "data/scripts/life/bond",
+    "start": 0,
+    "end": 3,
+    "file": "data/scripts/life/bond"
+   },
+   {
+    "group": "data/scripts/life/eclipse",
+    "start": 0,
+    "end": 10,
+    "file": "data/scripts/life/eclipse"
+   },
+   {
+    "group": "data/scripts/life/ghosts",
+    "start": 0,
+    "end": 5,
+    "file": "data/scripts/life/ghosts"
+   },
+   {
+    "group": "data/scripts/life/jobs",
+    "start": 0,
+    "end": 22,
+    "file": "data/scripts/life/jobs"
+   },
+   {
+    "group": "data/scripts/life/mining",
+    "start": 0,
+    "end": 8,
+    "file": "data/scripts/life/mining"
+   },
+   {
+    "group": "data/scripts/life/photo",
+    "start": 0,
+    "end": 11,
+    "file": "data/scripts/life/photo"
+   },
+   {
+    "group": "data/scripts/lilycove_lady",
+    "start": 0,
+    "end": 51,
+    "file": "data/scripts/lilycove_lady"
+   },
+   {
+    "group": "data/scripts/mart_clerk",
+    "start": 0,
+    "end": 3,
+    "file": "data/scripts/mart_clerk"
+   }
+  ]
+ },
+ {
+  "id": 1,
+  "chars": 59465,
+  "items": [
+   {
+    "group": "data/scripts/mauville_man",
+    "start": 0,
+    "end": 144,
+    "file": "data/scripts/mauville_man"
+   },
+   {
+    "group": "data/scripts/mechanics/bosses",
+    "start": 0,
+    "end": 3,
+    "file": "data/scripts/mechanics/bosses"
+   },
+   {
+    "group": "data/scripts/mechanics/cups",
+    "start": 0,
+    "end": 12,
+    "file": "data/scripts/mechanics/cups"
+   },
+   {
+    "group": "data/scripts/mechanics/evolution",
+    "start": 0,
+    "end": 11,
+    "file": "data/scripts/mechanics/evolution"
+   },
+   {
+    "group": "data/scripts/mechanics/move_tutor",
+    "start": 0,
+    "end": 2,
+    "file": "data/scripts/mechanics/move_tutor"
+   },
+   {
+    "group": "data/scripts/mechanics/rules",
+    "start": 0,
+    "end": 9,
+    "file": "data/scripts/mechanics/rules"
+   },
+   {
+    "group": "data/scripts/mechanics/signature",
+    "start": 0,
+    "end": 13,
+    "file": "data/scripts/mechanics/signature"
+   },
+   {
+    "group": "data/scripts/mechanics/skills",
+    "start": 0,
+    "end": 7,
+    "file": "data/scripts/mechanics/skills"
+   },
+   {
+    "group": "data/scripts/mechanics/storms",
+    "start": 0,
+    "end": 7,
+    "file": "data/scripts/mechanics/storms"
+   },
+   {
+    "group": "data/scripts/mechanics/styles",
+    "start": 0,
+    "end": 11,
+    "file": "data/scripts/mechanics/styles"
+   },
+   {
+    "group": "data/scripts/move_tutors_frlg",
+    "start": 0,
+    "end": 1,
+    "file": "data/scripts/move_tutors_frlg"
+   },
+   {
+    "group": "data/scripts/netplay",
+    "start": 0,
+    "end": 19,
+    "file": "data/scripts/netplay"
+   },
+   {
+    "group": "data/scripts/netplay_ext",
+    "start": 0,
+    "end": 88,
+    "file": "data/scripts/netplay_ext"
+   },
+   {
+    "group": "data/scripts/online",
+    "start": 0,
+    "end": 21,
+    "file": "data/scripts/online"
+   },
+   {
+    "group": "data/scripts/online/betting",
+    "start": 0,
+    "end": 8,
+    "file": "data/scripts/online/betting"
+   },
+   {
+    "group": "data/scripts/online/coop_fishing",
+    "start": 0,
+    "end": 9,
+    "file": "data/scripts/online/coop_fishing"
+   },
+   {
+    "group": "data/scripts/online/duo",
+    "start": 0,
+    "end": 6,
+    "file": "data/scripts/online/duo"
+   },
+   {
+    "group": "data/scripts/online/fishing",
+    "start": 0,
+    "end": 1,
+    "file": "data/scripts/online/fishing"
+   },
+   {
+    "group": "data/scripts/online/goals",
+    "start": 0,
+    "end": 1,
+    "file": "data/scripts/online/goals"
+   },
+   {
+    "group": "data/scripts/online/guilds",
+    "start": 0,
+    "end": 13,
+    "file": "data/scripts/online/guilds"
+   },
+   {
+    "group": "data/scripts/online/hevents",
+    "start": 0,
+    "end": 14,
+    "file": "data/scripts/online/hevents"
+   },
+   {
+    "group": "data/scripts/online/hide",
+    "start": 0,
+    "end": 5,
+    "file": "data/scripts/online/hide"
+   },
+   {
+    "group": "data/scripts/online/hoenn",
+    "start": 0,
+    "end": 10,
+    "file": "data/scripts/online/hoenn"
+   },
+   {
+    "group": "data/scripts/online/mentors",
+    "start": 0,
+    "end": 7,
+    "file": "data/scripts/online/mentors"
+   },
+   {
+    "group": "data/scripts/online/pageant",
+    "start": 0,
+    "end": 7,
+    "file": "data/scripts/online/pageant"
+   },
+   {
+    "group": "data/scripts/online/pquests",
+    "start": 0,
+    "end": 9,
+    "file": "data/scripts/online/pquests"
+   },
+   {
+    "group": "data/scripts/online/racing",
+    "start": 0,
+    "end": 5,
+    "file": "data/scripts/online/racing"
+   },
+   {
+    "group": "data/scripts/online/shops",
+    "start": 0,
+    "end": 12,
+    "file": "data/scripts/online/shops"
+   },
+   {
+    "group": "data/scripts/online/stormwild",
+    "start": 0,
+    "end": 21,
+    "file": "data/scripts/online/stormwild"
+   },
+   {
+    "group": "data/scripts/online/teams",
+    "start": 0,
+    "end": 1,
+    "file": "data/scripts/online/teams"
+   },
+   {
+    "group": "data/scripts/pastime/alpha",
+    "start": 0,
+    "end": 8,
+    "file": "data/scripts/pastime/alpha"
+   },
+   {
+    "group": "data/scripts/pastime/art",
+    "start": 0,
+    "end": 10,
+    "file": "data/scripts/pastime/art"
+   },
+   {
+    "group": "data/scripts/pastime/bottle",
+    "start": 0,
+    "end": 6,
+    "file": "data/scripts/pastime/bottle"
+   },
+   {
+    "group": "data/scripts/pastime/bug_contest",
+    "start": 0,
+    "end": 13,
+    "file": "data/scripts/pastime/bug_contest"
+   },
+   {
+    "group": "data/scripts/pastime/cafe",
+    "start": 0,
+    "end": 7,
+    "file": "data/scripts/pastime/cafe"
+   },
+   {
+    "group": "data/scripts/pastime/carnival",
+    "start": 0,
+    "end": 19,
+    "file": "data/scripts/pastime/carnival"
+   },
+   {
+    "group": "data/scripts/pastime/cooking",
+    "start": 0,
+    "end": 9,
+    "file": "data/scripts/pastime/cooking"
+   },
+   {
+    "group": "data/scripts/pastime/delivery",
+    "start": 0,
+    "end": 10,
+    "file": "data/scripts/pastime/delivery"
+   },
+   {
+    "group": "data/scripts/pastime/detective",
+    "start": 0,
+    "end": 8,
+    "file": "data/scripts/pastime/detective"
+   },
+   {
+    "group": "data/scripts/pastime/dig",
+    "start": 0,
+    "end": 7,
+    "file": "data/scripts/pastime/dig"
+   },
+   {
+    "group": "data/scripts/pastime/dojo",
+    "start": 0,
+    "end": 14,
+    "file": "data/scripts/pastime/dojo"
+   },
+   {
+    "group": "data/scripts/pastime/fashion",
+    "start": 0,
+    "end": 17,
+    "file": "data/scripts/pastime/fashion"
+   },
+   {
+    "group": "data/scripts/pastime/festival",
+    "start": 0,
+    "end": 7,
+    "file": "data/scripts/pastime/festival"
+   },
+   {
+    "group": "data/scripts/pastime/garden",
+    "start": 0,
+    "end": 8,
+    "file": "data/scripts/pastime/garden"
+   },
+   {
+    "group": "data/scripts/pastime/hotel",
+    "start": 0,
+    "end": 16,
+    "file": "data/scripts/pastime/hotel"
+   },
+   {
+    "group": "data/scripts/pastime/lighthouse",
+    "start": 0,
+    "end": 8,
+    "file": "data/scripts/pastime/lighthouse"
+   },
+   {
+    "group": "data/scripts/pastime/lost",
+    "start": 0,
+    "end": 4,
+    "file": "data/scripts/pastime/lost"
+   },
+   {
+    "group": "data/scripts/pastime/mail",
+    "start": 0,
+    "end": 13,
+    "file": "data/scripts/pastime/mail"
+   },
+   {
+    "group": "data/scripts/pastime/menu",
+    "start": 0,
+    "end": 32,
+    "file": "data/scripts/pastime/menu"
+   },
+   {
+    "group": "data/scripts/pastime/museum",
+    "start": 0,
+    "end": 20,
+    "file": "data/scripts/pastime/museum"
+   },
+   {
+    "group": "data/scripts/pastime/new_game_plus",
+    "start": 0,
+    "end": 3,
+    "file": "data/scripts/pastime/new_game_plus"
+   },
+   {
+    "group": "data/scripts/pastime/orchestra",
+    "start": 0,
+    "end": 7,
+    "file": "data/scripts/pastime/orchestra"
+   },
+   {
+    "group": "data/scripts/pastime/quiz",
+    "start": 0,
+    "end": 9,
+    "file": "data/scripts/pastime/quiz"
+   },
+   {
+    "group": "data/scripts/pastime/ranger",
+    "start": 0,
+    "end": 9,
+    "file": "data/scripts/pastime/ranger"
+   },
+   {
+    "group": "data/scripts/pastime/school",
+    "start": 0,
+    "end": 10,
+    "file": "data/scripts/pastime/school"
+   },
+   {
+    "group": "data/scripts/pastime/stars",
+    "start": 0,
+    "end": 10,
+    "file": "data/scripts/pastime/stars"
+   },
+   {
+    "group": "data/scripts/pastime/trading",
+    "start": 0,
+    "end": 12,
+    "file": "data/scripts/pastime/trading"
+   },
+   {
+    "group": "data/scripts/pastime/weather",
+    "start": 0,
+    "end": 11,
+    "file": "data/scripts/pastime/weather"
+   },
+   {
+    "group": "data/scripts/pkmn_center_nurse_frlg",
+    "start": 0,
+    "end": 1,
+    "file": "data/scripts/pkmn_center_nurse_frlg"
+   },
+   {
+    "group": "data/scripts/profile_man",
+    "start": 0,
+    "end": 12,
+    "file": "data/scripts/profile_man"
+   },
+   {
+    "group": "data/scripts/repel",
+    "start": 0,
+    "end": 4,
+    "file": "data/scripts/repel"
+   },
+   {
+    "group": "data/scripts/reserve",
+    "start": 0,
+    "end": 30,
+    "file": "data/scripts/reserve"
+   },
+   {
+    "group": "data/scripts/rovers",
+    "start": 0,
+    "end": 51,
+    "file": "data/scripts/rovers"
+   },
+   {
+    "group": "data/scripts/safari_zone",
+    "start": 0,
+    "end": 43,
+    "file": "data/scripts/safari_zone"
+   },
+   {
+    "group": "data/scripts/secret_base",
+    "start": 0,
+    "end": 20,
+    "file": "data/scripts/secret_base"
+   },
+   {
+    "group": "data/scripts/secret_power_tm",
+    "start": 0,
+    "end": 4,
+    "file": "data/scripts/secret_power_tm"
+   },
+   {
+    "group": "data/scripts/shared_map",
+    "start": 0,
+    "end": 3,
+    "file": "data/scripts/shared_map"
+   },
+   {
+    "group": "data/scripts/shared_secret_base",
+    "start": 0,
+    "end": 4,
+    "file": "data/scripts/shared_secret_base"
+   },
+   {
+    "group": "data/scripts/test_signpost",
+    "start": 0,
+    "end": 1,
+    "file": "data/scripts/test_signpost"
+   },
+   {
+    "group": "data/scripts/town_squares",
+    "start": 0,
+    "end": 40,
+    "file": "data/scripts/town_squares"
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "chars": 57455,
+  "items": [
+   {
+    "group": "data/scripts/world/daynight",
+    "start": 0,
+    "end": 7,
+    "file": "data/scripts/world/daynight"
+   },
+   {
+    "group": "data/scripts/world/hardcore",
+    "start": 0,
+    "end": 11,
+    "file": "data/scripts/world/hardcore"
+   },
+   {
+    "group": "data/scripts/world/legends",
+    "start": 0,
+    "end": 2,
+    "file": "data/scripts/world/legends"
+   },
+   {
+    "group": "data/scripts/world/menu",
+    "start": 0,
+    "end": 19,
+    "file": "data/scripts/world/menu"
+   },
+   {
+    "group": "data/scripts/world/records",
+    "start": 0,
+    "end": 1,
+    "file": "data/scripts/world/records"
+   },
+   {
+    "group": "data/scripts/world/weather",
+    "start": 0,
+    "end": 1,
+    "file": "data/scripts/world/weather"
+   },
+   {
+    "group": "data/text/abnormal_weather",
+    "start": 0,
+    "end": 2,
+    "file": "data/text/abnormal_weather"
+   },
+   {
+    "group": "data/text/apprentice",
+    "start": 0,
+    "end": 285,
+    "file": "data/text/apprentice"
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "chars": 18039,
+  "items": [
+   {
+    "group": "data/text/battle_tent",
+    "start": 0,
+    "end": 35,
+    "file": "data/text/battle_tent"
+   },
+   {
+    "group": "data/text/berries",
+    "start": 0,
+    "end": 41,
+    "file": "data/text/berries"
+   },
+   {
+    "group": "data/text/birch_speech",
+    "start": 0,
+    "end": 9,
+    "file": "data/text/birch_speech"
+   },
+   {
+    "group": "data/text/blend_master",
+    "start": 0,
+    "end": 15,
+    "file": "data/text/blend_master"
+   },
+   {
+    "group": "data/text/cable_club",
+    "start": 0,
+    "end": 23,
+    "file": "data/text/cable_club"
+   },
+   {
+    "group": "data/text/check_furniture",
+    "start": 0,
+    "end": 7,
+    "file": "data/text/check_furniture"
+   },
+   {
+    "group": "data/text/event_ticket_1",
+    "start": 0,
+    "end": 8,
+    "file": "data/text/event_ticket_1"
+   },
+   {
+    "group": "data/text/event_ticket_2",
+    "start": 0,
+    "end": 10,
+    "file": "data/text/event_ticket_2"
+   },
+   {
+    "group": "data/text/fame_checker_frlg",
+    "start": 0,
+    "end": 63,
+    "file": "data/text/fame_checker_frlg"
+   },
+   {
+    "group": "data/text/ingame_trade_frlg",
+    "start": 0,
+    "end": 1,
+    "file": "data/text/ingame_trade_frlg"
+   },
+   {
+    "group": "data/text/lottery_corner",
+    "start": 0,
+    "end": 12,
+    "file": "data/text/lottery_corner"
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "chars": 59985,
+  "items": [
+   {
+    "group": "data/text/match_call",
+    "start": 0,
+    "end": 307,
+    "file": "data/text/match_call"
+   },
+   {
+    "group": "data/text/mauville_man",
+    "start": 0,
+    "end": 18,
+    "file": "data/text/mauville_man"
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "chars": 30039,
+  "items": [
+   {
+    "group": "data/text/trainers",
+    "start": 0,
+    "end": 515,
+    "file": "data/text/trainers@0"
+   }
+  ]
+ },
+ {
+  "id": 6,
+  "chars": 35605,
+  "items": [
+   {
+    "group": "data/text/trainers",
+    "start": 515,
+    "end": 1011,
+    "file": "data/text/trainers@515"
+   },
+   {
+    "group": "data/text/trainers",
+    "start": 1011,
+    "end": 1103,
+    "file": "data/text/trainers@1011"
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "chars": 30079,
+  "items": [
+   {
+    "group": "data/text/tv",
+    "start": 0,
+    "end": 175,
+    "file": "data/text/tv@0"
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "chars": 32646,
+  "items": [
+   {
+    "group": "data/text/tv",
+    "start": 175,
+    "end": 384,
+    "file": "data/text/tv@175"
+   },
+   {
+    "group": "data/text/tv",
+    "start": 384,
+    "end": 391,
+    "file": "data/text/tv@384"
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "chars": 58297,
+  "items": [
+   {
+    "group": "data/text/move_relearner",
+    "start": 0,
+    "end": 18,
+    "file": "data/text/move_relearner"
+   },
+   {
+    "group": "data/text/move_tutors",
+    "start": 0,
+    "end": 40,
+    "file": "data/text/move_tutors"
+   },
+   {
+    "group": "data/text/new_game_intro_frlg",
+    "start": 0,
+    "end": 15,
+    "file": "data/text/new_game_intro_frlg"
+   },
+   {
+    "group": "data/text/obtain_item",
+    "start": 0,
+    "end": 15,
+    "file": "data/text/obtain_item"
+   },
+   {
+    "group": "data/text/pc",
+    "start": 0,
+    "end": 6,
+    "file": "data/text/pc"
+   },
+   {
+    "group": "data/text/pc_transfer",
+    "start": 0,
+    "end": 6,
+    "file": "data/text/pc_transfer"
+   },
+   {
+    "group": "data/text/pkmn_center_nurse",
+    "start": 0,
+    "end": 7,
+    "file": "data/text/pkmn_center_nurse"
+   },
+   {
+    "group": "data/text/pokedex_rating",
+    "start": 0,
+    "end": 49,
+    "file": "data/text/pokedex_rating"
+   },
+   {
+    "group": "data/text/pokemon_news",
+    "start": 0,
+    "end": 11,
+    "file": "data/text/pokemon_news"
+   },
+   {
+    "group": "data/text/questionnaire",
+    "start": 0,
+    "end": 8,
+    "file": "data/text/questionnaire"
+   },
+   {
+    "group": "data/text/record_mix",
+    "start": 0,
+    "end": 1,
+    "file": "data/text/record_mix"
+   },
+   {
+    "group": "data/text/save",
+    "start": 0,
+    "end": 6,
+    "file": "data/text/save"
+   },
+   {
+    "group": "data/text/secret_base_trainers",
+    "start": 0,
+    "end": 59,
+    "file": "data/text/secret_base_trainers"
+   },
+   {
+    "group": "data/text/shoal_cave",
+    "start": 0,
+    "end": 9,
+    "file": "data/text/shoal_cave"
+   },
+   {
+    "group": "data/text/surf",
+    "start": 0,
+    "end": 3,
+    "file": "data/text/surf"
+   },
+   {
+    "group": "maps/AbandonedShip_CaptainsOffice",
+    "start": 0,
+    "end": 3,
+    "file": "maps/AbandonedShip_CaptainsOffice"
+   },
+   {
+    "group": "maps/AbandonedShip_Corridors_1F",
+    "start": 0,
+    "end": 4,
+    "file": "maps/AbandonedShip_Corridors_1F"
+   },
+   {
+    "group": "maps/AbandonedShip_Corridors_B1F",
+    "start": 0,
+    "end": 7,
+    "file": "maps/AbandonedShip_Corridors_B1F"
+   },
+   {
+    "group": "maps/AbandonedShip_HiddenFloorCorridors",
+    "start": 0,
+    "end": 5,
+    "file": "maps/AbandonedShip_HiddenFloorCorridors"
+   },
+   {
+    "group": "maps/AbandonedShip_HiddenFloorRooms",
+    "start": 0,
+    "end": 1,
+    "file": "maps/AbandonedShip_HiddenFloorRooms"
+   },
+   {
+    "group": "maps/AbandonedShip_Rooms2_1F",
+    "start": 0,
+    "end": 21,
+    "file": "maps/AbandonedShip_Rooms2_1F"
+   },
+   {
+    "group": "maps/AbandonedShip_Rooms2_B1F",
+    "start": 0,
+    "end": 1,
+    "file": "maps/AbandonedShip_Rooms2_B1F"
+   },
+   {
+    "group": "maps/AbandonedShip_Rooms_1F",
+    "start": 0,
+    "end": 11,
+    "file": "maps/AbandonedShip_Rooms_1F"
+   },
+   {
+    "group": "maps/AbandonedShip_Rooms_B1F",
+    "start": 0,
+    "end": 1,
+    "file": "maps/AbandonedShip_Rooms_B1F"
+   },
+   {
+    "group": "maps/Abyssia",
+    "start": 0,
+    "end": 17,
+    "file": "maps/Abyssia"
+   },
+   {
+    "group": "maps/Abyssia_Temple",
+    "start": 0,
+    "end": 1,
+    "file": "maps/Abyssia_Temple"
+   },
+   {
+    "group": "maps/AdventureDungeon",
+    "start": 0,
+    "end": 1,
+    "file": "maps/AdventureDungeon"
+   },
+   {
+    "group": "maps/AdventureRanch",
+    "start": 0,
+    "end": 6,
+    "file": "maps/AdventureRanch"
+   },
+   {
+    "group": "maps/AmberwoodHollow",
+    "start": 0,
+    "end": 21,
+    "file": "maps/AmberwoodHollow"
+   },
+   {
+    "group": "maps/AquaHideout_1F",
+    "start": 0,
+    "end": 9,
+    "file": "maps/AquaHideout_1F"
+   },
+   {
+    "group": "maps/AquaHideout_B1F",
+    "start": 0,
+    "end": 12,
+    "file": "maps/AquaHideout_B1F"
+   },
+   {
+    "group": "maps/AquaHideout_B2F",
+    "start": 0,
+    "end": 13,
+    "file": "maps/AquaHideout_B2F"
+   },
+   {
+    "group": "maps/Ashcombe",
+    "start": 0,
+    "end": 9,
+    "file": "maps/Ashcombe"
+   },
+   {
+    "group": "maps/Ashcombe_Gym",
+    "start": 0,
+    "end": 12,
+    "file": "maps/Ashcombe_Gym"
+   },
+   {
+    "group": "maps/Ashcombe_House1",
+    "start": 0,
+    "end": 1,
+    "file": "maps/Ashcombe_House1"
+   },
+   {
+    "group": "maps/Ashcombe_House2",
+    "start": 0,
+    "end": 2,
+    "file": "maps/Ashcombe_House2"
+   },
+   {
+    "group": "maps/Ashcombe_PokemonCenter_1F",
+    "start": 0,
+    "end": 1,
+    "file": "maps/Ashcombe_PokemonCenter_1F"
+   },
+   {
+    "group": "maps/BattleFrontier_BattleArenaBattleRoom",
+    "start": 0,
+    "end": 33,
+    "file": "maps/BattleFrontier_BattleArenaBattleRoom"
+   },
+   {
+    "group": "maps/BattleFrontier_BattleArenaCorridor",
+    "start": 0,
+    "end": 1,
+    "file": "maps/BattleFrontier_BattleArenaCorridor"
+   },
+   {
+    "group": "maps/BattleFrontier_BattleArenaLobby",
+    "start": 0,
+    "end": 32,
+    "file": "maps/BattleFrontier_BattleArenaLobby"
+   },
+   {
+    "group": "maps/BattleFrontier_BattleDomeBattleRoom",
+    "start": 0,
+    "end": 44,
+    "file": "maps/BattleFrontier_BattleDomeBattleRoom"
+   },
+   {
+    "group": "maps/BattleFrontier_BattleDomeLobby",
+    "start": 0,
+    "end": 39,
+    "file": "maps/BattleFrontier_BattleDomeLobby"
+   },
+   {
+    "group": "maps/BattleFrontier_BattleDomePreBattleRoom",
+    "start": 0,
+    "end": 24,
+    "file": "maps/BattleFrontier_BattleDomePreBattleRoom"
+   },
+   {
+    "group": "maps/BattleFrontier_BattleFactoryBattleRoom",
+    "start": 0,
+    "end": 11,
+    "file": "maps/BattleFrontier_BattleFactoryBattleRoom"
+   },
+   {
+    "group": "maps/BattleFrontier_BattleFactoryLobby",
+    "start": 0,
+    "end": 34,
+    "file": "maps/BattleFrontier_BattleFactoryLobby"
+   },
+   {
+    "group": "maps/BattleFrontier_BattleFactoryPreBattleRoom",
+    "start": 0,
+    "end": 48,
+    "file": "maps/BattleFrontier_BattleFactoryPreBattleRoom"
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "chars": 45581,
+  "items": [
+   {
+    "group": "maps/BattleFrontier_BattlePalaceBattleRoom",
+    "start": 0,
+    "end": 25,
+    "file": "maps/BattleFrontier_BattlePalaceBattleRoom"
+   },
+   {
+    "group": "maps/BattleFrontier_BattlePalaceCorridor",
+    "start": 0,
+    "end": 5,
+    "file": "maps/BattleFrontier_BattlePalaceCorridor"
+   },
+   {
+    "group": "maps/BattleFrontier_BattlePalaceLobby",
+    "start": 0,
+    "end": 34,
+    "file": "maps/BattleFrontier_BattlePalaceLobby"
+   },
+   {
+    "group": "maps/BattleFrontier_BattlePikeCorridor",
+    "start": 0,
+    "end": 1,
+    "file": "maps/BattleFrontier_BattlePikeCorridor"
+   },
+   {
+    "group": "maps/BattleFrontier_BattlePikeLobby",
+    "start": 0,
+    "end": 27,
+    "file": "maps/BattleFrontier_BattlePikeLobby"
+   },
+   {
+    "group": "maps/BattleFrontier_BattlePikeRoomFinal",
+    "start": 0,
+    "end": 1,
+    "file": "maps/BattleFrontier_BattlePikeRoomFinal"
+   },
+   {
+    "group": "maps/BattleFrontier_BattlePikeRoomNormal",
+    "start": 0,
+    "end": 40,
+    "file": "maps/BattleFrontier_BattlePikeRoomNormal"
+   },
+   {
+    "group": "maps/BattleFrontier_BattlePikeThreePathRoom",
+    "start": 0,
+    "end": 25,
+    "file": "maps/BattleFrontier_BattlePikeThreePathRoom"
+   },
+   {
+    "group": "maps/BattleFrontier_BattlePyramidFloor",
+    "start": 0,
+    "end": 129,
+    "file": "maps/BattleFrontier_BattlePyramidFloor"
+   },
+   {
+    "group": "maps/BattleFrontier_BattlePyramidLobby",
+    "start": 0,
+    "end": 63,
+    "file": "maps/BattleFrontier_BattlePyramidLobby"
+   },
+   {
+    "group": "maps/BattleFrontier_BattlePyramidTop",
+    "start": 0,
+    "end": 16,
+    "file": "maps/BattleFrontier_BattlePyramidTop"
+   },
+   {
+    "group": "maps/BattleFrontier_BattleTowerBattleRoom",
+    "start": 0,
+    "end": 25,
+    "file": "maps/BattleFrontier_BattleTowerBattleRoom"
+   },
+   {
+    "group": "maps/BattleFrontier_BattleTowerLobby",
+    "start": 0,
+    "end": 65,
+    "file": "maps/BattleFrontier_BattleTowerLobby"
+   },
+   {
+    "group": "maps/BattleFrontier_BattleTowerMultiBattleRoom",
+    "start": 0,
+    "end": 14,
+    "file": "maps/BattleFrontier_BattleTowerMultiBattleRoom"
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "chars": 58152,
+  "items": [
+   {
+    "group": "maps/BattleFrontier_BattleTowerMultiPartnerRoom",
+    "start": 0,
+    "end": 340,
+    "file": "maps/BattleFrontier_BattleTowerMultiPartnerRoom"
+   },
+   {
+    "group": "maps/BattleFrontier_ExchangeServiceCorner",
+    "start": 0,
+    "end": 40,
+    "file": "maps/BattleFrontier_ExchangeServiceCorner"
+   },
+   {
+    "group": "maps/BattleFrontier_Lounge1",
+    "start": 0,
+    "end": 21,
+    "file": "maps/BattleFrontier_Lounge1"
+   },
+   {
+    "group": "maps/BattleFrontier_Lounge2",
+    "start": 0,
+    "end": 35,
+    "file": "maps/BattleFrontier_Lounge2"
+   },
+   {
+    "group": "maps/BattleFrontier_Lounge3",
+    "start": 0,
+    "end": 41,
+    "file": "maps/BattleFrontier_Lounge3"
+   },
+   {
+    "group": "maps/BattleFrontier_Lounge4",
+    "start": 0,
+    "end": 3,
+    "file": "maps/BattleFrontier_Lounge4"
+   },
+   {
+    "group": "maps/BattleFrontier_Lounge5",
+    "start": 0,
+    "end": 15,
+    "file": "maps/BattleFrontier_Lounge5"
+   },
+   {
+    "group": "maps/BattleFrontier_Lounge6",
+    "start": 0,
+    "end": 5,
+    "file": "maps/BattleFrontier_Lounge6"
+   },
+   {
+    "group": "maps/BattleFrontier_Lounge7",
+    "start": 0,
+    "end": 32,
+    "file": "maps/BattleFrontier_Lounge7"
+   },
+   {
+    "group": "maps/BattleFrontier_Lounge8",
+    "start": 0,
+    "end": 3,
+    "file": "maps/BattleFrontier_Lounge8"
+   },
+   {
+    "group": "maps/BattleFrontier_Mart",
+    "start": 0,
+    "end": 3,
+    "file": "maps/BattleFrontier_Mart"
+   },
+   {
+    "group": "maps/BattleFrontier_OutsideEast",
+    "start": 0,
+    "end": 32,
+    "file": "maps/BattleFrontier_OutsideEast"
+   },
+   {
+    "group": "maps/BattleFrontier_OutsideWest",
+    "start": 0,
+    "end": 37,
+    "file": "maps/BattleFrontier_OutsideWest"
+   },
+   {
+    "group": "maps/BattleFrontier_PokemonCenter_1F",
+    "start": 0,
+    "end": 4,
+    "file": "maps/BattleFrontier_PokemonCenter_1F"
+   },
+   {
+    "group": "maps/BattleFrontier_RankingHall",
+    "start": 0,
+    "end": 7,
+    "file": "maps/BattleFrontier_RankingHall"
+   },
+   {
+    "group": "maps/BattleFrontier_ReceptionGate",
+    "start": 0,
+    "end": 31,
+    "file": "maps/BattleFrontier_ReceptionGate"
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "chars": 59618,
+  "items": [
+   {
+    "group": "maps/BattleFrontier_ScottsHouse",
+    "start": 0,
+    "end": 17,
+    "file": "maps/BattleFrontier_ScottsHouse"
+   },
+   {
+    "group": "maps/BattleLeague_ChampionRoom",
+    "start": 0,
+    "end": 3,
+    "file": "maps/BattleLeague_ChampionRoom"
+   },
+   {
+    "group": "maps/BattleLeague_Room1",
+    "start": 0,
+    "end": 3,
+    "file": "maps/BattleLeague_Room1"
+   },
+   {
+    "group": "maps/BattleLeague_Room2",
+    "start": 0,
+    "end": 3,
+    "file": "maps/BattleLeague_Room2"
+   },
+   {
+    "group": "maps/BattleLeague_Room3",
+    "start": 0,
+    "end": 3,
+    "file": "maps/BattleLeague_Room3"
+   },
+   {
+    "group": "maps/BattleLeague_Room4",
+    "start": 0,
+    "end": 3,
+    "file": "maps/BattleLeague_Room4"
+   },
+   {
+    "group": "maps/CaveOfOrigin_B1F",
+    "start": 0,
+    "end": 6,
+    "file": "maps/CaveOfOrigin_B1F"
+   },
+   {
+    "group": "maps/CeladonCity_Frlg",
+    "start": 0,
+    "end": 1,
+    "file": "maps/CeladonCity_Frlg"
+   },
+   {
+    "group": "maps/CeladonCity_GameCorner_PrizeRoom_Frlg",
+    "start": 0,
+    "end": 1,
+    "file": "maps/CeladonCity_GameCorner_PrizeRoom_Frlg"
+   },
+   {
+    "group": "maps/CinderCaverns_1F",
+    "start": 0,
+    "end": 7,
+    "file": "maps/CinderCaverns_1F"
+   },
+   {
+    "group": "maps/CinderCaverns_B1F",
+    "start": 0,
+    "end": 11,
+    "file": "maps/CinderCaverns_B1F"
+   },
+   {
+    "group": "maps/CinderCaverns_Heart",
+    "start": 0,
+    "end": 3,
+    "file": "maps/CinderCaverns_Heart"
+   },
+   {
+    "group": "maps/CinnabarIsland_Frlg",
+    "start": 0,
+    "end": 1,
+    "file": "maps/CinnabarIsland_Frlg"
+   },
+   {
+    "group": "maps/CinnabarIsland_Gym_Frlg",
+    "start": 0,
+    "end": 2,
+    "file": "maps/CinnabarIsland_Gym_Frlg"
+   },
+   {
+    "group": "maps/Cobblerock",
+    "start": 0,
+    "end": 19,
+    "file": "maps/Cobblerock"
+   },
+   {
+    "group": "maps/CobblerockMine_1F",
+    "start": 0,
+    "end": 4,
+    "file": "maps/CobblerockMine_1F"
+   },
+   {
+    "group": "maps/CobblerockMine_B1F",
+    "start": 0,
+    "end": 6,
+    "file": "maps/CobblerockMine_B1F"
+   },
+   {
+    "group": "maps/CobblerockMine_OldShaft",
+    "start": 0,
+    "end": 4,
+    "file": "maps/CobblerockMine_OldShaft"
+   },
+   {
+    "group": "maps/Cobblerock_AssayOffice",
+    "start": 0,
+    "end": 7,
+    "file": "maps/Cobblerock_AssayOffice"
+   },
+   {
+    "group": "maps/Cobblerock_MinersRest",
+    "start": 0,
+    "end": 4,
+    "file": "maps/Cobblerock_MinersRest"
+   },
+   {
+    "group": "maps/CorallineReef",
+    "start": 0,
+    "end": 17,
+    "file": "maps/CorallineReef"
+   },
+   {
+    "group": "maps/CorallineReef_Wreck",
+    "start": 0,
+    "end": 2,
+    "file": "maps/CorallineReef_Wreck"
+   },
+   {
+    "group": "maps/DesertUnderpass",
+    "start": 0,
+    "end": 2,
+    "file": "maps/DesertUnderpass"
+   },
+   {
+    "group": "maps/DewfordTown",
+    "start": 0,
+    "end": 26,
+    "file": "maps/DewfordTown"
+   },
+   {
+    "group": "maps/DewfordTown_Gym",
+    "start": 0,
+    "end": 33,
+    "file": "maps/DewfordTown_Gym"
+   },
+   {
+    "group": "maps/DewfordTown_Hall",
+    "start": 0,
+    "end": 26,
+    "file": "maps/DewfordTown_Hall"
+   },
+   {
+    "group": "maps/DewfordTown_House1",
+    "start": 0,
+    "end": 3,
+    "file": "maps/DewfordTown_House1"
+   },
+   {
+    "group": "maps/DewfordTown_House2",
+    "start": 0,
+    "end": 4,
+    "file": "maps/DewfordTown_House2"
+   },
+   {
+    "group": "maps/DewfordTown_PokemonCenter_1F",
+    "start": 0,
+    "end": 2,
+    "file": "maps/DewfordTown_PokemonCenter_1F"
+   },
+   {
+    "group": "maps/Drakespire",
+    "start": 0,
+    "end": 6,
+    "file": "maps/Drakespire"
+   },
+   {
+    "group": "maps/Drakespire_Gym",
+    "start": 0,
+    "end": 3,
+    "file": "maps/Drakespire_Gym"
+   },
+   {
+    "group": "maps/Drakespire_House1",
+    "start": 0,
+    "end": 1,
+    "file": "maps/Drakespire_House1"
+   },
+   {
+    "group": "maps/Drakespire_House2",
+    "start": 0,
+    "end": 1,
+    "file": "maps/Drakespire_House2"
+   },
+   {
+    "group": "maps/Drakespire_PokemonCenter_1F",
+    "start": 0,
+    "end": 1,
+    "file": "maps/Drakespire_PokemonCenter_1F"
+   },
+   {
+    "group": "maps/Duskmere",
+    "start": 0,
+    "end": 6,
+    "file": "maps/Duskmere"
+   },
+   {
+    "group": "maps/Duskmere_Gym",
+    "start": 0,
+    "end": 3,
+    "file": "maps/Duskmere_Gym"
+   },
+   {
+    "group": "maps/Duskmere_House1",
+    "start": 0,
+    "end": 2,
+    "file": "maps/Duskmere_House1"
+   },
+   {
+    "group": "maps/Duskmere_House2",
+    "start": 0,
+    "end": 1,
+    "file": "maps/Duskmere_House2"
+   },
+   {
+    "group": "maps/Duskmere_PokemonCenter_1F",
+    "start": 0,
+    "end": 1,
+    "file": "maps/Duskmere_PokemonCenter_1F"
+   },
+   {
+    "group": "maps/ElderwoodForest",
+    "start": 0,
+    "end": 26,
+    "file": "maps/ElderwoodForest"
+   },
+   {
+    "group": "maps/ElderwoodForest_ElderHouse",
+    "start": 0,
+    "end": 5,
+    "file": "maps/ElderwoodForest_ElderHouse"
+   },
+   {
+    "group": "maps/ElderwoodForest_Lookout",
+    "start": 0,
+    "end": 3,
+    "file": "maps/ElderwoodForest_Lookout"
+   },
+   {
+    "group": "maps/EmberSprings",
+    "start": 0,
+    "end": 37,
+    "file": "maps/EmberSprings"
+   },
+   {
+    "group": "maps/EmberSprings_HermitHouse",
+    "start": 0,
+    "end": 2,
+    "file": "maps/EmberSprings_HermitHouse"
+   },
+   {
+    "group": "maps/EmberSprings_Inn",
+    "start": 0,
+    "end": 3,
+    "file": "maps/EmberSprings_Inn"
+   },
+   {
+    "group": "maps/EmberSprings_PokemonCenter_1F",
+    "start": 0,
+    "end": 2,
+    "file": "maps/EmberSprings_PokemonCenter_1F"
+   },
+   {
+    "group": "maps/EverGrandeCity",
+    "start": 0,
+    "end": 3,
+    "file": "maps/EverGrandeCity"
+   },
+   {
+    "group": "maps/EverGrandeCity_ChampionsRoom",
+    "start": 0,
+    "end": 13,
+    "file": "maps/EverGrandeCity_ChampionsRoom"
+   },
+   {
+    "group": "maps/EverGrandeCity_DrakesRoom",
+    "start": 0,
+    "end": 3,
+    "file": "maps/EverGrandeCity_DrakesRoom"
+   },
+   {
+    "group": "maps/EverGrandeCity_GlaciasRoom",
+    "start": 0,
+    "end": 3,
+    "file": "maps/EverGrandeCity_GlaciasRoom"
+   },
+   {
+    "group": "maps/EverGrandeCity_HallOfFame",
+    "start": 0,
+    "end": 2,
+    "file": "maps/EverGrandeCity_HallOfFame"
+   },
+   {
+    "group": "maps/EverGrandeCity_PhoebesRoom",
+    "start": 0,
+    "end": 3,
+    "file": "maps/EverGrandeCity_PhoebesRoom"
+   },
+   {
+    "group": "maps/EverGrandeCity_PokemonCenter_1F",
+    "start": 0,
+    "end": 3,
+    "file": "maps/EverGrandeCity_PokemonCenter_1F"
+   },
+   {
+    "group": "maps/EverGrandeCity_PokemonLeague_1F",
+    "start": 0,
+    "end": 7,
+    "file": "maps/EverGrandeCity_PokemonLeague_1F"
+   },
+   {
+    "group": "maps/EverGrandeCity_SidneysRoom",
+    "start": 0,
+    "end": 3,
+    "file": "maps/EverGrandeCity_SidneysRoom"
+   },
+   {
+    "group": "maps/FallarborTown",
+    "start": 0,
+    "end": 8,
+    "file": "maps/FallarborTown"
+   },
+   {
+    "group": "maps/FallarborTown_BattleTentCorridor",
+    "start": 0,
+    "end": 4,
+    "file": "maps/FallarborTown_BattleTentCorridor"
+   },
+   {
+    "group": "maps/FallarborTown_BattleTentLobby",
+    "start": 0,
+    "end": 5,
+    "file": "maps/FallarborTown_BattleTentLobby"
+   },
+   {
+    "group": "maps/FallarborTown_CozmosHouse",
+    "start": 0,
+    "end": 9,
+    "file": "maps/FallarborTown_CozmosHouse"
+   },
+   {
+    "group": "maps/FallarborTown_Mart",
+    "start": 0,
+    "end": 3,
+    "file": "maps/FallarborTown_Mart"
+   },
+   {
+    "group": "maps/FallarborTown_MoveRelearnersHouse",
+    "start": 0,
+    "end": 8,
+    "file": "maps/FallarborTown_MoveRelearnersHouse"
+   },
+   {
+    "group": "maps/FallarborTown_PokemonCenter_1F",
+    "start": 0,
+    "end": 3,
+    "file": "maps/FallarborTown_PokemonCenter_1F"
+   },
+   {
+    "group": "maps/FarawayIsland_Interior",
+    "start": 0,
+    "end": 1,
+    "file": "maps/FarawayIsland_Interior"
+   },
+   {
+    "group": "maps/FortreeCity",
+    "start": 0,
+    "end": 12,
+    "file": "maps/FortreeCity"
+   },
+   {
+    "group": "maps/FortreeCity_DecorationShop",
+    "start": 0,
+    "end": 2,
+    "file": "maps/FortreeCity_DecorationShop"
+   },
+   {
+    "group": "maps/FortreeCity_Gym",
+    "start": 0,
+    "end": 33,
+    "file": "maps/FortreeCity_Gym"
+   },
+   {
+    "group": "maps/FortreeCity_House1",
+    "start": 0,
+    "end": 7,
+    "file": "maps/FortreeCity_House1"
+   },
+   {
+    "group": "maps/FortreeCity_House2",
+    "start": 0,
+    "end": 6,
+    "file": "maps/FortreeCity_House2"
+   },
+   {
+    "group": "maps/FortreeCity_House3",
+    "start": 0,
+    "end": 2,
+    "file": "maps/FortreeCity_House3"
+   },
+   {
+    "group": "maps/FortreeCity_House4",
+    "start": 0,
+    "end": 6,
+    "file": "maps/FortreeCity_House4"
+   },
+   {
+    "group": "maps/FortreeCity_House5",
+    "start": 0,
+    "end": 3,
+    "file": "maps/FortreeCity_House5"
+   },
+   {
+    "group": "maps/FortreeCity_Mart",
+    "start": 0,
+    "end": 3,
+    "file": "maps/FortreeCity_Mart"
+   },
+   {
+    "group": "maps/FortreeCity_PokemonCenter_1F",
+    "start": 0,
+    "end": 3,
+    "file": "maps/FortreeCity_PokemonCenter_1F"
+   },
+   {
+    "group": "maps/Frostholm",
+    "start": 0,
+    "end": 6,
+    "file": "maps/Frostholm"
+   },
+   {
+    "group": "maps/Frostholm_Gym",
+    "start": 0,
+    "end": 3,
+    "file": "maps/Frostholm_Gym"
+   },
+   {
+    "group": "maps/Frostholm_House1",
+    "start": 0,
+    "end": 1,
+    "file": "maps/Frostholm_House1"
+   },
+   {
+    "group": "maps/Frostholm_House2",
+    "start": 0,
+    "end": 2,
+    "file": "maps/Frostholm_House2"
+   },
+   {
+    "group": "maps/Frostholm_PokemonCenter_1F",
+    "start": 0,
+    "end": 1,
+    "file": "maps/Frostholm_PokemonCenter_1F"
+   },
+   {
+    "group": "maps/FrostveinCave_1F",
+    "start": 0,
+    "end": 11,
+    "file": "maps/FrostveinCave_1F"
+   },
+   {
+    "group": "maps/FrostveinCave_B1F",
+    "start": 0,
+    "end": 15,
+    "file": "maps/FrostveinCave_B1F"
+   },
+   {
+    "group": "maps/FuchsiaCity_House3_Frlg",
+    "start": 0,
+    "end": 4,
+    "file": "maps/FuchsiaCity_House3_Frlg"
+   },
+   {
+    "group": "maps/FuchsiaCity_SafariZone_Entrance_Frlg",
+    "start": 0,
+    "end": 1,
+    "file": "maps/FuchsiaCity_SafariZone_Entrance_Frlg"
+   },
+   {
+    "group": "maps/Gearholt",
+    "start": 0,
+    "end": 7,
+    "file": "maps/Gearholt"
+   },
+   {
+    "group": "maps/Gearholt_Gym",
+    "start": 0,
+    "end": 3,
+    "file": "maps/Gearholt_Gym"
+   },
+   {
+    "group": "maps/Gearholt_House1",
+    "start": 0,
+    "end": 2,
+    "file": "maps/Gearholt_House1"
+   },
+   {
+    "group": "maps/Gearholt_House2",
+    "start": 0,
+    "end": 1,
+    "file": "maps/Gearholt_House2"
+   },
+   {
+    "group": "maps/Gearholt_PokemonCenter_1F",
+    "start": 0,
+    "end": 1,
+    "file": "maps/Gearholt_PokemonCenter_1F"
+   },
+   {
+    "group": "maps/GraniteCave_1F",
+    "start": 0,
+    "end": 2,
+    "file": "maps/GraniteCave_1F"
+   },
+   {
+    "group": "maps/GraniteCave_StevensRoom",
+    "start": 0,
+    "end": 6,
+    "file": "maps/GraniteCave_StevensRoom"
+   },
+   {
+    "group": "maps/GullwingPoint",
+    "start": 0,
+    "end": 26,
+    "file": "maps/GullwingPoint"
+   },
+   {
+    "group": "maps/GullwingPoint_PirateHold",
+    "start": 0,
+    "end": 2,
+    "file": "maps/GullwingPoint_PirateHold"
+   },
+   {
+    "group": "maps/GullwingPoint_PirateShip",
+    "start": 0,
+    "end": 11,
+    "file": "maps/GullwingPoint_PirateShip"
+   },
+   {
+    "group": "maps/Hollowmere",
+    "start": 0,
+    "end": 21,
+    "file": "maps/Hollowmere"
+   },
+   {
+    "group": "maps/Hollowmere_House",
+    "start": 0,
+    "end": 1,
+    "file": "maps/Hollowmere_House"
+   },
+   {
+    "group": "maps/Hollowmere_Inn",
+    "start": 0,
+    "end": 3,
+    "file": "maps/Hollowmere_Inn"
+   },
+   {
+    "group": "maps/Hollowmere_Manor_1F",
+    "start": 0,
+    "end": 7,
+    "file": "maps/Hollowmere_Manor_1F"
+   },
+   {
+    "group": "maps/Hollowmere_Manor_2F",
+    "start": 0,
+    "end": 8,
+    "file": "maps/Hollowmere_Manor_2F"
+   },
+   {
+    "group": "maps/InsideOfTruck",
+    "start": 0,
+    "end": 1,
+    "file": "maps/InsideOfTruck"
+   },
+   {
+    "group": "maps/IronmoorIsle",
+    "start": 0,
+    "end": 21,
+    "file": "maps/IronmoorIsle"
+   },
+   {
+    "group": "maps/IronmoorPrison",
+    "start": 0,
+    "end": 23,
+    "file": "maps/IronmoorPrison"
+   },
+   {
+    "group": "maps/IronmoorPrison_Solitary",
+    "start": 0,
+    "end": 9,
+    "file": "maps/IronmoorPrison_Solitary"
+   }
+  ]
+ },
+ {
+  "id": 13,
+  "chars": 59960,
+  "items": [
+   {
+    "group": "maps/JaggedPass",
+    "start": 0,
+    "end": 27,
+    "file": "maps/JaggedPass"
+   },
+   {
+    "group": "maps/LaurelCity",
+    "start": 0,
+    "end": 10,
+    "file": "maps/LaurelCity"
+   },
+   {
+    "group": "maps/LaurelCity_HallOfChampions",
+    "start": 0,
+    "end": 2,
+    "file": "maps/LaurelCity_HallOfChampions"
+   },
+   {
+    "group": "maps/LaurelCity_LeagueShop",
+    "start": 0,
+    "end": 1,
+    "file": "maps/LaurelCity_LeagueShop"
+   },
+   {
+    "group": "maps/LaurelCity_RoversLodge",
+    "start": 0,
+    "end": 3,
+    "file": "maps/LaurelCity_RoversLodge"
+   },
+   {
+    "group": "maps/LaurelCity_Stadium",
+    "start": 0,
+    "end": 6,
+    "file": "maps/LaurelCity_Stadium"
+   },
+   {
+    "group": "maps/LavaridgeTown",
+    "start": 0,
+    "end": 19,
+    "file": "maps/LavaridgeTown"
+   },
+   {
+    "group": "maps/LavaridgeTown_Gym_1F",
+    "start": 0,
+    "end": 39,
+    "file": "maps/LavaridgeTown_Gym_1F"
+   },
+   {
+    "group": "maps/LavaridgeTown_HerbShop",
+    "start": 0,
+    "end": 4,
+    "file": "maps/LavaridgeTown_HerbShop"
+   },
+   {
+    "group": "maps/LavaridgeTown_House",
+    "start": 0,
+    "end": 2,
+    "file": "maps/LavaridgeTown_House"
+   },
+   {
+    "group": "maps/LavaridgeTown_Mart",
+    "start": 0,
+    "end": 2,
+    "file": "maps/LavaridgeTown_Mart"
+   },
+   {
+    "group": "maps/LavaridgeTown_PokemonCenter_1F",
+    "start": 0,
+    "end": 3,
+    "file": "maps/LavaridgeTown_PokemonCenter_1F"
+   },
+   {
+    "group": "maps/LavenderTown_House2_Frlg",
+    "start": 0,
+    "end": 6,
+    "file": "maps/LavenderTown_House2_Frlg"
+   },
+   {
+    "group": "maps/LilycoveCity",
+    "start": 0,
+    "end": 57,
+    "file": "maps/LilycoveCity"
+   },
+   {
+    "group": "maps/LilycoveCity_AuctionHouse",
+    "start": 0,
+    "end": 8,
+    "file": "maps/LilycoveCity_AuctionHouse"
+   },
+   {
+    "group": "maps/LilycoveCity_ContestHall",
+    "start": 0,
+    "end": 36,
+    "file": "maps/LilycoveCity_ContestHall"
+   },
+   {
+    "group": "maps/LilycoveCity_ContestLobby",
+    "start": 0,
+    "end": 17,
+    "file": "maps/LilycoveCity_ContestLobby"
+   },
+   {
+    "group": "maps/LilycoveCity_CoveLilyMotel_1F",
+    "start": 0,
+    "end": 7,
+    "file": "maps/LilycoveCity_CoveLilyMotel_1F"
+   },
+   {
+    "group": "maps/LilycoveCity_CoveLilyMotel_2F",
+    "start": 0,
+    "end": 9,
+    "file": "maps/LilycoveCity_CoveLilyMotel_2F"
+   },
+   {
+    "group": "maps/LilycoveCity_DepartmentStoreRooftop",
+    "start": 0,
+    "end": 8,
+    "file": "maps/LilycoveCity_DepartmentStoreRooftop"
+   },
+   {
+    "group": "maps/LilycoveCity_DepartmentStore_1F",
+    "start": 0,
+    "end": 9,
+    "file": "maps/LilycoveCity_DepartmentStore_1F"
+   },
+   {
+    "group": "maps/LilycoveCity_DepartmentStore_2F",
+    "start": 0,
+    "end": 3,
+    "file": "maps/LilycoveCity_DepartmentStore_2F"
+   },
+   {
+    "group": "maps/LilycoveCity_DepartmentStore_3F",
+    "start": 0,
+    "end": 3,
+    "file": "maps/LilycoveCity_DepartmentStore_3F"
+   },
+   {
+    "group": "maps/LilycoveCity_DepartmentStore_4F",
+    "start": 0,
+    "end": 3,
+    "file": "maps/LilycoveCity_DepartmentStore_4F"
+   },
+   {
+    "group": "maps/LilycoveCity_DepartmentStore_5F",
+    "start": 0,
+    "end": 4,
+    "file": "maps/LilycoveCity_DepartmentStore_5F"
+   },
+   {
+    "group": "maps/LilycoveCity_Harbor",
+    "start": 0,
+    "end": 4,
+    "file": "maps/LilycoveCity_Harbor"
+   },
+   {
+    "group": "maps/LilycoveCity_House1",
+    "start": 0,
+    "end": 2,
+    "file": "maps/LilycoveCity_House1"
+   },
+   {
+    "group": "maps/LilycoveCity_House2",
+    "start": 0,
+    "end": 2,
+    "file": "maps/LilycoveCity_House2"
+   },
+   {
+    "group": "maps/LilycoveCity_House3",
+    "start": 0,
+    "end": 8,
+    "file": "maps/LilycoveCity_House3"
+   },
+   {
+    "group": "maps/LilycoveCity_House4",
+    "start": 0,
+    "end": 2,
+    "file": "maps/LilycoveCity_House4"
+   },
+   {
+    "group": "maps/LilycoveCity_LilycoveMuseum_1F",
+    "start": 0,
+    "end": 24,
+    "file": "maps/LilycoveCity_LilycoveMuseum_1F"
+   },
+   {
+    "group": "maps/LilycoveCity_LilycoveMuseum_2F",
+    "start": 0,
+    "end": 19,
+    "file": "maps/LilycoveCity_LilycoveMuseum_2F"
+   },
+   {
+    "group": "maps/LilycoveCity_MoveDeletersHouse",
+    "start": 0,
+    "end": 5,
+    "file": "maps/LilycoveCity_MoveDeletersHouse"
+   },
+   {
+    "group": "maps/LilycoveCity_PokemonCenter_1F",
+    "start": 0,
+    "end": 3,
+    "file": "maps/LilycoveCity_PokemonCenter_1F"
+   },
+   {
+    "group": "maps/LilycoveCity_PokemonTrainerFanClub",
+    "start": 0,
+    "end": 38,
+    "file": "maps/LilycoveCity_PokemonTrainerFanClub"
+   },
+   {
+    "group": "maps/LittlerootTown",
+    "start": 0,
+    "end": 18,
+    "file": "maps/LittlerootTown"
+   },
+   {
+    "group": "maps/LittlerootTown_BrendansHouse_1F",
+    "start": 0,
+    "end": 29,
+    "file": "maps/LittlerootTown_BrendansHouse_1F"
+   },
+   {
+    "group": "maps/LittlerootTown_BrendansHouse_2F",
+    "start": 0,
+    "end": 5,
+    "file": "maps/LittlerootTown_BrendansHouse_2F"
+   },
+   {
+    "group": "maps/LittlerootTown_MaysHouse_1F",
+    "start": 0,
+    "end": 8,
+    "file": "maps/LittlerootTown_MaysHouse_1F"
+   },
+   {
+    "group": "maps/LittlerootTown_MaysHouse_2F",
+    "start": 0,
+    "end": 7,
+    "file": "maps/LittlerootTown_MaysHouse_2F"
+   },
+   {
+    "group": "maps/LittlerootTown_ProfessorBirchsLab",
+    "start": 0,
+    "end": 50,
+    "file": "maps/LittlerootTown_ProfessorBirchsLab"
+   },
+   {
+    "group": "maps/MagmaHideout_1F",
+    "start": 0,
+    "end": 6,
+    "file": "maps/MagmaHideout_1F"
+   },
+   {
+    "group": "maps/MagmaHideout_2F_1R",
+    "start": 0,
+    "end": 12,
+    "file": "maps/MagmaHideout_2F_1R"
+   },
+   {
+    "group": "maps/MagmaHideout_2F_2R",
+    "start": 0,
+    "end": 12,
+    "file": "maps/MagmaHideout_2F_2R"
+   }
+  ]
+ },
+ {
+  "id": 14,
+  "chars": 59392,
+  "items": [
+   {
+    "group": "maps/MagmaHideout_3F_1R",
+    "start": 0,
+    "end": 6,
+    "file": "maps/MagmaHideout_3F_1R"
+   },
+   {
+    "group": "maps/MagmaHideout_3F_2R",
+    "start": 0,
+    "end": 3,
+    "file": "maps/MagmaHideout_3F_2R"
+   },
+   {
+    "group": "maps/MagmaHideout_4F",
+    "start": 0,
+    "end": 17,
+    "file": "maps/MagmaHideout_4F"
+   },
+   {
+    "group": "maps/MauvilleCity",
+    "start": 0,
+    "end": 31,
+    "file": "maps/MauvilleCity"
+   },
+   {
+    "group": "maps/MauvilleCity_BikeShop",
+    "start": 0,
+    "end": 22,
+    "file": "maps/MauvilleCity_BikeShop"
+   },
+   {
+    "group": "maps/MauvilleCity_GameCorner",
+    "start": 0,
+    "end": 30,
+    "file": "maps/MauvilleCity_GameCorner"
+   },
+   {
+    "group": "maps/MauvilleCity_Gym",
+    "start": 0,
+    "end": 31,
+    "file": "maps/MauvilleCity_Gym"
+   },
+   {
+    "group": "maps/MauvilleCity_House1",
+    "start": 0,
+    "end": 3,
+    "file": "maps/MauvilleCity_House1"
+   },
+   {
+    "group": "maps/MauvilleCity_House2",
+    "start": 0,
+    "end": 5,
+    "file": "maps/MauvilleCity_House2"
+   },
+   {
+    "group": "maps/MauvilleCity_Mart",
+    "start": 0,
+    "end": 2,
+    "file": "maps/MauvilleCity_Mart"
+   },
+   {
+    "group": "maps/MauvilleCity_PokemonCenter_1F",
+    "start": 0,
+    "end": 3,
+    "file": "maps/MauvilleCity_PokemonCenter_1F"
+   },
+   {
+    "group": "maps/MauvilleCity_PokemonCenter_2F",
+    "start": 0,
+    "end": 1,
+    "file": "maps/MauvilleCity_PokemonCenter_2F"
+   },
+   {
+    "group": "maps/MeteorFalls_1F_1R",
+    "start": 0,
+    "end": 10,
+    "file": "maps/MeteorFalls_1F_1R"
+   },
+   {
+    "group": "maps/MeteorFalls_1F_2R",
+    "start": 0,
+    "end": 18,
+    "file": "maps/MeteorFalls_1F_2R"
+   },
+   {
+    "group": "maps/MeteorFalls_StevensCave",
+    "start": 0,
+    "end": 3,
+    "file": "maps/MeteorFalls_StevensCave"
+   },
+   {
+    "group": "maps/MetroMauville",
+    "start": 0,
+    "end": 11,
+    "file": "maps/MetroMauville"
+   },
+   {
+    "group": "maps/MetroOldLine",
+    "start": 0,
+    "end": 14,
+    "file": "maps/MetroOldLine"
+   },
+   {
+    "group": "maps/MetroSlateport",
+    "start": 0,
+    "end": 7,
+    "file": "maps/MetroSlateport"
+   },
+   {
+    "group": "maps/MetroVerdanturf",
+    "start": 0,
+    "end": 4,
+    "file": "maps/MetroVerdanturf"
+   },
+   {
+    "group": "maps/MirageDunes",
+    "start": 0,
+    "end": 18,
+    "file": "maps/MirageDunes"
+   },
+   {
+    "group": "maps/MirageOasis",
+    "start": 0,
+    "end": 28,
+    "file": "maps/MirageOasis"
+   },
+   {
+    "group": "maps/MirageOasis_Inn",
+    "start": 0,
+    "end": 3,
+    "file": "maps/MirageOasis_Inn"
+   },
+   {
+    "group": "maps/MirageOasis_SunkenCourt",
+    "start": 0,
+    "end": 7,
+    "file": "maps/MirageOasis_SunkenCourt"
+   },
+   {
+    "group": "maps/MirageTower_4F",
+    "start": 0,
+    "end": 4,
+    "file": "maps/MirageTower_4F"
+   },
+   {
+    "group": "maps/MireboughMarsh",
+    "start": 0,
+    "end": 28,
+    "file": "maps/MireboughMarsh"
+   },
+   {
+    "group": "maps/MossdeepCity",
+    "start": 0,
+    "end": 19,
+    "file": "maps/MossdeepCity"
+   },
+   {
+    "group": "maps/MossdeepCity_GameCorner_1F",
+    "start": 0,
+    "end": 10,
+    "file": "maps/MossdeepCity_GameCorner_1F"
+   },
+   {
+    "group": "maps/MossdeepCity_Gym",
+    "start": 0,
+    "end": 51,
+    "file": "maps/MossdeepCity_Gym"
+   },
+   {
+    "group": "maps/MossdeepCity_House1",
+    "start": 0,
+    "end": 4,
+    "file": "maps/MossdeepCity_House1"
+   },
+   {
+    "group": "maps/MossdeepCity_House2",
+    "start": 0,
+    "end": 2,
+    "file": "maps/MossdeepCity_House2"
+   },
+   {
+    "group": "maps/MossdeepCity_House3",
+    "start": 0,
+    "end": 5,
+    "file": "maps/MossdeepCity_House3"
+   },
+   {
+    "group": "maps/MossdeepCity_House4",
+    "start": 0,
+    "end": 5,
+    "file": "maps/MossdeepCity_House4"
+   },
+   {
+    "group": "maps/MossdeepCity_Mart",
+    "start": 0,
+    "end": 3,
+    "file": "maps/MossdeepCity_Mart"
+   },
+   {
+    "group": "maps/MossdeepCity_PokemonCenter_1F",
+    "start": 0,
+    "end": 2,
+    "file": "maps/MossdeepCity_PokemonCenter_1F"
+   },
+   {
+    "group": "maps/MossdeepCity_PokemonCenter_2F",
+    "start": 0,
+    "end": 1,
+    "file": "maps/MossdeepCity_PokemonCenter_2F"
+   },
+   {
+    "group": "maps/MossdeepCity_SpaceCenter_1F",
+    "start": 0,
+    "end": 28,
+    "file": "maps/MossdeepCity_SpaceCenter_1F"
+   },
+   {
+    "group": "maps/MossdeepCity_SpaceCenter_2F",
+    "start": 0,
+    "end": 28,
+    "file": "maps/MossdeepCity_SpaceCenter_2F"
+   },
+   {
+    "group": "maps/MossdeepCity_StevensHouse",
+    "start": 0,
+    "end": 9,
+    "file": "maps/MossdeepCity_StevensHouse"
+   },
+   {
+    "group": "maps/MtChimney",
+    "start": 0,
+    "end": 59,
+    "file": "maps/MtChimney"
+   },
+   {
+    "group": "maps/MtChimney_CableCarStation",
+    "start": 0,
+    "end": 2,
+    "file": "maps/MtChimney_CableCarStation"
+   },
+   {
+    "group": "maps/MtFrostcrown",
+    "start": 0,
+    "end": 22,
+    "file": "maps/MtFrostcrown"
+   },
+   {
+    "group": "maps/MtMoon_1F_Frlg",
+    "start": 0,
+    "end": 3,
+    "file": "maps/MtMoon_1F_Frlg"
+   },
+   {
+    "group": "maps/MtMoon_B2F_Frlg",
+    "start": 0,
+    "end": 1,
+    "file": "maps/MtMoon_B2F_Frlg"
+   },
+   {
+    "group": "maps/MtPyre_1F",
+    "start": 0,
+    "end": 4,
+    "file": "maps/MtPyre_1F"
+   },
+   {
+    "group": "maps/MtPyre_2F",
+    "start": 0,
+    "end": 19,
+    "file": "maps/MtPyre_2F"
+   },
+   {
+    "group": "maps/MtPyre_3F",
+    "start": 0,
+    "end": 13,
+    "file": "maps/MtPyre_3F"
+   },
+   {
+    "group": "maps/MtPyre_4F",
+    "start": 0,
+    "end": 3,
+    "file": "maps/MtPyre_4F"
+   },
+   {
+    "group": "maps/MtPyre_5F",
+    "start": 0,
+    "end": 3,
+    "file": "maps/MtPyre_5F"
+   },
+   {
+    "group": "maps/MtPyre_6F",
+    "start": 0,
+    "end": 10,
+    "file": "maps/MtPyre_6F"
+   },
+   {
+    "group": "maps/MtPyre_Summit",
+    "start": 0,
+    "end": 24,
+    "file": "maps/MtPyre_Summit"
+   },
+   {
+    "group": "maps/NewMauville_Entrance",
+    "start": 0,
+    "end": 3,
+    "file": "maps/NewMauville_Entrance"
+   },
+   {
+    "group": "maps/NewMauville_Inside",
+    "start": 0,
+    "end": 3,
+    "file": "maps/NewMauville_Inside"
+   }
+  ]
+ },
+ {
+  "id": 15,
+  "chars": 59527,
+  "items": [
+   {
+    "group": "maps/NimbusCity",
+    "start": 0,
+    "end": 13,
+    "file": "maps/NimbusCity"
+   },
+   {
+    "group": "maps/NimbusCity_Mart",
+    "start": 0,
+    "end": 1,
+    "file": "maps/NimbusCity_Mart"
+   },
+   {
+    "group": "maps/NimbusCity_WeatherHouse",
+    "start": 0,
+    "end": 2,
+    "file": "maps/NimbusCity_WeatherHouse"
+   },
+   {
+    "group": "maps/NimbusIsle",
+    "start": 0,
+    "end": 18,
+    "file": "maps/NimbusIsle"
+   },
+   {
+    "group": "maps/OldaleTown",
+    "start": 0,
+    "end": 10,
+    "file": "maps/OldaleTown"
+   },
+   {
+    "group": "maps/OldaleTown_House1",
+    "start": 0,
+    "end": 1,
+    "file": "maps/OldaleTown_House1"
+   },
+   {
+    "group": "maps/OldaleTown_House2",
+    "start": 0,
+    "end": 2,
+    "file": "maps/OldaleTown_House2"
+   },
+   {
+    "group": "maps/OldaleTown_Mart",
+    "start": 0,
+    "end": 3,
+    "file": "maps/OldaleTown_Mart"
+   },
+   {
+    "group": "maps/OldaleTown_PokemonCenter_1F",
+    "start": 0,
+    "end": 4,
+    "file": "maps/OldaleTown_PokemonCenter_1F"
+   },
+   {
+    "group": "maps/OneIsland_KindleRoad_Frlg",
+    "start": 0,
+    "end": 1,
+    "file": "maps/OneIsland_KindleRoad_Frlg"
+   },
+   {
+    "group": "maps/PacifidlogTown",
+    "start": 0,
+    "end": 4,
+    "file": "maps/PacifidlogTown"
+   },
+   {
+    "group": "maps/PacifidlogTown_House1",
+    "start": 0,
+    "end": 2,
+    "file": "maps/PacifidlogTown_House1"
+   },
+   {
+    "group": "maps/PacifidlogTown_House2",
+    "start": 0,
+    "end": 11,
+    "file": "maps/PacifidlogTown_House2"
+   },
+   {
+    "group": "maps/PacifidlogTown_House3",
+    "start": 0,
+    "end": 6,
+    "file": "maps/PacifidlogTown_House3"
+   },
+   {
+    "group": "maps/PacifidlogTown_House4",
+    "start": 0,
+    "end": 5,
+    "file": "maps/PacifidlogTown_House4"
+   },
+   {
+    "group": "maps/PacifidlogTown_House5",
+    "start": 0,
+    "end": 3,
+    "file": "maps/PacifidlogTown_House5"
+   },
+   {
+    "group": "maps/PacifidlogTown_PokemonCenter_1F",
+    "start": 0,
+    "end": 3,
+    "file": "maps/PacifidlogTown_PokemonCenter_1F"
+   },
+   {
+    "group": "maps/PetalburgCity",
+    "start": 0,
+    "end": 12,
+    "file": "maps/PetalburgCity"
+   },
+   {
+    "group": "maps/PetalburgCity_Gym",
+    "start": 0,
+    "end": 71,
+    "file": "maps/PetalburgCity_Gym"
+   },
+   {
+    "group": "maps/PetalburgCity_House1",
+    "start": 0,
+    "end": 2,
+    "file": "maps/PetalburgCity_House1"
+   },
+   {
+    "group": "maps/PetalburgCity_House2",
+    "start": 0,
+    "end": 2,
+    "file": "maps/PetalburgCity_House2"
+   },
+   {
+    "group": "maps/PetalburgCity_Mart",
+    "start": 0,
+    "end": 3,
+    "file": "maps/PetalburgCity_Mart"
+   },
+   {
+    "group": "maps/PetalburgCity_PokemonCenter_1F",
+    "start": 0,
+    "end": 6,
+    "file": "maps/PetalburgCity_PokemonCenter_1F"
+   },
+   {
+    "group": "maps/PetalburgCity_WallysHouse",
+    "start": 0,
+    "end": 8,
+    "file": "maps/PetalburgCity_WallysHouse"
+   },
+   {
+    "group": "maps/PetalburgWoods",
+    "start": 0,
+    "end": 28,
+    "file": "maps/PetalburgWoods"
+   },
+   {
+    "group": "maps/PewterCity_Museum_1F_Frlg",
+    "start": 0,
+    "end": 3,
+    "file": "maps/PewterCity_Museum_1F_Frlg"
+   },
+   {
+    "group": "maps/PokemonMansion_1F_Frlg",
+    "start": 0,
+    "end": 1,
+    "file": "maps/PokemonMansion_1F_Frlg"
+   },
+   {
+    "group": "maps/PokemonTower_7F_Frlg",
+    "start": 0,
+    "end": 1,
+    "file": "maps/PokemonTower_7F_Frlg"
+   },
+   {
+    "group": "maps/PortSolace",
+    "start": 0,
+    "end": 14,
+    "file": "maps/PortSolace"
+   },
+   {
+    "group": "maps/PortSolace_Gym",
+    "start": 0,
+    "end": 3,
+    "file": "maps/PortSolace_Gym"
+   },
+   {
+    "group": "maps/PortSolace_House1",
+    "start": 0,
+    "end": 2,
+    "file": "maps/PortSolace_House1"
+   },
+   {
+    "group": "maps/PortSolace_House2",
+    "start": 0,
+    "end": 1,
+    "file": "maps/PortSolace_House2"
+   },
+   {
+    "group": "maps/PortSolace_PokemonCenter_1F",
+    "start": 0,
+    "end": 2,
+    "file": "maps/PortSolace_PokemonCenter_1F"
+   },
+   {
+    "group": "maps/PrismCaverns",
+    "start": 0,
+    "end": 37,
+    "file": "maps/PrismCaverns"
+   },
+   {
+    "group": "maps/PrismCaverns_Depths",
+    "start": 0,
+    "end": 12,
+    "file": "maps/PrismCaverns_Depths"
+   },
+   {
+    "group": "maps/RockTunnel_1F_Frlg",
+    "start": 0,
+    "end": 1,
+    "file": "maps/RockTunnel_1F_Frlg"
+   },
+   {
+    "group": "maps/Rosemead",
+    "start": 0,
+    "end": 6,
+    "file": "maps/Rosemead"
+   },
+   {
+    "group": "maps/Rosemead_Gym",
+    "start": 0,
+    "end": 3,
+    "file": "maps/Rosemead_Gym"
+   },
+   {
+    "group": "maps/Rosemead_House1",
+    "start": 0,
+    "end": 1,
+    "file": "maps/Rosemead_House1"
+   },
+   {
+    "group": "maps/Rosemead_House2",
+    "start": 0,
+    "end": 2,
+    "file": "maps/Rosemead_House2"
+   },
+   {
+    "group": "maps/Rosemead_House3",
+    "start": 0,
+    "end": 1,
+    "file": "maps/Rosemead_House3"
+   },
+   {
+    "group": "maps/Rosemead_PokemonCenter_1F",
+    "start": 0,
+    "end": 1,
+    "file": "maps/Rosemead_PokemonCenter_1F"
+   },
+   {
+    "group": "maps/Route101",
+    "start": 0,
+    "end": 7,
+    "file": "maps/Route101"
+   },
+   {
+    "group": "maps/Route102",
+    "start": 0,
+    "end": 7,
+    "file": "maps/Route102"
+   },
+   {
+    "group": "maps/Route103",
+    "start": 0,
+    "end": 11,
+    "file": "maps/Route103"
+   },
+   {
+    "group": "maps/Route104",
+    "start": 0,
+    "end": 32,
+    "file": "maps/Route104"
+   },
+   {
+    "group": "maps/Route104_MrBrineysHouse",
+    "start": 0,
+    "end": 8,
+    "file": "maps/Route104_MrBrineysHouse"
+   },
+   {
+    "group": "maps/Route105",
+    "start": 0,
+    "end": 2,
+    "file": "maps/Route105"
+   },
+   {
+    "group": "maps/Route106",
+    "start": 0,
+    "end": 1,
+    "file": "maps/Route106"
+   },
+   {
+    "group": "maps/Route109",
+    "start": 0,
+    "end": 13,
+    "file": "maps/Route109"
+   },
+   {
+    "group": "maps/Route109_SeashoreHouse",
+    "start": 0,
+    "end": 16,
+    "file": "maps/Route109_SeashoreHouse"
+   },
+   {
+    "group": "maps/Route10_Frlg",
+    "start": 0,
+    "end": 2,
+    "file": "maps/Route10_Frlg"
+   },
+   {
+    "group": "maps/Route110",
+    "start": 0,
+    "end": 41,
+    "file": "maps/Route110"
+   },
+   {
+    "group": "maps/Route110_SeasideCyclingRoadNorthEntrance",
+    "start": 0,
+    "end": 2,
+    "file": "maps/Route110_SeasideCyclingRoadNorthEntrance"
+   },
+   {
+    "group": "maps/Route110_TrickHouseEnd",
+    "start": 0,
+    "end": 17,
+    "file": "maps/Route110_TrickHouseEnd"
+   },
+   {
+    "group": "maps/Route110_TrickHouseEntrance",
+    "start": 0,
+    "end": 25,
+    "file": "maps/Route110_TrickHouseEntrance"
+   },
+   {
+    "group": "maps/Route110_TrickHousePuzzle1",
+    "start": 0,
+    "end": 10,
+    "file": "maps/Route110_TrickHousePuzzle1"
+   },
+   {
+    "group": "maps/Route110_TrickHousePuzzle2",
+    "start": 0,
+    "end": 10,
+    "file": "maps/Route110_TrickHousePuzzle2"
+   },
+   {
+    "group": "maps/Route110_TrickHousePuzzle3",
+    "start": 0,
+    "end": 10,
+    "file": "maps/Route110_TrickHousePuzzle3"
+   },
+   {
+    "group": "maps/Route110_TrickHousePuzzle4",
+    "start": 0,
+    "end": 10,
+    "file": "maps/Route110_TrickHousePuzzle4"
+   },
+   {
+    "group": "maps/Route110_TrickHousePuzzle5",
+    "start": 0,
+    "end": 25,
+    "file": "maps/Route110_TrickHousePuzzle5"
+   },
+   {
+    "group": "maps/Route110_TrickHousePuzzle6",
+    "start": 0,
+    "end": 10,
+    "file": "maps/Route110_TrickHousePuzzle6"
+   },
+   {
+    "group": "maps/Route110_TrickHousePuzzle7",
+    "start": 0,
+    "end": 19,
+    "file": "maps/Route110_TrickHousePuzzle7"
+   },
+   {
+    "group": "maps/Route110_TrickHousePuzzle8",
+    "start": 0,
+    "end": 10,
+    "file": "maps/Route110_TrickHousePuzzle8"
+   },
+   {
+    "group": "maps/Route111",
+    "start": 0,
+    "end": 30,
+    "file": "maps/Route111"
+   },
+   {
+    "group": "maps/Route111_OldLadysRestStop",
+    "start": 0,
+    "end": 4,
+    "file": "maps/Route111_OldLadysRestStop"
+   },
+   {
+    "group": "maps/Route111_WinstrateFamilysHouse",
+    "start": 0,
+    "end": 6,
+    "file": "maps/Route111_WinstrateFamilysHouse"
+   },
+   {
+    "group": "maps/Route112",
+    "start": 0,
+    "end": 8,
+    "file": "maps/Route112"
+   },
+   {
+    "group": "maps/Route112_CableCarStation",
+    "start": 0,
+    "end": 1,
+    "file": "maps/Route112_CableCarStation"
+   },
+   {
+    "group": "maps/Route113",
+    "start": 0,
+    "end": 6,
+    "file": "maps/Route113"
+   }
+  ]
+ },
+ {
+  "id": 16,
+  "chars": 58639,
+  "items": [
+   {
+    "group": "maps/Route113_GlassWorkshop",
+    "start": 0,
+    "end": 15,
+    "file": "maps/Route113_GlassWorkshop"
+   },
+   {
+    "group": "maps/Route114",
+    "start": 0,
+    "end": 6,
+    "file": "maps/Route114"
+   },
+   {
+    "group": "maps/Route114_FossilManiacsHouse",
+    "start": 0,
+    "end": 4,
+    "file": "maps/Route114_FossilManiacsHouse"
+   },
+   {
+    "group": "maps/Route114_FossilManiacsTunnel",
+    "start": 0,
+    "end": 4,
+    "file": "maps/Route114_FossilManiacsTunnel"
+   },
+   {
+    "group": "maps/Route114_LanettesHouse",
+    "start": 0,
+    "end": 7,
+    "file": "maps/Route114_LanettesHouse"
+   },
+   {
+    "group": "maps/Route115",
+    "start": 0,
+    "end": 3,
+    "file": "maps/Route115"
+   },
+   {
+    "group": "maps/Route116",
+    "start": 0,
+    "end": 18,
+    "file": "maps/Route116"
+   },
+   {
+    "group": "maps/Route116_TunnelersRestHouse",
+    "start": 0,
+    "end": 4,
+    "file": "maps/Route116_TunnelersRestHouse"
+   },
+   {
+    "group": "maps/Route117",
+    "start": 0,
+    "end": 6,
+    "file": "maps/Route117"
+   },
+   {
+    "group": "maps/Route118",
+    "start": 0,
+    "end": 9,
+    "file": "maps/Route118"
+   },
+   {
+    "group": "maps/Route119",
+    "start": 0,
+    "end": 18,
+    "file": "maps/Route119"
+   },
+   {
+    "group": "maps/Route119_House",
+    "start": 0,
+    "end": 1,
+    "file": "maps/Route119_House"
+   },
+   {
+    "group": "maps/Route119_WeatherInstitute_1F",
+    "start": 0,
+    "end": 12,
+    "file": "maps/Route119_WeatherInstitute_1F"
+   },
+   {
+    "group": "maps/Route119_WeatherInstitute_2F",
+    "start": 0,
+    "end": 21,
+    "file": "maps/Route119_WeatherInstitute_2F"
+   },
+   {
+    "group": "maps/Route11_Frlg",
+    "start": 0,
+    "end": 1,
+    "file": "maps/Route11_Frlg"
+   },
+   {
+    "group": "maps/Route120",
+    "start": 0,
+    "end": 10,
+    "file": "maps/Route120"
+   },
+   {
+    "group": "maps/Route121",
+    "start": 0,
+    "end": 4,
+    "file": "maps/Route121"
+   },
+   {
+    "group": "maps/Route123",
+    "start": 0,
+    "end": 6,
+    "file": "maps/Route123"
+   },
+   {
+    "group": "maps/Route124",
+    "start": 0,
+    "end": 1,
+    "file": "maps/Route124"
+   },
+   {
+    "group": "maps/Route124_DivingTreasureHuntersHouse",
+    "start": 0,
+    "end": 11,
+    "file": "maps/Route124_DivingTreasureHuntersHouse"
+   },
+   {
+    "group": "maps/Route128",
+    "start": 0,
+    "end": 8,
+    "file": "maps/Route128"
+   },
+   {
+    "group": "maps/Route14_Frlg",
+    "start": 0,
+    "end": 1,
+    "file": "maps/Route14_Frlg"
+   },
+   {
+    "group": "maps/Route16_Frlg",
+    "start": 0,
+    "end": 1,
+    "file": "maps/Route16_Frlg"
+   },
+   {
+    "group": "maps/Route17_Frlg",
+    "start": 0,
+    "end": 1,
+    "file": "maps/Route17_Frlg"
+   },
+   {
+    "group": "maps/Route18_EastEntrance_1F_Frlg",
+    "start": 0,
+    "end": 1,
+    "file": "maps/Route18_EastEntrance_1F_Frlg"
+   },
+   {
+    "group": "maps/Route18_Frlg",
+    "start": 0,
+    "end": 1,
+    "file": "maps/Route18_Frlg"
+   },
+   {
+    "group": "maps/Route19_Frlg",
+    "start": 0,
+    "end": 2,
+    "file": "maps/Route19_Frlg"
+   },
+   {
+    "group": "maps/Route201",
+    "start": 0,
+    "end": 14,
+    "file": "maps/Route201"
+   },
+   {
+    "group": "maps/Route202",
+    "start": 0,
+    "end": 13,
+    "file": "maps/Route202"
+   },
+   {
+    "group": "maps/Route203",
+    "start": 0,
+    "end": 13,
+    "file": "maps/Route203"
+   },
+   {
+    "group": "maps/Route204",
+    "start": 0,
+    "end": 13,
+    "file": "maps/Route204"
+   },
+   {
+    "group": "maps/Route205",
+    "start": 0,
+    "end": 14,
+    "file": "maps/Route205"
+   },
+   {
+    "group": "maps/Route206",
+    "start": 0,
+    "end": 14,
+    "file": "maps/Route206"
+   },
+   {
+    "group": "maps/Route207",
+    "start": 0,
+    "end": 14,
+    "file": "maps/Route207"
+   },
+   {
+    "group": "maps/Route208",
+    "start": 0,
+    "end": 14,
+    "file": "maps/Route208"
+   },
+   {
+    "group": "maps/Route20_Frlg",
+    "start": 0,
+    "end": 1,
+    "file": "maps/Route20_Frlg"
+   },
+   {
+    "group": "maps/Route24_Frlg",
+    "start": 0,
+    "end": 1,
+    "file": "maps/Route24_Frlg"
+   },
+   {
+    "group": "maps/Route3_Frlg",
+    "start": 0,
+    "end": 1,
+    "file": "maps/Route3_Frlg"
+   },
+   {
+    "group": "maps/Route5_PokemonDayCare_Frlg",
+    "start": 0,
+    "end": 1,
+    "file": "maps/Route5_PokemonDayCare_Frlg"
+   },
+   {
+    "group": "maps/Route9_Frlg",
+    "start": 0,
+    "end": 1,
+    "file": "maps/Route9_Frlg"
+   },
+   {
+    "group": "maps/RustboroCity",
+    "start": 0,
+    "end": 39,
+    "file": "maps/RustboroCity"
+   },
+   {
+    "group": "maps/RustboroCity_CuttersHouse",
+    "start": 0,
+    "end": 3,
+    "file": "maps/RustboroCity_CuttersHouse"
+   },
+   {
+    "group": "maps/RustboroCity_DevonCorp_1F",
+    "start": 0,
+    "end": 10,
+    "file": "maps/RustboroCity_DevonCorp_1F"
+   },
+   {
+    "group": "maps/RustboroCity_DevonCorp_2F",
+    "start": 0,
+    "end": 17,
+    "file": "maps/RustboroCity_DevonCorp_2F"
+   },
+   {
+    "group": "maps/RustboroCity_DevonCorp_3F",
+    "start": 0,
+    "end": 15,
+    "file": "maps/RustboroCity_DevonCorp_3F"
+   },
+   {
+    "group": "maps/RustboroCity_Flat1_1F",
+    "start": 0,
+    "end": 2,
+    "file": "maps/RustboroCity_Flat1_1F"
+   },
+   {
+    "group": "maps/RustboroCity_Flat1_2F",
+    "start": 0,
+    "end": 12,
+    "file": "maps/RustboroCity_Flat1_2F"
+   },
+   {
+    "group": "maps/RustboroCity_Flat2_1F",
+    "start": 0,
+    "end": 2,
+    "file": "maps/RustboroCity_Flat2_1F"
+   },
+   {
+    "group": "maps/RustboroCity_Flat2_2F",
+    "start": 0,
+    "end": 3,
+    "file": "maps/RustboroCity_Flat2_2F"
+   },
+   {
+    "group": "maps/RustboroCity_Flat2_3F",
+    "start": 0,
+    "end": 2,
+    "file": "maps/RustboroCity_Flat2_3F"
+   },
+   {
+    "group": "maps/RustboroCity_Gym",
+    "start": 0,
+    "end": 25,
+    "file": "maps/RustboroCity_Gym"
+   },
+   {
+    "group": "maps/RustboroCity_House1",
+    "start": 0,
+    "end": 6,
+    "file": "maps/RustboroCity_House1"
+   },
+   {
+    "group": "maps/RustboroCity_House2",
+    "start": 0,
+    "end": 2,
+    "file": "maps/RustboroCity_House2"
+   },
+   {
+    "group": "maps/RustboroCity_House3",
+    "start": 0,
+    "end": 3,
+    "file": "maps/RustboroCity_House3"
+   },
+   {
+    "group": "maps/RustboroCity_Mart",
+    "start": 0,
+    "end": 3,
+    "file": "maps/RustboroCity_Mart"
+   },
+   {
+    "group": "maps/RustboroCity_PokemonCenter_1F",
+    "start": 0,
+    "end": 3,
+    "file": "maps/RustboroCity_PokemonCenter_1F"
+   },
+   {
+    "group": "maps/RustboroCity_PokemonSchool",
+    "start": 0,
+    "end": 19,
+    "file": "maps/RustboroCity_PokemonSchool"
+   },
+   {
+    "group": "maps/RusturfTunnel",
+    "start": 0,
+    "end": 16,
+    "file": "maps/RusturfTunnel"
+   },
+   {
+    "group": "maps/SSTidalCorridor",
+    "start": 0,
+    "end": 16,
+    "file": "maps/SSTidalCorridor"
+   },
+   {
+    "group": "maps/SSTidalLowerDeck",
+    "start": 0,
+    "end": 5,
+    "file": "maps/SSTidalLowerDeck"
+   },
+   {
+    "group": "maps/SSTidalRooms",
+    "start": 0,
+    "end": 25,
+    "file": "maps/SSTidalRooms"
+   },
+   {
+    "group": "maps/SafariZone_Center_Frlg",
+    "start": 0,
+    "end": 1,
+    "file": "maps/SafariZone_Center_Frlg"
+   },
+   {
+    "group": "maps/SeafloorCavern_Entrance",
+    "start": 0,
+    "end": 2,
+    "file": "maps/SeafloorCavern_Entrance"
+   },
+   {
+    "group": "maps/SeafloorCavern_Room1",
+    "start": 0,
+    "end": 6,
+    "file": "maps/SeafloorCavern_Room1"
+   },
+   {
+    "group": "maps/SeafloorCavern_Room3",
+    "start": 0,
+    "end": 6,
+    "file": "maps/SeafloorCavern_Room3"
+   },
+   {
+    "group": "maps/SeafloorCavern_Room4",
+    "start": 0,
+    "end": 6,
+    "file": "maps/SeafloorCavern_Room4"
+   },
+   {
+    "group": "maps/SeafloorCavern_Room9",
+    "start": 0,
+    "end": 15,
+    "file": "maps/SeafloorCavern_Room9"
+   },
+   {
+    "group": "maps/SevenIsland_House_Room1_Frlg",
+    "start": 0,
+    "end": 1,
+    "file": "maps/SevenIsland_House_Room1_Frlg"
+   },
+   {
+    "group": "maps/ShoalCave_LowTideLowerRoom",
+    "start": 0,
+    "end": 2,
+    "file": "maps/ShoalCave_LowTideLowerRoom"
+   },
+   {
+    "group": "maps/Silkwood",
+    "start": 0,
+    "end": 6,
+    "file": "maps/Silkwood"
+   },
+   {
+    "group": "maps/Silkwood_Gym",
+    "start": 0,
+    "end": 3,
+    "file": "maps/Silkwood_Gym"
+   },
+   {
+    "group": "maps/Silkwood_House1",
+    "start": 0,
+    "end": 1,
+    "file": "maps/Silkwood_House1"
+   },
+   {
+    "group": "maps/Silkwood_House2",
+    "start": 0,
+    "end": 1,
+    "file": "maps/Silkwood_House2"
+   },
+   {
+    "group": "maps/Silkwood_PokemonCenter_1F",
+    "start": 0,
+    "end": 1,
+    "file": "maps/Silkwood_PokemonCenter_1F"
+   },
+   {
+    "group": "maps/SilphCo_7F_Frlg",
+    "start": 0,
+    "end": 1,
+    "file": "maps/SilphCo_7F_Frlg"
+   },
+   {
+    "group": "maps/SixIsland_OutcastIsland_Frlg",
+    "start": 0,
+    "end": 1,
+    "file": "maps/SixIsland_OutcastIsland_Frlg"
+   },
+   {
+    "group": "maps/SixIsland_PatternBush_Frlg",
+    "start": 0,
+    "end": 1,
+    "file": "maps/SixIsland_PatternBush_Frlg"
+   },
+   {
+    "group": "maps/SkyPillar_Outside",
+    "start": 0,
+    "end": 5,
+    "file": "maps/SkyPillar_Outside"
+   },
+   {
+    "group": "maps/SkyPillar_Top",
+    "start": 0,
+    "end": 1,
+    "file": "maps/SkyPillar_Top"
+   },
+   {
+    "group": "maps/SkyropeCanyon",
+    "start": 0,
+    "end": 30,
+    "file": "maps/SkyropeCanyon"
+   }
+  ]
+ },
+ {
+  "id": 17,
+  "chars": 59099,
+  "items": [
+   {
+    "group": "maps/SlateportCity",
+    "start": 0,
+    "end": 78,
+    "file": "maps/SlateportCity"
+   },
+   {
+    "group": "maps/SlateportCity_BattleTentCorridor",
+    "start": 0,
+    "end": 15,
+    "file": "maps/SlateportCity_BattleTentCorridor"
+   },
+   {
+    "group": "maps/SlateportCity_BattleTentLobby",
+    "start": 0,
+    "end": 4,
+    "file": "maps/SlateportCity_BattleTentLobby"
+   },
+   {
+    "group": "maps/SlateportCity_Harbor",
+    "start": 0,
+    "end": 17,
+    "file": "maps/SlateportCity_Harbor"
+   },
+   {
+    "group": "maps/SlateportCity_House",
+    "start": 0,
+    "end": 2,
+    "file": "maps/SlateportCity_House"
+   },
+   {
+    "group": "maps/SlateportCity_MarketHall",
+    "start": 0,
+    "end": 7,
+    "file": "maps/SlateportCity_MarketHall"
+   },
+   {
+    "group": "maps/SlateportCity_Mart",
+    "start": 0,
+    "end": 2,
+    "file": "maps/SlateportCity_Mart"
+   },
+   {
+    "group": "maps/SlateportCity_NameRatersHouse",
+    "start": 0,
+    "end": 3,
+    "file": "maps/SlateportCity_NameRatersHouse"
+   },
+   {
+    "group": "maps/SlateportCity_OceanicMuseum_1F",
+    "start": 0,
+    "end": 25,
+    "file": "maps/SlateportCity_OceanicMuseum_1F"
+   },
+   {
+    "group": "maps/SlateportCity_OceanicMuseum_2F",
+    "start": 0,
+    "end": 26,
+    "file": "maps/SlateportCity_OceanicMuseum_2F"
+   },
+   {
+    "group": "maps/SlateportCity_PokemonCenter_1F",
+    "start": 0,
+    "end": 2,
+    "file": "maps/SlateportCity_PokemonCenter_1F"
+   },
+   {
+    "group": "maps/SlateportCity_PokemonFanClub",
+    "start": 0,
+    "end": 22,
+    "file": "maps/SlateportCity_PokemonFanClub"
+   },
+   {
+    "group": "maps/SlateportCity_SternsShipyard_1F",
+    "start": 0,
+    "end": 9,
+    "file": "maps/SlateportCity_SternsShipyard_1F"
+   },
+   {
+    "group": "maps/SlateportCity_SternsShipyard_2F",
+    "start": 0,
+    "end": 2,
+    "file": "maps/SlateportCity_SternsShipyard_2F"
+   },
+   {
+    "group": "maps/SnowdriftVillage",
+    "start": 0,
+    "end": 12,
+    "file": "maps/SnowdriftVillage"
+   },
+   {
+    "group": "maps/SnowdriftVillage_EastCabin",
+    "start": 0,
+    "end": 3,
+    "file": "maps/SnowdriftVillage_EastCabin"
+   },
+   {
+    "group": "maps/SnowdriftVillage_Lodge",
+    "start": 0,
+    "end": 8,
+    "file": "maps/SnowdriftVillage_Lodge"
+   },
+   {
+    "group": "maps/SnowdriftVillage_WestCabin",
+    "start": 0,
+    "end": 2,
+    "file": "maps/SnowdriftVillage_WestCabin"
+   },
+   {
+    "group": "maps/SolmaraLeague",
+    "start": 0,
+    "end": 2,
+    "file": "maps/SolmaraLeague"
+   },
+   {
+    "group": "maps/SolmaraLeague_Champion",
+    "start": 0,
+    "end": 5,
+    "file": "maps/SolmaraLeague_Champion"
+   },
+   {
+    "group": "maps/SolmaraLeague_Dune",
+    "start": 0,
+    "end": 3,
+    "file": "maps/SolmaraLeague_Dune"
+   },
+   {
+    "group": "maps/SolmaraLeague_Hall",
+    "start": 0,
+    "end": 2,
+    "file": "maps/SolmaraLeague_Hall"
+   },
+   {
+    "group": "maps/SolmaraLeague_Lobby",
+    "start": 0,
+    "end": 3,
+    "file": "maps/SolmaraLeague_Lobby"
+   },
+   {
+    "group": "maps/SolmaraLeague_Nettle",
+    "start": 0,
+    "end": 2,
+    "file": "maps/SolmaraLeague_Nettle"
+   },
+   {
+    "group": "maps/SolmaraLeague_Orion",
+    "start": 0,
+    "end": 2,
+    "file": "maps/SolmaraLeague_Orion"
+   },
+   {
+    "group": "maps/SolmaraLeague_Vesper",
+    "start": 0,
+    "end": 2,
+    "file": "maps/SolmaraLeague_Vesper"
+   },
+   {
+    "group": "maps/SolmaraShip_Lounge",
+    "start": 0,
+    "end": 10,
+    "file": "maps/SolmaraShip_Lounge"
+   },
+   {
+    "group": "maps/SolmaraVictoryRoad",
+    "start": 0,
+    "end": 3,
+    "file": "maps/SolmaraVictoryRoad"
+   },
+   {
+    "group": "maps/SootopolisCity",
+    "start": 0,
+    "end": 48,
+    "file": "maps/SootopolisCity"
+   },
+   {
+    "group": "maps/SootopolisCity_Gym_1F",
+    "start": 0,
+    "end": 16,
+    "file": "maps/SootopolisCity_Gym_1F"
+   },
+   {
+    "group": "maps/SootopolisCity_Gym_B1F",
+    "start": 0,
+    "end": 29,
+    "file": "maps/SootopolisCity_Gym_B1F"
+   },
+   {
+    "group": "maps/SootopolisCity_House1",
+    "start": 0,
+    "end": 3,
+    "file": "maps/SootopolisCity_House1"
+   },
+   {
+    "group": "maps/SootopolisCity_House2",
+    "start": 0,
+    "end": 3,
+    "file": "maps/SootopolisCity_House2"
+   },
+   {
+    "group": "maps/SootopolisCity_House3",
+    "start": 0,
+    "end": 4,
+    "file": "maps/SootopolisCity_House3"
+   },
+   {
+    "group": "maps/SootopolisCity_House4",
+    "start": 0,
+    "end": 3,
+    "file": "maps/SootopolisCity_House4"
+   },
+   {
+    "group": "maps/SootopolisCity_House5",
+    "start": 0,
+    "end": 2,
+    "file": "maps/SootopolisCity_House5"
+   },
+   {
+    "group": "maps/SootopolisCity_House6",
+    "start": 0,
+    "end": 5,
+    "file": "maps/SootopolisCity_House6"
+   },
+   {
+    "group": "maps/SootopolisCity_House7",
+    "start": 0,
+    "end": 2,
+    "file": "maps/SootopolisCity_House7"
+   },
+   {
+    "group": "maps/SootopolisCity_LotadAndSeedotHouse",
+    "start": 0,
+    "end": 14,
+    "file": "maps/SootopolisCity_LotadAndSeedotHouse"
+   },
+   {
+    "group": "maps/SootopolisCity_Mart",
+    "start": 0,
+    "end": 4,
+    "file": "maps/SootopolisCity_Mart"
+   },
+   {
+    "group": "maps/SootopolisCity_MysteryEventsHouse_1F",
+    "start": 0,
+    "end": 1,
+    "file": "maps/SootopolisCity_MysteryEventsHouse_1F"
+   },
+   {
+    "group": "maps/SootopolisCity_PokemonCenter_1F",
+    "start": 0,
+    "end": 4,
+    "file": "maps/SootopolisCity_PokemonCenter_1F"
+   },
+   {
+    "group": "maps/StarfallIsle",
+    "start": 0,
+    "end": 25,
+    "file": "maps/StarfallIsle"
+   },
+   {
+    "group": "maps/StarfallIsle_Cave",
+    "start": 0,
+    "end": 2,
+    "file": "maps/StarfallIsle_Cave"
+   },
+   {
+    "group": "maps/StarfallIsle_EldersHouse",
+    "start": 0,
+    "end": 4,
+    "file": "maps/StarfallIsle_EldersHouse"
+   },
+   {
+    "group": "maps/StarfallIsle_ExplorersHouse",
+    "start": 0,
+    "end": 3,
+    "file": "maps/StarfallIsle_ExplorersHouse"
+   },
+   {
+    "group": "maps/StarfallIsle_PlayerHouse",
+    "start": 0,
+    "end": 24,
+    "file": "maps/StarfallIsle_PlayerHouse"
+   },
+   {
+    "group": "maps/SunfairCarnival",
+    "start": 0,
+    "end": 45,
+    "file": "maps/SunfairCarnival"
+   },
+   {
+    "group": "maps/SunscarDesert",
+    "start": 0,
+    "end": 18,
+    "file": "maps/SunscarDesert"
+   },
+   {
+    "group": "maps/SunscarRuins_Hall",
+    "start": 0,
+    "end": 13,
+    "file": "maps/SunscarRuins_Hall"
+   },
+   {
+    "group": "maps/SunscarRuins_Vault",
+    "start": 0,
+    "end": 4,
+    "file": "maps/SunscarRuins_Vault"
+   },
+   {
+    "group": "maps/TrainerHill_Entrance",
+    "start": 0,
+    "end": 26,
+    "file": "maps/TrainerHill_Entrance"
+   },
+   {
+    "group": "maps/Underwater_SeafloorCavern",
+    "start": 0,
+    "end": 1,
+    "file": "maps/Underwater_SeafloorCavern"
+   },
+   {
+    "group": "maps/VerdantRiver",
+    "start": 0,
+    "end": 34,
+    "file": "maps/VerdantRiver"
+   },
+   {
+    "group": "maps/VerdantRiver_Hut",
+    "start": 0,
+    "end": 3,
+    "file": "maps/VerdantRiver_Hut"
+   },
+   {
+    "group": "maps/VerdantRiver_Temple",
+    "start": 0,
+    "end": 4,
+    "file": "maps/VerdantRiver_Temple"
+   }
+  ]
+ },
+ {
+  "id": 18,
+  "chars": 27204,
+  "items": [
+   {
+    "group": "maps/VerdanturfTown",
+    "start": 0,
+    "end": 9,
+    "file": "maps/VerdanturfTown"
+   },
+   {
+    "group": "maps/VerdanturfTown_BattleTentCorridor",
+    "start": 0,
+    "end": 4,
+    "file": "maps/VerdanturfTown_BattleTentCorridor"
+   },
+   {
+    "group": "maps/VerdanturfTown_BattleTentLobby",
+    "start": 0,
+    "end": 7,
+    "file": "maps/VerdanturfTown_BattleTentLobby"
+   },
+   {
+    "group": "maps/VerdanturfTown_FriendshipRatersHouse",
+    "start": 0,
+    "end": 9,
+    "file": "maps/VerdanturfTown_FriendshipRatersHouse"
+   },
+   {
+    "group": "maps/VerdanturfTown_House",
+    "start": 0,
+    "end": 2,
+    "file": "maps/VerdanturfTown_House"
+   },
+   {
+    "group": "maps/VerdanturfTown_Mart",
+    "start": 0,
+    "end": 3,
+    "file": "maps/VerdanturfTown_Mart"
+   },
+   {
+    "group": "maps/VerdanturfTown_PokemonCenter_1F",
+    "start": 0,
+    "end": 2,
+    "file": "maps/VerdanturfTown_PokemonCenter_1F"
+   },
+   {
+    "group": "maps/VerdanturfTown_WandasHouse",
+    "start": 0,
+    "end": 12,
+    "file": "maps/VerdanturfTown_WandasHouse"
+   },
+   {
+    "group": "maps/VermilionCity_House2_Frlg",
+    "start": 0,
+    "end": 2,
+    "file": "maps/VermilionCity_House2_Frlg"
+   },
+   {
+    "group": "maps/VictoryRoad_1F",
+    "start": 0,
+    "end": 20,
+    "file": "maps/VictoryRoad_1F"
+   },
+   {
+    "group": "maps/VictoryRoad_2F_Frlg",
+    "start": 0,
+    "end": 1,
+    "file": "maps/VictoryRoad_2F_Frlg"
+   },
+   {
+    "group": "maps/VictoryRoad_B1F",
+    "start": 0,
+    "end": 15,
+    "file": "maps/VictoryRoad_B1F"
+   },
+   {
+    "group": "maps/VictoryRoad_B2F",
+    "start": 0,
+    "end": 18,
+    "file": "maps/VictoryRoad_B2F"
+   },
+   {
+    "group": "maps/VoltspirePlant",
+    "start": 0,
+    "end": 37,
+    "file": "maps/VoltspirePlant"
+   },
+   {
+    "group": "maps/WhisperstemValley",
+    "start": 0,
+    "end": 25,
+    "file": "maps/WhisperstemValley"
+   },
+   {
+    "group": "maps/WhisperstemValley_Teahouse",
+    "start": 0,
+    "end": 8,
+    "file": "maps/WhisperstemValley_Teahouse"
+   },
+   {
+    "group": "maps/WonderwildPark",
+    "start": 0,
+    "end": 35,
+    "file": "maps/WonderwildPark"
+   },
+   {
+    "group": "src/alive",
+    "start": 0,
+    "end": 13,
+    "file": "src/alive"
+   },
+   {
+    "group": "src/alive_events",
+    "start": 0,
+    "end": 2,
+    "file": "src/alive_events"
+   },
+   {
+    "group": "src/alive_news",
+    "start": 0,
+    "end": 22,
+    "file": "src/alive_news"
+   },
+   {
+    "group": "src/alive_projects",
+    "start": 0,
+    "end": 13,
+    "file": "src/alive_projects"
+   },
+   {
+    "group": "src/alive_talk",
+    "start": 0,
+    "end": 60,
+    "file": "src/alive_talk"
+   },
+   {
+    "group": "src/alive_town",
+    "start": 0,
+    "end": 33,
+    "file": "src/alive_town"
+   },
+   {
+    "group": "src/battle_controller_oak_old_man",
+    "start": 0,
+    "end": 8,
+    "file": "src/battle_controller_oak_old_man"
+   },
+   {
+    "group": "src/battle_controller_player",
+    "start": 0,
+    "end": 3,
+    "file": "src/battle_controller_player"
+   },
+   {
+    "group": "src/battle_dome",
+    "start": 0,
+    "end": 114,
+    "file": "src/battle_dome"
+   },
+   {
+    "group": "src/battle_main",
+    "start": 0,
+    "end": 76,
+    "file": "src/battle_main"
+   }
+  ]
+ },
+ {
+  "id": 19,
+  "chars": 59289,
+  "items": [
+   {
+    "group": "src/battle_message",
+    "start": 0,
+    "end": 845,
+    "file": "src/battle_message"
+   },
+   {
+    "group": "src/battle_z_move",
+    "start": 0,
+    "end": 8,
+    "file": "src/battle_z_move"
+   },
+   {
+    "group": "src/berry",
+    "start": 0,
+    "end": 198,
+    "file": "src/berry"
+   },
+   {
+    "group": "src/berry_blender",
+    "start": 0,
+    "end": 25,
+    "file": "src/berry_blender"
+   },
+   {
+    "group": "src/berry_fix_program",
+    "start": 0,
+    "end": 9,
+    "file": "src/berry_fix_program"
+   },
+   {
+    "group": "src/berry_tag_screen",
+    "start": 0,
+    "end": 8,
+    "file": "src/berry_tag_screen"
+   },
+   {
+    "group": "src/breed_fusion",
+    "start": 0,
+    "end": 1,
+    "file": "src/breed_fusion"
+   },
+   {
+    "group": "src/community",
+    "start": 0,
+    "end": 7,
+    "file": "src/community"
+   },
+   {
+    "group": "src/community_boss",
+    "start": 0,
+    "end": 1,
+    "file": "src/community_boss"
+   },
+   {
+    "group": "src/community_cards",
+    "start": 0,
+    "end": 8,
+    "file": "src/community_cards"
+   },
+   {
+    "group": "src/community_chat",
+    "start": 0,
+    "end": 2,
+    "file": "src/community_chat"
+   },
+   {
+    "group": "src/community_contest",
+    "start": 0,
+    "end": 4,
+    "file": "src/community_contest"
+   },
+   {
+    "group": "src/community_rival",
+    "start": 0,
+    "end": 4,
+    "file": "src/community_rival"
+   },
+   {
+    "group": "src/contest",
+    "start": 0,
+    "end": 47,
+    "file": "src/contest"
+   },
+   {
+    "group": "src/contest_painting",
+    "start": 0,
+    "end": 20,
+    "file": "src/contest_painting"
+   },
+   {
+    "group": "src/crafting",
+    "start": 0,
+    "end": 6,
+    "file": "src/crafting"
+   },
+   {
+    "group": "src/daily_quest",
+    "start": 0,
+    "end": 22,
+    "file": "src/daily_quest"
+   },
+   {
+    "group": "src/dexnav",
+    "start": 0,
+    "end": 2,
+    "file": "src/dexnav"
+   },
+   {
+    "group": "src/easy_chat",
+    "start": 0,
+    "end": 2,
+    "file": "src/easy_chat"
+   },
+   {
+    "group": "src/emote_wheel",
+    "start": 0,
+    "end": 27,
+    "file": "src/emote_wheel"
+   },
+   {
+    "group": "src/field_ability",
+    "start": 0,
+    "end": 4,
+    "file": "src/field_ability"
+   },
+   {
+    "group": "src/field_combat",
+    "start": 0,
+    "end": 67,
+    "file": "src/field_combat"
+   },
+   {
+    "group": "src/field_region_map",
+    "start": 0,
+    "end": 1,
+    "file": "src/field_region_map"
+   },
+   {
+    "group": "src/field_screen_effect",
+    "start": 0,
+    "end": 5,
+    "file": "src/field_screen_effect"
+   },
+   {
+    "group": "src/field_specials",
+    "start": 0,
+    "end": 95,
+    "file": "src/field_specials"
+   },
+   {
+    "group": "src/field_weather",
+    "start": 0,
+    "end": 20,
+    "file": "src/field_weather"
+   },
+   {
+    "group": "src/fishing",
+    "start": 0,
+    "end": 4,
+    "file": "src/fishing"
+   },
+   {
+    "group": "src/follower_helper",
+    "start": 0,
+    "end": 48,
+    "file": "src/follower_helper"
+   },
+   {
+    "group": "src/frontier_online",
+    "start": 0,
+    "end": 6,
+    "file": "src/frontier_online"
+   },
+   {
+    "group": "src/frontier_util",
+    "start": 0,
+    "end": 27,
+    "file": "src/frontier_util"
+   },
+   {
+    "group": "src/guide",
+    "start": 0,
+    "end": 18,
+    "file": "src/guide"
+   },
+   {
+    "group": "src/guide_screen",
+    "start": 0,
+    "end": 7,
+    "file": "src/guide_screen"
+   },
+   {
+    "group": "src/hall_of_fame_wall",
+    "start": 0,
+    "end": 8,
+    "file": "src/hall_of_fame_wall"
+   }
+  ]
+ },
+ {
+  "id": 20,
+  "chars": 38027,
+  "items": [
+   {
+    "group": "src/injury",
+    "start": 0,
+    "end": 35,
+    "file": "src/injury"
+   },
+   {
+    "group": "src/item_menu",
+    "start": 0,
+    "end": 20,
+    "file": "src/item_menu"
+   },
+   {
+    "group": "src/item_use",
+    "start": 0,
+    "end": 18,
+    "file": "src/item_use"
+   },
+   {
+    "group": "src/landmark",
+    "start": 0,
+    "end": 37,
+    "file": "src/landmark"
+   },
+   {
+    "group": "src/life_auction",
+    "start": 0,
+    "end": 17,
+    "file": "src/life_auction"
+   },
+   {
+    "group": "src/life_bond",
+    "start": 0,
+    "end": 16,
+    "file": "src/life_bond"
+   },
+   {
+    "group": "src/life_eclipse",
+    "start": 0,
+    "end": 18,
+    "file": "src/life_eclipse"
+   },
+   {
+    "group": "src/life_ghosts",
+    "start": 0,
+    "end": 3,
+    "file": "src/life_ghosts"
+   },
+   {
+    "group": "src/life_jobs",
+    "start": 0,
+    "end": 14,
+    "file": "src/life_jobs"
+   },
+   {
+    "group": "src/life_mining",
+    "start": 0,
+    "end": 8,
+    "file": "src/life_mining"
+   },
+   {
+    "group": "src/life_photo",
+    "start": 0,
+    "end": 20,
+    "file": "src/life_photo"
+   },
+   {
+    "group": "src/life_seasons",
+    "start": 0,
+    "end": 8,
+    "file": "src/life_seasons"
+   },
+   {
+    "group": "src/lilycove_lady",
+    "start": 0,
+    "end": 1,
+    "file": "src/lilycove_lady"
+   },
+   {
+    "group": "src/main_menu",
+    "start": 0,
+    "end": 49,
+    "file": "src/main_menu"
+   },
+   {
+    "group": "src/map_name_popup",
+    "start": 0,
+    "end": 8,
+    "file": "src/map_name_popup"
+   },
+   {
+    "group": "src/match_call",
+    "start": 0,
+    "end": 6,
+    "file": "src/match_call"
+   },
+   {
+    "group": "src/mechanics_battle",
+    "start": 0,
+    "end": 11,
+    "file": "src/mechanics_battle"
+   },
+   {
+    "group": "src/mechanics_bosses",
+    "start": 0,
+    "end": 5,
+    "file": "src/mechanics_bosses"
+   },
+   {
+    "group": "src/mechanics_colors",
+    "start": 0,
+    "end": 3,
+    "file": "src/mechanics_colors"
+   },
+   {
+    "group": "src/mechanics_commentary",
+    "start": 0,
+    "end": 11,
+    "file": "src/mechanics_commentary"
+   },
+   {
+    "group": "src/mechanics_cups",
+    "start": 0,
+    "end": 6,
+    "file": "src/mechanics_cups"
+   },
+   {
+    "group": "src/mechanics_personality",
+    "start": 0,
+    "end": 33,
+    "file": "src/mechanics_personality"
+   },
+   {
+    "group": "src/mechanics_signature",
+    "start": 0,
+    "end": 2,
+    "file": "src/mechanics_signature"
+   },
+   {
+    "group": "src/mechanics_skills",
+    "start": 0,
+    "end": 10,
+    "file": "src/mechanics_skills"
+   },
+   {
+    "group": "src/mechanics_storms",
+    "start": 0,
+    "end": 2,
+    "file": "src/mechanics_storms"
+   },
+   {
+    "group": "src/mechanics_styles",
+    "start": 0,
+    "end": 5,
+    "file": "src/mechanics_styles"
+   },
+   {
+    "group": "src/mystery_event_msg",
+    "start": 0,
+    "end": 11,
+    "file": "src/mystery_event_msg"
+   },
+   {
+    "group": "src/mystery_gift_scripts",
+    "start": 0,
+    "end": 1,
+    "file": "src/mystery_gift_scripts"
+   },
+   {
+    "group": "src/naming_screen",
+    "start": 0,
+    "end": 10,
+    "file": "src/naming_screen"
+   },
+   {
+    "group": "src/netplay",
+    "start": 0,
+    "end": 95,
+    "file": "src/netplay"
+   },
+   {
+    "group": "src/netplay_ext",
+    "start": 0,
+    "end": 20,
+    "file": "src/netplay_ext"
+   },
+   {
+    "group": "src/netplay_ext_features",
+    "start": 0,
+    "end": 15,
+    "file": "src/netplay_ext_features"
+   },
+   {
+    "group": "src/netplay_ext_plaza",
+    "start": 0,
+    "end": 22,
+    "file": "src/netplay_ext_plaza"
+   },
+   {
+    "group": "src/netplay_menu",
+    "start": 0,
+    "end": 6,
+    "file": "src/netplay_menu"
+   },
+   {
+    "group": "src/online_hide",
+    "start": 0,
+    "end": 8,
+    "file": "src/online_hide"
+   },
+   {
+    "group": "src/online_racing",
+    "start": 0,
+    "end": 1,
+    "file": "src/online_racing"
+   },
+   {
+    "group": "src/option_menu",
+    "start": 0,
+    "end": 23,
+    "file": "src/option_menu"
+   },
+   {
+    "group": "src/party_menu",
+    "start": 0,
+    "end": 8,
+    "file": "src/party_menu"
+   },
+   {
+    "group": "src/pastime_alpha",
+    "start": 0,
+    "end": 12,
+    "file": "src/pastime_alpha"
+   },
+   {
+    "group": "src/pastime_art",
+    "start": 0,
+    "end": 8,
+    "file": "src/pastime_art"
+   },
+   {
+    "group": "src/pastime_bottle",
+    "start": 0,
+    "end": 25,
+    "file": "src/pastime_bottle"
+   },
+   {
+    "group": "src/pastime_bug_contest",
+    "start": 0,
+    "end": 26,
+    "file": "src/pastime_bug_contest"
+   },
+   {
+    "group": "src/pastime_cafe",
+    "start": 0,
+    "end": 17,
+    "file": "src/pastime_cafe"
+   },
+   {
+    "group": "src/pastime_carnival",
+    "start": 0,
+    "end": 46,
+    "file": "src/pastime_carnival"
+   },
+   {
+    "group": "src/pastime_cooking",
+    "start": 0,
+    "end": 24,
+    "file": "src/pastime_cooking"
+   },
+   {
+    "group": "src/pastime_delivery",
+    "start": 0,
+    "end": 39,
+    "file": "src/pastime_delivery"
+   },
+   {
+    "group": "src/pastime_detective",
+    "start": 0,
+    "end": 49,
+    "file": "src/pastime_detective"
+   },
+   {
+    "group": "src/pastime_dig",
+    "start": 0,
+    "end": 10,
+    "file": "src/pastime_dig"
+   },
+   {
+    "group": "src/pastime_dojo",
+    "start": 0,
+    "end": 14,
+    "file": "src/pastime_dojo"
+   },
+   {
+    "group": "src/pastime_fashion",
+    "start": 0,
+    "end": 16,
+    "file": "src/pastime_fashion"
+   },
+   {
+    "group": "src/pastime_festival",
+    "start": 0,
+    "end": 24,
+    "file": "src/pastime_festival"
+   },
+   {
+    "group": "src/pastime_garden",
+    "start": 0,
+    "end": 19,
+    "file": "src/pastime_garden"
+   },
+   {
+    "group": "src/pastime_hotel",
+    "start": 0,
+    "end": 26,
+    "file": "src/pastime_hotel"
+   },
+   {
+    "group": "src/pastime_lighthouse",
+    "start": 0,
+    "end": 8,
+    "file": "src/pastime_lighthouse"
+   },
+   {
+    "group": "src/pastime_lost",
+    "start": 0,
+    "end": 55,
+    "file": "src/pastime_lost"
+   },
+   {
+    "group": "src/pastime_mail",
+    "start": 0,
+    "end": 29,
+    "file": "src/pastime_mail"
+   },
+   {
+    "group": "src/pastime_museum",
+    "start": 0,
+    "end": 14,
+    "file": "src/pastime_museum"
+   },
+   {
+    "group": "src/pastime_orchestra",
+    "start": 0,
+    "end": 9,
+    "file": "src/pastime_orchestra"
+   },
+   {
+    "group": "src/pastime_quiz",
+    "start": 0,
+    "end": 20,
+    "file": "src/pastime_quiz"
+   },
+   {
+    "group": "src/pastime_ranger",
+    "start": 0,
+    "end": 28,
+    "file": "src/pastime_ranger"
+   },
+   {
+    "group": "src/pastime_school",
+    "start": 0,
+    "end": 11,
+    "file": "src/pastime_school"
+   },
+   {
+    "group": "src/pastime_stars",
+    "start": 0,
+    "end": 7,
+    "file": "src/pastime_stars"
+   },
+   {
+    "group": "src/pastime_track",
+    "start": 0,
+    "end": 6,
+    "file": "src/pastime_track"
+   },
+   {
+    "group": "src/pastime_trading",
+    "start": 0,
+    "end": 18,
+    "file": "src/pastime_trading"
+   },
+   {
+    "group": "src/pastime_weather",
+    "start": 0,
+    "end": 20,
+    "file": "src/pastime_weather"
+   },
+   {
+    "group": "src/player_pc",
+    "start": 0,
+    "end": 17,
+    "file": "src/player_pc"
+   },
+   {
+    "group": "src/player_style",
+    "start": 0,
+    "end": 2,
+    "file": "src/player_style"
+   },
+   {
+    "group": "src/pokeblock",
+    "start": 0,
+    "end": 22,
+    "file": "src/pokeblock"
+   },
+   {
+    "group": "src/pokeblock_feed",
+    "start": 0,
+    "end": 3,
+    "file": "src/pokeblock_feed"
+   },
+   {
+    "group": "src/pokedex",
+    "start": 0,
+    "end": 44,
+    "file": "src/pokedex"
+   },
+   {
+    "group": "src/pokedex_area_screen",
+    "start": 0,
+    "end": 5,
+    "file": "src/pokedex_area_screen"
+   },
+   {
+    "group": "src/pokedex_plus_hgss",
+    "start": 0,
+    "end": 21,
+    "file": "src/pokedex_plus_hgss"
+   },
+   {
+    "group": "src/pokemon_storage_system",
+    "start": 0,
+    "end": 72,
+    "file": "src/pokemon_storage_system"
+   },
+   {
+    "group": "src/pokemon_summary_screen",
+    "start": 0,
+    "end": 5,
+    "file": "src/pokemon_summary_screen"
+   },
+   {
+    "group": "src/pokenav_conditions_gfx",
+    "start": 0,
+    "end": 1,
+    "file": "src/pokenav_conditions_gfx"
+   },
+   {
+    "group": "src/pokenav_conditions_search_results",
+    "start": 0,
+    "end": 1,
+    "file": "src/pokenav_conditions_search_results"
+   },
+   {
+    "group": "src/pokenav_list",
+    "start": 0,
+    "end": 3,
+    "file": "src/pokenav_list"
+   },
+   {
+    "group": "src/pokenav_main_menu",
+    "start": 0,
+    "end": 12,
+    "file": "src/pokenav_main_menu"
+   },
+   {
+    "group": "src/pokenav_match_call_data",
+    "start": 0,
+    "end": 32,
+    "file": "src/pokenav_match_call_data"
+   },
+   {
+    "group": "src/pokenav_match_call_gfx",
+    "start": 0,
+    "end": 5,
+    "file": "src/pokenav_match_call_gfx"
+   },
+   {
+    "group": "src/pokenav_match_call_list",
+    "start": 0,
+    "end": 1,
+    "file": "src/pokenav_match_call_list"
+   },
+   {
+    "group": "src/pokenav_menu_handler_gfx",
+    "start": 0,
+    "end": 15,
+    "file": "src/pokenav_menu_handler_gfx"
+   },
+   {
+    "group": "src/pokenav_ribbons_summary",
+    "start": 0,
+    "end": 1,
+    "file": "src/pokenav_ribbons_summary"
+   },
+   {
+    "group": "src/qol",
+    "start": 0,
+    "end": 2,
+    "file": "src/qol"
+   },
+   {
+    "group": "src/ranch",
+    "start": 0,
+    "end": 8,
+    "file": "src/ranch"
+   },
+   {
+    "group": "src/research",
+    "start": 0,
+    "end": 33,
+    "file": "src/research"
+   },
+   {
+    "group": "src/reserve",
+    "start": 0,
+    "end": 6,
+    "file": "src/reserve"
+   },
+   {
+    "group": "src/roulette",
+    "start": 0,
+    "end": 11,
+    "file": "src/roulette"
+   },
+   {
+    "group": "src/rovers",
+    "start": 0,
+    "end": 52,
+    "file": "src/rovers"
+   },
+   {
+    "group": "src/rtc",
+    "start": 0,
+    "end": 2,
+    "file": "src/rtc"
+   },
+   {
+    "group": "src/save_failed_screen",
+    "start": 0,
+    "end": 1,
+    "file": "src/save_failed_screen"
+   },
+   {
+    "group": "src/script_menu",
+    "start": 0,
+    "end": 1,
+    "file": "src/script_menu"
+   },
+   {
+    "group": "src/shared_map",
+    "start": 0,
+    "end": 18,
+    "file": "src/shared_map"
+   },
+   {
+    "group": "src/slot_machine",
+    "start": 0,
+    "end": 5,
+    "file": "src/slot_machine"
+   },
+   {
+    "group": "src/start_menu",
+    "start": 0,
+    "end": 3,
+    "file": "src/start_menu"
+   },
+   {
+    "group": "src/stormwild",
+    "start": 0,
+    "end": 9,
+    "file": "src/stormwild"
+   }
+  ]
+ },
+ {
+  "id": 21,
+  "chars": 59915,
+  "items": [
+   {
+    "group": "src/strings",
+    "start": 0,
+    "end": 760,
+    "file": "src/strings"
+   },
+   {
+    "group": "src/text_input_strings",
+    "start": 0,
+    "end": 20,
+    "file": "src/text_input_strings"
+   },
+   {
+    "group": "src/trader",
+    "start": 0,
+    "end": 4,
+    "file": "src/trader"
+   },
+   {
+    "group": "src/trainer_level",
+    "start": 0,
+    "end": 25,
+    "file": "src/trainer_level"
+   },
+   {
+    "group": "src/trainer_look",
+    "start": 0,
+    "end": 3,
+    "file": "src/trainer_look"
+   },
+   {
+    "group": "src/trainer_tower",
+    "start": 0,
+    "end": 1,
+    "file": "src/trainer_tower"
+   },
+   {
+    "group": "src/trainer_tower_sets",
+    "start": 0,
+    "end": 192,
+    "file": "src/trainer_tower_sets"
+   },
+   {
+    "group": "src/treasure",
+    "start": 0,
+    "end": 12,
+    "file": "src/treasure"
+   },
+   {
+    "group": "src/tv",
+    "start": 0,
+    "end": 9,
+    "file": "src/tv"
+   },
+   {
+    "group": "src/use_pokeblock",
+    "start": 0,
+    "end": 5,
+    "file": "src/use_pokeblock"
+   },
+   {
+    "group": "src/world_achievements",
+    "start": 0,
+    "end": 4,
+    "file": "src/world_achievements"
+   },
+   {
+    "group": "src/world_legends",
+    "start": 0,
+    "end": 19,
+    "file": "src/world_legends"
+   },
+   {
+    "group": "src/world_online",
+    "start": 0,
+    "end": 12,
+    "file": "src/world_online"
+   },
+   {
+    "group": "src/world_records",
+    "start": 0,
+    "end": 16,
+    "file": "src/world_records"
+   },
+   {
+    "group": "src/world_shiny",
+    "start": 0,
+    "end": 4,
+    "file": "src/world_shiny"
+   },
+   {
+    "group": "srcdata/abilities",
+    "start": 0,
+    "end": 598,
+    "file": "srcdata/abilities"
+   },
+   {
+    "group": "srcdata/area_trainers",
+    "start": 0,
+    "end": 80,
+    "file": "srcdata/area_trainers"
+   },
+   {
+    "group": "srcdata/battle_environment",
+    "start": 0,
+    "end": 33,
+    "file": "srcdata/battle_environment"
+   },
+   {
+    "group": "srcdata/battle_frontier/apprentice",
+    "start": 0,
+    "end": 67,
+    "file": "srcdata/battle_frontier/apprentice"
+   },
+   {
+    "group": "srcdata/battle_frontier/battle_frontier_trainers",
+    "start": 0,
+    "end": 273,
+    "file": "srcdata/battle_frontier/battle_frontier_trainers"
+   },
+   {
+    "group": "srcdata/battle_frontier/trainer_hill",
+    "start": 0,
+    "end": 103,
+    "file": "srcdata/battle_frontier/trainer_hill"
+   },
+   {
+    "group": "srcdata/contest_moves",
+    "start": 0,
+    "end": 48,
+    "file": "srcdata/contest_moves"
+   },
+   {
+    "group": "srcdata/contest_opponents",
+    "start": 0,
+    "end": 188,
+    "file": "srcdata/contest_opponents"
+   },
+   {
+    "group": "srcdata/contest_text_tables",
+    "start": 0,
+    "end": 49,
+    "file": "srcdata/contest_text_tables"
+   },
+   {
+    "group": "srcdata/credits",
+    "start": 0,
+    "end": 139,
+    "file": "srcdata/credits"
+   },
+   {
+    "group": "srcdata/debug_trainers",
+    "start": 0,
+    "end": 3,
+    "file": "srcdata/debug_trainers"
+   },
+   {
+    "group": "srcdata/decoration/header",
+    "start": 0,
+    "end": 226,
+    "file": "srcdata/decoration/header"
+   },
+   {
+    "group": "srcdata/easy_chat/easy_chat_group_actions",
+    "start": 0,
+    "end": 71,
+    "file": "srcdata/easy_chat/easy_chat_group_actions"
+   },
+   {
+    "group": "srcdata/easy_chat/easy_chat_group_adjectives",
+    "start": 0,
+    "end": 36,
+    "file": "srcdata/easy_chat/easy_chat_group_adjectives"
+   },
+   {
+    "group": "srcdata/easy_chat/easy_chat_group_battle",
+    "start": 0,
+    "end": 54,
+    "file": "srcdata/easy_chat/easy_chat_group_battle"
+   },
+   {
+    "group": "srcdata/easy_chat/easy_chat_group_conditions",
+    "start": 0,
+    "end": 64,
+    "file": "srcdata/easy_chat/easy_chat_group_conditions"
+   },
+   {
+    "group": "srcdata/easy_chat/easy_chat_group_endings",
+    "start": 0,
+    "end": 64,
+    "file": "srcdata/easy_chat/easy_chat_group_endings"
+   },
+   {
+    "group": "srcdata/easy_chat/easy_chat_group_events",
+    "start": 0,
+    "end": 17,
+    "file": "srcdata/easy_chat/easy_chat_group_events"
+   },
+   {
+    "group": "srcdata/easy_chat/easy_chat_group_feelings",
+    "start": 0,
+    "end": 62,
+    "file": "srcdata/easy_chat/easy_chat_group_feelings"
+   }
+  ]
+ },
+ {
+  "id": 22,
+  "chars": 37465,
+  "items": [
+   {
+    "group": "srcdata/easy_chat/easy_chat_group_greetings",
+    "start": 0,
+    "end": 36,
+    "file": "srcdata/easy_chat/easy_chat_group_greetings"
+   },
+   {
+    "group": "srcdata/easy_chat/easy_chat_group_hobbies",
+    "start": 0,
+    "end": 46,
+    "file": "srcdata/easy_chat/easy_chat_group_hobbies"
+   },
+   {
+    "group": "srcdata/easy_chat/easy_chat_group_lifestyle",
+    "start": 0,
+    "end": 37,
+    "file": "srcdata/easy_chat/easy_chat_group_lifestyle"
+   },
+   {
+    "group": "srcdata/easy_chat/easy_chat_group_misc",
+    "start": 0,
+    "end": 36,
+    "file": "srcdata/easy_chat/easy_chat_group_misc"
+   },
+   {
+    "group": "srcdata/easy_chat/easy_chat_group_people",
+    "start": 0,
+    "end": 63,
+    "file": "srcdata/easy_chat/easy_chat_group_people"
+   },
+   {
+    "group": "srcdata/easy_chat/easy_chat_group_speech",
+    "start": 0,
+    "end": 57,
+    "file": "srcdata/easy_chat/easy_chat_group_speech"
+   },
+   {
+    "group": "srcdata/easy_chat/easy_chat_group_status",
+    "start": 0,
+    "end": 88,
+    "file": "srcdata/easy_chat/easy_chat_group_status"
+   },
+   {
+    "group": "srcdata/easy_chat/easy_chat_group_time",
+    "start": 0,
+    "end": 38,
+    "file": "srcdata/easy_chat/easy_chat_group_time"
+   },
+   {
+    "group": "srcdata/easy_chat/easy_chat_group_trainer",
+    "start": 0,
+    "end": 11,
+    "file": "srcdata/easy_chat/easy_chat_group_trainer"
+   },
+   {
+    "group": "srcdata/easy_chat/easy_chat_group_trendy_saying",
+    "start": 0,
+    "end": 30,
+    "file": "srcdata/easy_chat/easy_chat_group_trendy_saying"
+   },
+   {
+    "group": "srcdata/easy_chat/easy_chat_group_voices",
+    "start": 0,
+    "end": 53,
+    "file": "srcdata/easy_chat/easy_chat_group_voices"
+   },
+   {
+    "group": "srcdata/easy_chat/easy_chat_groups",
+    "start": 0,
+    "end": 16,
+    "file": "srcdata/easy_chat/easy_chat_groups"
+   },
+   {
+    "group": "srcdata/items",
+    "start": 0,
+    "end": 673,
+    "file": "srcdata/items"
+   },
+   {
+    "group": "srcdata/lilycove_lady",
+    "start": 0,
+    "end": 11,
+    "file": "srcdata/lilycove_lady"
+   }
+  ]
+ },
+ {
+  "id": 23,
+  "chars": 51414,
+  "items": [
+   {
+    "group": "srcdata/moves_info",
+    "start": 0,
+    "end": 1770,
+    "file": "srcdata/moves_info"
+   }
+  ]
+ },
+ {
+  "id": 24,
+  "chars": 30604,
+  "items": [
+   {
+    "group": "srcdata/npc_names",
+    "start": 0,
+    "end": 3245,
+    "file": "srcdata/npc_names"
+   },
+   {
+    "group": "srcdata/party_menu",
+    "start": 0,
+    "end": 12,
+    "file": "srcdata/party_menu"
+   },
+   {
+    "group": "srcdata/pokemon/adventure_forms",
+    "start": 0,
+    "end": 14,
+    "file": "srcdata/pokemon/adventure_forms"
+   }
+  ]
+ },
+ {
+  "id": 25,
+  "chars": 41788,
+  "items": [
+   {
+    "group": "srcdata/pokemon/gen_1_families",
+    "start": 0,
+    "end": 566,
+    "file": "srcdata/pokemon/gen_1_families"
+   }
+  ]
+ },
+ {
+  "id": 26,
+  "chars": 45852,
+  "items": [
+   {
+    "group": "srcdata/pokemon/gen_2_families",
+    "start": 0,
+    "end": 282,
+    "file": "srcdata/pokemon/gen_2_families"
+   },
+   {
+    "group": "srcdata/pokemon/gen_3_families",
+    "start": 0,
+    "end": 412,
+    "file": "srcdata/pokemon/gen_3_families"
+   }
+  ]
+ },
+ {
+  "id": 27,
+  "chars": 46123,
+  "items": [
+   {
+    "group": "srcdata/pokemon/gen_4_families",
+    "start": 0,
+    "end": 237,
+    "file": "srcdata/pokemon/gen_4_families"
+   },
+   {
+    "group": "srcdata/pokemon/gen_5_families",
+    "start": 0,
+    "end": 474,
+    "file": "srcdata/pokemon/gen_5_families"
+   }
+  ]
+ },
+ {
+  "id": 28,
+  "chars": 49943,
+  "items": [
+   {
+    "group": "srcdata/pokemon/gen_6_families",
+    "start": 0,
+    "end": 242,
+    "file": "srcdata/pokemon/gen_6_families"
+   },
+   {
+    "group": "srcdata/pokemon/gen_7_families",
+    "start": 0,
+    "end": 242,
+    "file": "srcdata/pokemon/gen_7_families"
+   },
+   {
+    "group": "srcdata/pokemon/gen_8_families",
+    "start": 0,
+    "end": 261,
+    "file": "srcdata/pokemon/gen_8_families"
+   }
+  ]
+ },
+ {
+  "id": 29,
+  "chars": 54505,
+  "items": [
+   {
+    "group": "srcdata/pokemon/gen_9_families",
+    "start": 0,
+    "end": 299,
+    "file": "srcdata/pokemon/gen_9_families"
+   },
+   {
+    "group": "srcdata/pokemon/shared_dex_text",
+    "start": 0,
+    "end": 45,
+    "file": "srcdata/pokemon/shared_dex_text"
+   },
+   {
+    "group": "srcdata/pokemon/species_info",
+    "start": 0,
+    "end": 1,
+    "file": "srcdata/pokemon/species_info"
+   },
+   {
+    "group": "srcdata/region_map/region_map_entries",
+    "start": 0,
+    "end": 136,
+    "file": "srcdata/region_map/region_map_entries"
+   },
+   {
+    "group": "srcdata/rovers_cast",
+    "start": 0,
+    "end": 148,
+    "file": "srcdata/rovers_cast"
+   },
+   {
+    "group": "srcdata/script_menu",
+    "start": 0,
+    "end": 160,
+    "file": "srcdata/script_menu"
+   },
+   {
+    "group": "srcdata/solmara_trainers",
+    "start": 0,
+    "end": 44,
+    "file": "srcdata/solmara_trainers"
+   },
+   {
+    "group": "srcdata/text/follower_messages",
+    "start": 0,
+    "end": 133,
+    "file": "srcdata/text/follower_messages"
+   },
+   {
+    "group": "srcdata/text/gift_ribbon_descriptions",
+    "start": 0,
+    "end": 44,
+    "file": "srcdata/text/gift_ribbon_descriptions"
+   },
+   {
+    "group": "srcdata/text/match_call_messages",
+    "start": 0,
+    "end": 310,
+    "file": "srcdata/text/match_call_messages"
+   },
+   {
+    "group": "srcdata/text/ribbon_descriptions",
+    "start": 0,
+    "end": 16,
+    "file": "srcdata/text/ribbon_descriptions"
+   },
+   {
+    "group": "srcdata/trade",
+    "start": 0,
+    "end": 28,
+    "file": "srcdata/trade"
+   },
+   {
+    "group": "srcdata/trainer_look",
+    "start": 0,
+    "end": 29,
+    "file": "srcdata/trainer_look"
+   },
+   {
+    "group": "srcdata/trainers",
+    "start": 0,
+    "end": 226,
+    "file": "srcdata/trainers"
+   },
+   {
+    "group": "srcdata/trainers_frlg",
+    "start": 0,
+    "end": 2,
+    "file": "srcdata/trainers_frlg"
+   },
+   {
+    "group": "srcdata/types_info",
+    "start": 0,
+    "end": 30,
+    "file": "srcdata/types_info"
+   },
+   {
+    "group": "srcdata/union_room",
+    "start": 0,
+    "end": 166,
+    "file": "srcdata/union_room"
+   }
+  ]
+ }
+]

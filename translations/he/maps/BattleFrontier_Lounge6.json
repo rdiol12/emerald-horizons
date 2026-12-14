@@ -1,0 +1,7 @@
+{
+"My POKéMON is a {STR_VAR_2}.\\nDo you know it?\\lIt's quite cute and rather nice.\\pThis little one, I could trade with\\npride!\\pWould you like to trade me a {STR_VAR_1}\\nfor my {STR_VAR_2}?": "הפוקימון שלי הוא {STR_VAR_2}.\\nאתה מכיר אותו?\\nהוא די חמוד ונחמד.\\pאת הקטן הזה אני מוכנה להחליף בגאווה!\\pתרצה להחליף איתי {STR_VAR_1} תמורת ה{STR_VAR_2} שלי?",
+"Oh, it's adorable!\\nThank you!\\lI promise I'll be good to it!\\pOh! I hope you'll be good to\\nmy {STR_VAR_2}, too!": "אוי, הוא מתוק!\\nתודה!\\nאני מבטיחה שאהיה טובה אליו!\\pאוי! אני מקווה שתהיה טוב אל ה{STR_VAR_2} שלי גם!",
+"Oh, I'm sorry!\\nI don't intend to trade for anything\\lbut a {STR_VAR_1}.": "אוי, סליחה!\\nאני לא מתכוונת להחליף תמורת שום דבר חוץ מ{STR_VAR_1}.",
+"Oh, you won't?\\nWell, that's fine, too.\\lPlease come visit us again.": "אה, אתה לא מסכים?\\nבסדר גם כך.\\nבוא לבקר אותנו שוב.",
+"Giggle!\\nA SKITTY is so much cuter than I had\\limagined. I'm delighted!": "חי חי!\\nסקיטי הרבה יותר חמוד ממה שדמיינתי. אני מאושרת!"
+}

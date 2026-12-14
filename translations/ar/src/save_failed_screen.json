@@ -1,0 +1,3 @@
+{
+"{COLOR RED}ERROR! {COLOR DARK_GRAY}Flash memory not detected!\\n\\nIf playing on an emulator, set your\\nsave type setting to\\nFlash 1Mb/128K and reload the ROM.\\n\\nIf playing on hardware, your cart\\ndoes not have a working flash chip.": "{COLOR RED}خطأ! {COLOR DARK_GRAY}ذاكرة الفلاش غير موجودة!\\n\\nإذا كنت تلعب على محاكي، اضبط\\nنوع الحفظ على\\nFlash 1Mb/128K وأعد تحميل الروم.\\n\\nإذا كنت تلعب على جهاز حقيقي، فإن\\nالخرطوشة لا تحتوي على شريحة فلاش تعمل."
+}
