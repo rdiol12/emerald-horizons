@@ -1,0 +1,24 @@
+--- a/scripts/shim/mgba_shim.c
++++ b/scripts/shim/mgba_shim.c
+@@ -313,6 +313,21 @@
+ 	return gba->video.renderer;
+ }
+ 
++/*
++ * mgbawasm_set_refresh(n): asks for a 60 (1) or 120 Hz (2) screen (extended
++ * hardware v8). The game gets 120 Hz only if it runs at 120 Hz; then each
++ * frame is half as long and mgbawasm_framerate_micro() doubles. Returns the
++ * refresh in effect.
++ */
++EXPORT int mgbawasm_set_refresh(int refresh) {
++	if (!core || core->platform(core) != mPLATFORM_GBA) {
++		return 1;
++	}
++	struct GBA* gba = core->board;
++	GBAPKXRequestRefresh(gba, refresh);
++	return gba->video.pkx.refresh == 2 ? 2 : 1;
++}
++
+ EXPORT int mgbawasm_set_inbetween(int on) {
+ 	struct GBAVideoRenderer* renderer = pkxRenderer();
+ 	if (!renderer || !renderer->pkxSetInBetween) {

@@ -71,6 +71,7 @@ export class Emulator {
         mod._mgbawasm_set_idle_optimization?.(1);
         this.ewram = -1;
         this.frame = 0;
+        this.refreshWanted = 0; // a new core: ask for the refresh again
         this.framerate = mod._mgbawasm_framerate_micro() / 1e6 || 59.7275;
         this.audioPtr ||= mod._malloc(4096 * 4);
     }
@@ -422,6 +423,19 @@ export class Emulator {
         this.lastTick = now;
         if (since > 2 && since < 50) this.refresh += (since - this.refresh) * 0.1;
         const mod = this.mod;
+        // 120 and unlimited: the game's map runs at 120 Hz (extended hardware
+        // v8; the game switches to it only where it can), so frames come twice
+        // as often while the game itself keeps its speed and its sound.
+        const refresh = this.fps === 60 ? 1 : 2;
+        if (refresh !== this.refreshWanted && mod._mgbawasm_set_refresh) {
+            this.refreshWanted = refresh;
+            mod._mgbawasm_set_refresh(refresh);
+        }
+        const framerate = mod._mgbawasm_framerate_micro() / 1e6 || 59.7275;
+        if (framerate !== this.framerate) {
+            this.framerate = framerate;
+            this.wallStart = 0;
+        }
         const rate = mod._mgbawasm_sample_rate();
         const playRate = rate * this.speed;
         if (this.audio && rate > 0 && playRate !== this.playRate) {
@@ -488,7 +502,8 @@ export class Emulator {
         let ahead = this.frame === this.shownFrame
             ? Math.min(scale - 1, Math.round((now - this.lastRun) / period * scale))
             : 0;
-        if (this.fps === 120 && ahead) ahead = scale / 2; // 120: just the middle step
+        // 120: just the middle step, and none when the game itself runs at 120 Hz
+        if (this.fps === 120 && ahead) ahead = this.framerate > 100 ? 0 : scale / 2;
         if (this.frame === this.shownFrame && ahead <= this.shownAhead) return; // nothing new
         this.shownFrame = this.frame;
         this.shownAhead = ahead;

@@ -91,6 +91,21 @@ void ScanlineEffect_InitHBlankDmaTransfer(void)
     }
 }
 
+// On a 120 Hz screen (extended GBA v8) a frame the game skips draws the last
+// frame's lines again: the same buffer, without swapping.
+void ScanlineEffect_RepeatHBlankDmaTransfer(void)
+{
+    if (gScanlineEffect.state == 0)
+        return;
+    DmaStop(0);
+    if (gScanlineEffect.state == 3)
+        return;
+    gScanlineEffect.srcBuffer ^= 1;
+    DmaSet(0, gScanlineEffect.dmaSrcBuffers[gScanlineEffect.srcBuffer], gScanlineEffect.dmaDest, gScanlineEffect.dmaControl);
+    gScanlineEffect.setFirstScanlineReg();
+    gScanlineEffect.srcBuffer ^= 1;
+}
+
 // These two functions are used to copy the register for the first scanline,
 // depending whether it is a 16-bit register or a 32-bit register.
 

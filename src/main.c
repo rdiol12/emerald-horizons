@@ -78,6 +78,16 @@ COMMON_DATA void *gAgbMainLoop_sp = NULL;
 
 static EWRAM_DATA u16 sTrainerId = 0;
 
+// Extended GBA v8: 120 Hz screens. The map runs 120 ticks a second when the
+// player wants 120 frames: every other VBlank is a half tick that only moves
+// what walks (Overworld_HalfTick) and doesn't wake the main loop, so sound,
+// link, random numbers, counters and all the rest stay at 60 Hz.
+static bool8 sPkxRefresh; // the hardware has 120 Hz screens
+static bool8 sFastRefresh; // the screen is at 120 Hz
+static bool8 sHalfTick; // this VBlank (and the frame after it) is a half tick
+static u8 sRefreshSupport; // what the game last told the hardware it runs at
+static volatile bool8 sMainLoopWaiting;
+
 //EWRAM_DATA void (**gFlashTimerIntrFunc)(void) = NULL;
 
 static void UpdateLinkAndCallCallbacks(void);
@@ -113,6 +123,10 @@ void AgbMain(void)
     // Run the CPU faster so busy scenes still finish within one frame (60 fps)
     if (*(vu16 *)REG_ADDR_PKX_VERSION >= 4)
         *(vu16 *)REG_ADDR_PKX_CONTROL = PKX_SET_OVERCLOCK | PKX_OVERCLOCK;
+    sPkxRefresh = *(vu16 *)REG_ADDR_PKX_VERSION >= 8;
+    if (sPkxRefresh)
+        *(vu16 *)REG_ADDR_PKX_CONTROL = PKX_SET_REFRESH | 1;
+    sRefreshSupport = 1;
     *(vu16 *)BG_PLTT = RGB_WHITE; // Set the backdrop to white on startup
     InitGpuRegManager();
     REG_WAITCNT = WAITCNT_PREFETCH_ENABLE
@@ -378,6 +392,22 @@ void SetSerialCallback(IntrCallback callback)
 
 static void VBlankIntr(void)
 {
+    if (sPkxRefresh)
+    {
+        bool8 fast = (*(vu16 *)REG_ADDR_PKX_CONTROL & PKX_CONTROL_FAST_REFRESH) != 0;
+        sHalfTick = fast && sFastRefresh && !sHalfTick;
+        sFastRefresh = fast;
+        if (sHalfTick)
+        {
+            ScanlineEffect_RepeatHBlankDmaTransfer();
+            // Only between whole frames: not while the main loop runs late
+            if (sMainLoopWaiting && Overworld_RunsAt120Hz())
+                Overworld_HalfTick();
+            return;
+        }
+        Overworld_ClearHalfTick();
+    }
+
     if (gWirelessCommType != 0)
         RfuVSync();
     else if (gLinkVSyncDisabled == FALSE && !Netplay_IsLinkActive())
@@ -405,6 +435,16 @@ static void VBlankIntr(void)
 
     UpdateWirelessStatusIndicatorSprite();
 
+    if (sPkxRefresh)
+    {
+        u8 support = Overworld_RunsAt120Hz() ? 2 : 1;
+        if (support != sRefreshSupport)
+        {
+            sRefreshSupport = support;
+            *(vu16 *)REG_ADDR_PKX_CONTROL = PKX_SET_REFRESH | support;
+        }
+    }
+
     INTR_CHECK |= INTR_FLAG_VBLANK;
     gMain.intrCheck |= INTR_FLAG_VBLANK;
 }
@@ -425,6 +465,13 @@ static void HBlankIntr(void)
 
 static void VCountIntr(void)
 {
+    // At 120 Hz: once every two frames, in the one before the main loop's next frame
+    if (sFastRefresh && !sHalfTick)
+    {
+        INTR_CHECK |= INTR_FLAG_VCOUNT;
+        gMain.intrCheck |= INTR_FLAG_VCOUNT;
+        return;
+    }
     if (gMain.vcountCallback)
         gMain.vcountCallback();
 
@@ -467,8 +514,10 @@ static void WaitForVBlank(void)
     }
     else
     {
+        sMainLoopWaiting = TRUE;
         VBlankIntrWait();
     }
+    sMainLoopWaiting = FALSE;
     sLastLoopVBlank = gMain.vblankCounter1;
 }
 

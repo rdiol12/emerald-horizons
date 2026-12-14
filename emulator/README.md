@@ -30,11 +30,12 @@ tests link the harness against `build/emulator/headless/libmgba.so`.
 | Address      | Access | Value                                                        |
 | ------------ | ------ | ------------------------------------------------------------ |
 | `0x04FFF7F0` | read   | `0x504B` ("PK") on our hardware                              |
-| `0x04FFF7F2` | read   | hardware version, currently `7`                              |
+| `0x04FFF7F2` | read   | hardware version, currently `8`                              |
 | `0x04FFF7F4` | write  | `0x4558` ("EX") unlocks extended EWRAM until the next reset  |
 | `0x04FFF7F4` | write  | `0x4F41` turns extended sprites on, `0x4F40` turns them off  |
 | `0x04FFF7F4` | write  | `0x4300` + n (n = 1 to 8) runs the CPU n times faster        |
-| `0x04FFF7F4` | read   | bit 0: extended EWRAM unlocked; bit 1: extended sprites on; bits 8–11: CPU multiplier |
+| `0x04FFF7F4` | write  | `0x4600` + n (n = 1 or 2): the current screen runs at 60 or 120 Hz (version 8) |
+| `0x04FFF7F4` | read   | bit 0: extended EWRAM unlocked; bit 1: extended sprites on; bit 2: in-between frames shown; bit 3: 120 Hz screen; bits 8–11: CPU multiplier |
 | `0x04FFF7F6` | both   | background palette banks: 2 bits per background (BG0 in bits 0–1), 0 = normal |
 | `0x04FFF7F8` | read   | frame width: `320` when the player runs widescreen, else `240` |
 | `0x04FFF7F8` | write  | layers drawn in the widescreen side areas: bits 0–3 BG0–BG3, bit 4 sprites |
@@ -217,6 +218,30 @@ where it was a frame earlier. This is what the phone app's ☰ > FPS 120 and Unl
 - In the game: `SetSpriteMotion` and `LoadOam` (src/sprite.c). A frame where the sprites
   weren't rebuilt (the game lagging) loads "no movement".
 - Savestates from before version 7 still load.
+
+### 120 Hz screens (version 8)
+
+A screen of the game can run at 120 frames a second, all of them real game frames.
+
+- The game writes `0x4600 | 2` to the control register while the current screen supports
+  120 Hz (`0x4600 | 1` otherwise); the player asks for it (`GBAPKXRequestRefresh`, in the
+  phone app's core `mgbawasm_set_refresh(n)`). When both want it, every line takes half as
+  long (504 + 112 cycles), so a frame is half as long and `frameCycles` halves; the CPU runs
+  twice its multiplier, so the game has as much time per 1/60 s as before, and timers and
+  sound, which count cycles, are unchanged. Control bit 3 reads set.
+- Half pixels: at `0x01006400 + entry * 2` (per hardware OAM entry) and `0x01006800 + bg * 2`
+  the game writes x, y: how many quarter pixels (0–3) further right and down that layer is
+  drawn. The player draws them like in-between frames (version 7), with `behind` 0. At
+  120 Hz the motion table is in quarter pixels.
+- In the game (the map only, `Overworld_RunsAt120Hz`): every other VBlank is a half tick
+  that doesn't wake the main loop, so game logic, sound, link, random numbers and counters
+  keep 60 Hz. The frame the game has just built shows at the next VBlank; the half tick
+  between shows every sprite and the map half way from the frame on screen to it
+  (`LoadOamHalfStep` in src/sprite.c, `Overworld_HalfTick` in src/overworld.c), so it adds
+  no delay. Raster effects repeat their last frame (`ScanlineEffect_RepeatHBlankDmaTransfer`).
+  Other screens tell the hardware they are 60 Hz, and the player shows them at 60.
+- `patches/0005-pokimon-120hz-refresh.patch`, `patches/wasm/0004-pokimon-120hz-refresh.patch`.
+  The desktop players stay at 60 Hz. Savestates from before version 8 still load.
 
 ## Player defaults
 

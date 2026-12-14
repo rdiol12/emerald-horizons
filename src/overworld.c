@@ -2282,6 +2282,67 @@ static void VBlankCB_Field(void)
     TransferTilesetAnimsBuffer();
 }
 
+// Extended GBA v8: the map shows 120 frames a second when the player wants
+// them. Between two game frames comes a half tick (Overworld_HalfTick, from the
+// VBlank interrupt): every sprite and the map half way between the frame on
+// screen and the one the game has just built, in half pixels.
+bool32 Overworld_RunsAt120Hz(void)
+{
+    return gMain.callback2 == CB2_Overworld && gMain.vblankCallback == VBlankCB_Field
+        && gWirelessCommType == 0 && !IsOverworldLinkActive();
+}
+
+static bool8 sBgFractionSet;
+
+// The frame on screen is the one before the last the game built (it shows at
+// the next VBlank); this shows everything half way from one to the other.
+void Overworld_HalfTick(void)
+{
+    s16 viewX, viewY;
+    s32 dx, dy, qx, qy, x, y;
+
+    LoadOamHalfStep();
+
+    // The map's backgrounds: half way from the scroll on screen to the new one
+    GetCameraOffsetWithPan(&viewX, &viewY);
+    x = GetGpuReg(REG_OFFSET_BG1HOFS);
+    y = GetGpuReg(REG_OFFSET_BG1VOFS);
+    dx = (((viewX - x) & 0x1FF) ^ 0x100) - 0x100;
+    dy = (((viewY - y) & 0x1FF) ^ 0x100) - 0x100;
+    if (dx < -16 || dx > 16 || dy < -16 || dy > 16)
+        return; // a jump, not a move
+    qx = -2 * dx; // quarter pixels the picture moves
+    qy = -2 * dy;
+    x -= qx >> 2;
+    y -= qy >> 2;
+    REG_BG1HOFS = x;
+    REG_BG1VOFS = y;
+    REG_BG2HOFS = x;
+    REG_BG2VOFS = y;
+    REG_BG3HOFS = x;
+    REG_BG3VOFS = y;
+    if ((qx & 3) || (qy & 3) || sBgFractionSet)
+    {
+        vu16 *fraction = (vu16 *)PKX_BG_FRACTION;
+        u16 value = (qx & 3) | ((qy & 3) << 8);
+        fraction[0] = 0;
+        fraction[1] = value;
+        fraction[2] = value;
+        fraction[3] = value;
+        sBgFractionSet = value != 0;
+    }
+}
+
+// The next game frame: no half pixels left
+void Overworld_ClearHalfTick(void)
+{
+    if (sBgFractionSet)
+    {
+        CpuFill32(0, (void *)PKX_BG_FRACTION, 8);
+        sBgFractionSet = FALSE;
+    }
+}
+
 static void InitCurrentFlashLevelScanlineEffect(void)
 {
     u8 flashLevel;
