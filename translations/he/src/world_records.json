@@ -1,0 +1,18 @@
+{
+" cm": " ס'מ",
+"LANDED! {STR_VAR_1}, {STR_VAR_2}": "נתפס! {STR_VAR_1}, {STR_VAR_2}",
+"A new personal record!": "שיא אישי חדש!",
+"Not your biggest yet.": "עדיין לא הגדול ביותר שלך.",
+"Biggest fish: none yet": "הדג הגדול ביותר: עדיין אין",
+"Biggest fish: {STR_VAR_1} {STR_VAR_2}": "הדג הגדול ביותר: {STR_VAR_1} {STR_VAR_2}",
+"Fish landed: {STR_VAR_1}": "דגים שנתפסו: {STR_VAR_1}",
+"Berries picked: {STR_VAR_1}": "פירות שנקטפו: {STR_VAR_1}",
+"Best harvest from one tree: {STR_VAR_1}": "היבול הטוב מעץ אחד: {STR_VAR_1}",
+"Shiny chain: none": "רצף נוצצים: אין",
+"Shiny chain: {STR_VAR_1} x{STR_VAR_2}": "רצף נוצצים: {STR_VAR_1} x{STR_VAR_2}",
+"Hardcore run: on, {STR_VAR_1} lost": "ריצת הארדקור: פעילה, {STR_VAR_1} אבדו",
+"Hardcore run: over, {STR_VAR_1} lost": "ריצת הארדקור: הסתיימה, {STR_VAR_1} אבדו",
+"Hardcore run: not started": "ריצת הארדקור: לא התחילה",
+"Photos taken: {STR_VAR_1}": "תמונות שצולמו: {STR_VAR_1}",
+"Safari hunts entered: {STR_VAR_1}": "ציד ספארי שנרשמת: {STR_VAR_1}"
+}

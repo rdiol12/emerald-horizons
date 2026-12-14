@@ -1,0 +1,10 @@
+{
+"DETECTIVE AGENCY. Ah, a new\\nassistant! I have a case for you:\\p“{STR_VAR_1}”.\\nWill you take it?": "סוכנות הבילוש. אה, עוזר חדש! יש לי תיק בשבילך:\\p“{STR_VAR_1}”.\\nתיקח אותו?",
+"Go and ask around. Three witnesses\\nsaw something. Then tell me who\\ldid it!": "לך ושאל מסביב. שלושה עדים ראו משהו. ואז ספר לי מי עשה את זה!",
+"“{STR_VAR_1}”…\\nYou've found {STR_VAR_2} of 3 clues.": "“{STR_VAR_1}”… מצאת {STR_VAR_2} מתוך 3 רמזים.",
+"So, who did it?": "אז מי עשה את זה?",
+"Case closed! Fine work, {PLAYER}!\\nYou're a {STR_VAR_3} now.": "התיק נסגר! עבודה יפה, {PLAYER}! אתה עכשיו {STR_VAR_3}.",
+"{STR_VAR_1}? No… That doesn't fit the\\nevidence. The trail's gone cold.\\pCome back and we'll open the case\\nagain from the start.": "{STR_VAR_1}? לא… זה לא מתאים לראיות. העקבות התקררו.\\pחזור ונפתח את התיק מחדש מההתחלה.",
+"Every case solved! HOENN is safe,\\nthanks to you, ACE DETECTIVE!": "כל התיקים נפתרו! הואן בטוחה, בזכותך, בלש העל!",
+"A good detective never rushes.": "בלש טוב אף פעם לא ממהר."
+}

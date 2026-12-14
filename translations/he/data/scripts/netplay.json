@@ -1,0 +1,21 @@
+{
+"What would you like to do\\nwith {STR_VAR_1}?": "מה תרצה לעשות עם {STR_VAR_1}?",
+"Trade": "החלפה",
+"Buy/Sell": "קנייה/מכירה",
+"Add friend": "הוסף חבר",
+"{STR_VAR_1} is now on your friend list!\\pSee where your friends are with\\nSTART {RIGHT_ARROW} ONLINE {RIGHT_ARROW} FRIENDS.": "{STR_VAR_1} נמצא עכשיו ברשימת החברים שלך!\\pראה איפה החברים שלך נמצאים דרך START {RIGHT_ARROW} ONLINE {RIGHT_ARROW} FRIENDS.",
+"Your friend list is full.\\nRemove someone first.": "רשימת החברים שלך מלאה. קודם הסר מישהו.",
+"The server didn't answer.": "השרת לא ענה.",
+"Cancel": "ביטול",
+"Waiting for {STR_VAR_1} to answer…\\nPress B to cancel.": "ממתין לתשובה מ-{STR_VAR_1}… לחץ B לביטול.",
+"{STR_VAR_1} can't right now.": "{STR_VAR_1} לא יכול כרגע.",
+"{STR_VAR_1} wants to trade with you.\\nAccept?": "{STR_VAR_1} רוצה להחליף איתך. לקבל?",
+"Connecting…": "מתחבר…",
+"{STR_VAR_1} is no longer waiting.": "{STR_VAR_1} כבר לא ממתין.",
+"Linking with the other player…": "מתחבר לשחקן השני…",
+"The link with the other player\\ncouldn't be made.": "לא הצלחנו ליצור קשר עם השחקן השני.",
+"{STR_VAR_1} wants to make a deal\\nwith POKéMON or money. Accept?": "{STR_VAR_1} רוצה לעשות עסקה של פוקימון או כסף. לקבל?",
+"MARKET BOARD\\nTrainers buy and sell POKéMON here.\\pPick JOIN ONLINE on the title menu\\nto use it.": "לוח השוק\\nמאמנים קונים ומוכרים כאן פוקימון.\\pבחר JOIN ONLINE בתפריט הפתיחה כדי להשתמש בו.",
+"The deal is done!": "העסקה הושלמה!",
+"{STR_VAR_1} left the deal.": "{STR_VAR_1} עזב את העסקה."
+}

@@ -98,6 +98,19 @@ small ponds freeze over until you can walk on them.
 The seasons change the whole map too, from cherry blossom in spring to
 snow in winter, and day turns into night.
 
+## Play in English, Hebrew or Arabic
+
+A new game starts by asking for a language: English, עברית or العربية. The whole
+game is translated, from Birch's welcome to every map's dialogue, menus, battle
+messages, Pokédex entries, moves and items. Hebrew and Arabic read right to left,
+and Arabic letters join the way they should.
+
+![Choosing a language](docs/images/language-menu.gif)
+![The game in Hebrew](docs/images/language-hebrew.gif)
+![The game in Arabic](docs/images/language-arabic.gif)
+
+Translations live in `translations/` (see its README for how to fix or add one).
+
 ## Lots more to do
 
 Dungeons that go deeper every floor, crafting, a Pokémon ranch, treasure

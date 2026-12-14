@@ -1,0 +1,18 @@
+{
+"SCOTT: Well, hi, hi!\\n{PLAYER}{KUN}, {PLAYER}{KUN}!\\pSomething's come up, so I have to\\ndisembark, but am I glad to see you!\\pCongratulations, LEAGUE CHAMPION!\\pThere's a place I'd like to invite\\nsomeone like you.\\pIt's the…\\nBATTLE FRONTIER!\\pWhat's the place like?\\nYou'll understand when you see it!\\pI've spoken with the ship's CAPTAIN\\nabout this.\\pThe next time you take a ferry,\\nyou should be able to sail to\\lthe BATTLE FRONTIER.\\pOkay, {PLAYER}{KUN}, I'll be waiting for you\\nat the BATTLE FRONTIER!": "سكوت: أهلا أهلا! {PLAYER}{KUN}، {PLAYER}{KUN}!\\pطرأ أمر ما فعلي النزول من السفينة، لكنني سعيد جدا برؤيتك!\\pمبروك يا بطل الدوري!\\pهناك مكان أريد أن أدعو إليه شخصا مثلك.\\pإنه… جبهة المعارك!\\pكيف هو المكان؟ ستفهم حين تراه!\\pتحدثت مع قبطان السفينة بهذا الشأن.\\pالمرة القادمة التي تركب فيها العبارة، ستتمكن من الإبحار إلى جبهة المعارك.\\pحسنا يا {PLAYER}{KUN}، سأنتظرك في جبهة المعارك!",
+"This ferry is built to plow through\\nfast-running currents.\\pWe hope you enjoy your voyage with us.\\nFeel free to explore the ship.": "هذه العبارة مصممة لشق التيارات السريعة.\\pنتمنى لك رحلة ممتعة معنا. تجول في السفينة كما تشاء.",
+"We hope you enjoy your voyage on\\nour ferry.": "نتمنى لك رحلة ممتعة على عبارتنا.",
+"We have made land in SLATEPORT CITY.\\nThank you for sailing with us.": "وصلنا إلى مدينة سليتبورت. شكرا لإبحارك معنا.",
+"We have made land in LILYCOVE CITY.\\nThank you for sailing with us.": "وصلنا إلى مدينة ليليكوف. شكرا لإبحارك معنا.",
+"It'll be some time before we make land,\\nI reckon.\\pYou can rest up in your cabin if you'd\\nlike. Your cabin's No. 2.\\pThe bed in there is soft and plushy.\\nI can attest to how comfy it is!": "أظن أننا سنحتاج بعض الوقت قبل أن نصل.\\pيمكنك الاستراحة في مقصورتك إن أردت. مقصورتك رقم 2.\\pالسرير فيها ناعم ووثير. أشهد على مدى راحته!",
+"We've arrived!": "لقد وصلنا!",
+"Go visit other cabins.\\nTRAINERS bored of the boat trip will\\lbe itching to battle.": "زر المقصورات الأخرى. المدربون الذين ملوا من رحلة القارب متحمسون للقتال.",
+"Enjoy your cruise!": "استمتع برحلتك البحرية!",
+"The horizon spreads beyond\\nthe porthole.": "الأفق يمتد خلف النافذة المستديرة.",
+"MR. BRINEY: Welcome aboard, {PLAYER}{KUN}!\\pThey made me honorary captain of\\nthe S.S. TIDAL!\\pYou can call me CAPTAIN BRINEY now!\\pYou know, I retired once before,\\nbut when I saw this majestic ship…\\pLet me just say, it stirred my sleeping\\nsoul as a sailor!": "السيد برايني: أهلا بك على متن السفينة يا {PLAYER}{KUN}!\\pجعلوني قبطانا فخريا للسفينة إس إس تايدال!\\pيمكنك الآن أن تناديني القبطان برايني!\\pتعلم، لقد تقاعدت من قبل، لكن حين رأيت هذه السفينة المهيبة…\\pيكفي أن أقول إنها أيقظت روح البحار النائمة في!",
+"PEEKO: Pihyo pihyohyo…": "بيكو: بيهيو بيهيوهيو…",
+"Cabin 1": "مقصورة 1",
+"Cabin 2": "مقصورة 2",
+"Cabin 3": "مقصورة 3",
+"Cabin 4": "مقصورة 4"
+}

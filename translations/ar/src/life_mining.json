@@ -1,0 +1,10 @@
+{
+"WALL": "جدار",
+"FOUND {STR_VAR_1}/{STR_VAR_2}": "وجدت {STR_VAR_1}/{STR_VAR_2}",
+"A: PICK  B: HAMMER  START: STOP\\nUncover the treasures before it falls!": "A: معول  B: مطرقة  START: توقف\\nاكشف الكنوز قبل أن ينهار!",
+"You dug up {STR_VAR_1}!": "استخرجت {STR_VAR_1}!",
+"The wall gave way…\\nNothing was dug up.": "انهار الجدار…\\nلم يتم استخراج شيء.",
+"You stopped digging.\\nNothing was dug up.": "توقفت عن الحفر.\\nلم يتم استخراج شيء.",
+"Everything dug up! In the bag:": "استخرجت كل شيء! في الحقيبة:",
+"In the bag:": "في الحقيبة:"
+}

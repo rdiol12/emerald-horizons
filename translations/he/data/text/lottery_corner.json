@@ -1,0 +1,14 @@
+{
+"This is the POKéMON LOTTERY CORNER.\\pAll shoppers at our DEPARTMENT STORE\\nget to draw a POKéMON LOTO TICKET.\\pIf the LOTO TICKET's number matches\\nthe ID number of any of your POKéMON,\\lyou will receive a fabulous gift.\\pWould you like to draw a POKéMON\\nLOTO TICKET?": "זו פינת הגרלת הפוקימון.\\pכל הקונים בחנות הכלבו שלנו מקבלים להגריל כרטיס הגרלה של פוקימון.\\pאם מספר כרטיס ההגרלה תואם למספר הזיהוי של אחד הפוקימון שלך, תקבל מתנה נהדרת.\\pתרצה להגריל כרטיס הגרלה של פוקימון?",
+"Please come back tomorrow.": "אנא חזור מחר.",
+"Please pick a LOTO TICKET.\\n…{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}…{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}…{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}": "אנא בחר כרטיס הגרלה.\\n…{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}…{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}…{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}",
+"The LOTO TICKET number is {STR_VAR_1}.\\pI need to run a check on this number\\nto see if it matches any of your\\lPOKéMON's ID numbers. Please wait.": "מספר כרטיס ההגרלה הוא {STR_VAR_1}.\\pאני צריך לבדוק אם המספר הזה תואם למספר הזיהוי של אחד הפוקימון שלך. אנא המתן.",
+"Congratulations!\\pThe ID number of your team's\\n{STR_VAR_1} matches your\\lLOTO TICKET's number!": "מזל טוב!\\pמספר הזיהוי של {STR_VAR_1} שבקבוצה שלך תואם למספר כרטיס ההגרלה שלך!",
+"Congratulations!\\pThe ID number of your PC-boxed\\n{STR_VAR_1} matches your\\lLOTO TICKET's number!": "מזל טוב!\\pמספר הזיהוי של {STR_VAR_1} שבתיבת המחשב שלך תואם למספר כרטיס ההגרלה שלך!",
+"I'm sorry.\\nNone of the numbers matched.": "אני מצטער. אף אחד מהמספרים לא תאם.",
+"Two digits matched, so you win the\\nthird prize!\\lYou've won the {STR_VAR_1}!": "שתי ספרות תאמו, אז זכית בפרס השלישי!\\lזכית ב{STR_VAR_1}!",
+"Three digits matched, so you win the\\nsecond prize!\\lYou've won the {STR_VAR_1}!": "שלוש ספרות תאמו, אז זכית בפרס השני!\\lזכית ב{STR_VAR_1}!",
+"Four digits matched, so you win the\\nfirst prize!\\lYou've won the {STR_VAR_1}!": "ארבע ספרות תאמו, אז זכית בפרס הראשון!\\lזכית ב{STR_VAR_1}!",
+"Oh, my goodness, all five digits\\nmatched!\\pYou've won the jackpot prize!\\nYou've won the {STR_VAR_1}!": "הו, אלוהים, כל חמש הספרות תאמו!\\pזכית בפרס הגדול!\\nזכית ב{STR_VAR_1}!",
+"{PLAYER}?\\nYes, I've been expecting you.\\pThis is the prize we've been holding\\nfor you.": "{PLAYER}? כן, ציפיתי לך.\\pזה הפרס ששמרנו בשבילך."
+}

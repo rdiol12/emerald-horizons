@@ -1,0 +1,16 @@
+{
+"A life-size model of ": "نموذج بالحجم الطبيعي من ",
+".\\pThe plaque reads: “A rare Pokémon,\\nshown to the museum by {PLAYER}.”": ".\\pتقول اللوحة: “بوكيمون نادر،\\nعرضه {PLAYER} على المتحف.”",
+".\\pThe plaque reads: “Rebuilt from the\\n": ".\\pتقول اللوحة: “أعيد بناؤه من\\n",
+",\\lgiven by {PLAYER}.”": "،\\lبإهداء من {PLAYER}.”",
+"{COLOR LIGHT_GRAY}{SHADOW WHITE}Fossil ?????": "{COLOR LIGHT_GRAY}{SHADOW WHITE}أحفورة ?????",
+"Rare Pokémon{CLEAR_TO 96}": "بوكيمون نادر{CLEAR_TO 96}",
+"Photo wall{CLEAR_TO 96}": "جدار الصور{CLEAR_TO 96}",
+" photos": " صور",
+"Fossils: bring them to the curator.": "الأحافير: أحضرها إلى أمين المتحف.",
+"Legends, shinies, Ultra Beasts, pseudo-legends…": "الأساطير، واللامعة، والوحوش الفائقة، وأشباه الأساطير…",
+"Next wall section at ": "قسم الجدار التالي عند ",
+" photos.": " صورة.",
+"The photo wall is complete!": "اكتمل جدار الصور!",
+"MUSEUM   Exhibit points ": "المتحف   نقاط المعروضات "
+}

@@ -1,0 +1,13 @@
+{
+"HUNT: {STR_VAR_1}, {STR_VAR_2}": "الصيد: {STR_VAR_1}، {STR_VAR_2}",
+"Entered! R > SAFARI HUNT for standings.": "تم التسجيل! R > صيد السفاري للترتيب.",
+"{STR_VAR_1} berries": "{STR_VAR_1} ثمرة",
+"{STR_VAR_1} pts ({STR_VAR_2}/10)": "{STR_VAR_1} نقطة ({STR_VAR_2}/10)",
+"{STR_VAR_1} pts, won {STR_VAR_2}": "{STR_VAR_1} نقطة، فاز {STR_VAR_2}",
+"CHAMPION, {STR_VAR_2} lost": "بطل، خسر {STR_VAR_2}",
+"{STR_VAR_1} badges, over": "{STR_VAR_1} شارات، انتهى",
+"{STR_VAR_1} badges, {STR_VAR_2} lost": "{STR_VAR_1} شارات، خسر {STR_VAR_2}",
+"{STR_VAR_1} found": "عثر على {STR_VAR_1}",
+"JOIN ONLINE on the title screen": "انضم عبر الإنترنت من شاشة العنوان",
+"TREASURE HUNTERS": "صائدو الكنوز"
+}

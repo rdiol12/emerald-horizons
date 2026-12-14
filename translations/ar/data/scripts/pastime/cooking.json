@@ -1,0 +1,11 @@
+{
+"Welcome to the LILYCOVE COOK-OFF!\\pYou're in the {STR_VAR_1} RANK.\\nCook a dish against three chefs!\\pBring the ingredients for one of\\nCAFÉ SOLEIL's dishes. Ready?": "أهلا بك في مسابقة طبخ ليليكوف!\\pأنت في رتبة {STR_VAR_1}.\\pاطبخ طبقا أمام ثلاثة طهاة!\\pأحضر مكونات أحد أطباق مقهى سوليه. هل أنت جاهز؟",
+"Which dish will you cook?": "أي طبق ستطبخ؟",
+"You don't have the ingredients\\nfor the {STR_VAR_2}.": "ليست لديك مكونات {STR_VAR_2}.",
+"The {STR_VAR_2}! Chop, stir, plate:\\npress A when the needle is green!": "{STR_VAR_2}! قطع، حرك، قدم: اضغط A عندما يكون المؤشر أخضر!",
+"You're now in the {STR_VAR_1} RANK!": "أنت الآن في رتبة {STR_VAR_1}!",
+"Your best score is on the COOK-OFF\\nCHAMPS board online. Bon appétit!": "أفضل نتيجة لك على لوحة أبطال الطبخ عبر الإنترنت. بالهناء والشفاء!",
+"So close! Come back tomorrow and\\ntry again.": "كنت قريبا جدا! عد غدا وحاول مجددا.",
+"Today's COOK-OFF is over.\\nCome back tomorrow!": "انتهت مسابقة طبخ اليوم.\\pعد غدا!",
+"The kitchen's always open!": "المطبخ مفتوح دائما!"
+}

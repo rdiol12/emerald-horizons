@@ -1,0 +1,13 @@
+{
+"STATUS": "מצב",
+"WEATHER": "מזג אוויר",
+"HELD ITEMS": "חפצים מוחזקים",
+"ABILITIES": "יכולות",
+"BATTLE BASICS": "יסודות הקרב",
+" {COLOR GREEN}{SHADOW LIGHT_GREEN}PASSED": " {COLOR GREEN}{SHADOW LIGHT_GREEN}עבר",
+"{COLOR GREEN}{SHADOW LIGHT_GREEN}PASSED": "{COLOR GREEN}{SHADOW LIGHT_GREEN}עבר",
+"Tests taken{CLEAR_TO 112}": "מבחנים שנערכו{CLEAR_TO 112}",
+"Graduated from the Trainer's School!": "סיימת את בית הספר למאמנים!",
+"Lessons at the Rustboro Trainer's School": "שיעורים בבית הספר למאמנים בראסטבורו",
+"TRAINER'S SCHOOL": "בית ספר למאמנים"
+}

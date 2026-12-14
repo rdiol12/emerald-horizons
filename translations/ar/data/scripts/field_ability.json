@@ -1,0 +1,19 @@
+{
+"A block of ice. Something is frozen\\ninside it!\\p{STR_VAR_1}'s {STR_VAR_2} could melt it.\\nShould {STR_VAR_1} try?": "كتلة جليد. هناك شيء متجمد بداخلها!\\pيستطيع {STR_VAR_1} إذابتها باستخدام {STR_VAR_2}.\\nهل يجرب {STR_VAR_1}؟",
+"The ice melted away in a puff\\nof steam!": "ذاب الجليد في سحابة من البخار!",
+"A block of ice. Something is frozen\\ninside it!\\pA FIRE-type POKéMON might be able\\nto melt it.": "كتلة جليد. هناك شيء متجمد بداخلها!\\pربما يستطيع بوكيمون من نوع النار إذابتها.",
+"An old generator. It's out of power.\\p{STR_VAR_1}'s {STR_VAR_2} could get it\\nrunning. Give it a jolt?": "مولد قديم. نفدت طاقته.\\pيستطيع {STR_VAR_1} تشغيله باستخدام {STR_VAR_2}. هل نعطيه صعقة؟",
+"The generator roared to life!\\pLights flickered on all through\\nthe cave!\\pSomething rattled out of the\\ngenerator's panel…": "عاد المولد إلى الحياة بزئير!\\pاشتعلت الأضواء في أنحاء الكهف!\\pوسقط شيء من لوحة المولد…",
+"An old generator. It's out of power.\\pAn ELECTRIC-type POKéMON might be\\nable to get it running.": "مولد قديم. نفدت طاقته.\\pربما يستطيع بوكيمون من نوع الكهرباء تشغيله.",
+"The generator hums along.\\nThe cave stays lit.": "المولد يهدر باستمرار.\\nيبقى الكهف مضاء.",
+"The sand here is sparkling.\\nSomething might be buried!\\p{STR_VAR_1}'s {STR_VAR_2} could dig\\nit up. Should {STR_VAR_1} dig?": "الرمل هنا يلمع.\\nربما هناك شيء مدفون!\\pيستطيع {STR_VAR_1} استخراجه باستخدام {STR_VAR_2}. هل يحفر {STR_VAR_1}؟",
+"{STR_VAR_1} dug up something!": "استخرج {STR_VAR_1} شيئا!",
+"The sand here is sparkling.\\nSomething might be buried!\\pA GROUND-type POKéMON might be\\nable to dig it up.": "الرمل هنا يلمع.\\nربما هناك شيء مدفون!\\pربما يستطيع بوكيمون من نوع الأرض استخراجه.",
+"There was something under\\nthe boulder!": "كان هناك شيء تحت الصخرة!",
+"It's a big boulder.\\p{STR_VAR_1}'s {STR_VAR_2} could shove\\nit around. Want {STR_VAR_1} to push?": "صخرة كبيرة.\\pيستطيع {STR_VAR_1} دفعها باستخدام {STR_VAR_2}. هل تريد أن يدفع {STR_VAR_1}؟",
+"{STR_VAR_1} braced itself. Boulders\\ncan be moved now!": "تأهب {STR_VAR_1}. يمكن تحريك الصخور الآن!",
+"{STR_VAR_3} gave the tree a shake.\\nA few more BERRIES fell!": "هز {STR_VAR_3} الشجرة.\\nوسقطت بعض الثمار الإضافية!",
+"{STR_VAR_1}'s glow lights up\\nthe dark cave!": "توهج {STR_VAR_1} ينير الكهف المظلم!",
+"{STR_VAR_1}'s {STR_VAR_2} soothed\\n{STR_VAR_3}.\\p{STR_VAR_3} is feeling better!": "هدأ {STR_VAR_1} من روع {STR_VAR_3} بواسطة {STR_VAR_2}.\\p{STR_VAR_3} يشعر بتحسن!",
+"{STR_VAR_1} frisked the wild {STR_VAR_2}\\nand pocketed its {STR_VAR_3}!": "فتش {STR_VAR_1} البوكيمون البري {STR_VAR_2} وأخذ {STR_VAR_3} منه!"
+}

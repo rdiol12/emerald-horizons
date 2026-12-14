@@ -1,0 +1,22 @@
+{
+"The {STR_VAR_1} can't be held\\nhere.": "אי אפשר להחזיק את {STR_VAR_1}\\nכאן.",
+"Deposit how many\\n{STR_VAR_1}?": "כמה {STR_VAR_1}\\nלהפקיד?",
+"Deposited {STR_VAR_2}\\n{STR_VAR_1}.": "הופקדו {STR_VAR_2}\\n{STR_VAR_1}.",
+"There's no room to\\nstore items.": "אין מקום\\nלאחסן חפצים.",
+"Important items\\ncan't be stored in\\nthe PC!": "אי אפשר לאחסן\\nחפצים חשובים\\nבמחשב!",
+"There's nothing to sort!": "אין מה למיין!",
+"CHECK": "בדיקה",
+"WALK": "הליכה",
+"DESELECT": "ביטול בחירה",
+"CHECK TAG": "בדוק תווית",
+"SHOW": "הצג",
+"Name": "שם",
+"Type": "סוג",
+"Amount": "כמות",
+"Index": "אינדקס",
+"Sort items how?": "איך למיין את החפצים?",
+"Items sorted by {STR_VAR_1}!": "החפצים מוינו לפי {STR_VAR_1}!",
+"type": "סוג",
+"amount": "כמות",
+"index": "אינדקס"
+}

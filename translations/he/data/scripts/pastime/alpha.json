@@ -1,0 +1,10 @@
+{
+"A huge {STR_VAR_1} stands in the way!\\nIt's an ALPHA, Lv. {STR_VAR_2}!": "{STR_VAR_1} ענק עומד בדרך! זה אלפא, Lv. {STR_VAR_2}!",
+"It looks restless…\\nTry to calm it?": "הוא נראה חסר מנוחה… לנסות להרגיע אותו?",
+"Move slowly… Press A while the\\nmarker is in the zone, every time!": "זוז לאט… לחץ A כשהסמן בתוך האזור, בכל פעם!",
+"The {STR_VAR_1} relaxed and sniffed\\n{PLAYER}'s hand…": "ה{STR_VAR_1} נרגע והריח את היד של {PLAYER}…",
+"The ALPHA {STR_VAR_1} decided to\\ncome along with {PLAYER}!": "ה{STR_VAR_1} האלפא החליט להצטרף ל-{PLAYER}!",
+"There's no room in the party, so it\\nwas sent to the PC.": "אין מקום בצוות, אז הוא נשלח למחשב.",
+"…but there's no room for it in the\\nparty or the PC. It wandered off.": "…אבל אין לו מקום בצוות או במחשב. הוא הסתובב והלך.",
+"The {STR_VAR_1} got startled!\\nIt attacks!": "ה{STR_VAR_1} נבהל! הוא תוקף!"
+}

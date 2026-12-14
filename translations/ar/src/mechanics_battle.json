@@ -1,0 +1,13 @@
+{
+"INVERSE": "معكوس",
+"TRICK ROOM": "غرفة الحيل",
+"NO ITEMS": "بلا أغراض",
+"WONDER ROOM": "غرفة العجائب",
+"MISTY FIELD": "ساحة الضباب",
+"INVERSE rules turn the type chart\\naround. Super effective becomes not\\lvery effective, and the other way.\\pImmunities become weaknesses, too!\\nFIRE burns right through WATER here.": "قواعد المعكوس تقلب جدول الأنواع.\\nالفعال جدا يصبح غير فعال كثيرا،\\lوالعكس صحيح.\\pوتصبح المناعات نقاط ضعف أيضا!\\nالنار تحرق الماء هنا.",
+"TRICK ROOM rules twist the battlefield\\nfor the whole battle.\\pThe slowest POKéMON move first!": "قواعد غرفة الحيل تقلب ساحة المعركة\\nطوال القتال.\\pالبوكيمون الأبطأ يتحرك أولا!",
+"NO ITEMS rules put a MAGIC ROOM over\\nthe whole battle.\\pHeld items don't work, and nobody\\nmay use the BAG.": "قواعد بلا أغراض تضع غرفة سحرية\\nعلى المعركة كلها.\\pالأغراض المحمولة لا تعمل، ولا يحق\\nلأحد استخدام الحقيبة.",
+"WONDER ROOM rules last the whole\\nbattle.\\pEvery POKéMON's DEFENSE and SP. DEF\\nare swapped!": "قواعد غرفة العجائب تدوم طوال\\nالمعركة.\\pيتبدل الدفاع والدفاع الخاص\\nعند كل بوكيمون!",
+"MISTY FIELD rules cover the ground in\\nmist for the whole battle.\\pPOKéMON on the ground can't get status\\nconditions, and DRAGON moves are weak.": "قواعد ساحة الضباب تغطي الأرض\\nبالضباب طوال المعركة.\\pالبوكيمون على الأرض لا يصاب بالحالات،\\nوحركات التنين ضعيفة.",
+" {COLOR GREEN}WON": " {COLOR GREEN}فاز"
+}

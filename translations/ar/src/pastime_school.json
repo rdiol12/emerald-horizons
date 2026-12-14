@@ -1,0 +1,13 @@
+{
+"STATUS": "الحالات",
+"WEATHER": "الطقس",
+"HELD ITEMS": "الأغراض المحمولة",
+"ABILITIES": "القدرات",
+"BATTLE BASICS": "أساسيات المعركة",
+" {COLOR GREEN}{SHADOW LIGHT_GREEN}PASSED": " {COLOR GREEN}{SHADOW LIGHT_GREEN}ناجح",
+"{COLOR GREEN}{SHADOW LIGHT_GREEN}PASSED": "{COLOR GREEN}{SHADOW LIGHT_GREEN}ناجح",
+"Tests taken{CLEAR_TO 112}": "الاختبارات المنجزة{CLEAR_TO 112}",
+"Graduated from the Trainer's School!": "تخرجت من مدرسة المدربين!",
+"Lessons at the Rustboro Trainer's School": "دروس في مدرسة المدربين في راستبورو",
+"TRAINER'S SCHOOL": "مدرسة المدربين"
+}

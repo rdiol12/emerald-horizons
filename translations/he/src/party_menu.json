@@ -1,0 +1,10 @@
+{
+"Would you like to change {STR_VAR_1}'s\\nability to {STR_VAR_2}?": "לשנות את היכולת של {STR_VAR_1}\\nל{STR_VAR_2}?",
+"{STR_VAR_1}'s ability became\\n{STR_VAR_2}!{PAUSE_UNTIL_PRESS}": "היכולת של {STR_VAR_1} הפכה\\nל{STR_VAR_2}!{PAUSE_UNTIL_PRESS}",
+"{STR_VAR_1}'s base points\\nwere all reset to zero!{PAUSE_UNTIL_PRESS}": "כל נקודות הבסיס של {STR_VAR_1}\\nאופסו לאפס!{PAUSE_UNTIL_PRESS}",
+"Cannot send that mon to the box,\\nbecause it knows a HM move.{PAUSE_UNTIL_PRESS}": "אי אפשר לשלוח את הפוקימון לתיבה,\\nכי הוא יודע מהלך HM.{PAUSE_UNTIL_PRESS}",
+"Cannot send a mon that doesn't\\nbelong to you to the box.{PAUSE_UNTIL_PRESS}": "אי אפשר לשלוח לתיבה פוקימון\\nשלא שייך לך.{PAUSE_UNTIL_PRESS}",
+"It might affect {STR_VAR_1}'s stats.\\nAre you sure you want to use it?": "זה עשוי להשפיע על הנתונים של {STR_VAR_1}.\\nבטוח שברצונך להשתמש בו?",
+"{STR_VAR_1}'s stats may have changed due\\nto the effects of the {STR_VAR_2}!{PAUSE_UNTIL_PRESS}": "הנתונים של {STR_VAR_1} אולי השתנו\\nבגלל ההשפעות של {STR_VAR_2}!{PAUSE_UNTIL_PRESS}",
+"{STR_VAR_1}'s Dynamax Level\\nincreased by 1!{PAUSE_UNTIL_PRESS}": "רמת הדיינמקס של {STR_VAR_1}\\nעלתה ב-1!{PAUSE_UNTIL_PRESS}"
+}

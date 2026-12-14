@@ -1,0 +1,9 @@
+{
+"Welcome to the {STR_VAR_1}!\\pVisit the three stalls around town\\nand get a stamp at each one.\\pYour card has {STR_VAR_2} of 3 stamps.\\nBring me a full card for a prize!": "أهلا بك في {STR_VAR_1}!\\pزر الأكشاك الثلاثة في البلدة واحصل على ختم من كل واحد.\\pبطاقتك فيها {STR_VAR_2} من 3 أختام.\\pأحضر لي بطاقة كاملة لتحصل على جائزة!",
+"All three stamps! You've really\\nenjoyed the {STR_VAR_1}!": "ثلاثة أختام كاملة! لقد استمتعت حقا في {STR_VAR_1}!",
+"Thanks for coming! See you at the\\nnext festival!": "شكرا لحضورك! أراك في المهرجان القادم!",
+"Enjoy the {STR_VAR_1}!\\nSee you next season!": "استمتع بوقتك في {STR_VAR_1}!\\pأراك الموسم القادم!",
+"Happy {STR_VAR_2}!\\nHere, have {STR_VAR_1}!": "{STR_VAR_2} سعيد!\\pتفضل، خذ {STR_VAR_1}!",
+"Your stamp card got a stamp!": "حصلت بطاقتك على ختم!",
+"You've got our stamp already.\\nEnjoy the festival!": "لديك ختمنا بالفعل.\\pاستمتع بالمهرجان!"
+}

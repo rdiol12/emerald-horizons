@@ -1,0 +1,14 @@
+{
+"This is the POKéMON LOTTERY CORNER.\\pAll shoppers at our DEPARTMENT STORE\\nget to draw a POKéMON LOTO TICKET.\\pIf the LOTO TICKET's number matches\\nthe ID number of any of your POKéMON,\\lyou will receive a fabulous gift.\\pWould you like to draw a POKéMON\\nLOTO TICKET?": "هذا ركن يانصيب البوكيمون.\\pيسحب كل متسوقي متجرنا الكبير\\nتذكرة يانصيب بوكيمون.\\pإذا طابق رقم التذكرة\\nرقم هوية أي من بوكيمونك،\\nفستحصل على هدية رائعة.\\pهل تريد سحب تذكرة\\nيانصيب بوكيمون؟",
+"Please come back tomorrow.": "عد غدا من فضلك.",
+"Please pick a LOTO TICKET.\\n…{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}…{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}…{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}": "اختر تذكرة يانصيب من فضلك.\\n…{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}…{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}…{PAUSE 15}{PAUSE 15}{PAUSE 15}{PAUSE 15}",
+"The LOTO TICKET number is {STR_VAR_1}.\\pI need to run a check on this number\\nto see if it matches any of your\\lPOKéMON's ID numbers. Please wait.": "رقم تذكرة اليانصيب هو {STR_VAR_1}.\\pيجب أن أفحص هذا الرقم\\nلأرى إن كان يطابق رقم هوية\\nأي من بوكيمونك. انتظر من فضلك.",
+"Congratulations!\\pThe ID number of your team's\\n{STR_VAR_1} matches your\\lLOTO TICKET's number!": "مبروك!\\pرقم هوية {STR_VAR_1}\\nفي فريقك يطابق\\nرقم تذكرة اليانصيب!",
+"Congratulations!\\pThe ID number of your PC-boxed\\n{STR_VAR_1} matches your\\lLOTO TICKET's number!": "مبروك!\\pرقم هوية {STR_VAR_1}\\nالمحفوظ في صندوق الحاسوب يطابق\\nرقم تذكرة اليانصيب!",
+"I'm sorry.\\nNone of the numbers matched.": "أنا آسف.\\nلم يتطابق أي رقم.",
+"Two digits matched, so you win the\\nthird prize!\\lYou've won the {STR_VAR_1}!": "تطابق رقمان، فربحت\\nالجائزة الثالثة!\\nلقد ربحت {STR_VAR_1}!",
+"Three digits matched, so you win the\\nsecond prize!\\lYou've won the {STR_VAR_1}!": "تطابقت ثلاثة أرقام، فربحت\\nالجائزة الثانية!\\nلقد ربحت {STR_VAR_1}!",
+"Four digits matched, so you win the\\nfirst prize!\\lYou've won the {STR_VAR_1}!": "تطابقت أربعة أرقام، فربحت\\nالجائزة الأولى!\\nلقد ربحت {STR_VAR_1}!",
+"Oh, my goodness, all five digits\\nmatched!\\pYou've won the jackpot prize!\\nYou've won the {STR_VAR_1}!": "يا للعجب، تطابقت الأرقام\\nالخمسة كلها!\\pلقد ربحت الجائزة الكبرى!\\nلقد ربحت {STR_VAR_1}!",
+"{PLAYER}?\\nYes, I've been expecting you.\\pThis is the prize we've been holding\\nfor you.": "{PLAYER}؟\\nنعم، كنت في انتظارك.\\pهذه هي الجائزة التي احتفظنا\\nبها لك."
+}

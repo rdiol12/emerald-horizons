@@ -1,0 +1,20 @@
+{
+"You can't dismount your BIKE here.{PAUSE_UNTIL_PRESS}": "لا يمكنك النزول من الدراجة هنا.{PAUSE_UNTIL_PRESS}",
+"Huh?\\nThe ITEMFINDER's responding!\\pThere's an item buried around here!{PAUSE_UNTIL_PRESS}": "هه؟\\nكاشف الأغراض يستجيب!\\pهناك غرض مدفون هنا!{PAUSE_UNTIL_PRESS}",
+"Oh!\\nThe ITEMFINDER's shaking wildly!{PAUSE_UNTIL_PRESS}": "أوه!\\nكاشف الأغراض يهتز بقوة!{PAUSE_UNTIL_PRESS}",
+"… … … …Nope!\\nThere's no response.{PAUSE_UNTIL_PRESS}": "… … … …لا!\\nلا توجد استجابة.{PAUSE_UNTIL_PRESS}",
+"Your COINS:\\n{STR_VAR_1}{PAUSE_UNTIL_PRESS}": "عملاتك:\\n{STR_VAR_1}{PAUSE_UNTIL_PRESS}",
+"POWDER QTY: {STR_VAR_1}{PAUSE_UNTIL_PRESS}": "كمية المسحوق: {STR_VAR_1}{PAUSE_UNTIL_PRESS}",
+"Booted up a TM.": "تم تشغيل TM.",
+"Booted up an HM.": "تم تشغيل HM.",
+"It contained\\n{STR_VAR_1}.\\pTeach {STR_VAR_1}\\nto a POKéMON?": "كان يحتوي على\\n{STR_VAR_1}.\\pهل تعلم {STR_VAR_1}\\nلبوكيمون؟",
+"{PLAYER} used the\\n{STR_VAR_2}.\\pWild POKéMON will be lured.{PAUSE_UNTIL_PRESS}": "استخدم {PLAYER}\\n{STR_VAR_2}.\\pسيتم جذب البوكيمون البري.{PAUSE_UNTIL_PRESS}",
+"{PLAYER} used the\\n{STR_VAR_2}.\\pWild POKéMON will be repelled.{PAUSE_UNTIL_PRESS}": "استخدم {PLAYER}\\n{STR_VAR_2}.\\pسيتم طرد البوكيمون البري.{PAUSE_UNTIL_PRESS}",
+"Played the POKé FLUTE.\\pNow, that's a catchy tune!{PAUSE_UNTIL_PRESS}": "عزفت على مزمار بوكي.\\pيا لها من نغمة جميلة!{PAUSE_UNTIL_PRESS}",
+"Played the POKé FLUTE.": "عزفت على مزمار بوكي.",
+"The POKé FLUTE awakened sleeping\\nPOKéMON.{PAUSE_UNTIL_PRESS}": "أيقظ مزمار بوكي\\nالبوكيمون النائم.{PAUSE_UNTIL_PRESS}",
+"Cannot throw a ball!\\nThere are two Pokémon out there!\\p": "لا يمكن رمي كرة!\\nهناك بوكيمونان هناك!\\p",
+"Cannot throw a ball!\\nThere's no Pokémon in sight!\\p": "لا يمكن رمي كرة!\\nلا يوجد بوكيمون في الأفق!\\p",
+"POKé BALLS cannot be used\\nright now!\\p": "لا يمكن استخدام كرات بوكي\\nالآن!\\p",
+"Hardcore rules: only the first\\nPokémon met here can be caught!\\p": "قواعد التحدي: يمكن اصطياد\\nأول بوكيمون تلتقيه هنا فقط!\\p"
+}

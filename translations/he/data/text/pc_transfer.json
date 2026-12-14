@@ -1,0 +1,8 @@
+{
+"{STR_VAR_2} was transferred to\\nSOMEONE'S PC.\\pIt was placed in \\nBOX “{STR_VAR_1}.”": "{STR_VAR_2} הועבר למחשב של מישהו.\\pהוא הונח בתיבה “{STR_VAR_1}.”",
+"BOX “{STR_VAR_3}” on\\nSOMEONE'S PC was full.\\p{STR_VAR_2} was transferred to\\nBOX “{STR_VAR_1}.”": "התיבה “{STR_VAR_3}” במחשב של מישהו הייתה מלאה.\\p{STR_VAR_2} הועבר לתיבה “{STR_VAR_1}.”",
+"{STR_VAR_2} was sent to\\n{B_PC_CREATOR_NAME} PC.\\pIt was placed in \\nBOX “{STR_VAR_1}”.": "{STR_VAR_2} נשלח למחשב של {B_PC_CREATOR_NAME}.\\pהוא הונח בתיבה “{STR_VAR_1}”.",
+"{PLAYER} obtained\\nthe {STR_VAR_1}!": "{PLAYER} קיבל את {STR_VAR_1}!",
+"There's no more room for POKéMON!\\pThe POKéMON BOXES are full and\\ncan't accept any more!": "אין יותר מקום לפוקימון!\\pתיבות הפוקימון מלאות ולא יכולות לקבל עוד!",
+"Do you want to give a nickname to\\nthis {STR_VAR_1}?": "רוצה לתת כינוי ל-{STR_VAR_1} הזה?"
+}

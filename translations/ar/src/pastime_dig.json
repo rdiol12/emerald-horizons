@@ -1,0 +1,12 @@
+{
+"ROUTE 112": "الطريق 112",
+"ROUTE 111": "الطريق 111",
+"{PLAYER} dug up ": "استخرج {PLAYER} ",
+",\\nbut the BAG is full…": "،\\nلكن الحقيبة ممتلئة…",
+"Nothing came out this time…": "لم يخرج شيء هذه المرة…",
+"Dug today": "حفر اليوم",
+"{COLOR GREEN}{SHADOW LIGHT_GREEN}Ready to dig": "{COLOR GREEN}{SHADOW LIGHT_GREEN}جاهز للحفر",
+"Finds{CLEAR_TO 96}": "المكتشفات{CLEAR_TO 96}",
+"Fossils{CLEAR_TO 96}": "الأحافير{CLEAR_TO 96}",
+"Each site can be dug once a day": "يمكن الحفر في كل موقع مرة يوميا"
+}

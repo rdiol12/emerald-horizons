@@ -1,0 +1,13 @@
+{
+"The minimum wager at this table\\nis {STR_VAR_1}. Do you want to play?": "ההימור המינימלי בשולחן הזה\\nהוא {STR_VAR_1}. רוצה לשחק?",
+"Special rate table right now!": "שולחן במחיר מיוחד כרגע!",
+"Place your wager with the + Control\\nPad, then press the A Button.": "הנח את ההימור עם לוח הכיוונים +,\\nואז לחץ על כפתור A.",
+"It's a hit!": "פגיעה!",
+"Jackpot!": "ג'קפוט!",
+"Nothing doing!": "כלום!",
+"You've won {STR_VAR_1} COINS!": "זכית ב-{STR_VAR_1} מטבעות!",
+"No COINS left…": "נגמרו המטבעות…",
+"Keep playing?": "להמשיך לשחק?",
+"The ROULETTE board will be cleared.": "לוח הרולטה יתרוקן.",
+"Your COIN CASE is full!\\nCoins can be exchanged for prizes.": "ארנק המטבעות שלך מלא!\\nאפשר להחליף מטבעות בפרסים."
+}

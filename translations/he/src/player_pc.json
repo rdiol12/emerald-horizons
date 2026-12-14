@@ -1,0 +1,19 @@
+{
+"WITHDRAW ITEM": "משיכת חפץ",
+"DEPOSIT ITEM": "הפקדת חפץ",
+"TOSS ITEM": "זריקת חפץ",
+"MAILBOX": "תיבת דואר",
+"Withdraw how many\\n{STR_VAR_1}?": "כמה {STR_VAR_1}\\nלמשוך?",
+"Withdrew {STR_VAR_2}\\n{STR_VAR_1}.": "נמשכו {STR_VAR_2}\\n{STR_VAR_1}.",
+"There is no more\\nroom in the BAG.": "אין עוד\\nמקום בתיק.",
+"That's much too\\nimportant to toss\\nout!": "זה חשוב מדי\\nכדי לזרוק\\nאותו!",
+"Take out items from the PC.": "הוצא חפצים מהמחשב.",
+"Store items in the PC.": "אחסן חפצים במחשב.",
+"Throw away items stored in the PC.": "זרוק חפצים שאוחסנו במחשב.",
+"ITEM STORAGE": "אחסון חפצים",
+"DECORATION": "קישוט",
+"TURN OFF": "כיבוי",
+"READ": "קריאה",
+"MOVE TO BAG": "העבר לתיק",
+"GIVE": "תן"
+}

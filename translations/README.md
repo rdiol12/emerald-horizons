@@ -130,3 +130,20 @@ Type names are short (8 letters max). For Hebrew types use exactly: רגיל, א
 
 Places made for this game (SOLMARA, STORMWILD, AMBERWOOD, LAUREL CITY…) are
 transliterated by sound.
+
+### Spellings already used by earlier batches (keep them)
+
+Hebrew: TEAM ECLIPSE צוות אקליפס, METEOR FALLS מפלי מטאור, COBBLEROCK קובלרוק,
+HOLLOWMERE הולומיר, TEALA טילה, STORMWILD סטורמוויילד, LAUREL CITY העיר לורל,
+MR. STONE מר סטון, CAPT. STERN קפטן סטרן, SIDNEY סידני, PHOEBE פיבי, GLACIA גלשיה,
+DRAKE דרייק, MATCH CALL קריאת קרב.
+
+Arabic: COBBLEROCK كوبلروك, CORALLINE REEF شعاب كورالين, PRISM CAVERNS كهوف بريزم,
+ELDERWOOD إلدروود, EMBER SPRINGS إمبر سبرينغز, MT. FROSTCROWN جبل فروستكراون,
+FROSTVEIN CAVE كهف فروستفين, GULLWING POINT غولوينغ بوينت, HOLLOWMERE هولومير,
+VERDANT RIVER نهر فيردانت, LAUREL CITY مدينة لوريل, NIMBUS CITY مدينة نيمبوس,
+WONDERWILD PARK حديقة ووندروايلد, IRONMOOR PRISON سجن آيرنمور, SKYROPE CANYON وادي سكايروب,
+SOLMARA سولمارا, SUNSCAR DESERT صحراء سانسكار, VOLTSPIRE فولتسباير, TEAM ECLIPSE فريق الكسوف,
+METEOR FALLS شلالات ميتيور, CONTEST مسابقة, BERRY ثمرة, RIBBON شريط, DAY CARE الحضانة.
+
+Not allowed (the game has no glyph): Arabic tatweel ـ, harakat/shadda, Hebrew ״ and niqqud.

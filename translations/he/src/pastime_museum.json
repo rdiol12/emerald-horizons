@@ -1,0 +1,16 @@
+{
+"A life-size model of ": "דגם בגודל טבעי של ",
+".\\pThe plaque reads: “A rare Pokémon,\\nshown to the museum by {PLAYER}.”": ".\\pהשלט אומר: “פוקימון נדיר,\\nהוצג למוזיאון על ידי {PLAYER}.”",
+".\\pThe plaque reads: “Rebuilt from the\\n": ".\\pהשלט אומר: “שוחזר מתוך\\n",
+",\\lgiven by {PLAYER}.”": ",\\nבמתנת {PLAYER}.”",
+"{COLOR LIGHT_GRAY}{SHADOW WHITE}Fossil ?????": "{COLOR LIGHT_GRAY}{SHADOW WHITE}מאובן ?????",
+"Rare Pokémon{CLEAR_TO 96}": "פוקימון נדירים{CLEAR_TO 96}",
+"Photo wall{CLEAR_TO 96}": "קיר תמונות{CLEAR_TO 96}",
+" photos": " תמונות",
+"Fossils: bring them to the curator.": "מאובנים: הבא אותם לאוצר.",
+"Legends, shinies, Ultra Beasts, pseudo-legends…": "אגדיים, נוצצים, חיות אולטרה, פסאודו-אגדיים…",
+"Next wall section at ": "קטע הקיר הבא ב-",
+" photos.": " תמונות.",
+"The photo wall is complete!": "קיר התמונות שלם!",
+"MUSEUM   Exhibit points ": "מוזיאון   נקודות תערוכה "
+}

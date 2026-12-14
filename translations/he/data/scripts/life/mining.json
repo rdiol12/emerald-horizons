@@ -1,0 +1,10 @@
+{
+"Something glitters inside this rock.\\pYou'd need proper digging tools to\\nget at it.": "משהו נוצץ בתוך הסלע הזה.\\pתצטרך כלי חפירה מתאימים\\nכדי להגיע אליו.",
+"You already dug here today. The rock\\nneeds time to settle.": "כבר חפרת כאן היום. הסלע\\nצריך זמן להתייצב.",
+"Something glitters inside this rock.\\nDig into it?": "משהו נוצץ בתוך הסלע הזה.\\nלחפור בו?",
+"The finds went into your BAG.": "הממצאים נכנסו לתיק שלך.",
+"Hoo! You've got the look of someone\\nwho likes poking around in caves.\\pThere's treasure under all of Hoenn:\\nshards, evolution stones, fossils…\\pI'm too old to dig it all up myself.\\nHere, take my spare tools!": "הו! יש לך מראה של מי שאוהב\\nלחטט במערות.\\pיש אוצר מתחת לכל הואן:\\nרסיסים, אבני התפתחות, מאובנים…\\pאני זקן מכדי לחפור הכול לבד.\\nהנה, קח את כלי הגיבוי שלי!",
+"{PLAYER} received the DIGGING TOOLS!": "{PLAYER} קיבל את כלי החפירה!",
+"Look for rocks with a glint in them,\\nin caves all over Hoenn.\\pThe pick digs deep, the hammer digs\\nwide but shakes the whole wall.\\pDig too much and it caves in, so be\\nsmart about it! Each rock refills\\lovernight.": "חפש סלעים עם ברק בתוכם,\\nבמערות בכל רחבי הואן.\\pהמקוש חופר לעומק, הפטיש חופר\\nלרוחב אבל מטלטל את כל הקיר.\\pאם תחפור יותר מדי הוא יקרוס, אז\\nתהיה חכם! כל סלע מתמלא\\nמחדש במהלך הלילה.",
+"Found anything good? You've dug up\\n{STR_VAR_1} treasures so far!": "מצאת משהו טוב? חפרת עד כה\\n{STR_VAR_1} אוצרות!"
+}

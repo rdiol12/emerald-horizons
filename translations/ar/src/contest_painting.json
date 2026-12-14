@@ -1,0 +1,22 @@
+{
+"NORMAL RANK": "الرتبة العادية",
+"SUPER RANK": "الرتبة الممتازة",
+"HYPER RANK": "الرتبة الفائقة",
+"MASTER RANK": "رتبة الأساتذة",
+"LINK": "الاتصال",
+"Nonstop supercool--\\nthe inestimable {STR_VAR_1}": "رائع بلا توقف--\\n{STR_VAR_1} الذي لا يقدر بثمن",
+"Hey, there!\\nThe good-looking POKéMON {STR_VAR_1}": "مرحبا! البوكيمون الوسيم {STR_VAR_1}",
+"The marvelous, wonderful, and\\nvery great {STR_VAR_1}": "الرائع والمدهش والعظيم جدا {STR_VAR_1}",
+"This century's last Venus--\\nthe beautiful {STR_VAR_1}": "فينوس هذا القرن الأخيرة--الجميل {STR_VAR_1}",
+"{STR_VAR_1}'s dazzling,\\nglittering smile": "ابتسامة {STR_VAR_1} المبهرة اللامعة",
+"POKéMON CENTER's super idol--\\nthe incomparable {STR_VAR_1}": "نجم مركز البوكيمون الخارق--الذي لا مثيل له {STR_VAR_1}",
+"The lovely and sweet {STR_VAR_1}": "اللطيف والحلو {STR_VAR_1}",
+"The pretty {STR_VAR_1}'s\\nwinning portrait": "صورة {STR_VAR_1} الجميل الفائزة",
+"Give us a wink!\\nThe cutie POKéMON {STR_VAR_1}": "غمزة لنا! البوكيمون اللطيف {STR_VAR_1}",
+"The smartness maestro--\\nthe wise POKéMON {STR_VAR_1}": "أستاذ الذكاء--البوكيمون الحكيم {STR_VAR_1}",
+"{STR_VAR_1}--the one chosen\\nabove all POKéMON": "{STR_VAR_1}--المختار من بين كل البوكيمون",
+"The excellent {STR_VAR_1}'s\\nmoment of elegance": "لحظة أناقة {STR_VAR_1} المتميز",
+"The powerfully muscular\\nspeedster {STR_VAR_1}": "السريع المفتول العضلات {STR_VAR_1}",
+"The strong, stronger, and\\nstrongest {STR_VAR_1}": "القوي والأقوى وأقوى الأقوياء {STR_VAR_1}",
+"The mighty tough\\nhyper POKéMON {STR_VAR_1}": "البوكيمون الفائق الصلب القدير {STR_VAR_1}"
+}

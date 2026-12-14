@@ -1,0 +1,12 @@
+{
+"Welcome to my class! I teach what\\nevery Trainer should know.\\pPass a test with 4 right answers\\nout of 5. Pass all five to graduate!": "ברוך הבא לכיתה שלי! אני מלמד מה שכל מאמן צריך לדעת.\\pעבור מבחן עם 4 תשובות נכונות מתוך 5. עבור את כל החמישה כדי לסיים את הלימודים!",
+"Which lesson today?": "איזה שיעור היום?",
+"The {STR_VAR_1} test. Pencils ready!": "מבחן ה{STR_VAR_1}. העפרונות מוכנים!",
+"Correct! Well done.": "נכון! כל הכבוד.",
+"Not quite. The answer is\\n{STR_VAR_2}.": "לא בדיוק. התשובה היא {STR_VAR_2}.",
+"{STR_VAR_1} out of 5! You passed!\\nHere's a little prize.": "{STR_VAR_1} מתוך 5! עברת! הנה פרס קטן.",
+"{STR_VAR_1} out of 5! You know this\\none by heart already.": "{STR_VAR_1} מתוך 5! אתה כבר יודע את זה בעל פה.",
+"{STR_VAR_1} out of 5. You need 4 to\\npass. Study up and try again!": "{STR_VAR_1} מתוך 5. צריך 4 כדי לעבור. למד ונסה שוב!",
+"That's every lesson! {PLAYER}\\ngraduates from the TRAINER'S SCHOOL!": "זה כל השיעורים! {PLAYER} מסיים את בית הספר למאמנים!",
+"Class dismissed!": "השיעור נגמר!"
+}

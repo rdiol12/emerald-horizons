@@ -1,0 +1,8 @@
+{
+"MAY: {PLAYER}{KUN}! There you are!\\pYou're the CHAMPION now, but I've\\nbeen training too.\\pI'll keep finding you, all over\\nHOENN, until I win!": "ماي: {PLAYER}{KUN}! ها أنت ذا!\\pأصبحت البطل الآن، لكنني تدربت أنا أيضا.\\pسأظل أجدك في كل أنحاء هوين حتى أفوز!",
+"BRENDAN: Hey, {PLAYER}!\\pBeing CHAMPION doesn't mean you\\nget to stop battling me.\\pI'll keep finding you, all over\\nHOENN, until I win!": "براندن: مرحبا يا {PLAYER}!\\pكونك البطل لا يعني أنك ستتوقف عن قتالي.\\pسأظل أجدك في كل أنحاء هوين حتى أفوز!",
+"Found you again, {PLAYER}!\\nMy team keeps growing. Look!": "وجدتك مجددا يا {PLAYER}!\\nفريقي يكبر باستمرار. انظر!",
+"I've got {STR_VAR_1} POKéMON with me.\\nLet's battle!": "معي {STR_VAR_1} بوكيمون.\\nهيا نتقاتل!",
+"Argh! Not yet…": "آه! ليس بعد…",
+"Next time I'll have {STR_VAR_2} POKéMON.\\pMeet me in {STR_VAR_1}!": "في المرة القادمة سيكون معي {STR_VAR_2} بوكيمون.\\pقابلني في {STR_VAR_1}!"
+}

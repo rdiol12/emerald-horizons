@@ -1,0 +1,14 @@
+{
+"VISIT A SHOP": "בקר בחנות",
+"MY SHOP": "החנות שלי",
+"STOCK AN ITEM": "הוסף חפץ למלאי",
+"TAKE BACK": "קח בחזרה",
+"COLLECT MONEY": "אסוף כסף",
+"ALL": "הכול",
+"{STR_VAR_1}, ¥{STR_VAR_2} each.\\nHow many would you like?": "{STR_VAR_1}, ¥{STR_VAR_2} ליחידה. כמה תרצה?",
+"How many {STR_VAR_1} will you put\\non the shelf?": "כמה {STR_VAR_1} תניח על המדף?",
+"Which item will you sell?": "איזה חפץ תמכור?",
+"Which shelf will you empty?": "איזה מדף תרוקן?",
+"Your shelves are empty.": "המדפים שלך ריקים.",
+"There's no room in your BAG.": "אין מקום בתיק שלך."
+}

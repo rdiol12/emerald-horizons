@@ -1,0 +1,16 @@
+{
+"Hoo-hah! Welcome to the BATTLE DOJO!\\pYou wear the {STR_VAR_1} belt and\\nhave {STR_VAR_2} Dojo Points.": "הו-האה! ברוך הבא לדוג'ו הקרב!\\pאתה חוגר את חגורת {STR_VAR_1} ויש לך {STR_VAR_2} נקודות דוג'ו.",
+"Train, or learn a move?": "להתאמן, או ללמוד מהלך?",
+"TRAIN": "התאמן",
+"LEARN A MOVE": "למד מהלך",
+"Five drills! Press A when the\\nneedle hits green. Hoo-hah!": "חמישה תרגילים! לחץ A כשהמחוג פוגע בירוק. הו-האה!",
+"You earned {STR_VAR_1} Dojo Points!\\nYou have {STR_VAR_2} now.": "הרווחת {STR_VAR_1} נקודות דוג'ו! יש לך עכשיו {STR_VAR_2}.",
+"Splendid! You've earned the\\n{STR_VAR_3} belt!": "נהדר! הרווחת את חגורת {STR_VAR_3}!",
+"That's three sessions today.\\nRest up and come back tomorrow!": "זה שלושה אימונים להיום. תנוח וחזור מחר!",
+"Which move shall I teach?": "איזה מהלך ללמד?",
+"{STR_VAR_1} for {STR_VAR_3} Dojo Points.\\nAny {STR_VAR_2}-type Pokémon can\\llearn it. Which one?": "{STR_VAR_1} תמורת {STR_VAR_3} נקודות דוג'ו. כל פוקימון מסוג {STR_VAR_2} יכול ללמוד אותו. איזה?",
+"Hoo-hah! Use it well!": "הו-האה! השתמש בו היטב!",
+"{STR_VAR_1} is for the {STR_VAR_2}\\nbelt and up. Keep training!": "{STR_VAR_1} מיועד לחגורת {STR_VAR_2} ומעלה. המשך להתאמן!",
+"{STR_VAR_1} costs {STR_VAR_3} Dojo\\nPoints. Keep training!": "{STR_VAR_1} עולה {STR_VAR_3} נקודות דוג'ו. המשך להתאמן!",
+"Train hard! Hoo-hah!": "התאמן קשה! הו-האה!"
+}

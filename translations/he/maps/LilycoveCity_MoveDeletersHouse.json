@@ -1,0 +1,7 @@
+{
+"Uh…\\nOh, yes, I'm the MOVE DELETER.\\pI can make POKéMON forget their moves.\\pWould you like me to do that?": "אה…\\nהו, כן, אני מוחק המהלכים.\\pאני יכול לגרום לפוקימון לשכוח מהלכים.\\pרוצה שאעשה את זה?",
+"Which POKéMON should forget a move?": "איזה פוקימון צריך לשכוח מהלך?",
+"{STR_VAR_1} knows only one move\\nso it can't be forgotten…": "{STR_VAR_1} מכיר רק מהלך אחד, אז אי אפשר לשכוח אותו…",
+"Come again if there are moves that\\nneed to be forgotten.": "בוא שוב אם יש מהלכים שצריך לשכוח.",
+"Hm!\\pYour {STR_VAR_1} doesn't seem willing\\nto forget SURF.": "הממ!\\p{STR_VAR_1} שלך לא נראה מוכן לשכוח גלישה."
+}

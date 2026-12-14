@@ -1,0 +1,9 @@
+{
+"NEW!": "جديد!",
+"TO DO": "للإنجاز",
+"VISITED": "تمت الزيارة",
+"DONE": "تم",
+"BADGE ": "شارة ",
+"{STR_VAR_1} NEW, {STR_VAR_2} TO DO": "{STR_VAR_1} جديد، {STR_VAR_2} للإنجاز",
+"Markers show where something waits.": "العلامات تبين أين ينتظرك شيء."
+}

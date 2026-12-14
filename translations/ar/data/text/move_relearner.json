@@ -1,0 +1,20 @@
+{
+"Hi, I'm the Move Relearner.\\nWould you like to learn new moves?": "مرحبا، أنا معلم الحركات.\\nهل تريد تعلم حركات جديدة؟",
+"Level Up Moves": "حركات المستوى",
+"Egg Moves": "حركات البيضة",
+"TM Moves": "حركات TM",
+"Tutor Moves": "حركات المعلم",
+"See ya!": "إلى اللقاء!",
+"Is there anything else I may do for you?": "هل هناك شيء آخر أستطيع فعله لك؟",
+"Please choose your Pokémon.": "اختر بوكيمون من فضلك.",
+"You have no Pokémon.": "ليس معك أي بوكيمون.",
+"Sorry…\\nBut an Egg can't learn moves.": "آسف…\\nلكن البيضة لا تستطيع تعلم الحركات.",
+"Sorry…\\pIt doesn't appear as if I have any move\\nI can teach that Pokémon.": "آسف…\\pيبدو أنه ليس عندي أي حركة\\nأستطيع تعليمها لهذا البوكيمون.",
+"level up move": "حركة المستوى",
+"egg move": "حركة البيضة",
+"TM move": "حركة TM",
+"tutor move": "حركة المعلم",
+"move": "حركة",
+"Which {STR_VAR_3} should I teach?": "أي {STR_VAR_3} أعلمه؟",
+"Thank you for using our services.\\nPlease come again!": "شكرا لاستخدامك خدماتنا.\\nنتمنى أن نراك مجددا!"
+}

@@ -1,0 +1,20 @@
+{
+"MOM: {PLAYER}, we're here, honey!\\pIt must be tiring riding with our things\\nin the moving truck.\\pWell, this is LITTLEROOT TOWN.\\pHow do you like it?\\nThis is our new home!\\pIt has a quaint feel, but it seems to be\\nan easy place to live, don't you think?\\pAnd, you get your own room, {PLAYER}!\\nLet's go inside.": "أمي: {PLAYER}، وصلنا يا عزيزي!\\pلا بد أن الركوب مع أغراضنا في شاحنة الانتقال كان متعبا.\\pحسنا، هذه بلدة ليتلروت.\\pما رأيك فيها؟\\nهذا بيتنا الجديد!\\pلها طابع قديم جميل، لكن يبدو أنها مكان سهل للعيش، ألا تظن ذلك؟\\pوستحصل على غرفتك الخاصة يا {PLAYER}!\\nهيا ندخل.",
+"MOM: Wait, {PLAYER}!": "أمي: انتظر يا {PLAYER}!",
+"MOM: {PLAYER}! {PLAYER}! Did you\\nintroduce yourself to PROF. BIRCH?\\pOh! What an adorable POKéMON!\\nYou got it from PROF. BIRCH. How nice!\\pYou're your father's child, all right.\\nYou look good together with POKéMON!\\pHere, honey! If you're going out on an\\nadventure, wear these RUNNING SHOES.\\pThey'll put a zip in your step!": "أمي: {PLAYER}! {PLAYER}! هل عرفت بنفسك للبروفيسور بيرتش؟\\pأوه! يا له من بوكيمون لطيف!\\nحصلت عليه من البروفيسور بيرتش. كم هذا جميل!\\pأنت ابن أبيك فعلا.\\nتبدو جميلا مع البوكيمون!\\pتفضل يا عزيزي! إذا كنت ستخرج في مغامرة، فارتد حذاء الجري هذا.\\pسيجعل خطواتك أسرع!",
+"{PLAYER} switched shoes with the\\nRUNNING SHOES.": "بدل {PLAYER} حذاءه بحذاء الجري.",
+"MOM: {PLAYER}, those shoes came with\\ninstructions.\\p“Press the B Button while wearing these\\nRUNNING SHOES to run extra-fast!\\p“Slip on these RUNNING SHOES and race\\nin the great outdoors!”": "أمي: {PLAYER}، جاء هذا الحذاء مع تعليمات.\\p“اضغط زر B وأنت ترتدي حذاء الجري هذا لتجري بسرعة فائقة!\\p“ارتد حذاء الجري هذا وتسابق في الهواء الطلق!”",
+"… … … … … … … …\\n… … … … … … … …\\pTo think that you have your very own\\nPOKéMON now…\\lYour father will be overjoyed.\\p…But please be careful.\\nIf anything happens, you can come home.\\pGo on, go get them, honey!": "… … … … … … … …\\n… … … … … … … …\\pأن يصبح لديك بوكيمونك الخاص الآن…\\nسيفرح والدك كثيرا.\\p…لكن احذر من فضلك.\\nإذا حدث أي شيء، يمكنك العودة إلى البيت.\\pهيا انطلق يا عزيزي!",
+"If you use a PC, you can store items\\nand POKéMON.\\pThe power of science is staggering!": "إذا استخدمت الحاسوب، يمكنك تخزين الأغراض والبوكيمون.\\pقوة العلم مذهلة!",
+"PROF. BIRCH spends days in his LAB\\nstudying, then he'll suddenly go out in\\lthe wild to do more research…\\pWhen does PROF. BIRCH spend time\\nat home?": "يقضي البروفيسور بيرتش أياما في مختبره يدرس، ثم يخرج فجأة إلى البرية لإجراء المزيد من الأبحاث…\\pمتى يقضي البروفيسور بيرتش وقتا في البيت؟",
+"Um, um, um!\\pIf you go outside and go in the grass,\\nwild POKéMON will jump out!": "أم، أم، أم!\\pإذا خرجت ودخلت العشب، فستقفز البوكيمون البرية عليك!",
+"It's dangerous if you don't have\\nyour own POKéMON.": "هذا خطير إذا لم يكن معك بوكيمون خاص بك.",
+"Um, hi!\\pThere are scary POKéMON outside!\\nI can hear their cries!\\pI want to go see what's going on,\\nbut I don't have any POKéMON…\\pCan you go see what's happening\\nfor me?": "أم، مرحبا!\\pهناك بوكيمون مخيفة في الخارج!\\nأسمع صراخها!\\pأريد أن أرى ما يحدث، لكن ليس لدي أي بوكيمون…\\pهل تذهب لترى ما يحدث من أجلي؟",
+"You saved PROF. BIRCH!\\nI'm so glad!": "لقد أنقذت البروفيسور بيرتش!\\nأنا سعيد جدا!",
+"Are you going to catch POKéMON?\\nGood luck!": "هل ستمسك بالبوكيمون؟\\nحظا سعيدا!",
+"LITTLEROOT TOWN\\n“A town that can't be shaded any hue.”": "بلدة ليتلروت\\n“بلدة لا يمكن أن تصبغ بأي لون.”",
+"PROF. BIRCH'S POKéMON LAB": "مختبر بوكيمون البروفيسور بيرتش",
+"{PLAYER}'s HOUSE": "بيت {PLAYER}",
+"PROF. BIRCH'S HOUSE": "بيت البروفيسور بيرتش",
+"PROF. BIRCH: Well, well, {PLAYER}{KUN}!\\nThat was good work out there!\\pI knew there was something special\\nabout you when I first saw you,\\lbut I never expected this.\\pOh, yes. Do you still have the POKéDEX\\nI gave you?\\pI have something to show you.\\nLet's go to my LAB.": "البروفيسور بيرتش: حسنا، حسنا يا {PLAYER}{KUN}!\\nلقد أحسنت هناك!\\pعرفت أن فيك شيئا مميزا منذ أن رأيتك أول مرة، لكنني لم أتوقع هذا أبدا.\\pأوه، نعم. هل ما زال معك بوكيديكس الذي أعطيتك إياه؟\\pعندي ما أريك إياه.\\nهيا بنا إلى مختبري."
+}
