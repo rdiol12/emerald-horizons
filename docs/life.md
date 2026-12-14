@@ -36,6 +36,8 @@ The counters are kept per Pokémon (by personality) and reset each day.
 
 ![Route 102 and Petalburg in spring, summer, autumn and winter](images/life-seasons.png)
 
+![Route 102 in different weather: clear, a snow front and the thaw after it in summer, a rain front and snow in winter, a sandstorm, autumn rain and autumn sun](images/life-weather-scenery.png)
+
 The real-world month (the cartridge clock) picks the season
 (`src/life_seasons.c`): spring is March to May, summer June to August,
 autumn September to November, winter December to February.
@@ -43,11 +45,21 @@ autumn September to November, winter December to February.
 - **Scenery.** On outdoor maps that use the general tileset (all of
   Hoenn's towns and routes), the tree and grass colours of the tileset's
   palette 2 change: cherry blossom in spring, Emerald's own greens in
-  summer, red and gold leaves on yellowed grass in autumn, snow-covered
-  trees and ground in winter (`Seasons_TintPrimaryPalettes`, called from
+  summer, red and gold leaves on yellowed grass in autumn, dark evergreens
+  and frosty grass in winter (`Seasons_TintPrimaryPalettes`, called from
   `LoadTilesetPalette` in `fieldmap.c`, before the day/night tint).
+- **Weather on the scenery.** The weather on the map then changes those
+  colours, in any season: trees and grass are white with snow only while
+  it is snowing (and always on Mt. Frostcrown and Snowdrift Village), rain
+  soaks them darker and richer, a sandstorm dusts them tan and a drought
+  dries the grass out. When the weather changes while the player is on the
+  map (a roaming front arrives or leaves, the winter snow starts, the Route
+  119 cycle turns), the colours blend to the new look over about a second.
+  The ground follows too (`alive_weather.c`): the snow blanket melts and
+  its drifts go when the snow stops, and puddles drain when the rain does.
 - **Snow.** In winter, outdoor maps with clear skies get light snow. Story
-  weather, ash, sand, fog and the roaming rain fronts are left alone.
+  weather, ash, sand, fog and the roaming rain fronts are left alone, so a
+  rain front in winter shows bare, wet winter trees rather than snowy ones.
 - **Seasonal Pokémon.** 15% of wild encounters outdoors are the season's
   Pokémon, at the map's level (evolved when the level is past the official
   evolution level). The last two of each list are rare.
@@ -271,6 +283,7 @@ RESULT`; table `ghosts`. Tests: `python3 -m unittest server/test_life_ghosts.py`
 ```sh
 python3 tools/life_shots/run.py tools/life_shots/bond.lua out/bond
 python3 tools/life_shots/run.py tools/life_shots/seasons.lua out/seasons 400000
+python3 tools/life_shots/run.py tools/life_shots/weather_scenery.lua out/weather_scenery 200000
 python3 tools/life_shots/run.py tools/life_shots/jobs.lua out/jobs
 python3 tools/life_shots/run.py tools/life_shots/mining.lua out/mining
 python3 tools/life_shots/run.py tools/life_shots/photo.lua out/photo

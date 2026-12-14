@@ -10,6 +10,7 @@
 #include "field_weather.h"
 #include "fieldmap.h"
 #include "item.h"
+#include "main.h"
 #include "metatile_behavior.h"
 #include "random.h"
 #include "save_ext.h"
@@ -27,8 +28,10 @@
 //    drifts pile up that the player can push through;
 //  - in a dry spell small ponds dry up, and sometimes something lost turns
 //    up on the bottom.
-// The changes last while the weather does; leave and come back after it
-// clears and the map is as it was.
+// The changes last while the weather does: when the weather changes while
+// the player is on the map, the snow melts or the puddles drain away (and a
+// new snowfall or downpour brings them), and after leaving and coming back
+// the map is as it was.
 
 #define GRASS        METATILE_General_Grass
 #define SNOWY_GRASS  0x1EA // General: grass under snow (MB_NORMAL)
@@ -36,6 +39,7 @@
 #define DRY_SAND     0x1D9 // General: bare earth (the light path; MB_NORMAL)
 
 #define MAX_DRIFTS   3
+#define MAX_PUDDLES  10
 #define FINDS_PER_DAY 3
 
 enum { CHANGE_NONE, CHANGE_FLOOD, CHANGE_SNOW, CHANGE_DRY };
@@ -47,12 +51,18 @@ static EWRAM_DATA struct
     u8 findSpawned;
     s16 findX, findY; // the dried pond's middle (0: none)
     s16 lastX, lastY; // the player's last tile (for footprints)
+    u8 weather;       // the weather the change is for
+    bool8 live;       // follows the weather while on the map
+    u8 puddleCount;
+    s16 puddleX[MAX_PUDDLES], puddleY[MAX_PUDDLES]; // top-left tiles
 } sWeather = {0};
 
 // Scratch for finding ponds: a bit per tile, and a queue.
 #define MAX_MAP_TILES 0x4000
 static EWRAM_EXT_DATA u8 sSeen[MAX_MAP_TILES / 8] = {0};
 static EWRAM_EXT_DATA u16 sQueue[MAX_MAP_TILES] = {0};
+// A bit per tile the snow covered, so that only those thaw.
+static EWRAM_EXT_DATA u8 sSnowed[MAX_MAP_TILES / 8] = {0};
 
 static bool32 IsRainy(u32 weather)
 {
@@ -99,7 +109,8 @@ static void Flood(void)
 
     // A few where the player can see them, then the rest anywhere; the same
     // puddles all day.
-    for (tries = 0; tries < 600 && placed < 10; tries++)
+    sWeather.puddleCount = 0;
+    for (tries = 0; tries < 600 && placed < MAX_PUDDLES; tries++)
     {
         s32 x, y, i, j;
         bool32 ok = TRUE;
@@ -128,23 +139,81 @@ static void Flood(void)
             for (i = 0; i < 3; i++)
                 MapGridSetMetatileIdAt(x + i, y + j, PUDDLE_FIRST + j * 8 + i);
         }
+        sWeather.puddleX[placed] = x;
+        sWeather.puddleY[placed] = y;
         placed++;
     }
+    sWeather.puddleCount = placed;
+}
+
+// The rain stopped: the puddles soak away.
+static void Drain(void)
+{
+    u32 n, i, j;
+    for (n = 0; n < sWeather.puddleCount; n++)
+    {
+        for (j = 0; j < 3; j++)
+        {
+            for (i = 0; i < 3; i++)
+            {
+                s32 x = sWeather.puddleX[n] + i, y = sWeather.puddleY[n] + j;
+                if (MapGridGetMetatileIdAt(x, y) == PUDDLE_FIRST + j * 8 + i)
+                    MapGridSetMetatileIdAt(x, y, GRASS);
+            }
+        }
+    }
+    sWeather.puddleCount = 0;
 }
 
 // --- Snow: a white blanket, footprints and drifts --------------------------------
 
+#define SNOWED(i)     (sSnowed[(i) / 8] & (1 << ((i) % 8)))
+#define SET_SNOWED(i) (sSnowed[(i) / 8] |= (1 << ((i) % 8)))
+
 static void SnowOver(void)
 {
     s32 w = gMapHeader.mapLayout->width, h = gMapHeader.mapLayout->height, x, y;
-    for (y = MAP_OFFSET; y < h + MAP_OFFSET; y++)
+    bool32 track = (w * h <= MAX_MAP_TILES);
+
+    if (track)
+        memset(sSnowed, 0, (w * h + 7) / 8);
+    for (y = 0; y < h; y++)
     {
-        for (x = MAP_OFFSET; x < w + MAP_OFFSET; x++)
+        for (x = 0; x < w; x++)
         {
-            if (MapGridGetMetatileIdAt(x, y) == GRASS)
-                MapGridSetMetatileIdAt(x, y, SNOWY_GRASS);
+            if (MapGridGetMetatileIdAt(x + MAP_OFFSET, y + MAP_OFFSET) == GRASS)
+            {
+                MapGridSetMetatileIdAt(x + MAP_OFFSET, y + MAP_OFFSET, SNOWY_GRASS);
+                if (track)
+                    SET_SNOWED(y * w + x);
+            }
         }
     }
+}
+
+// The snow stopped: the blanket melts and the drifts go.
+static void Thaw(void)
+{
+    s32 w = gMapHeader.mapLayout->width, h = gMapHeader.mapLayout->height, x, y;
+    u32 i;
+
+    if (w * h <= MAX_MAP_TILES)
+    {
+        for (y = 0; y < h; y++)
+        {
+            for (x = 0; x < w; x++)
+            {
+                if (SNOWED(y * w + x) && MapGridGetMetatileIdAt(x + MAP_OFFSET, y + MAP_OFFSET) == SNOWY_GRASS)
+                    MapGridSetMetatileIdAt(x + MAP_OFFSET, y + MAP_OFFSET, GRASS);
+            }
+        }
+    }
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        if (gObjectEvents[i].active && gObjectEvents[i].graphicsId == OBJ_EVENT_GFX_SNOW_DRIFT)
+            RemoveObjectEvent(&gObjectEvents[i]);
+    }
+    sWeather.driftsSpawned = FALSE;
 }
 
 static void UpdateFootprints(void)
@@ -335,8 +404,11 @@ void AliveWeather_OnMapLoad(void)
     u32 weather = GetSavedWeather();
 
     sWeather.change = CHANGE_NONE;
+    sWeather.weather = weather;
+    sWeather.live = FALSE;
     if (!Alive_IsOutdoors() || Alive_IsQuiet() || TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
         return;
+    sWeather.live = TRUE;
     if (gAliveShowcase.scene == ALIVE_SHOW_DRY && Alive_IsRoute())
     {
         sWeather.change = CHANGE_DRY;
@@ -359,8 +431,43 @@ void AliveWeather_OnMapLoad(void)
     }
 }
 
+// The weather changed while the player is on the map (the hourly fronts,
+// winter snow, the Route 119 and 123 cycles): the ground follows. A dry
+// spell lasts all day.
+static void FollowWeather(void)
+{
+    u32 weather, want;
+
+    weather = gWeatherPtr->nextWeather;
+    if (weather == sWeather.weather)
+        return;
+    sWeather.weather = weather;
+    if (sWeather.change == CHANGE_DRY || TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
+        return;
+    if (IsRainy(weather) && Alive_IsRoute())
+        want = CHANGE_FLOOD;
+    else if (weather == WEATHER_SNOW)
+        want = CHANGE_SNOW;
+    else
+        want = CHANGE_NONE;
+    if (want == sWeather.change)
+        return;
+    if (sWeather.change == CHANGE_FLOOD)
+        Drain();
+    else if (sWeather.change == CHANGE_SNOW)
+        Thaw();
+    sWeather.change = want;
+    if (want == CHANGE_FLOOD)
+        Flood();
+    else if (want == CHANGE_SNOW)
+        SnowOver();
+    DrawWholeMapView();
+}
+
 void AliveWeather_Update(void)
 {
+    if (sWeather.live && gMain.vblankCounter1 % 16 == 8)
+        FollowWeather();
     switch (sWeather.change)
     {
     case CHANGE_SNOW:
