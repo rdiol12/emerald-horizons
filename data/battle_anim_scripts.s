@@ -12,6 +12,11 @@
 	.include "asm/macros/battle_anim_script.inc"
 	.include "constants/constants.inc"
 
+@ enum SafariReactionStringID (include/constants/battle_string_ids.h)
+	.equ B_MSG_MON_WATCHING, 0
+	.equ B_MSG_MON_ANGRY, 1
+	.equ B_MSG_MON_EATING, 2
+
 	.section script_data, "aw", %progbits
 
 gBattleAnimGeneral_MonScared::

@@ -677,5 +677,3 @@ gSpecials::
 	def_special NetplayExt_DraftBegin
 	def_special NetplayExt_DraftCancel
 	def_special NetplayExt_DraftWait, waitstate=1
-	def_special NetplayExt_DownloadReplay, waitstate=1
-	def_special NetplayExt_PlayReplay

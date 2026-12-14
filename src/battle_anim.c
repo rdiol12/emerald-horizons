@@ -22,7 +22,6 @@
 #include "sprite.h"
 #include "task.h"
 #include "test_runner.h"
-#include "test/battle.h"
 #include "constants/battle_anim.h"
 #include "constants/moves.h"
 
@@ -339,13 +338,6 @@ void LaunchBattleAnimation(u32 animType, u32 animId)
 
     if (gTestRunnerEnabled)
     {
-        TestRunner_Battle_RecordAnimation(animType, animId);
-
-        bool32 forceMoveAnim = FALSE;
-        #if TESTING // Because gBattleTestRunnerState is not seen outside of test env.
-        forceMoveAnim = gBattleTestRunnerState->forceMoveAnim;
-        #endif
-        if (!forceMoveAnim)
         {
             enum { DEFAULT, PLAY, SKIP } mode = DEFAULT;
             if (animType == ANIM_TYPE_MOVE)

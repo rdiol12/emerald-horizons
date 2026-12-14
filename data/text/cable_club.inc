@@ -342,6 +342,11 @@ CableClub_Text_WelcomeWhichDirectCornerRoom:
 CableClub_Text_TradePokemon:
 	.string "Would you like to trade POKéMON?$"
 
+CableClub_Text_BattlesOnTheMap:
+	.string "Battles happen out on the map now.\p"
+	.string "To battle a friend, go online and\n"
+	.string "pick BATTLE when you talk to them.$"
+
 CableClub_Text_PlayWhichBattleMode:
 	.string "Which Battle Mode would you like\n"
 	.string "to play?$"

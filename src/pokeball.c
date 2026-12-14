@@ -381,93 +381,7 @@ const struct PokeBallSprite gPokeBalls[POKEBALL_COUNT] =
     },
 };
 
-u8 DoPokeballSendOutAnimation(enum BattlerId battler, s16 pan, u8 kindOfThrow)
-{
-    u8 taskId;
-
-    gDoingBattleAnim = TRUE;
-    gBattleSpritesDataPtr->healthBoxesData[battler].ballAnimActive = TRUE;
-
-    taskId = CreateTask(Task_DoPokeballSendOutAnim, 5);
-    gTasks[taskId].tPan = pan;
-    gTasks[taskId].tThrowId = kindOfThrow;
-    gTasks[taskId].tBattler = battler;
-
-    return 0;
-}
-
 #define sBattler         data[6]
-
-static void Task_DoPokeballSendOutAnim(u8 taskId)
-{
-    u32 throwCaseId, ballSpriteId;
-    enum PokeBall ballId;
-    enum BattlerId battler;
-    bool32 notSendOut = FALSE;
-    u32 throwXoffset = (B_ENEMY_THROW_BALLS >= GEN_6 && !gTestRunnerHeadless) ? 24 : 0;
-    s32 throwYoffset = (B_ENEMY_THROW_BALLS >= GEN_6 && !gTestRunnerHeadless) ? -16 : 24;
-
-    if (gTasks[taskId].tFrames == 0)
-    {
-        gTasks[taskId].tFrames++;
-        return;
-    }
-
-    throwCaseId = gTasks[taskId].tThrowId;
-    battler = gTasks[taskId].tBattler;
-    ballId = GetBattlerPokeballItemId(battler);
-    LoadBallGfx(ballId);
-    ballSpriteId = CreateSprite(&gPokeBalls[ballId].spriteTemplate, 32, 80, 29);
-    gSprites[ballSpriteId].data[0] = 0x80;
-    gSprites[ballSpriteId].data[1] = 0;
-    gSprites[ballSpriteId].data[7] = throwCaseId;
-
-    switch (throwCaseId)
-    {
-    case POKEBALL_PLAYER_SLIDEIN: // don't actually send out, trigger the slide-in animation
-        gBattlerTarget = battler;
-        gSprites[ballSpriteId].callback = HandleBallAnimEnd;
-        gSprites[ballSpriteId].invisible = TRUE;
-        break;
-    case POKEBALL_PLAYER_SENDOUT:
-        gBattlerTarget = battler;
-        gSprites[ballSpriteId].x = 24;
-        gSprites[ballSpriteId].y = 68;
-        gSprites[ballSpriteId].callback = SpriteCB_MonSendOut_1;
-        DoPokeballSendOutSoundEffect(battler);
-        break;
-    case POKEBALL_OPPONENT_SENDOUT:
-        gSprites[ballSpriteId].x = GetBattlerSpriteCoord(battler, BATTLER_COORD_X) + throwXoffset;
-        gSprites[ballSpriteId].y = GetBattlerSpriteCoord(battler, BATTLER_COORD_Y) + throwYoffset;
-        gBattlerTarget = battler;
-        gSprites[ballSpriteId].data[0] = 0;
-        gSprites[ballSpriteId].callback = GetOpponentMonSendOutCallback();
-        DoPokeballSendOutSoundEffect(battler);
-        break;
-    default:
-        gBattlerTarget = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
-        notSendOut = TRUE;
-        break;
-    }
-
-    gSprites[ballSpriteId].sBattler = gBattlerTarget;
-    if (!notSendOut)
-    {
-        DestroyTask(taskId);
-        return;
-    }
-
-    // this will perform an unused ball throw animation
-    gSprites[ballSpriteId].data[0] = 34;
-    gSprites[ballSpriteId].data[2] = GetBattlerSpriteCoord(gBattlerTarget, BATTLER_COORD_X);
-    gSprites[ballSpriteId].data[4] = GetBattlerSpriteCoord(gBattlerTarget, BATTLER_COORD_Y) - 16;
-    gSprites[ballSpriteId].data[5] = -40;
-    InitAnimArcTranslation(&gSprites[ballSpriteId]);
-    gSprites[ballSpriteId].oam.affineParam = taskId;
-    gTasks[taskId].tOpponentBattler = gBattlerTarget;
-    gTasks[taskId].func = TaskDummy;
-    PlaySE(SE_BALL_THROW);
-}
 
 static inline void DoPokeballSendOutSoundEffect(enum BattlerId battler)
 {
@@ -1364,31 +1278,6 @@ static void SpriteCB_HealthboxSlideIn(struct Sprite *sprite)
 #undef sSpeedX
 #undef sSpeedY
 #undef sDelayTimer
-
-void DoHitAnimHealthboxEffect(enum BattlerId battler)
-{
-    u8 spriteId;
-
-    spriteId = CreateInvisibleSpriteWithCallback(SpriteCB_HitAnimHealthoxEffect);
-    gSprites[spriteId].data[0] = 1;
-    gSprites[spriteId].data[1] = gHealthboxSpriteIds[battler];
-    gSprites[spriteId].callback = SpriteCB_HitAnimHealthoxEffect;
-}
-
-static void SpriteCB_HitAnimHealthoxEffect(struct Sprite *sprite)
-{
-    u8 r1 = sprite->data[1];
-
-    gSprites[r1].y2 = sprite->data[0];
-    sprite->data[0] = -sprite->data[0];
-    sprite->data[2]++;
-    if (sprite->data[2] == 21)
-    {
-        gSprites[r1].x2 = 0;
-        gSprites[r1].y2 = 0;
-        DestroySprite(sprite);
-    }
-}
 
 void LoadBallGfx(enum PokeBall ballId)
 {

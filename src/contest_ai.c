@@ -8,7 +8,7 @@
 
 #define AI_ACTION_DONE (1 << 0)
 
-extern const u8 *gAIScriptPtr;
+EWRAM_DATA const u8 *gAIScriptPtr = NULL;
 extern const u8 *gContestAI_ScriptsTable[];
 
 static void ContestAICmd_score(void);

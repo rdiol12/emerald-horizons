@@ -582,23 +582,3 @@ void AnimTask_StatsChange(u8 taskId)
 
 #undef CASE
 
-void LaunchStatusAnimation(enum BattlerId battler, u8 statusAnimId)
-{
-    u8 taskId;
-
-    gBattleAnimAttacker = battler;
-    gBattleAnimTarget = battler;
-    LaunchBattleAnimation(ANIM_TYPE_STATUS, statusAnimId);
-    taskId = CreateTask(Task_DoStatusAnimation, 10);
-    gTasks[taskId].data[0] = battler;
-}
-
-static void Task_DoStatusAnimation(u8 taskId)
-{
-    gAnimScriptCallback();
-    if (!gAnimScriptActive)
-    {
-        gBattleSpritesDataPtr->healthBoxesData[gTasks[taskId].data[0]].statusAnimActive = FALSE;
-        DestroyTask(taskId);
-    }
-}

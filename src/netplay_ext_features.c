@@ -18,7 +18,6 @@
 #include "pokedex.h"
 #include "pokemon.h"
 #include "pokemon_storage_system.h"
-#include "recorded_battle.h"
 #include "save.h"
 #include "script.h"
 #include "script_pokemon_util.h"
@@ -40,9 +39,6 @@
 // together are in data/scripts/netplay_ext.inc; the request channel, boards
 // and pick lists in src/netplay_ext.c. See docs/netplay_ext.md.
 
-#define REPLAY_UP_PART   512
-#define REPLAY_DOWN_PART 1024
-#define REPLAY_RETRY_FRAMES (60 * 10)
 #define DRAFT_TEAM_SIZE  3
 #define DRAFT_POOL_SIZE  6
 #define DRAFT_LEVEL      50
@@ -56,20 +52,6 @@ static EWRAM_DATA u8 sGuildTag[8] = {0};
 static EWRAM_DATA u8 sGuildName[16] = {0};
 static EWRAM_DATA struct SecretBase sStoredBase = {0}; // a base or tower team from the server
 static EWRAM_DATA bool8 sBattleWithStoredBase = FALSE;
-// The replay itself is recorded_battle.c's (RecordedBattle_BuildLinkReplay);
-// sReplayStamp tells if it has changed since.
-static EWRAM_DATA const struct RecordedBattleSave *sReplay = NULL;
-static EWRAM_DATA u8 sReplayStamp = 0;
-static EWRAM_DATA u16 sReplaySize = 0;
-// A downloaded replay, on the heap from the download until it plays.
-static EWRAM_DATA struct RecordedBattleSave *sDownload = NULL;
-static EWRAM_DATA bool8 sReplayPending = FALSE;
-static EWRAM_DATA u8 sReplayPart = 0;
-static EWRAM_DATA u8 sReplayTries = 0;
-static EWRAM_DATA bool8 sReplayUploading = FALSE;
-static EWRAM_DATA u16 sReplayTimer = 0;
-static EWRAM_DATA u8 sReplayOpponent[PLAYER_NAME_LENGTH + 1] = {0};
-static EWRAM_DATA u8 sReplayResult = 0;
 static EWRAM_DATA u16 sDraftPool[DRAFT_POOL_SIZE] = {0};
 static EWRAM_DATA u16 sDraftPicks[DRAFT_TEAM_SIZE] = {0};
 static EWRAM_DATA u8 sDraftPickCount = 0;
@@ -752,221 +734,6 @@ void NetplayExt_DraftWait(void)
 
 #undef tTimer
 
-// Replays ----------------------------------------------------------------
-//
-// After every online battle the game builds the battle's recording and
-// uploads it in the background; REPLAYS lists them and plays one back.
-
-static u32 ReplayParts(void)
-{
-    return (sReplaySize + REPLAY_UP_PART - 1) / REPLAY_UP_PART;
-}
-
-void NetplayExt_OnLinkBattleEnd(u8 battleOutcome)
-{
-    if (!Netplay_InSession())
-        return;
-    sReplay = RecordedBattle_BuildLinkReplay();
-    sReplayStamp = RecordedBattle_LinkReplayStamp();
-    sReplaySize = sizeof(*sReplay);
-    StringCopyN(sReplayOpponent, gLinkPlayers[GetMultiplayerId() ^ 1].name, PLAYER_NAME_LENGTH);
-    sReplayOpponent[PLAYER_NAME_LENGTH] = EOS;
-    switch (battleOutcome & ~B_OUTCOME_LINK_BATTLE_RAN)
-    {
-    case B_OUTCOME_WON:  sReplayResult = 0; break;
-    case B_OUTCOME_LOST: sReplayResult = 1; break;
-    default:             sReplayResult = 2; break;
-    }
-    sReplayPart = 0;
-    sReplayTries = 0;
-    sReplayTimer = 0;
-    sReplayUploading = FALSE;
-    sReplayPending = TRUE;
-}
-
-static void PumpReplayUpload(void)
-{
-    static const char *const results[] = {"win", "loss", "draw"};
-
-    if (!sReplayPending)
-        return;
-    if (sReplayStamp != RecordedBattle_LinkReplayStamp())
-    {
-        // Another link battle began, or a recording played back, before the
-        // whole replay went up: what's left of it is gone.
-        if (sReplayUploading)
-            NpxRpc_Release();
-        sReplayUploading = FALSE;
-        sReplayPending = FALSE;
-        return;
-    }
-    if (sReplayUploading)
-    {
-        switch (NpxRpc_Poll())
-        {
-        case NPX_RPC_WAITING:
-            return;
-        case NPX_RPC_DONE:
-            sReplayUploading = FALSE;
-            NpxRpc_Release();
-            if (gNetplayExtMailbox.status == 0)
-            {
-                if (++sReplayPart >= ReplayParts())
-                    sReplayPending = FALSE;
-                return;
-            }
-            break;
-        }
-        // Failed: start over in a while, and give up after a few tries.
-        NpxRpc_Release();
-        sReplayUploading = FALSE;
-        sReplayPart = 0;
-        sReplayTimer = REPLAY_RETRY_FRAMES;
-        if (++sReplayTries >= 3)
-            sReplayPending = FALSE;
-        return;
-    }
-    if (sReplayTimer != 0)
-    {
-        sReplayTimer--;
-        return;
-    }
-    if (!Npx_IsOnline() || !NpxRpc_Begin("REPLAY"))
-        return;
-    NpxRpc_Word("PUT");
-    NpxRpc_Num(sReplayPart);
-    NpxRpc_Num(ReplayParts());
-    NpxRpc_Name(sReplayOpponent);
-    NpxRpc_Word(results[sReplayResult]);
-    NpxRpc_Data((const u8 *)sReplay + sReplayPart * REPLAY_UP_PART,
-                min(REPLAY_UP_PART, sReplaySize - sReplayPart * REPLAY_UP_PART));
-    NpxRpc_Send();
-    sReplayUploading = TRUE;
-}
-
-static void BuildReplayList(void) { NpxRpc_Word("LIST"); }
-
-#define tState data[0]
-#define tPart  data[1]
-#define tParts data[2]
-
-static void FinishDownload(u8 taskId, bool32 ok)
-{
-    if (!ok && sDownload != NULL)
-        FREE_AND_SET_NULL(sDownload);
-    gSpecialVar_Result = ok;
-    DestroyTask(taskId);
-    ScriptContext_Enable();
-}
-
-static void Task_DownloadReplay(u8 taskId)
-{
-    s16 *data = gTasks[taskId].data;
-
-    switch (tState)
-    {
-    case 0:
-        // Our own last battle may still be going up. Playing a replay back
-        // keeps the player's parties where that one's are, so let it finish.
-        if (sReplayPending && Npx_IsOnline())
-            return;
-        if (tParts == 0)
-        {
-            // Recorded by a different version of the game.
-            FinishDownload(taskId, FALSE);
-            return;
-        }
-        // The heap is free in the overworld, and nothing resets it before
-        // NetplayExt_PlayReplay starts the battle.
-        sDownload = AllocZeroedUnchecked(sizeof(*sDownload));
-        if (sDownload == NULL)
-        {
-            FinishDownload(taskId, FALSE);
-            return;
-        }
-        tState++;
-        // fallthrough
-    case 1:
-        if (!NpxRpc_Begin("REPLAY"))
-            return;
-        NpxRpc_Word("GET");
-        NpxRpc_Word(Npx_Chosen(0));
-        NpxRpc_Num(tPart);
-        NpxRpc_Send();
-        tState++;
-        break;
-    case 2:
-        switch (NpxRpc_Poll())
-        {
-        case NPX_RPC_WAITING:
-            return;
-        case NPX_RPC_DONE:
-            if (gNetplayExtMailbox.status == 0)
-            {
-                u32 offset = tPart * REPLAY_DOWN_PART;
-                u32 len = min(gNetplayExtMailbox.respLen, sizeof(*sDownload) - offset);
-                memcpy((u8 *)sDownload + offset, gNetplayExtMailbox.resp, len);
-                NpxRpc_Release();
-                if (++tPart < tParts)
-                {
-                    tState = 1;
-                    return;
-                }
-                FinishDownload(taskId, TRUE);
-                return;
-            }
-            // fallthrough
-        default:
-            NpxRpc_Release();
-            FinishDownload(taskId, FALSE);
-            return;
-        }
-        break;
-    }
-}
-
-// Downloads the chosen replay. VAR_RESULT: TRUE if it came whole.
-void NetplayExt_DownloadReplay(void)
-{
-    u8 taskId = CreateTask(Task_DownloadReplay, 80);
-    u32 size = Npx_ChosenNum(4);
-
-    // A pointer left from before is stale: the heap has been reset since.
-    sDownload = NULL;
-    gTasks[taskId].tState = 0;
-    gTasks[taskId].tPart = 0;
-    gTasks[taskId].tParts = 0;
-    if (size == sizeof(*sDownload))
-        gTasks[taskId].tParts = (size + REPLAY_DOWN_PART - 1) / REPLAY_DOWN_PART;
-}
-
-#undef tState
-#undef tPart
-#undef tParts
-
-#define tState data[0]
-
-static void Task_PlayReplay(u8 taskId)
-{
-    if (!gPaletteFade.active)
-    {
-        DestroyTask(taskId);
-        if (sDownload == NULL)
-            return;
-        // It copies what it needs before the battle resets the heap.
-        PlayRecordedBattleFromSave(sDownload, CB2_ReturnToFieldContinueScriptPlayMapMusic);
-        FREE_AND_SET_NULL(sDownload);
-    }
-}
-
-void NetplayExt_PlayReplay(void)
-{
-    FadeScreen(FADE_TO_BLACK, 0);
-    CreateTask(Task_PlayReplay, 80);
-}
-
-#undef tState
-
 // Request table ----------------------------------------------------------
 
 const struct NpxRequest gNpxRequests[NPX_REQ_COUNT] =
@@ -1003,7 +770,6 @@ const struct NpxRequest gNpxRequests[NPX_REQ_COUNT] =
     [NPX_REQ_DRAFT_POOL]     = {"DRAFT", BuildDraftPool, AfterDraftPool},
     [NPX_REQ_DRAFT_QUEUE]    = {"DRAFT", BuildDraftQueue, AfterDraftQueue},
     [NPX_REQ_DRAFT_LEAVE]    = {"DRAFT", BuildDraftLeave, NULL},
-    [NPX_REQ_REPLAY_LIST]    = {"REPLAY", BuildReplayList, NULL},
 };
 
 // Pick lists -------------------------------------------------------------
@@ -1128,14 +894,6 @@ u32 NpxFeatures_BuildList(u32 list, u8 (*text)[32], u32 max)
             str = AppendField(str, i, 1, PLAYER_NAME_LENGTH);
             StringCopy(str, COMPOUND_STRING("'s base"));
             break;
-        case NPX_LIST_REPLAYS: // id|opponent|result|date|size
-            str = StringCopy(str, COMPOUND_STRING("vs "));
-            str = AppendField(str, i, 1, PLAYER_NAME_LENGTH);
-            *str++ = CHAR_SPACE;
-            str = AppendField(str, i, 2, 4);
-            *str++ = CHAR_SPACE;
-            AppendField(str, i, 3, 10);
-            break;
         default:
             AppendField(str, i, 0, 20);
             break;
@@ -1189,9 +947,6 @@ void NpxFeatures_OnChosen(u32 list, u32 row)
     case NPX_LIST_INBOX:
         Npx_CopyField(gStringVar1, row, 1, PLAYER_NAME_LENGTH);
         break;
-    case NPX_LIST_REPLAYS:
-        Npx_CopyField(gStringVar1, row, 1, PLAYER_NAME_LENGTH);
-        break;
     }
 }
 
@@ -1199,7 +954,7 @@ void NpxFeatures_OnChosen(u32 list, u32 row)
 
 bool32 NpxFeatures_IsBusy(void)
 {
-    return sReplayUploading;
+    return FALSE;
 }
 
 void NpxFeatures_OverworldUpdate(void)
@@ -1212,7 +967,6 @@ void NpxFeatures_OverworldUpdate(void)
         else if (sDraftSawSession && !gMain.inBattle)
             RestoreDraftParty();
     }
-    PumpReplayUpload();
 }
 
 // For automated tests (tools/netplay_bridge/e2e/scenario_ext.lua): gives the

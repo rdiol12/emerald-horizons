@@ -31,7 +31,6 @@ void CB2_EndSpecialTrainerBattle(void)
 {
     s32 i;
 
-    RecordedBattle_SaveBattleOutcome();
     switch (gBattleScripting.specialTrainerBattleType)
     {
     case SPECIAL_BATTLE_SECRET_BASE:
@@ -140,15 +139,6 @@ static void UNUSED FillEReaderTrainerWithPlayerData(void)
         ConvertPokemonToBattleTowerPokemon(&gParties[B_TRAINER_PLAYER][i], &ereaderTrainer->party[i]);
 
     SetEReaderTrainerChecksum(ereaderTrainer);
-#endif //FREE_BATTLE_TOWER_E_READER
-}
-
-u8 GetEreaderTrainerFrontSpriteId(void)
-{
-#if FREE_BATTLE_TOWER_E_READER == FALSE
-    return gFacilityClassToPicIndex[gSaveBlock2Ptr->frontier.ereaderTrainer.facilityClass];
-#else
-    return 0;
 #endif //FREE_BATTLE_TOWER_E_READER
 }
 

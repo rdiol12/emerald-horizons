@@ -135,8 +135,10 @@ for _line in os.popen("arm-none-eabi-nm " + os.path.join(here, "..", "..", "poke
         _all.setdefault(_parts[2], []).append(int(_parts[0], 16) & ~1)
 # Several controllers have a static HandleInputChooseAction: take the
 # player's, the one next to HandleInputChooseMove.
+# (The battle screen is gone now, so only the party menu one may be there.)
 for _k, _v in _all.items():
-    _statics[_k] = min(_v, key=lambda a: abs(a - _all["HandleInputChooseMove"][0]))
+    _near = _all.get("HandleInputChooseMove", _v)[0]
+    _statics[_k] = min(_v, key=lambda a: abs(a - _near))
 world_run.HELPERS += "".join(f"STATIC_{k} = 0x{v:08X}\n" for k, v in _statics.items())
 
 if __name__ == "__main__":

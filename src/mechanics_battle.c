@@ -216,11 +216,6 @@ static const u8 *const sRuleHelp[RULESET_COUNT + 1] =
         "conditions, and DRAGON moves are weak."),
 };
 
-const u8 *Mechanics_GetRuleName(u8 ruleSet)
-{
-    return ruleSet <= RULESET_COUNT && sRuleNames[ruleSet] ? sRuleNames[ruleSet] : COMPOUND_STRING("");
-}
-
 // Script: VAR_0x8005 = RULESET_*. gStringVar4 = how it works.
 void Mechanics_GetRuleHelp(void)
 {
