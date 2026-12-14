@@ -57,8 +57,9 @@ Solace.
 ![A tour of the new maps](docs/images/areas-tour.gif)
 
 In the middle of Oldale Square stands a big Hanukkah menorah with all nine
-candles lit, and beside it a memorial stone and yellow ribbons in memory of
-October 7, 2023.
+candles lit, and in front of it three memorial stones and yellow ribbons in
+memory of October 7, 2023: one for the day, one for Yossi Tahar, and one
+with some of the names.
 
 ![The menorah and the October 7 memorial in Oldale Square](docs/images/oldale-menorah.gif)
 
