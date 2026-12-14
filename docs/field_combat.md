@@ -38,6 +38,15 @@ up), and the camera goes with them. The code is `src/field_combat.c`.
   Ghost, Psychic and Dark, sparkles for Electric, Ice, Fairy and Dragon,
   and a puff of dust for the rest. Super effective hits sparkle too, and the
   screen shakes on a big hit.
+- **Knockback follows the map.** Trees, rocks, fences, water, people and
+  the edge of the trainer's reach stop it: the Pokémon bumps into them with
+  a thud and a puff of dust and stays put. Pushed toward a ledge it can jump
+  down, it falls down the ledge, the way the player jumps one. Pokémon never
+  stand on a ledge or climb one, whether walking, chasing or being pushed.
+
+![Mudkip tackles a Geodude off the ledge on Route 102](images/field-combat-ledge.gif)
+
+![Mudkip tackles a Geodude off the ledge: before, the hit, the fall, below](images/field-combat-ledge.png)
 - **The box** at the bottom left shows the opponent and your Pokémon, their
   HP bars (which drain smoothly), and one dot per party Pokémon (green: can
   fight, red: fainted). The last line shows what just happened, your
@@ -101,7 +110,9 @@ off as soon as the status ends, the Pokémon switches out or faints, or the
 fight ends. Two Pokémon of the same species share colors on the map, so if
 both are out, a tint shows on both.
 
-![Status looks](images/field-combat-status.png)
+![Status looks: a burned Mudkip (red), an asleep Oddish (dark) and a frozen Mudkip (icy blue)](images/field-combat-status.png)
+
+![Every status in turn: poison and burn, paralysis and bad poison, sleep and freezing, then cleared](images/field-combat-status-all.png)
 
 ## The rules
 
@@ -190,4 +201,5 @@ of his Pokémon. `status.lua` has a wild Oddish put Mudkip to sleep and paralyze
 it while Mudkip uses Swords Dance; `evolve.lua` has a Lv15 Torchic beat a
 Chansey and evolve into Combusken before it is back on the map.
 `status_looks.lua` gives both Pokémon poison, burn, paralysis, bad poison,
-sleep and freezing in turn and shoots how each looks.
+sleep and freezing in turn and shoots how each looks; `ledge.lua` has
+Mudkip tackle a wild Geodude off the Route 102 ledge.

@@ -21,6 +21,8 @@ mech_run = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(mech_run)
 world_run.SYMBOLS += ["gFieldCombat", "gObjectEvents", "gPlayerAvatar"]
 world_run.HELPERS += """
+function Driver.setKeys(keys) E.setKeys(keys) end
+
 -- gFieldCombat (include/field_combat.h)
 function Driver.combatState() return E.read8(Driver.SYM.gFieldCombat) end
 function Driver.combatKind() return E.read8(Driver.SYM.gFieldCombat + 1) end

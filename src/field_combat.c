@@ -174,6 +174,7 @@ static void CloseHud(void);
 static void GiveScriptBack(void);
 static bool32 StartEvolutions(void);
 static void PickEnemyMove(void);
+static bool32 IsLedgeTile(s16 x, s16 y);
 
 // --- Pokémon -------------------------------------------------------------
 
@@ -682,7 +683,7 @@ static s32 Distance(struct ObjectEvent *a, struct ObjectEvent *b)
 static bool32 IsFreeTile(s16 x, s16 y, u8 elevation)
 {
     struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
-    if (MapGridGetCollisionAt(x, y) != 0)
+    if (MapGridGetCollisionAt(x, y) != 0 || IsLedgeTile(x, y))
         return FALSE;
     if (x == player->currentCoords.x && y == player->currentCoords.y)
         return FALSE;
@@ -846,12 +847,30 @@ static bool32 IsHiddenFollowerAt(s16 x, s16 y)
         || (follower->previousCoords.x == x && follower->previousCoords.y == y);
 }
 
+// A ledge isn't a tile to stand on: it is jumped down (CanHopLedge), never
+// walked onto or up.
+static bool32 IsLedgeTile(s16 x, s16 y)
+{
+    enum Direction dir;
+    for (dir = DIR_SOUTH; dir <= DIR_EAST; dir++)
+    {
+        if (GetLedgeJumpDirection(x, y, dir) != DIR_NONE)
+            return TRUE;
+    }
+    return FALSE;
+}
+
 static bool32 CanWalk(struct ObjectEvent *obj, enum Direction dir)
 {
     u32 collision = GetCollisionInDirection(obj, dir);
     s16 x = obj->currentCoords.x, y = obj->currentCoords.y;
     u32 i;
 
+    MoveCoords(dir, &x, &y);
+    if (IsLedgeTile(x, y))
+        return FALSE;
+    x = obj->currentCoords.x;
+    y = obj->currentCoords.y;
     if (collision == COLLISION_NONE)
         return TRUE;
     if (collision != COLLISION_OBJECT_EVENT)
@@ -917,7 +936,7 @@ static EWRAM_DATA u16 sPathQueue[PATH_W * PATH_H] = {0};
 static bool32 IsWalkable(s16 x, s16 y, u8 elevation)
 {
     struct ObjectEvent *player = &gObjectEvents[gPlayerAvatar.objectEventId];
-    if (MapGridGetCollisionAt(x, y) != 0)
+    if (MapGridGetCollisionAt(x, y) != 0 || IsLedgeTile(x, y))
         return FALSE;
     if (x == player->currentCoords.x && y == player->currentCoords.y)
         return FALSE;
@@ -1052,8 +1071,13 @@ static void StepToward(struct ObjectEvent *obj, struct ObjectEvent *target, bool
     FaceToward(obj, target);
 }
 
+static void StartEffectOn(struct ObjectEvent *target, u32 effect);
+
 // A hit pushes the target one tile back, facing the attacker; it can't act
-// until it lands. Done once the target is between steps.
+// until it lands. Done once the target is between steps. The map decides
+// where it goes: trees, rocks, water, people and the edge of the trainer's
+// reach stop it (it bumps into them with a puff of dust), and pushed off a
+// ledge it falls down it, the way the player jumps one.
 static bool32 TryKnockback(struct ObjectEvent *obj, u8 *knock, bool32 leashed)
 {
     enum Direction dir = *knock;
@@ -1065,11 +1089,26 @@ static bool32 TryKnockback(struct ObjectEvent *obj, u8 *knock, bool32 leashed)
     x = obj->currentCoords.x;
     y = obj->currentCoords.y;
     MoveCoords(dir, &x, &y);
-    if (!CanWalk(obj, dir) || (leashed && !WithinLeash(x, y)))
-        return FALSE; // against a wall: it just takes the hit
     obj->facingDirectionLocked = TRUE;
-    ObjectEventSetHeldMovement(obj, GetWalkFasterMovementAction(dir));
-    return TRUE;
+    if (CanHopLedge(obj, dir, &x, &y))
+    {
+        if (!leashed || WithinLeash(x, y))
+        {
+            ObjectEventSetHeldMovement(obj, GetJump2MovementAction(dir));
+            PlaySE(SE_LEDGE);
+            return TRUE;
+        }
+    }
+    else if (CanWalk(obj, dir) && (!leashed || WithinLeash(x, y)))
+    {
+        ObjectEventSetHeldMovement(obj, GetWalkFasterMovementAction(dir));
+        return TRUE;
+    }
+    // Against something solid: it stays put and bumps into it.
+    obj->facingDirectionLocked = FALSE;
+    StartEffectOn(obj, FLDEFF_DUST);
+    PlaySE(SE_WALL_HIT);
+    return FALSE;
 }
 
 static void UnlockFacingWhenLanded(struct ObjectEvent *obj)
