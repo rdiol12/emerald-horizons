@@ -28,6 +28,8 @@
 <section id="game" class="screen" hidden>
   <header class="bar">
     <span id="status" class="status offline" title="Online status"><i></i><span>Offline</span></span>
+    <button id="chat-open" class="chip" aria-label="Chat" hidden>💬</button>
+    <button id="mic" class="chip" aria-label="Voice chat" aria-pressed="false" hidden>🎤</button>
     <button id="sound" class="chip" aria-label="Sound">🔇</button>
     <button id="ff" class="chip" aria-pressed="false">▶▶</button>
     <button id="menu-open" class="chip" aria-label="Menu">☰</button>
@@ -77,6 +79,17 @@
   <button data-action="close" class="primary">Done</button>
 </dialog>
 
+<dialog id="chat">
+  <form method="dialog" id="chat-form">
+    <input type="text" id="chat-text" maxlength="80" autocomplete="off" enterkeyhint="send"
+           placeholder="Say something" aria-label="Message">
+    <div id="chat-emoji" class="emoji" aria-label="Emoji"></div>
+    <p class="small">It shows in a balloon above you for everyone on your map.</p>
+    <button type="submit" class="primary" value="send">Send</button>
+    <button type="button" data-action="close">Cancel</button>
+  </form>
+</dialog>
+
 <dialog id="ask">
   <p id="ask-text"></p>
   <button data-answer="yes" class="primary">Yes</button>
@@ -85,6 +98,7 @@
 
 <div id="loading" class="loading">Loading…</div>
 
+<script src="talk_voice.js"></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>

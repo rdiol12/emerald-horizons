@@ -14,7 +14,7 @@ on:
       - ".github/workflows/emulator.yml"
 
 env:
-  BRIDGE_FILES: tools/netplay_bridge/netplay_bridge.lua tools/netplay_bridge/netplay_world.lua tools/netplay_bridge/netplay_ext.lua tools/netplay_bridge/netplay_community.lua tools/netplay_bridge/extensions.txt
+  BRIDGE_FILES: tools/netplay_bridge/netplay_bridge.lua tools/netplay_bridge/netplay_world.lua tools/netplay_bridge/netplay_ext.lua tools/netplay_bridge/netplay_community.lua tools/netplay_bridge/netplay_chat.lua tools/netplay_bridge/talk.html tools/netplay_bridge/talk_voice.js tools/netplay_bridge/extensions.txt
 
 jobs:
   linux:

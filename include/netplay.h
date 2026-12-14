@@ -357,5 +357,7 @@ void ShowNetplaySeason(void);
 void ShowNetplayWatch(void);
 bool32 Netplay_MarketAvailable(void);
 bool32 Netplay_IsOnline(void);
+// The local id of a netplay player's avatar on the current map, if it's here.
+bool32 Netplay_GetAvatarLocalId(u16 playerId, u8 *localId);
 
 #endif // GUARD_NETPLAY_H

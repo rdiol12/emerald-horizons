@@ -11,6 +11,7 @@ import os
 import re
 
 import community
+import talk
 
 log = logging.getLogger("netplay.web")
 
@@ -19,7 +20,9 @@ BRIDGE_PATH = os.path.join(
 )
 WORLD_BRIDGE_PATH = os.path.join(os.path.dirname(BRIDGE_PATH), "netplay_world.lua")
 EXT_BRIDGE_PATH = os.path.join(os.path.dirname(BRIDGE_PATH), "netplay_ext.lua")
+CHAT_BRIDGE_PATH = os.path.join(os.path.dirname(BRIDGE_PATH), "netplay_chat.lua")
 COMMUNITY_BRIDGE_PATH = os.path.join(os.path.dirname(BRIDGE_PATH), "netplay_community.lua")
+TALK_PAGE_PATH = os.path.join(os.path.dirname(BRIDGE_PATH), "talk.html")
 GALLERY_FILE_RE = re.compile(r"^/gallery/([\w.-]+\.png)$")
 
 GALLERY_PAGE = """<!doctype html>
@@ -111,9 +114,10 @@ class Web:
                 with open(part, encoding="utf-8") as f:
                     script = f.read() + "\n" + script
         # The Online Plaza part goes last: it uses the bridge's NetplayBridge.
-        if os.path.exists(EXT_BRIDGE_PATH):
-            with open(EXT_BRIDGE_PATH, encoding="utf-8") as f:
-                script = script + "\n" + f.read()
+        for part in (EXT_BRIDGE_PATH, CHAT_BRIDGE_PATH):
+            if os.path.exists(part):
+                with open(part, encoding="utf-8") as f:
+                    script = script + "\n" + f.read()
         header = f"NETPLAY_HOST = NETPLAY_HOST or {json.dumps(host)}\nNETPLAY_PORT = NETPLAY_PORT or {self.game_port}\n"
         return header + script
 
@@ -160,6 +164,12 @@ class Web:
         if m and gallery and os.path.exists(os.path.join(gallery, m.group(1))):
             with open(os.path.join(gallery, m.group(1)), "rb") as f:
                 return 200, "image/png", f.read()
+        if path in ("/talk", "/talk.html"):
+            with open(TALK_PAGE_PATH, encoding="utf-8") as f:
+                return 200, "text/html; charset=utf-8", f.read()
+        if path == "/talk_voice.js":
+            with open(os.path.join(os.path.dirname(TALK_PAGE_PATH), "talk_voice.js"), encoding="utf-8") as f:
+                return 200, "text/javascript; charset=utf-8", f.read()
         if path == "/halloffame":
             return 200, "text/html; charset=utf-8", self.hall_of_fame()
         if path == "/":
@@ -190,6 +200,9 @@ class Web:
             lines = head.decode("latin-1").split("\r\n")
             method, target, _ = lines[0].split(" ", 2)
             headers = dict(l.split(":", 1) for l in lines[1:] if ":" in l)
+            if method == "GET" and target.split("?", 1)[0] == talk.WS_PATH:
+                await talk.handle_ws(self.server, reader, writer, {k.strip().lower(): v for k, v in headers.items()})
+                return
             host_header = next((v.strip() for k, v in headers.items() if k.lower() == "host"), "")
             if method not in ("GET", "HEAD"):
                 status, ctype, body = 405, "text/plain", "method not allowed\n"

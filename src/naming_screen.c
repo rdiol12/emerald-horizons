@@ -1,5 +1,6 @@
 #include "global.h"
 #include "naming_screen.h"
+#include "player_chat.h"
 #include "malloc.h"
 #include "palette.h"
 #include "task.h"
@@ -297,10 +298,10 @@ static const u8 sKeyboardChars[KBPAGE_COUNT][KBROW_COUNT][KBCOL_COUNT] = {
         __("TUVWXYZ "),
     },
     [KEYBOARD_SYMBOLS] = {
-        __("01234   "),
-        __("56789   "),
+        __("01234:  "),
+        __("56789)  "),
         __("!?♂♀/-  "),
-        __("…“”‘'   "),
+        __("…“”‘'(  "),
     }
 };
 
@@ -1798,6 +1799,7 @@ static void (*const sDrawTextEntryBoxFuncs[])(void) =
     [NAMING_SCREEN_RIVAL]      = DrawNormalTextEntryBox,
     [NAMING_SCREEN_GUILD_TAG]  = DrawNormalTextEntryBox,
     [NAMING_SCREEN_GUILD_NAME] = DrawNormalTextEntryBox,
+    [NAMING_SCREEN_CHAT]       = DrawNormalTextEntryBox,
 };
 
 static void DrawTextEntryBox(void)
@@ -2236,6 +2238,17 @@ static const struct NamingScreenTemplate sGuildNameScreenTemplate =
     .title = COMPOUND_STRING("Guild name?"),
 };
 
+static const struct NamingScreenTemplate sChatScreenTemplate =
+{
+    .copyExistingString = FALSE,
+    .maxChars = PLAYER_CHAT_TYPED_LENGTH,
+    .iconFunction = 0,
+    .addGenderIcon = FALSE,
+    .initialPage = KBPAGE_LETTERS_UPPER,
+    .unused = 35,
+    .title = COMPOUND_STRING("Say what? :) = smile"),
+};
+
 static const struct NamingScreenTemplate *const sNamingScreenTemplates[] =
 {
     [NAMING_SCREEN_PLAYER]     = &sPlayerNamingScreenTemplate,
@@ -2247,6 +2260,7 @@ static const struct NamingScreenTemplate *const sNamingScreenTemplates[] =
     [NAMING_SCREEN_RIVAL]      = &sRivalNamingScreenTemplate,
     [NAMING_SCREEN_GUILD_TAG]  = &sGuildTagScreenTemplate,
     [NAMING_SCREEN_GUILD_NAME] = &sGuildNameScreenTemplate,
+    [NAMING_SCREEN_CHAT]       = &sChatScreenTemplate,
 };
 
 static const struct OamData sOam_8x8 =

@@ -43,7 +43,9 @@ it). The game saves to the phone whenever it saves in game. ☰ opens the
 menu: **Export save** (a `.sav` file, to keep or move), **Import save** (a
 `.sav` from mGBA, Delta, Pizza Boy and others), **Restart game** and
 **Change ROM**, **Widescreen** (on by default, see emulator/README.md) and
-**Notifications** (see below).
+**Notifications** (see below). While you're online, **💬** types a chat line
+that shows above your head and **🎤** turns on proximity voice chat
+(docs/talk.md).
 
 ### Notifications
 

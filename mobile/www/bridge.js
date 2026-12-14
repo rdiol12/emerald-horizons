@@ -19,22 +19,22 @@ export async function startBridge(emu, { base = './', log = console.log } = {}) 
         if (!res.ok) throw new Error(`cannot load ${path}`);
         return res.text();
     };
-    const [world, bridge, ext, host] = await Promise.all([
+    const [world, bridge, ext, chat, host] = await Promise.all([
         text('lua/netplay_world.lua'), text('lua/netplay_bridge.lua'),
-        text('lua/netplay_ext.lua'), text('host.lua'),
+        text('lua/netplay_ext.lua'), text('lua/netplay_chat.lua'), text('host.lua'),
     ]);
-    return runBridge(emu, { world, bridge, ext, host, log, wasmUrl: base + 'vendor/glue.wasm' });
+    return runBridge(emu, { world, bridge, ext, chat, host, log, wasmUrl: base + 'vendor/glue.wasm' });
 }
 
 // Split out so the tests can run it under Node with the same sources.
-export async function runBridge(emu, { world, bridge, ext, host, log, wasmUrl, wasmoon = globalThis.wasmoon, net = defaultNet }) {
+export async function runBridge(emu, { world, bridge, ext, chat = '', host, log, wasmUrl, wasmoon = globalThis.wasmoon, net = defaultNet }) {
     const factory = new wasmoon.LuaFactory(wasmUrl);
     const lua = await factory.createEngine();
     const fs = (await factory.getLuaModule()).module.FS;
     try { fs.mkdir('/bridge'); } catch { /* exists */ }
 
     const g = lua.global;
-    g.set('SOURCES', { world, bridge, ext });
+    g.set('SOURCES', { world, bridge, ext, chat });
     g.set('js_read8', (a) => emu.read8(a));
     g.set('js_read16', (a) => emu.read16(a));
     g.set('js_read32', (a) => emu.read32(a));

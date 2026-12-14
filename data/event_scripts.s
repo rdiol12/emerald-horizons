@@ -1890,6 +1890,7 @@ EventScript_PalletTown_PlayersHouse_2F_TurnOnPC::
 	.include "data/scripts/town_squares.inc"
 	.include "data/scripts/mechanics.inc"
 	.include "data/scripts/community.inc"
+	.include "data/scripts/player_chat.inc"
 	.include "data/scripts/pastime.inc"
 	.include "data/scripts/guide.inc"
 	.include "data/scripts/field_ability.inc"

@@ -8,6 +8,7 @@ import { Emulator, loadCore } from './emulator.js';
 import { attachControls } from './controls.js';
 import { startBridge } from './bridge.js';
 import { net } from './net.js';
+import { setupChat } from './chat.js';
 
 const $ = (sel) => document.querySelector(sel);
 const SAVE_EVERY_MS = 3000;
@@ -313,6 +314,8 @@ async function startGame(game) {
     }
     emu.start();
     $('#loading').hidden = true;
+    // 💬 and 🎤 while online (www/chat.js).
+    setupChat({ net, isOnline: () => !!bridge && bridge.status() === 2, onOpen: release, toast });
 
     setInterval(() => persistSave(), SAVE_EVERY_MS);
     let shown = -1;

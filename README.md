@@ -33,6 +33,15 @@ there for everyone, so nobody misses out.
 
 ![Other players on the map](docs/images/netplay-overview.png)
 
+### Talk to each other
+Say something and it pops up in a speech balloon over your head, emoji
+included. On a phone tap 💬, on a computer use the chat page the game
+links to, or press **L** then **SELECT** in the game. Turn on your mic and
+players standing near you can hear you, louder the closer they are.
+([How it works](docs/talk.md))
+
+![Typing a line and seeing it above your head](docs/images/talk-balloons.gif)
+
 ### A bigger world
 Twenty-plus new places to explore, each with quests, trainers and secrets.
 Among them: Elderwood Forest, Ember Springs, Sunscar Desert, Hollowmere

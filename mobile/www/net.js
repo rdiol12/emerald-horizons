@@ -114,16 +114,30 @@ export const net = {
         else c.outbox.push(line + '\n');
     },
     // A string with what arrived, null when nothing did, false once closed.
+    // Voice frames (VOICE lines, www/chat.js) go to net.onVoice instead: the
+    // bridge has nothing to do with them.
     receive() {
         const c = current;
         if (!c) return false;
         if (c.inbox.length) {
-            const data = c.inbox;
+            let data = c.inbox;
             c.inbox = '';
+            if (data.includes('VOICE ')) {
+                const end = data.lastIndexOf('\n') + 1;
+                c.inbox = data.slice(end); // a line still arriving waits
+                const kept = [];
+                for (const line of data.slice(0, end).split('\n')) {
+                    if (line.startsWith('VOICE ')) net.onVoice?.(line.trim());
+                    else if (line) kept.push(line + '\n');
+                }
+                data = kept.join('');
+                if (!data) return c.closed ? false : null;
+            }
             return data;
         }
         return c.closed ? false : null;
     },
+    onVoice: null,
     close() {
         const c = current;
         if (!c) return;

@@ -102,6 +102,15 @@ final class GameViewController: UIViewController, WKNavigationDelegate, WKUIDele
     }
 
     // If iOS kills the web content to free memory, start it again.
+    /// Voice chat (www/chat.js) asks for the microphone; iOS shows its own
+    /// prompt the first time (NSMicrophoneUsageDescription).
+    @available(iOS 15.0, *)
+    func webView(_ webView: WKWebView, requestMediaCapturePermissionFor origin: WKSecurityOrigin,
+                 initiatedByFrame frame: WKFrameInfo, type: WKMediaCaptureType,
+                 decisionHandler: @escaping (WKPermissionDecision) -> Void) {
+        decisionHandler(origin.protocol == Self.scheme && type == .microphone ? .grant : .deny)
+    }
+
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
         net.closeAll()
         webView.reload()

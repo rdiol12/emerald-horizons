@@ -234,3 +234,27 @@ dialog button.primary { background: var(--emerald); }
     font-size: 14px;
     z-index: 20;
 }
+
+/* ------------------------------------------------------------ chat (www/chat.js) */
+
+#chat-text {
+    width: 100%;
+    font: inherit;
+    font-size: 16px; /* no zoom on iOS */
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--btn);
+    border-radius: 10px;
+    padding: 10px 12px;
+}
+.emoji { display: flex; flex-wrap: wrap; gap: 2px; margin: 10px 0 4px; }
+.emoji button {
+    background: transparent !important;
+    border: 0;
+    font-size: 22px;
+    line-height: 1;
+    padding: 4px;
+    width: auto;
+    margin: 0;
+}
+.chip.talking { box-shadow: 0 0 0 2px var(--emerald); }

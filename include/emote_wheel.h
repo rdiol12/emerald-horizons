@@ -6,6 +6,7 @@
 // ids they don't know.
 #define EMOTE_COUNT 24
 #define EMOTE_NONE  0xFF
+#define EMOTE_TYPE  0xFE // SELECT on the wheel: type a chat line instead
 
 bool32 EmoteWheel_IsPhrase(u8 emote);
 const u8 *EmoteWheel_GetText(u8 emote);
