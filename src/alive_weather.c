@@ -43,6 +43,8 @@
 #define MELT_PUDDLES 6
 // Weather that starts or stops while the player is on the map builds up
 // over time instead of all at once.
+#define FREEZE_FRAMES 1200 // ponds freeze after 20 seconds of lying snow
+#define MAX_FROZEN    200
 #define SETTLE_FRAMES 700 // snow whitens the ground for ~12 seconds, then lies
 #define MELT_FRAMES   540 // and melts off in ~9
 #define PUDDLE_STEP   40  // frames between one puddle forming or drying up
@@ -68,6 +70,9 @@ static EWRAM_DATA struct
     u8 puddleTimer;
     u16 meltLinger;   // frames until the meltwater starts drying up
     u8 snowPhase;     // SNOW_*
+    u8 frozenCount;   // pond tiles frozen over
+    bool8 thawPonds;  // the snow is going: thaw them once nobody stands on them
+    u16 freezeTimer;  // frames of lying snow
     u16 snowTimer;    // frames since the snow started settling or melting
     s16 puddleX[MAX_PUDDLES], puddleY[MAX_PUDDLES]; // top-left tiles
 } sWeather = {0};
@@ -78,6 +83,9 @@ static EWRAM_EXT_DATA u8 sSeen[MAX_MAP_TILES / 8] = {0};
 static EWRAM_EXT_DATA u16 sQueue[MAX_MAP_TILES] = {0};
 // A bit per tile the snow covered, so that only those thaw.
 static EWRAM_EXT_DATA u8 sSnowed[MAX_MAP_TILES / 8] = {0};
+// Frozen pond tiles: where (y * width + x), and what was there.
+static EWRAM_EXT_DATA u16 sFrozenAt[MAX_FROZEN] = {0};
+static EWRAM_EXT_DATA u16 sFrozenWas[MAX_FROZEN] = {0};
 
 static bool32 IsRainy(u32 weather)
 {
@@ -128,6 +136,10 @@ static bool32 TracksSnow(void)
 // Open ground for a puddle: grass, or snow that is melting.
 static bool32 OpenGround(s32 x, s32 y, bool32 snow)
 {
+    if (x == gSaveBlock1Ptr->pos.x + MAP_OFFSET && y == gSaveBlock1Ptr->pos.y + MAP_OFFSET)
+        return FALSE; // not under the player's feet
+    if (GetObjectEventIdByXY(x, y) != OBJECT_EVENTS_COUNT)
+        return FALSE;
     if (snow && MapGridGetMetatileIdAt(x, y) == SNOWY_GRASS && TracksSnow()
         && SNOWED((y - MAP_OFFSET) * gMapHeader.mapLayout->width + (x - MAP_OFFSET)))
     {
@@ -366,7 +378,9 @@ static void UpdateFootprints(void)
     gFieldEffectArguments[3] = 2;
     gFieldEffectArguments[4] = player->facingDirection;
     FieldEffectStart(FLDEFF_SAND_FOOTPRINTS);
-    if (left == SNOWY_GRASS)
+    // (Not on a frozen pond: there is ice under the snow.)
+    if (left == SNOWY_GRASS && TracksSnow()
+        && SNOWED((py - MAP_OFFSET) * gMapHeader.mapLayout->width + (px - MAP_OFFSET)))
     {
         MapGridSetMetatileIdAt(px, py, GRASS);
         CurrentMapDrawMetatileAt(px, py);
@@ -424,10 +438,11 @@ static bool32 IsPondWater(s32 x, s32 y)
 // Dries every pond of at most maxTiles tiles that doesn't reach the map's
 // edge (rivers and the sea go on). The middle of the biggest one is where
 // something may turn up.
-static void DryPonds(u32 maxTiles)
+static void FindPonds(u32 maxTiles, bool32 freeze)
 {
     s32 w = gMapHeader.mapLayout->width, h = gMapHeader.mapLayout->height, x, y;
     u32 best = 0;
+    u16 land = 3 << MAPGRID_ELEVATION_SHIFT;
 
     if (w * h > MAX_MAP_TILES)
         return;
@@ -460,7 +475,13 @@ static void DryPonds(u32 maxTiles)
                     if (nx < 0 || ny < 0 || nx >= w || ny >= h || SEEN(ny * w + nx))
                         continue;
                     if (!IsPondWater(nx + MAP_OFFSET, ny + MAP_OFFSET))
+                    {
+                        // The shore: frozen over, the pond is ground at its level.
+                        u32 elevation = MapGridGetElevationAt(nx + MAP_OFFSET, ny + MAP_OFFSET);
+                        if (elevation != 0 && elevation != 15)
+                            land = elevation << MAPGRID_ELEVATION_SHIFT;
                         continue;
+                    }
                     SET_SEEN(ny * w + nx);
                     if (tail < MAX_MAP_TILES)
                         sQueue[tail++] = ny * w + nx;
@@ -468,6 +489,18 @@ static void DryPonds(u32 maxTiles)
             }
             if (edge || tail > maxTiles || tail < 2)
                 continue;
+            if (freeze)
+            {
+                // Ice under a layer of snow, walkable.
+                for (i = 0; i < tail && sWeather.frozenCount < MAX_FROZEN; i++)
+                {
+                    u32 at = sQueue[i] % w + MAP_OFFSET + (sQueue[i] / w + MAP_OFFSET) * gBackupMapLayout.width;
+                    sFrozenAt[sWeather.frozenCount] = sQueue[i];
+                    sFrozenWas[sWeather.frozenCount++] = gBackupMapLayout.map[at];
+                    gBackupMapLayout.map[at] = land | SNOWY_GRASS;
+                }
+                continue;
+            }
             for (i = 0; i < tail; i++)
                 MapGridSetMetatileIdAt(sQueue[i] % w + MAP_OFFSET, sQueue[i] / w + MAP_OFFSET, DRY_SAND);
             if (tail > best)
@@ -478,6 +511,61 @@ static void DryPonds(u32 maxTiles)
             }
         }
     }
+}
+
+static void DryPonds(u32 maxTiles)
+{
+    FindPonds(maxTiles, FALSE);
+}
+
+// Lying snow: the small ponds freeze over.
+static void FreezePonds(void)
+{
+    if (sWeather.frozenCount == 0)
+        FindPonds(40, TRUE);
+    sWeather.thawPonds = FALSE;
+}
+
+static bool32 SomeoneOnIce(void)
+{
+    s32 w = gMapHeader.mapLayout->width;
+    u32 i, n;
+    for (i = 0; i < OBJECT_EVENTS_COUNT; i++)
+    {
+        struct ObjectEvent *obj = &gObjectEvents[i];
+        if (!obj->active)
+            continue;
+        for (n = 0; n < sWeather.frozenCount; n++)
+        {
+            s32 x = sFrozenAt[n] % w + MAP_OFFSET, y = sFrozenAt[n] / w + MAP_OFFSET;
+            if ((obj->currentCoords.x == x && obj->currentCoords.y == y)
+                || (obj->previousCoords.x == x && obj->previousCoords.y == y))
+                return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+// The snow went: once nobody stands on the ice, the ponds are water again.
+static void UpdateIce(void)
+{
+    s32 w = gMapHeader.mapLayout->width;
+    u32 n;
+
+    if (sWeather.change == CHANGE_SNOW && sWeather.snowPhase == SNOW_IDLE && sWeather.frozenCount == 0
+        && sWeather.live && ++sWeather.freezeTimer >= FREEZE_FRAMES)
+    {
+        FreezePonds();
+        DrawWholeMapView();
+    }
+    if (!sWeather.thawPonds || sWeather.frozenCount == 0 || SomeoneOnIce())
+        return;
+    for (n = 0; n < sWeather.frozenCount; n++)
+        gBackupMapLayout.map[sFrozenAt[n] % w + MAP_OFFSET + (sFrozenAt[n] / w + MAP_OFFSET) * gBackupMapLayout.width] = sFrozenWas[n];
+    sWeather.frozenCount = 0;
+    sWeather.thawPonds = FALSE;
+    sWeather.freezeTimer = 0;
+    DrawWholeMapView();
 }
 
 static void SpawnFind(void)
@@ -522,6 +610,7 @@ void AliveWeather_OnMapTransition(void)
 {
     memset(&sWeather, 0, sizeof(sWeather));
     AliveSnowCap_Reset();
+    AliveWeatherFx_OnMapTransition();
     if (gAliveShowcase.weather != 0)
         SetSavedWeather(gAliveShowcase.weather);
 }
@@ -552,6 +641,7 @@ void AliveWeather_OnMapLoad(void)
     {
         sWeather.change = CHANGE_SNOW;
         SnowOver();
+        FreezePonds(); // it has been snowing a while
     }
     else if (IsDry(weather) && Alive_IsRoute())
     {
@@ -584,8 +674,10 @@ static void FollowWeather(void)
         return;
     if (sWeather.change == CHANGE_SNOW)
     {
-        // Meltwater gathers while the snow goes.
+        // Meltwater gathers while the snow goes, and the ponds thaw.
         StartSnow(SNOW_MELTING);
+        sWeather.thawPonds = TRUE;
+        sWeather.freezeTimer = 0;
         if (sWeather.puddleShown == 0)
             PlanPuddles(MELT_PUDDLES, 0x5EED, TRUE);
         sWeather.puddleGoal = sWeather.puddleCount;
@@ -617,7 +709,9 @@ void AliveWeather_Update(void)
         FollowWeather();
     UpdateSnowCover();
     UpdatePuddles();
+    UpdateIce();
     AliveSnowCap_Update();
+    AliveWeatherFx_Update();
     switch (sWeather.change)
     {
     case CHANGE_SNOW:
@@ -630,4 +724,16 @@ void AliveWeather_Update(void)
             SpawnFind();
         break;
     }
+}
+
+// The puddles on the map now (alive_weather_fx.c: water Pokémon play in them).
+u32 AliveWeather_PuddleCount(void)
+{
+    return sWeather.puddleShown;
+}
+
+void AliveWeather_PuddlePos(u32 n, s16 *x, s16 *y)
+{
+    *x = sWeather.puddleX[n];
+    *y = sWeather.puddleY[n];
 }

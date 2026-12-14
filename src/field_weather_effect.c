@@ -596,7 +596,7 @@ static void UpdateRainSprite(struct Sprite *sprite)
     if (sprite->tState == 0)
     {
         // Raindrop is in its "falling" motion.
-        sprite->tPosX += sRainSpriteMovement[gWeatherPtr->isDownpour][0];
+        sprite->tPosX += sRainSpriteMovement[gWeatherPtr->isDownpour][0] + gWeatherWind;
         sprite->tPosY += sRainSpriteMovement[gWeatherPtr->isDownpour][1];
         sprite->x = sprite->tPosX >> 4;
         sprite->y = sprite->tPosY >> 4;
@@ -795,8 +795,24 @@ void Snow_InitAll(void)
     }
 }
 
+// Wind (src/alive_weather_fx.c sets it): how far snow and rain are blown
+// sideways, in 1/16 pixels a frame.
+EWRAM_DATA s16 gWeatherWind = 0;
+static EWRAM_DATA u8 sWindCarry = 0;
+
 void Snow_Main(void)
 {
+    u32 i;
+    s32 push = gWeatherWind + sWindCarry;
+
+    sWindCarry = push & 15;
+    push >>= 4;
+    if (push != 0)
+    {
+        for (i = 0; i < gWeatherPtr->snowflakeSpriteCount; i++)
+            gWeatherPtr->sprites.s1.snowflakeSprites[i]->x += push;
+    }
+
     if (gWeatherPtr->initStep == 0 && !UpdateVisibleSnowflakeSprites())
     {
         gWeatherPtr->weatherGfxLoaded = TRUE;

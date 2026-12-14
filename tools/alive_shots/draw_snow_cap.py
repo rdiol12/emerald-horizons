@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Draws graphics/alive/snow_cap.png: snow piling up on a head (src/alive_snowcap.c).
 
-Four 16x8 frames, top to bottom: a dusting, a small pile, a big pile, and a
-snow bit for the burst when it is shaken off.
+Five 16x8 frames, top to bottom: a dusting, a small pile, a big pile, a
+snow bit for the burst when it is shaken off, and a raindrop. Sandstorm
+dust uses the same frames with a sand palette (in alive_snowcap.c).
 """
 import os
 from PIL import Image
@@ -46,6 +47,15 @@ FRAMES = [
      ".....OWWWLO.....",
      "......OLSO......",
      ".......OO.......",
+     "................",],
+    # A raindrop
+    ["................",
+     "........O.......",
+     ".......OLO......",
+     ".......OWLO.....",
+     "......OWLSO.....",
+     "......OLSSO.....",
+     ".......OOO......",
      "................",],
 ]
 
