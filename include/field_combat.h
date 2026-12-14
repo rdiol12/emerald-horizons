@@ -22,6 +22,7 @@ enum FieldCombatState
     FIELD_COMBAT_STATE_PENDING, // set up, waiting for the field to be free
     FIELD_COMBAT_STATE_ACTIVE,
     FIELD_COMBAT_STATE_ENDING,  // showing the result, then giving the script back
+    FIELD_COMBAT_STATE_EVOLVING, // evolution scenes after the fight, then the script
 };
 
 // Read by the headless shots (tools/field_combat_shots): keep the first

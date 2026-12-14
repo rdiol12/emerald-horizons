@@ -27,12 +27,17 @@ up), and the camera goes with them. The code is `src/field_combat.c`.
   longer, and faster Pokémon attack more often. A faster opponent closes in
   at a run.
 - **Damage** uses the usual formula: level, Attack/Defense or Sp. Atk/Sp.
-  Def, STAB, type effectiveness and the 85–100% roll. Moves can miss.
-  Status moves aren't used yet: a Pokémon that only knows status moves
-  attacks with a 40-power hit.
-- **Hits** knock the target back a tile and stun it for a moment. There is
-  a puff of dust (a splash for Water moves), sparkles when it is super
-  effective, and the screen shakes on a big hit.
+  Def with their stat stages, burns, STAB, type effectiveness and the
+  85–100% roll. Moves can miss (accuracy and evasion stages count).
+- **PP:** every use spends a PP; the box shows what's left. A move with
+  no PP is skipped, and a Pokémon with none left at all uses Struggle (it
+  loses a quarter of its HP each time).
+- **Hits** knock the target back a tile and stun it for a moment. Each type
+  has its look: a splash for Water, flying leaves for Grass and Bug, a burst
+  of dust for Ground, Rock and Steel, smoke for Fire, bubbles for Poison,
+  Ghost, Psychic and Dark, sparkles for Electric, Ice, Fairy and Dragon,
+  and a puff of dust for the rest. Super effective hits sparkle too, and the
+  screen shakes on a big hit.
 - **The box** at the bottom left shows the opponent and your Pokémon, their
   HP bars (which drain smoothly), and one dot per party Pokémon (green: can
   fight, red: fainted). The last line shows what just happened, your
@@ -50,6 +55,32 @@ up), and the camera goes with them. The code is `src/field_combat.c`.
 While a fight is on, you can't talk to people, open the START menu, use
 doors or be spotted by other trainers. A menu or message that opens (an
 online invite, say) pauses the fight until it closes.
+
+## Status moves and conditions
+
+A "turn" in a real-time fight is 2 seconds.
+
+| Move or effect | What it does |
+| --- | --- |
+| Sleep (Sleep Powder, Hypnosis...) | 1–3 turns: it can't move or attack. Rest heals fully and sleeps 2 turns |
+| Poison, bad poison (Poison Powder, Toxic) | Loses 1/8 of its HP each turn; bad poison 1/16 more each turn |
+| Burn (Will-O-Wisp, Ember's 10%) | Loses 1/16 each turn; its physical moves do half damage |
+| Paralysis (Thunder Wave, Stun Spore) | Half speed (it attacks less often and walks instead of running), and 1 in 4 attacks fail |
+| Freeze (Ice Beam's 10%) | Can't move or attack; 1 in 5 chance each turn to thaw; a Fire hit thaws it |
+| Confusion (Confuse Ray, Supersonic) | 2–5 turns; 1 in 3 attacks hit itself instead |
+| Stat changes (Growl, Swords Dance, Crunch's 20%) | Stages from −6 to +6, as in the games, until it switches out |
+| Recovery (Recover, Softboiled) | Half its HP back |
+
+Fire, Poison/Steel, Electric and Ice types can't be burned, poisoned,
+paralyzed or frozen; a Pokémon with a status can't get another. Sleep,
+poison, burns, paralysis and freezing stay after the fight, as on the
+battle screen; confusion and stat changes end with it. Flinching moves
+knock the target off balance for a moment longer. Status moves reach 4
+tiles; moves on the user itself (Swords Dance) work anywhere. The
+opponent picks a status move at most twice per Pokémon, and not one that
+can't work (Thunder Wave on a Pokémon that is already paralyzed). The box
+shows SLP, PSN, BRN, PAR or FRZ in place of the level, and an emote above
+the Pokémon shows what happened.
 
 ## The rules
 
@@ -73,8 +104,10 @@ They follow the single battles of the games:
 
 ## Ending a fight
 
-- **Win:** the opponent faints and your Pokémon get experience (levels
-  and new moves included; evolution after a fight isn't done yet).
+- **Win:** the opponent faints and your Pokémon get experience, with levels
+  and new moves. A Pokémon that leveled up and can evolve does so right
+  after the fight, in the usual evolution scene (B stops it), then you are
+  back on the map and the trainer's script goes on.
 - **Catch:** the chance depends on the Pokémon's catch rate, its HP left and
   the ball. A caught Pokémon goes to your party, or the PC when it is full.
 - **Run:** B, see above.
@@ -132,4 +165,6 @@ python3 tools/field_combat_shots/run.py tools/field_combat_shots/trainer.lua out
 
 `wild.lua` fights a wild Linoone and catches a Zigzagoon on Route 101;
 `trainer.lua` walks into Youngster Allen's view on Route 102 and beats both
-of his Pokémon.
+of his Pokémon. `status.lua` has a wild Oddish put Mudkip to sleep and paralyze
+it while Mudkip uses Swords Dance; `evolve.lua` has a Lv15 Torchic beat a
+Chansey and evolve into Combusken before it is back on the map.
