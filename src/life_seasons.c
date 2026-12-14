@@ -4,6 +4,7 @@
 #include "field_weather.h"
 #include "fieldmap.h"
 #include "life.h"
+#include "constants/field_weather.h"
 #include "main.h"
 #include "overworld.h"
 #include "palette.h"
@@ -90,21 +91,67 @@ static const struct
 };
 
 // The general tileset's palette 2 holds the tree greens (colours 1-4) and
-// the grass teals (12-15). Summer keeps Emerald's own colours.
-#define TREE_PAL   2
-static const u16 sTreeColors[SEASON_COUNT][4] =
+// the grass teals (12-15). The season picks their base colours (summer keeps
+// Emerald's own), then the weather on the map changes them: snow covers the
+// trees and grass only while it is snowing, rain soaks them darker, a
+// sandstorm dusts them and a drought dries the grass out. When the weather
+// changes on the map, the colours blend over to the new look.
+#define TREE_PAL     2
+#define LOOK_COLORS  8 // 0-3: tree colours 1-4, 4-7: grass colours 12-15
+#define BLEND_STEPS  32
+// Frames per step: snow settles on the leaves over ~11 seconds and melts
+// off over ~9 (as on the ground, alive_weather.c); rain soaks them and a
+// sandstorm dusts them over ~3.
+#define DELAY_SNOW   22
+#define DELAY_THAW   17
+#define DELAY_OTHER  6
+
+enum
 {
-    [SEASON_SPRING] = {RGB2GBA(255, 222, 238), RGB2GBA(246, 172, 205), RGB2GBA(213, 115, 164), RGB2GBA(115, 57, 82)},
-    [SEASON_AUTUMN] = {RGB2GBA(255, 213, 106), RGB2GBA(238, 148, 57), RGB2GBA(197, 82, 41), RGB2GBA(98, 41, 24)},
-    [SEASON_WINTER] = {RGB2GBA(255, 255, 255), RGB2GBA(213, 230, 238), RGB2GBA(98, 139, 123), RGB2GBA(49, 74, 57)},
-};
-static const u16 sGrassColors[SEASON_COUNT][4] =
-{
-    [SEASON_SPRING] = {RGB2GBA(172, 222, 189), RGB2GBA(123, 205, 156), RGB2GBA(74, 189, 123), RGB2GBA(32, 164, 98)},
-    [SEASON_AUTUMN] = {RGB2GBA(213, 213, 156), RGB2GBA(189, 189, 115), RGB2GBA(164, 164, 82), RGB2GBA(123, 131, 57)},
-    [SEASON_WINTER] = {RGB2GBA(246, 246, 255), RGB2GBA(222, 230, 246), RGB2GBA(189, 205, 230), RGB2GBA(148, 172, 205)},
+    LOOK_PLAIN,
+    LOOK_SNOW,
+    LOOK_WET,
+    LOOK_DUSTY,
+    LOOK_PARCHED,
 };
 
+static const u16 sSeasonColors[SEASON_COUNT][LOOK_COLORS] =
+{
+    [SEASON_SPRING] = {
+        RGB2GBA(255, 222, 238), RGB2GBA(246, 172, 205), RGB2GBA(213, 115, 164), RGB2GBA(115, 57, 82),
+        RGB2GBA(172, 222, 189), RGB2GBA(123, 205, 156), RGB2GBA(74, 189, 123), RGB2GBA(32, 164, 98),
+    },
+    [SEASON_AUTUMN] = {
+        RGB2GBA(255, 213, 106), RGB2GBA(238, 148, 57), RGB2GBA(197, 82, 41), RGB2GBA(98, 41, 24),
+        RGB2GBA(213, 213, 156), RGB2GBA(189, 189, 115), RGB2GBA(164, 164, 82), RGB2GBA(123, 131, 57),
+    },
+    // Winter without snow on the ground: dark, cold evergreens and pale,
+    // frost-bitten grass.
+    [SEASON_WINTER] = {
+        RGB2GBA(156, 189, 172), RGB2GBA(106, 148, 131), RGB2GBA(65, 106, 98), RGB2GBA(32, 65, 57),
+        RGB2GBA(205, 213, 189), RGB2GBA(172, 189, 164), RGB2GBA(139, 164, 139), RGB2GBA(106, 131, 115),
+    },
+};
+
+static const u16 sSnowColors[LOOK_COLORS] =
+{
+    RGB2GBA(255, 255, 255), RGB2GBA(213, 230, 238), RGB2GBA(98, 139, 123), RGB2GBA(49, 74, 57),
+    RGB2GBA(246, 246, 255), RGB2GBA(222, 230, 246), RGB2GBA(189, 205, 230), RGB2GBA(148, 172, 205),
+};
+
+static EWRAM_DATA struct
+{
+    u16 shown[LOOK_COLORS];  // in the palette now
+    u16 from[LOOK_COLORS];   // blending from
+    u16 target[LOOK_COLORS]; // blending to
+    u16 map;                 // MAP_GROUP << 8 | MAP_NUM the colours are for
+    u8 step;                 // BLEND_STEPS: done
+    u8 timer;
+    u8 delay;                // frames per step
+    u8 look;                 // LOOK_* blending to
+    bool8 valid;
+    bool8 fadedStale;        // the faded palette still needs the new colours
+} sLook = {0};
 static EWRAM_DATA u16 sToastDelay = 0;
 
 u32 Seasons_Get(void)
@@ -142,27 +189,190 @@ static bool32 IsSnowboundMap(void)
         || gMapHeader.regionMapSectionId == MAPSEC_SNOWDRIFT_VILLAGE;
 }
 
-// After the primary tileset's palettes are loaded (fieldmap.c).
-void Seasons_TintPrimaryPalettes(bool32 skipFaded)
+static u32 WeatherLook(u32 weather)
 {
-    u32 season;
-    u32 i, offset = BG_PLTT_ID(TREE_PAL);
-
-    if (!IsSeasonalMap())
-        return;
-    season = IsSnowboundMap() ? SEASON_WINTER : Seasons_Get();
-    if (season == SEASON_SUMMER)
-        return;
-    for (i = 0; i < 4; i++)
+    if (IsSnowboundMap())
+        return LOOK_SNOW;
+    switch (weather)
     {
-        gPlttBufferUnfaded[offset + 1 + i] = sTreeColors[season][i];
-        gPlttBufferUnfaded[offset + 12 + i] = sGrassColors[season][i];
-        if (!skipFaded)
+    case WEATHER_SNOW:
+        return LOOK_SNOW;
+    case WEATHER_RAIN:
+    case WEATHER_RAIN_THUNDERSTORM:
+    case WEATHER_DOWNPOUR:
+    case WEATHER_ABNORMAL:
+        return LOOK_WET;
+    case WEATHER_SANDSTORM:
+        return LOOK_DUSTY;
+    case WEATHER_DROUGHT:
+        return LOOK_PARCHED;
+    }
+    return LOOK_PLAIN;
+}
+
+static u32 Mix(u32 a, u32 b, u32 num, u32 den)
+{
+    u32 r = (GET_R(a) * (den - num) + GET_R(b) * num) / den;
+    u32 g = (GET_G(a) * (den - num) + GET_G(b) * num) / den;
+    u32 bl = (GET_B(a) * (den - num) + GET_B(b) * num) / den;
+    return RGB(r, g, bl);
+}
+
+// Wet leaves: richer colour, a little darker.
+static u32 Soak(u32 color)
+{
+    s32 r = GET_R(color), g = GET_G(color), b = GET_B(color);
+    s32 luma = (r * 77 + g * 150 + b * 29) >> 8;
+    r = luma + (r - luma) * 3 / 2;
+    g = luma + (g - luma) * 3 / 2;
+    b = luma + (b - luma) * 3 / 2;
+    r = r * 13 / 16;
+    g = g * 14 / 16;
+    b = b * 14 / 16;
+    return RGB(min(max(r, 0), 31), min(max(g, 0), 31), min(max(b, 0), 31));
+}
+
+static void GetLookColors(u32 look, u16 *out)
+{
+    u32 i, season = Seasons_Get();
+
+    if (look == LOOK_SNOW)
+    {
+        CpuCopy16(sSnowColors, out, sizeof(sSnowColors));
+        return;
+    }
+    if (season == SEASON_SUMMER)
+    {
+        const u16 *pal = gTileset_General.palettes[TREE_PAL];
+        for (i = 0; i < 4; i++)
         {
-            gPlttBufferFaded[offset + 1 + i] = sTreeColors[season][i];
-            gPlttBufferFaded[offset + 12 + i] = sGrassColors[season][i];
+            out[i] = pal[1 + i];
+            out[4 + i] = pal[12 + i];
         }
     }
+    else
+    {
+        CpuCopy16(sSeasonColors[season], out, sizeof(sSeasonColors[season]));
+    }
+    for (i = 0; i < LOOK_COLORS; i++)
+    {
+        switch (look)
+        {
+        case LOOK_WET:
+            out[i] = Soak(out[i]);
+            break;
+        case LOOK_DUSTY:
+            out[i] = Mix(out[i], RGB2GBA(222, 197, 140), 3, 8);
+            break;
+        case LOOK_PARCHED:
+            out[i] = Mix(out[i], RGB2GBA(230, 205, 115), i < 4 ? 1 : 3, i < 4 ? 4 : 5);
+            break;
+        }
+    }
+}
+
+static u32 CurrentMapId(void)
+{
+    return (gSaveBlock1Ptr->location.mapGroup << 8) | gSaveBlock1Ptr->location.mapNum;
+}
+
+static void WriteShown(bool32 faded)
+{
+    u32 i, offset = BG_PLTT_ID(TREE_PAL);
+
+    for (i = 0; i < 4; i++)
+    {
+        gPlttBufferUnfaded[offset + 1 + i] = sLook.shown[i];
+        gPlttBufferUnfaded[offset + 12 + i] = sLook.shown[4 + i];
+        if (faded)
+        {
+            gPlttBufferFaded[offset + 1 + i] = sLook.shown[i];
+            gPlttBufferFaded[offset + 12 + i] = sLook.shown[4 + i];
+        }
+    }
+}
+
+// After the primary tileset's palettes are loaded (fieldmap.c). On a new map
+// the look follows the map's weather at once; coming back from a menu keeps
+// the colours as they were.
+void Seasons_TintPrimaryPalettes(bool32 skipFaded)
+{
+    if (!IsSeasonalMap())
+    {
+        sLook.valid = FALSE;
+        return;
+    }
+    if (!sLook.valid || sLook.map != CurrentMapId())
+    {
+        sLook.look = WeatherLook(GetSavedWeather());
+        GetLookColors(sLook.look, sLook.target);
+        CpuCopy16(sLook.target, sLook.shown, sizeof(sLook.shown));
+        sLook.step = BLEND_STEPS;
+        sLook.map = CurrentMapId();
+        sLook.valid = TRUE;
+    }
+    WriteShown(!skipFaded);
+}
+
+// Brings the faded palette up to date once the screen isn't fading and the
+// weather isn't changing the palettes itself (it reads the unfaded ones).
+static void RefreshFaded(void)
+{
+    switch (GetCurrentWeather())
+    {
+    case WEATHER_FOG_HORIZONTAL:
+    case WEATHER_FOG_DIAGONAL:
+        sLook.fadedStale = FALSE; // the fog blend redoes them
+        return;
+    }
+    if (gPaletteFade.active || gWeatherPtr->palProcessingState != WEATHER_PAL_STATE_IDLE)
+        return;
+    ApplyWeatherColorMapToPals(TREE_PAL, 1);
+    sLook.fadedStale = FALSE;
+}
+
+// Each frame: when the weather on the map changes, blend to its look.
+static void UpdateLook(void)
+{
+    u16 target[LOOK_COLORS];
+    u32 i, look;
+
+    if (!sLook.valid || sLook.map != CurrentMapId() || !IsSeasonalMap())
+        return;
+    // The weather the map is turning to (the old one may take a while to
+    // die down: the last snowflakes fall for up to a minute).
+    look = WeatherLook(gWeatherPtr->nextWeather);
+    GetLookColors(look, target);
+    for (i = 0; i < LOOK_COLORS; i++)
+    {
+        if (target[i] != sLook.target[i])
+            break;
+    }
+    if (i != LOOK_COLORS)
+    {
+        CpuCopy16(sLook.shown, sLook.from, sizeof(sLook.from));
+        CpuCopy16(target, sLook.target, sizeof(sLook.target));
+        sLook.step = 0;
+        sLook.timer = 0;
+        if (look == LOOK_SNOW)
+            sLook.delay = DELAY_SNOW;
+        else if (sLook.look == LOOK_SNOW)
+            sLook.delay = DELAY_THAW;
+        else
+            sLook.delay = DELAY_OTHER;
+        sLook.look = look;
+    }
+    if (sLook.step < BLEND_STEPS && ++sLook.timer >= sLook.delay)
+    {
+        sLook.timer = 0;
+        sLook.step++;
+        for (i = 0; i < LOOK_COLORS; i++)
+            sLook.shown[i] = Mix(sLook.from[i], sLook.target[i], sLook.step, BLEND_STEPS);
+        WriteShown(FALSE);
+        sLook.fadedStale = TRUE;
+    }
+    if (sLook.fadedStale)
+        RefreshFaded();
 }
 
 // Maps with clear skies get light snow in winter; story and special
@@ -213,6 +423,8 @@ void Seasons_OnMapTransition(void)
 {
     u32 season = Seasons_Get();
 
+    sLook.valid = FALSE; // a new map (even the same one again) starts in its weather
+
     if (ShouldSnow())
         SetSavedWeather(WEATHER_SNOW);
     if (!IsMapTypeOutdoors(gMapHeader.mapType))
@@ -231,6 +443,7 @@ void Seasons_OnMapTransition(void)
 // shows the new season's notice.
 void Seasons_Update(void)
 {
+    UpdateLook();
     if (sToastDelay != 0 && --sToastDelay == 0)
         World_ShowToast(sSeasons[Seasons_Get()].name, sSeasons[Seasons_Get()].toast);
     if (gMain.vblankCounter1 % 64 == 32 && ShouldSnow())

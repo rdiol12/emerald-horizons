@@ -137,6 +137,7 @@ struct Weather
 // field_weather.c
 extern struct Weather gWeather;
 extern struct Weather *const gWeatherPtr;
+extern s16 gWeatherWind; // blows snow and rain sideways (1/16 px a frame)
 extern const u16 gFogPalette[];
 
 // field_weather_effect.c

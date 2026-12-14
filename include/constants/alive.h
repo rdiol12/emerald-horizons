@@ -15,6 +15,7 @@
 #define LOCALID_ALIVE_WEATHER    68 // a find in a dried-up pond
 #define LOCALID_ALIVE_LOST_CHILD 69 // a lost child following the player
 #define LOCALID_ALIVE_LAST       69
+#define LOCALID_ALIVE_PUDDLE_MON 118 // + 0-1: water Pokémon playing in rain puddles (70-117: online players and their followers)
 
 #define ALIVE_TOWN_MONS  4
 #define ALIVE_CRITTERS   4
