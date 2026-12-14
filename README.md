@@ -63,6 +63,22 @@ Solace.
 
 ![A tour of the new maps](docs/images/areas-tour.gif)
 
+In the middle of Oldale Square stands a big Hanukkah menorah with all nine
+candles lit, and in front of it three memorial stones and yellow ribbons in
+memory of October 7, 2023: one for the day, one for Yossi Tahar, and one
+with some of the names.
+
+![The menorah and the October 7 memorial in Oldale Square](docs/images/oldale-menorah.gif)
+
+A guide by the stones takes you to the Nova festival memorial grove, made
+like the real memorial site near Re'im. In a dusty field ringed by trees,
+24 of the people murdered there each have their own memorial, a symbol of
+their faith with red anemones at its foot, and reading it tells their story.
+There's also a circle of red flowers, the concrete shelter covered in
+posters, and a cloth of forty butterflies for those taken hostage.
+
+![The Nova festival memorial grove](docs/images/nova-memorial.gif)
+
 ## New Pokémon
 
 **Regional forms** live in the new areas: Starfall Wingull, Pelipper and
